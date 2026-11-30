@@ -320,3 +320,61 @@ build:
   build_opencode_zip: true
   build_plugin_zip: true
   direct_downloads_without_github: true
+
+engine:
+  enabled: true
+  selftest: scripts/engine_selftest.py
+  release_repository: erland/gpt-lego-builder
+  python_dependencies:
+  - PyYAML
+  - jsonschema
+  resources:
+  - scripts/interpret_requirements.py
+  - scripts/validate_model.py
+  - scripts/export_validated_model.py
+  - scripts/failure_handling.py
+  - scripts/model_validation.py
+  - scripts/geometry_validation.py
+  - scripts/ldraw_catalog.py
+  - scripts/ldraw_export.py
+  - scripts/runtime_paths.py
+  - scripts/validate_catalog.py
+  - scripts/requirements.txt
+  - scripts/engine_selftest.py
+  - scripts/engine_preflight.py
+  - catalog/catalog.json
+  - catalog/source.yaml
+  - schemas/examples/simple-table.valid.json
+  - examples/studio-compatibility/03-submodels-mpd/model.json
+  - tests/catalog/unknown-part.invalid.json
+  - tests/geometry/overlap.invalid.json
+  - schemas/model.schema.json
+  - schemas/catalog.schema.json
+  - schemas/construction-plan.schema.json
+  - schemas/interpreted-request.schema.json
+  - schemas/failure-resolution.schema.json
+  required_files:
+  - scripts/interpret_requirements.py
+  - scripts/validate_model.py
+  - scripts/export_validated_model.py
+  - scripts/failure_handling.py
+  - scripts/model_validation.py
+  - scripts/geometry_validation.py
+  - scripts/ldraw_catalog.py
+  - scripts/ldraw_export.py
+  - scripts/runtime_paths.py
+  - scripts/validate_catalog.py
+  - scripts/requirements.txt
+  - scripts/engine_selftest.py
+  - scripts/engine_preflight.py
+  - catalog/catalog.json
+  - catalog/source.yaml
+  - schemas/examples/simple-table.valid.json
+  - examples/studio-compatibility/03-submodels-mpd/model.json
+  - tests/catalog/unknown-part.invalid.json
+  - tests/geometry/overlap.invalid.json
+  - schemas/model.schema.json
+  - schemas/catalog.schema.json
+  - schemas/construction-plan.schema.json
+  - schemas/interpreted-request.schema.json
+  - schemas/failure-resolution.schema.json
