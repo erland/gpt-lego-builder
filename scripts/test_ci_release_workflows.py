@@ -14,6 +14,11 @@ for marker in ('validate_lego_release_gate.py','validate_release_publication.py'
 assert commands.index('validate_lego_release_gate.py')<commands.index('complete.zip')<commands.index('check_migration_build.py')<commands.index('gh release upload')
 assert release[-1]['if']=="github.event_name == 'release' || inputs.publish"
 assert release[3]['env']['PUBLISH']=="${{ github.event_name == 'release' || inputs.publish }}"
+assert '--require-official' in commands
+assert commands.index('check_migration_build.py') < commands.index('--require-official') < commands.index('gh release upload')
+ci_steps=ci['jobs']['validate']['steps']
+ci_commands='\n'.join(x.get('run','') for x in ci_steps)
+assert ci_commands.index('--kind official_release') < ci_commands.index('check_migration_build.py')
 print('Workflow contracts: PASS')
 
 # Regression tests for advisory Studio verification and release identity.
