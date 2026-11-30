@@ -1,5 +1,7 @@
 name: Release
 on:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       tag:
@@ -7,7 +9,7 @@ on:
         required: true
         type: string
       publish:
-        description: Upload to existing draft release (requires final migration approval)
+        description: Upload to existing GitHub Release (requires final migration approval)
         type: boolean
         default: false
 jobs:
@@ -18,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: refs/tags/${{ inputs.tag }}
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -26,9 +28,9 @@ jobs:
       - name: Resolve tag and verify release gates
         id: version
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
           GH_TOKEN: ${{ github.token }}
-          PUBLISH: ${{ inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'release' || inputs.publish }}
         run: |
           VERSION="${TAG#v}"
           python scripts/validate_lego_release_gate.py --version "$VERSION"
@@ -49,9 +51,9 @@ jobs:
           name: lego-modellbyggaren-${{ steps.version.outputs.value }}
           path: dist/
           if-no-files-found: error
-      - name: Upload to draft GitHub Release
-        if: inputs.publish
+      - name: Upload to GitHub Release
+        if: github.event_name == 'release' || inputs.publish
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" dist/*
