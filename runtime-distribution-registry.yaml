@@ -11,6 +11,9 @@ active_targets:
 project_artifact:
   id: project
   artifact_pattern: lego-modellbyggaren-project-{version}.zip
+engine_artifact:
+  id: engine
+  artifact_pattern: lego-modellbyggaren-engine-{version}.zip
 targets:
   chat:
     status: active
@@ -41,3 +44,4 @@ release:
   include_project_artifact: true
   preserve_official_ldraw_catalog_build: true
   preserve_stable_release_gate: true
+  include_engine_artifact: true

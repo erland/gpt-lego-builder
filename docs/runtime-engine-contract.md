@@ -43,3 +43,6 @@ Skill-resursernas åtkomstfel är observerat i användarens körning, inte ett b
 
 ## DEV-02 – implementation
 Engine-konfiguration, betrodd bootstrap, självtest och paketregression finns. Den gemensamma byggkedjan verifierar nu sjunde ZIP-paketet. Engine testas isolerat med explicit fixture-läge i CI och officiell katalog vid release. CI-resultat, kataloglicens och faktisk hostacceptans återstår; DEV-02 markeras inte godkänt före verifiering. Bootstrap måste komma från betrodd källa, inte exekveras direkt ur okontrollerad ZIP. SHA-256 internt bevisar integritet, inte äkthet. Ingen version ändrad.
+
+## DEV-04
+DEV-03 verifierad i CI 46512361161. Release-registry omfattar nu separat Engine; officiell katalog testas på PR/manuell CI och release kräver explicit production Engine-verifiering före uppladdning. DEV-04 väntar på CI. Faktisk värdacceptans och kataloglicens återstår. Ingen releaseversion ändrad.

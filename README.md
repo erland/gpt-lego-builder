@@ -15,3 +15,6 @@ Slutexport ska alltid gå genom `scripts/export_validated_model.py`. Fixture til
 
 ## Bygg och test
 Installera beroenden med `pip install -r scripts/requirements.txt` och kör `python scripts/check_migration_build.py --version 1.1.0-rc.1`. Originalmotorn verifieras mot versionslåsta SHA-256; resursspeglingen förbereds automatiskt. Se `docs/ci-and-release.md` och `docs/runtime-parity-and-hygiene.md`. Lokalt fixture-bygge är inte en publicerad release.
+
+## Runtime-Engine
+Separat LEGO Engine ZIP byggs tillsammans med projekt och fem runtimepaket. Före modellarbete krävs godkänd Engine-preflight. Använd exakt matchande releaseversion och verifierad checksumma; bifoga ZIP om lokala körresurser inte är åtkomliga. Se `docs/runtime-engine-contract.md`. DEV-04 CI och faktisk ChatGPT-acceptans återstår.

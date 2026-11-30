@@ -48,6 +48,10 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.value }}
         run: python scripts/check_migration_build.py --version "$VERSION"
+      - name: Verify production Engine before publication
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: python scripts/test_engine_package.py --version "$VERSION" --require-official
       - uses: actions/upload-artifact@v4
         with:
           name: lego-modellbyggaren-${{ steps.version.outputs.value }}
