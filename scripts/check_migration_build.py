@@ -12,3 +12,5 @@ run('build_distributions.py','--project-root','.','--version',a.version)
 run('validate_distributions.py','--project-root','.')
 run('verify_release_artifacts.py','--version',a.version)
 run('test_migrated_runtime_packages.py','--version',a.version)
+
+run('test_engine_package.py','--version',a.version)
