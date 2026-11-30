@@ -6,3 +6,6 @@ Historisk källversion 1.0.0-rc.2. Lokal RC-byggidentitet **1.1.0-rc.1**. MIG-01
 
 ## Runtime-Engine DEV-01
 Arkitektur och resursinventering dokumenterade i `docs/runtime-engine-contract.md`. Implementation, faktisk hostacceptans och paketering återstår. Nästa: DEV-02. Ingen ändring av aktiv runtime eller releaseversion.
+
+## DEV-02 – implementation
+Engine-konfiguration, betrodd bootstrap, självtest och paketregression finns. Den gemensamma byggkedjan verifierar nu sjunde ZIP-paketet. Engine testas isolerat med explicit fixture-läge i CI och officiell katalog vid release. CI-resultat, kataloglicens och faktisk hostacceptans återstår; DEV-02 markeras inte godkänt före verifiering. Bootstrap måste komma från betrodd källa, inte exekveras direkt ur okontrollerad ZIP. SHA-256 internt bevisar integritet, inte äkthet. Ingen version ändrad.
