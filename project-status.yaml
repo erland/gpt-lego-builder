@@ -102,5 +102,6 @@ runtime_engine_development:
   design: documented
   completed: [DEV-01]
   next_step: DEV-02
-  implementation: not_started
+  implementation: implemented_pending_ci
+  verification: pending
   host_acceptance: not_run
