@@ -12,6 +12,8 @@ on:
         description: Upload to existing GitHub Release
         type: boolean
         default: false
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
 jobs:
   build:
     runs-on: ubuntu-latest
