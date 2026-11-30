@@ -149,6 +149,7 @@ skills:
     - scripts/ldraw_export.py
     - scripts/requirements.txt
     - scripts/runtime_paths.py
+    - scripts/engine_preflight.py
     source: canonical/skills/lego-model-building/behavior.md
 model_robustness:
   level: guided
