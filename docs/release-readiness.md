@@ -1,3 +1,5 @@
+> Historisk beskrivning från tidigare produktversion. Aktuella distributions- och releasekrav: `docs/ci-and-release.md`, `docs/runtime-parity-and-hygiene.md` och `STATUS.md`.
+
 # Release readiness – 1.0.0-rc.2
 
 ## Sammanfattning

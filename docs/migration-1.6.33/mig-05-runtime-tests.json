@@ -1,0 +1,110 @@
+{
+  "version": "1.1.0-dev.mig05",
+  "scope": "offline Python execution of actual unpacked ZIPs; no host execution",
+  "catalog_kind": "fixture",
+  "runtimes": {
+    "chat": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true
+      }
+    },
+    "claude-project": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true
+      }
+    },
+    "claude-skills": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true
+      }
+    },
+    "opencode": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true,
+        "known_adapter_gap_detected": true
+      }
+    },
+    "plugin": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true
+      }
+    }
+  },
+  "opencode_native_tool_integration": "blocked_engine_argument_mapping; explicit CLI fallback tested",
+  "release_ready": false
+}

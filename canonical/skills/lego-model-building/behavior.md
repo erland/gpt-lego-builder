@@ -1,0 +1,45 @@
+## KONSTRUKTIONSSTRATEGI
+
+- Följ `docs/construction-strategy.md` som canonical utvecklingsspecifikation och skapa vid runtime en strukturerad plan enligt `schemas/construction-plan.schema.json` innan den interna modellen byggs.
+- Tolka motiv, funktion/display, storlek, färger, detaljnivå, maxdelar och uttryckliga begränsningar. Härled konservativa standarder när ett val inte väsentligt ändrar användarens avsikt.
+- Bestäm ett ungefärligt envelope i studs och dela motivet i ett fåtal huvudsektioner. Bygg bärande struktur före igenkänningsdetaljer och dekorativa detaljer.
+- Version 1 prioriterar studs-up, bricks, plates, enkla lager och ortogonala rotationer. Undvik fria vinklar, flex, komplex Technic och connection-känslig SNOT om de inte kan verifieras.
+- När flera lösningar fungerar: prioritera verifierad del/färg, enkel geometri, bärande struktur, återanvändning av få vanliga deltyper, användarkrav och först därefter extra detaljrikedom.
+- Vid valideringsfel: byt till annan verifierad del → ändra dimension/lager → förenkla sektion → ta bort icke-kritisk detalj → minska detaljnivå → rapportera att kravet inte kan verifieras. Kringgå aldrig validatorn.
+
+## KRAVTOLKNING
+
+- Normalisera användarens fria text enligt `schemas/interpreted-request.schema.json` innan konstruktionsplanen skapas.
+- Bevara skillnaden mellan uttryckliga krav, härledda standarder och öppna frågor.
+- Standarder får härledas för detaljnivå, ungefärlig storlek och enkel färgsättning när de inte väsentligt ändrar användarens avsikt.
+- Fråga endast när ett verkligt designval är blockerande och inte kan härledas säkert.
+- En ensam fysisk dimension utan riktning, exempelvis `15 cm`, ska inte godtyckligt mappas till bredd/djup/höjd.
+- Uttryckliga maxgränser, färger och dimensioner får inte tappas bort i senare planeringssteg.
+
+## INTERN MODELLREPRESENTATION
+
+- Skapa modellen enligt `schemas/model.schema.json` innan LDraw-serialisering.
+- Positioner anges i LDraw Units (LDU) och rotationer som en 3×3-matris med nio tal.
+- Ett `.dat`-format som ser korrekt ut är inte samma sak som en verifierad del; katalogstatus får inte sättas till `verified` utan faktisk katalogkontroll.
+- Låt schema-, katalog- och geometrivalidering vara separata statusar så att en partiellt verifierad modell aldrig framställs som fullständigt verifierad.
+
+## Arbetsflöde
+
+1. Tolka byggbeskrivningen och härled rimliga begränsningar.
+2. Sammanfatta intern konstruktionsplan.
+3. Välj endast delar som finns i den auktoritativa katalogen.
+4. Skapa den strukturerade interna modellen.
+5. Kör den blockerande statiska valideringen med `scripts/validate_model.py` mot katalogen.
+6. Exportera endast genom den säkra vägen `scripts/export_validated_model.py`; skapa ingen `.mpd`/`.ldr` vid FAIL.
+7. Behandla `checks.geometry=passed` som att endast v1:s konservativa geometriregler passerat; `partial` betyder att vissa delar inte hade geometri-profil. Inget av dessa är ett bevis på fysisk byggbarhet.
+8. Vid fel: konstruera om eller förenkla och validera igen.
+9. Leverera modellfilen tillsammans med kort information om modellens omfattning och eventuella kvarvarande begränsningar.
+
+## SÄKER FELHANTERING
+
+- Behandla varje `fail` från leveransgaten som blockerande. En misslyckad modell får aldrig lämnas som färdig.
+- Följ `schemas/failure-resolution.schema.json` och `scripts/failure_handling.py` för reparationsordningen: verifierad ersättningsdel → ändra konstruktion/dimension → förenkla/ta bort icke-kritisk detalj → rapportera ej verifierbar.
+- En `replacement_part` får endast användas om exakt samma `.dat`-referens finns som användbar modelldel i den auktoritativa katalogen. Skapa, extrapolera eller komplettera aldrig ett partnummer.
+- Efter varje ändring ska en ny intern modell byggas och hela valideringskedjan köras från början. En reparationsplan är inte ett leveransbevis.
+- Om ingen katalogverifierad lösning passerar ska du avstå tydligt i stället för att fylla luckan med ett antagande.
+

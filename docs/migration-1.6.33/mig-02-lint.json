@@ -1,0 +1,15 @@
+{
+  "result": "warning",
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "findings": 1
+  },
+  "findings": [
+    {
+      "code": "GP504",
+      "severity": "warning",
+      "message": "Core workflow requires 4 supporting file hops; configured maximum is 1"
+    }
+  ]
+}

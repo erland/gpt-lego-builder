@@ -1,11 +1,10 @@
 name: CI
-env:
-  PYTHONDONTWRITEBYTECODE: '1'
 on:
   push:
   pull_request:
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -14,56 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
-          cache-dependency-path: scripts/requirements.txt
       - run: pip install -r scripts/requirements.txt
-      - name: Project lint
-        run: python scripts/lint_gpt_project.py --project-root .
-
-      - name: Validate GPT Builder 1.5 canonical contract
-        run: python scripts/validate_gpt_builder_1_5_contract.py
-
-      - name: Validate GPT Builder 1.5 runtime registry
-        run: python scripts/validate_runtime_distribution_registry.py
-      - name: Unit and integration tests
-        run: |
-          python scripts/test_model_schema.py
-          python scripts/validate_catalog.py catalog/catalog.json
-          python scripts/test_ldraw_catalog.py
-          python scripts/test_ldraw_export.py
-          python scripts/test_static_model_validation.py
-          python scripts/test_construction_strategy.py
-          python scripts/test_requirement_interpretation.py
-          python scripts/test_failure_handling.py
-          python scripts/test_end_to_end.py
-          python scripts/test_geometry_validation.py
-          python scripts/test_studio_compatibility.py
-      - name: Evals
-        run: python scripts/run_evals.py
-      - name: Source hygiene
-        run: python scripts/project_hygiene.py --project-root . --mode checkpoint
-      - name: Build clean CI distributions
-        run: python scripts/build_distributions.py --project-root . --version 0.16.0-ci
-      - name: Distribution quality gates
-        run: |
-          python scripts/test_custom_gpt_distribution.py
-          python scripts/validate_distributions.py --project-root .
-          VERSION_BACKUP="$(cat VERSION)"
-          printf '0.16.0-ci\n' > VERSION
-          python scripts/test_runtime_parity.py --project-root .
-          printf '%s\n' "$VERSION_BACKUP" > VERSION
-          python scripts/verify_release_artifacts.py --project-root . --version 0.16.0-ci
-
-      - name: Validate GPT Builder 1.5 Chat distribution
-        run: python scripts/validate_chat_gpt_builder_1_5.py --artifact dist/lego-modellbyggaren-chat-0.16.0-ci.zip
-
-      - name: Validate GPT Builder 1.5 Claude and OpenCode
-        run: |
-          python scripts/validate_claude_opencode_gpt_builder_1_5.py             --claude dist/lego-modellbyggaren-claude-0.16.0-ci.zip             --opencode dist/lego-modellbyggaren-opencode-0.16.0-ci.zip
-      - name: Workflow contract tests
-        run: python scripts/test_ci_release_workflows.py
-      - name: Final GPT Builder 1.5 migration gate
-        run: python scripts/validate_gpt_builder_1_5_migration.py
+      - run: python scripts/check_migration_build.py --version 1.1.0-ci.${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: lego-modellbyggaren-ci-distributions

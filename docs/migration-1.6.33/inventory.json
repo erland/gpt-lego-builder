@@ -1,0 +1,1146 @@
+{
+  "schema_version": 1,
+  "status": "analysis_required",
+  "source_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "20813d5cacf35c4dd874ee18409b0dc39f6dee2607ae1bf2778f92601bce8d94",
+      "size": 2986,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "2d964b0e78e3e899e9e4331871b71dd806f9bdd68f4f1b809d990c21aab2f6fa",
+      "size": 3951,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "PROJECT.md",
+      "sha256": "32bfc6255c16a3449e76ecbc8cc20c53d48abeb211671792cee9c0c9f5f3f4ff",
+      "size": 1386,
+      "candidate_roles": []
+    },
+    {
+      "path": "README.md",
+      "sha256": "a79ebbc5571bd377533b1d23d80e459682f38bddab9adeec06c105bb0b4f7b18",
+      "size": 4508,
+      "candidate_roles": []
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "df9a65f2d9fee4fe5ccc372dbc2be6e9888144bb94ee819fe9fe8cbcf0762009",
+      "size": 916,
+      "candidate_roles": []
+    },
+    {
+      "path": "VERSION",
+      "sha256": "0c654c00f94741d78169de333d4d9e866be0667b41f9c54cafe3c6b700b15a43",
+      "size": 11,
+      "candidate_roles": []
+    },
+    {
+      "path": "assistant/instructions.custom-gpt.md",
+      "sha256": "848700edc54f362b43160080add615b9045067105b57c14e872d0f73935120d5",
+      "size": 5220,
+      "candidate_roles": []
+    },
+    {
+      "path": "assistant/instructions.md",
+      "sha256": "581331839349c5b8972142102eceb988393796a9218269666fd8281c0392e93c",
+      "size": 8104,
+      "candidate_roles": [
+        "instruction_candidate"
+      ]
+    },
+    {
+      "path": "assistant/policies/model-integrity.md",
+      "sha256": "13082cb30198197740342db7d52e0e6055d97a444e732517110ba828174c9185",
+      "size": 340,
+      "candidate_roles": []
+    },
+    {
+      "path": "catalog/README.md",
+      "sha256": "e9c0454c3eab7a8e2950688b88397f8e2f531a8681d70bc74d77147520588429",
+      "size": 515,
+      "candidate_roles": []
+    },
+    {
+      "path": "catalog/catalog.json",
+      "sha256": "7d362a4800ad891ca8e26db4251434c677ec489151dc160027b6da4f708a02aa",
+      "size": 788,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "catalog/source.yaml",
+      "sha256": "404ec0e715d8ead51244091a42931087d7c4f8ff97be5a98feedfee0de1d6a46",
+      "size": 416,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "conversation-starters/01-start.md",
+      "sha256": "938301151a48b1f95dbeffee1885e88c50f9c5436bddab297f8cfc0e5e058bcb",
+      "size": 204,
+      "candidate_roles": []
+    },
+    {
+      "path": "docs/chat-runtime.md",
+      "sha256": "568ab7440c8a2d6e566084e525e25afa3a9438a81b1a3559e4b191b3519f21cc",
+      "size": 1602,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/ci-and-release.md",
+      "sha256": "84640eac8184670d94d58cf297acb7b570d676567949f645a77c63dafd6cbea3",
+      "size": 1822,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/construction-strategy.md",
+      "sha256": "6e71b18f548d603dc62e98579b9e0e83ba9fb4999bd8569ad4cf51b225048e70",
+      "size": 6116,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/custom-gpt-runtime.md",
+      "sha256": "7e9ea39a390421d01a8820ff759f2dd438d656a52a01862d000c26fc3ad94f2d",
+      "size": 2629,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/development-plan.md",
+      "sha256": "688115897438236ac1eedcb94f12f70f80549302798cd360a95e1288da99c1c7",
+      "size": 11619,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/evals.md",
+      "sha256": "0fa76567d92decb2a6e87e3c262485db3fdfc816c60f0e1f81d2e536abd7f60c",
+      "size": 1008,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/failure-handling.md",
+      "sha256": "5eda697affce1859f4567de66fb708761f15e6c7b770f2e03d02b1200f60efd0",
+      "size": 1686,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/geometry-validation.md",
+      "sha256": "34dd8a7befca059f695bdb8ad9d548d5856f73b6898e7c985af7e8bb60e38a6f",
+      "size": 1373,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/gpt-builder-1.5-runtime-migration.md",
+      "sha256": "81f8bce011cfe007716e6b78c78587052ed784b2a042f04b75c8df2e0815a279",
+      "size": 3651,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/internal-model.md",
+      "sha256": "ae60e8eb24345ebb19bb74ff03d61a06c5f4db176951fe43c672ef73c6a37795",
+      "size": 2639,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/known-limitations.md",
+      "sha256": "a6accc779165b480b2ad70b078a3c6b55251926c30ac32efd7a21b9a62e6460d",
+      "size": 1092,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/ldraw-export.md",
+      "sha256": "1f03ba456cfad08bee1d3c1e6593bf8d49f19ae2bd9bb92265791586e69fd749",
+      "size": 960,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/openai-plugin-compatibility.md",
+      "sha256": "491159d87ca090e88a5f722601fbd4e6ce2b56613a520e57d5303735e9ddf291",
+      "size": 2709,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/release-readiness.md",
+      "sha256": "2c8aa3c3cf9f7af40bc6c5aaa04c5d0666a6e062daf048b4b26fa3701838b4b1",
+      "size": 3009,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/requirement-interpretation.md",
+      "sha256": "c26af94409776082b80e71aff9820174c70276b700fe19a2008fd532a004152e",
+      "size": 2603,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/runtime-parity-and-hygiene.md",
+      "sha256": "6b0495f625ce3e5d2b57cac59e8515aabe71bf50801afba8a517cae3553ed2e0",
+      "size": 2278,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/stable-release.md",
+      "sha256": "0b9b216efaabfd6688f6732721620a8a97b8004effe10c3bf7a84041dddbec6a",
+      "size": 1095,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/static-validation.md",
+      "sha256": "f8ff601534cdb13cfa3fd2bbf820b68e6123eb5b38409d531c231e6514785bbd",
+      "size": 1745,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "docs/studio-compatibility.md",
+      "sha256": "823ffb7069f94eaa57c0b5568b36731db6bffacbf1dbb0820754d49d244c1496",
+      "size": 2520,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "evals/cases.json",
+      "sha256": "d52c77c4acd673f404c08205299afc7a246666074100e48232c6e84d77d4ae20",
+      "size": 1276,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "evals/results.json",
+      "sha256": "73178e855f2c2e8b3de2d14188c7f6d185306d0b40230dc4c1d1052fcb67de89",
+      "size": 2643,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/end-to-end-red-tower/README.md",
+      "sha256": "b6c8336b48a70c3edebe2ddec054b6371bc860cb17814283cdd54fa5fa01d36f",
+      "size": 1028,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/end-to-end-red-tower/construction-plan.json",
+      "sha256": "8096c5f74da44c082ccb16dc760217c2dd392a74c0e4d0d1434a618c89a9ef65",
+      "size": 916,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/end-to-end-red-tower/model.json",
+      "sha256": "cf17c4a48c872fc5773d5d3d57a02a2dcb12013fa188e6433449827dfc1793ec",
+      "size": 3438,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/end-to-end-red-tower/prompt.txt",
+      "sha256": "75f4f2a4dd057b7ac56fa1cfefc6e1d5f7e93812e24be8c902bfd97a4272f7a8",
+      "size": 87,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/end-to-end-red-tower/red-tower.ldr",
+      "sha256": "12c3d357bc286073c027cf0723c5856d0830b502f7998f9811c0a53b208a5356",
+      "size": 203,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/end-to-end-red-tower/validation-report.json",
+      "sha256": "78e53f3a6057d9f9b808dd5788569c11a4b95ebf9a23d73eb451d793e5a36444",
+      "size": 831,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/studio-compatibility/01-simple-ldr/model.json",
+      "sha256": "17d588a074ac324191a3713eec58567a2ac1a9be11e9fa276599fd5134d5e078",
+      "size": 1716,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/studio-compatibility/01-simple-ldr/model.ldr",
+      "sha256": "01c6da1483d8f0b4e336e09089c74b85f15022249d4cfcd4d1c8ae61ae408e33",
+      "size": 87,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/studio-compatibility/02-multicolor-ldr/model.json",
+      "sha256": "c98ab6d4cae93129587971c827b40d1d0211ddc9c736f253093e4a88d8c785ce",
+      "size": 3868,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/studio-compatibility/02-multicolor-ldr/model.ldr",
+      "sha256": "87f375df4b247137e5dfc398afcd9d03a376635228f7ce642a27e711007bc44f",
+      "size": 206,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/studio-compatibility/03-submodels-mpd/model.json",
+      "sha256": "97c6e4c3f68b0ed7c4608f9c972f4c6a6ce95d35a24628395a4795f4fb377a9c",
+      "size": 3465,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/studio-compatibility/03-submodels-mpd/model.mpd",
+      "sha256": "25f289d5f241ef4e86b366bfe0b16e0f9831739f83f09cc220444d6c2f71be32",
+      "size": 314,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/studio-compatibility/04-rotation-ldr/model.json",
+      "sha256": "78c700d10fda578b2bd2b4202676ebae349e15625ecd73df0fe877358eda4d75",
+      "size": 2448,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/studio-compatibility/04-rotation-ldr/model.ldr",
+      "sha256": "4d6e2a8c966a3684a515c7f856e110c51e9b74e651cb599090aef47e669a970b",
+      "size": 137,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/studio-compatibility/05-larger-ldr/model.json",
+      "sha256": "721376114322e2729de9e70b4fc11cc0e57c14386f9d952bf8c974c79accd88d",
+      "size": 43450,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/studio-compatibility/05-larger-ldr/model.ldr",
+      "sha256": "9c54f6d5c198e04d5aa8a06292d2409d07f5ccc40c5ff8f534ef9628aba3551b",
+      "size": 2533,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/studio-compatibility/README.md",
+      "sha256": "eb003f9e5783089b1f357c0de70253afee409ce71d78eaa271fb7acf3a37562a",
+      "size": 663,
+      "candidate_roles": []
+    },
+    {
+      "path": "examples/studio-compatibility/automated-results.json",
+      "sha256": "faafce54f331a61db78596d9049367fcf1d181aedf0844f4c86134fe90147826",
+      "size": 1159,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/studio-compatibility/cases.json",
+      "sha256": "2bfa66a0ec117a143818175b96b3ad5b398c126eb9149cda0bf0b72d96d19830",
+      "size": 825,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "examples/studio-compatibility/manual-studio-results.md",
+      "sha256": "8a5d5788b70ed933df29fc79452f723fbb807af89b812ba44b48f467b2addbc7",
+      "size": 719,
+      "candidate_roles": []
+    },
+    {
+      "path": "gpt-builder-1.5-contract.yaml",
+      "sha256": "508ef9689785cdaf07a16a16d6dcb9e4781b01472b241c9e7ca648f317bfa212",
+      "size": 3786,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "gpt-project.yaml",
+      "sha256": "0702ace60c66669a48d21685d434cce373279125da7e4a51f10c1cfb9f3d7645",
+      "size": 1630,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "knowledge/KNOWLEDGE.md",
+      "sha256": "bde72c8c32262bd0b9f38361527ed8a36de3098bf52d8c42ce87592e1d0eb06f",
+      "size": 277,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "knowledge/construction-strategy.md",
+      "sha256": "eff95242bee51a136b71cb79170e74fe867288098e2c5da60e0c8f766fdb9bde",
+      "size": 1362,
+      "candidate_roles": [
+        "knowledge_candidate"
+      ]
+    },
+    {
+      "path": "migration-status-1.5.yaml",
+      "sha256": "12b6c5df8d445271b06d3ffe3494eea0661bee523aea49698777c9de7c40105a",
+      "size": 6213,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "project-status.yaml",
+      "sha256": "6fd804c36061fb557a76a686e380e371916d327b66bbf063ada04d4a43d3c60b",
+      "size": 2660,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "runtime-distribution-registry.yaml",
+      "sha256": "1c3a6b32fa633fbc750bfe0989eb2aca5aa2fac5a00eea932e9d5ae49b08c2ed",
+      "size": 2116,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/README.md",
+      "sha256": "c25839330922b90db5320d02aff3f992effdb68e038aaa6273cb4a49a13a3315",
+      "size": 1131,
+      "candidate_roles": []
+    },
+    {
+      "path": "schemas/catalog.schema.json",
+      "sha256": "f77a74a815f0cc905443d3afce7df76281bf3528fccd6319af7adcc2baabc614",
+      "size": 2197,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/construction-plan.schema.json",
+      "sha256": "60313938ed124545dbf532fde93e78f3318b950d0609198df92827f1720959f1",
+      "size": 2517,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/examples/construction-plans/simple-table.valid.json",
+      "sha256": "e0ef8952b6212a4aea946c8d6354b67ba27100d2b37d7dfd0ca8b99a934bcad7",
+      "size": 815,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/examples/interpreted-requests/traktor.valid.json",
+      "sha256": "40d2b8e1a050a3e669d50dc2665754068fcf6c62024bff4f52ca5e1bb5dabef4",
+      "size": 659,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/examples/simple-table.valid.json",
+      "sha256": "3e67ca89407ad4b85d9cf357de93bac6cc3f64f336a3578c777dafa532f359c2",
+      "size": 1445,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/examples/two-part-submodel.valid.json",
+      "sha256": "e9937de08d9d192b08988b54441aff711fc4ecb73c18756011a663ad83eb52cd",
+      "size": 1088,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/failure-resolution.schema.json",
+      "sha256": "56eb8d489acec2a97eee28e6a760c3e8077d8363d0fa3b8b3bc11d411f29bf01",
+      "size": 1469,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/interpreted-request.schema.json",
+      "sha256": "1f2f1a6d31598b428875b69bfcac52d927f55f25044acdf616840feb751b748c",
+      "size": 2346,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "schemas/model.schema.json",
+      "sha256": "d8ed051c667b9d4f60b4ef9760a60bdbdc8ebd14110777a17c057fd107dc18d2",
+      "size": 8244,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "scripts/README.md",
+      "sha256": "c5a06798b4a8730bf90a4600a590aefedc70d66099a4ff71e26065281c0407af",
+      "size": 1160,
+      "candidate_roles": []
+    },
+    {
+      "path": "scripts/build_distributions.py",
+      "sha256": "89b04f191aa05f6429198ab394ba7ee35841a801f06bfffc13e91444d0493702",
+      "size": 28607,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/build_ldraw_catalog.py",
+      "sha256": "b16fbd10620c1c4288456db629b93268afbb9d16cb893c73a6030e7a5c40bfad",
+      "size": 1414,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/export_validated_model.py",
+      "sha256": "3ec4eb03bdf12babc267e41f6b2d8c0d98f9e8012121965619d5bc0aed318d47",
+      "size": 1229,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/failure_handling.py",
+      "sha256": "f52c3db1461fba743f615d51e98b913028d06aa7320b54b7b1131d62a57ce02c",
+      "size": 6600,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/geometry_validation.py",
+      "sha256": "1d9816d3da52431b631f8a83fe6de6154921fdc7739f967c4bdba40be7a7311d",
+      "size": 6219,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/interpret_requirements.py",
+      "sha256": "a2bdebe350eb95477edc7379763403a08481701f9429f2b60d7e1d5004a9736f",
+      "size": 6142,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/ldraw_catalog.py",
+      "sha256": "1dd243f350ec41eea6b0f22ba31f7a5ae6ee54c8e4580d17c4979e89985ca5ed",
+      "size": 7596,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/ldraw_export.py",
+      "sha256": "21f308bd3945496263307ae441a4464bb7b09e45fbb99d798fd3155f49703a9b",
+      "size": 3377,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/lint_gpt_project.py",
+      "sha256": "49cec2c21fc958491ecb83eb4249e4d50f6c7b7a97bb2df5f95e7adccb48ba49",
+      "size": 12245,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/model_validation.py",
+      "sha256": "47b12f8323f74a8f2c7aef6127e92d10c0b44c351173403bd60822b61bbfb27d",
+      "size": 11549,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/project_hygiene.py",
+      "sha256": "ae31b9f13816f7715ab7230895453725d6509ef0dea97ead78a102d69648a3f9",
+      "size": 4432,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "sha256": "34dde44969cfaf750c6a462b371b063ce1bd27d0e6f7f581d04f894fd960bfe9",
+      "size": 33,
+      "candidate_roles": []
+    },
+    {
+      "path": "scripts/run_evals.py",
+      "sha256": "4cf9f550a410e78e2360ddaf5dd9bde614372531c6be79e1d69885ccad91149e",
+      "size": 4425,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/run_reference_end_to_end.py",
+      "sha256": "7b871df937fc7f2b47aa29c97223da6a91a6798148fbd3da9dc564d63e6e4d8a",
+      "size": 1925,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/runtime_self_test.py",
+      "sha256": "c4403a92ec2b5736469b05e7626719399407348f0a830e1cfaeb0f8885e071fd",
+      "size": 3606,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_ci_release_workflows.py",
+      "sha256": "cc07541407db524a1d6892cf8f0d1aae8e70d5ed3838b3f0208ad6905e1ff94c",
+      "size": 2670,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_construction_strategy.py",
+      "sha256": "5b546835d8b6ca2f43e112089dd718844cbfb97ff587562b629310c63a073958",
+      "size": 2003,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_custom_gpt_distribution.py",
+      "sha256": "36f26a905dbd7a6d6728a9736fced3db6ab6973b7f9ca124f403f8c08cd33112",
+      "size": 1396,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_end_to_end.py",
+      "sha256": "e877fa72c2e948bcd055409dd7cc136c27b2f00b139365ff14afc93c633cb8ee",
+      "size": 1214,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_failure_handling.py",
+      "sha256": "80255e2bb69270c5ed6963fce25fe2b4b4c1c0696c299d40847c6fd14da9c8ac",
+      "size": 3348,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_geometry_validation.py",
+      "sha256": "7146bd3208094c40bf3d8c0758dae4615f08aa1dfe00503c1d6c330cb635c75c",
+      "size": 1318,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_ldraw_catalog.py",
+      "sha256": "fcedff47ee7a390a6ed0439842bd5721d6a050db9673cf593050fb021ee7862b",
+      "size": 1838,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_ldraw_export.py",
+      "sha256": "9bfdc8ee772095222f8b28505f67f2da7e0864427996fdbd212531a61e24249a",
+      "size": 1372,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_model_schema.py",
+      "sha256": "3692adf6c5be197d4fcd32e65af565e2ea252cd2709a1a4da8fe8473f6b7c901",
+      "size": 1466,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_requirement_interpretation.py",
+      "sha256": "5e2022afb73c86d0cfade966e50afc32b1fd62f686b192f2a7a12de337e1c5a3",
+      "size": 2216,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_runtime_parity.py",
+      "sha256": "38121deca13252ef0c2954a541e0f43f84989f0c1d081713be9f16ab715cc059",
+      "size": 6510,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_static_model_validation.py",
+      "sha256": "027d36b59ed5b5bb23c59cbb91924e52eb384744bf5d521356223a8fc50324f0",
+      "size": 3538,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/test_studio_compatibility.py",
+      "sha256": "bf04028c4d66915be34b33d44240af841d4e4ba47e670c3416b32b9f239d49f9",
+      "size": 3094,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_catalog.py",
+      "sha256": "4976f409adcbb05b3d357fe8aeb3d567f97343a3fd9ff6221c0049cc1856341d",
+      "size": 1593,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_chat_gpt_builder_1_5.py",
+      "sha256": "7811f14daca936f7931949564be087768b9df9d4e36333164916d2c768cfaa6e",
+      "size": 3503,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_claude_opencode_gpt_builder_1_5.py",
+      "sha256": "15697bc18b7472f98ceab1ec3cddb5d8728c1c975be858f6b63245af9d136064",
+      "size": 4401,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_distributions.py",
+      "sha256": "62068472fc9f778d897b08e23ae6bd3087ac049605dbf7b83bd21509f8bc7074",
+      "size": 5746,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_gpt_builder_1_5_contract.py",
+      "sha256": "48d6ad9ca92d56f4a8503b666c0743b895c9bad08b341c7a6da4136daebfe991",
+      "size": 5035,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_gpt_builder_1_5_migration.py",
+      "sha256": "1b1d3e990f4ef815aef6235f5c939a04ed9de4d78d9ccbc7e5e2962d811d898f",
+      "size": 3565,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_model.py",
+      "sha256": "d74ed34dee207334d5ca44e4c200dde417fac3f4deeb8e44961fb357ea819e9f",
+      "size": 2104,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_model_catalog.py",
+      "sha256": "3b9faeef8dfd89a0de81136f6518a10ef082326d627ec613a744a6cd7f833238",
+      "size": 1553,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_model_schema.py",
+      "sha256": "683e3cf7cf865bff4de230cf47d1888a6872168024e1b4fff1ca8ff6fb6206dc",
+      "size": 1490,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/validate_runtime_distribution_registry.py",
+      "sha256": "072c1a7d463ad70b143578c1a7e27a78bbe9e5da5d2f08a38e67a713cb0273f3",
+      "size": 4250,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "scripts/verify_release_artifacts.py",
+      "sha256": "c9e8810ce9bd11e5163c9e1309b74bc74a56f2c57fbf0f2331a860bb5c0ec83b",
+      "size": 3735,
+      "candidate_roles": [
+        "script_candidate"
+      ]
+    },
+    {
+      "path": "templates/COMPATIBILITY.md.tpl",
+      "sha256": "183d65b3633470b4f2a1c33035b70574e0b1289bbe44841ee53592b0ac3f2e94",
+      "size": 492,
+      "candidate_roles": []
+    },
+    {
+      "path": "templates/README.custom-gpt.md.tpl",
+      "sha256": "2b9a423714671074492c4a61877acb51d503e0823ff7575ac86ba0a0ee55ba0d",
+      "size": 951,
+      "candidate_roles": []
+    },
+    {
+      "path": "templates/README.md",
+      "sha256": "c720b505566d9f6af29de584f34f79657686742242e89a1c55468bb20d822108",
+      "size": 73,
+      "candidate_roles": []
+    },
+    {
+      "path": "templates/START-HERE.chat.md.tpl",
+      "sha256": "5a4aed6ef6e56b6d1954ec74cc17783987260880511e5dba5f528669b46e438e",
+      "size": 1623,
+      "candidate_roles": []
+    },
+    {
+      "path": "templates/capabilities.md.tpl",
+      "sha256": "39a81e8c64cc8010ff39618d13dd2a0b2fdbafc690a27bece44a457f5c8e5785",
+      "size": 297,
+      "candidate_roles": []
+    },
+    {
+      "path": "tests/catalog/unknown-part.invalid.json",
+      "sha256": "d81f10fd51302235baefc420c75b355bb56ed7317f94ecda2a512a6be1d07780",
+      "size": 674,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/fixtures/catalog/catalog.json",
+      "sha256": "7aa24317a53eb83bcdffad4d5f11339cc6b8ca42b288f3d0c716d6927ca5108f",
+      "size": 761,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/fixtures/ldraw/LDConfig.ldr",
+      "sha256": "36af3b7977fa8ed24d83faaeb627d6de7b597e15bbd5cf0a0c523a6621fe33f9",
+      "size": 542,
+      "candidate_roles": []
+    },
+    {
+      "path": "tests/fixtures/ldraw/p/ignored.dat",
+      "sha256": "6cd3b95d2600f7ca6cecd721132c94a6f585e5f91bc83339112c670de5061a51",
+      "size": 78,
+      "candidate_roles": []
+    },
+    {
+      "path": "tests/fixtures/ldraw/parts/3001.dat",
+      "sha256": "3aa05c3a1db33a4c87cdd9429eb264ad787b0d21a67bca81067b26537c7d87a0",
+      "size": 165,
+      "candidate_roles": []
+    },
+    {
+      "path": "tests/fixtures/ldraw/parts/3003.dat",
+      "sha256": "07e4ec24a0cefa9373a180bbfd2fce2af024f8bf9c74aaf8cc49f2c31aaed309",
+      "size": 165,
+      "candidate_roles": []
+    },
+    {
+      "path": "tests/fixtures/ldraw/parts/s/ignored.dat",
+      "sha256": "a8f2e7a865d01573bcf9dcac8729bf412f45a7a6daedddf8e6a82c10eaf28dfb",
+      "size": 75,
+      "candidate_roles": []
+    },
+    {
+      "path": "tests/geometry/non-orthogonal.invalid.json",
+      "sha256": "24e992cbb856381e42980ba04389fd0f656cda2fb0cc29fa4ad311282ab8af4d",
+      "size": 3507,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/geometry/off-grid.invalid.json",
+      "sha256": "d06a71ea9e8f3311aa9fb816dee50ff7f12a51018dff2223346e897ed2ad2fb2",
+      "size": 3438,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/geometry/overlap.invalid.json",
+      "sha256": "2602f330c47addb0bd7d87798a4b3fd9f3f2293664dcfd965e12fb5f88b4196b",
+      "size": 3438,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/model-schema/incomplete-placement.invalid.json",
+      "sha256": "d7aeb1414120c27a8695d25936d3664b1c73ae9b101d118dceb187f565b8b4d0",
+      "size": 681,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/model-schema/malformed-part-reference.invalid.json",
+      "sha256": "c28df683c962565e7d791de481dab132b4c511215714b9a7568165f52701d515",
+      "size": 717,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/static-validation/cycle.invalid.json",
+      "sha256": "ea883efec187849ba1f94a5a7ce255c0d4fc33f3b82b1146cfeb7e83c9c2401a",
+      "size": 2809,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/static-validation/duplicate-instance.invalid.json",
+      "sha256": "2dd4856a10fe000f8614d0bbe90a69fc8ec8b36cae787b6c25629984062b6374",
+      "size": 2435,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/static-validation/max-parts.invalid.json",
+      "sha256": "6fa6de5a4fe17be83fe376117bb6456d63770b55c605293d96fb4ca978109805",
+      "size": 2434,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/static-validation/scaled-rotation.invalid.json",
+      "sha256": "0310c4e806e44319b853e3f87b9a0cb6ccd22ff29241ba4b0b9f3c1aa1499f63",
+      "size": 1771,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/static-validation/self-reference.invalid.json",
+      "sha256": "0b706cfc31fbef793e496775d98ca823379640a1238b18df2f1bce718fbd3d5e",
+      "size": 2252,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/static-validation/unknown-color.invalid.json",
+      "sha256": "51baff17716492e81ef4390377892a20d6b29b91ef2d39aeaf4b35598e5320ed",
+      "size": 1776,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    },
+    {
+      "path": "tests/static-validation/unreachable-submodel.invalid.json",
+      "sha256": "4d5c1758894d6d0770767bd79696b3e911baddff7ba2367a26c6b8de1e88b143",
+      "size": 1848,
+      "candidate_roles": [
+        "configuration_candidate"
+      ]
+    }
+  ],
+  "candidates": {
+    "instruction_candidate": [
+      "assistant/instructions.md"
+    ],
+    "knowledge_candidate": [
+      "docs/chat-runtime.md",
+      "docs/ci-and-release.md",
+      "docs/construction-strategy.md",
+      "docs/custom-gpt-runtime.md",
+      "docs/development-plan.md",
+      "docs/evals.md",
+      "docs/failure-handling.md",
+      "docs/geometry-validation.md",
+      "docs/gpt-builder-1.5-runtime-migration.md",
+      "docs/internal-model.md",
+      "docs/known-limitations.md",
+      "docs/ldraw-export.md",
+      "docs/openai-plugin-compatibility.md",
+      "docs/release-readiness.md",
+      "docs/requirement-interpretation.md",
+      "docs/runtime-parity-and-hygiene.md",
+      "docs/stable-release.md",
+      "docs/static-validation.md",
+      "docs/studio-compatibility.md",
+      "knowledge/KNOWLEDGE.md",
+      "knowledge/construction-strategy.md"
+    ],
+    "script_candidate": [
+      "scripts/build_distributions.py",
+      "scripts/build_ldraw_catalog.py",
+      "scripts/export_validated_model.py",
+      "scripts/failure_handling.py",
+      "scripts/geometry_validation.py",
+      "scripts/interpret_requirements.py",
+      "scripts/ldraw_catalog.py",
+      "scripts/ldraw_export.py",
+      "scripts/lint_gpt_project.py",
+      "scripts/model_validation.py",
+      "scripts/project_hygiene.py",
+      "scripts/run_evals.py",
+      "scripts/run_reference_end_to_end.py",
+      "scripts/runtime_self_test.py",
+      "scripts/test_ci_release_workflows.py",
+      "scripts/test_construction_strategy.py",
+      "scripts/test_custom_gpt_distribution.py",
+      "scripts/test_end_to_end.py",
+      "scripts/test_failure_handling.py",
+      "scripts/test_geometry_validation.py",
+      "scripts/test_ldraw_catalog.py",
+      "scripts/test_ldraw_export.py",
+      "scripts/test_model_schema.py",
+      "scripts/test_requirement_interpretation.py",
+      "scripts/test_runtime_parity.py",
+      "scripts/test_static_model_validation.py",
+      "scripts/test_studio_compatibility.py",
+      "scripts/validate_catalog.py",
+      "scripts/validate_chat_gpt_builder_1_5.py",
+      "scripts/validate_claude_opencode_gpt_builder_1_5.py",
+      "scripts/validate_distributions.py",
+      "scripts/validate_gpt_builder_1_5_contract.py",
+      "scripts/validate_gpt_builder_1_5_migration.py",
+      "scripts/validate_model.py",
+      "scripts/validate_model_catalog.py",
+      "scripts/validate_model_schema.py",
+      "scripts/validate_runtime_distribution_registry.py",
+      "scripts/verify_release_artifacts.py"
+    ],
+    "configuration_candidate": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      "catalog/catalog.json",
+      "catalog/source.yaml",
+      "evals/cases.json",
+      "evals/results.json",
+      "examples/end-to-end-red-tower/construction-plan.json",
+      "examples/end-to-end-red-tower/model.json",
+      "examples/end-to-end-red-tower/validation-report.json",
+      "examples/studio-compatibility/01-simple-ldr/model.json",
+      "examples/studio-compatibility/02-multicolor-ldr/model.json",
+      "examples/studio-compatibility/03-submodels-mpd/model.json",
+      "examples/studio-compatibility/04-rotation-ldr/model.json",
+      "examples/studio-compatibility/05-larger-ldr/model.json",
+      "examples/studio-compatibility/automated-results.json",
+      "examples/studio-compatibility/cases.json",
+      "gpt-builder-1.5-contract.yaml",
+      "gpt-project.yaml",
+      "migration-status-1.5.yaml",
+      "project-status.yaml",
+      "runtime-distribution-registry.yaml",
+      "schemas/catalog.schema.json",
+      "schemas/construction-plan.schema.json",
+      "schemas/examples/construction-plans/simple-table.valid.json",
+      "schemas/examples/interpreted-requests/traktor.valid.json",
+      "schemas/examples/simple-table.valid.json",
+      "schemas/examples/two-part-submodel.valid.json",
+      "schemas/failure-resolution.schema.json",
+      "schemas/interpreted-request.schema.json",
+      "schemas/model.schema.json",
+      "tests/catalog/unknown-part.invalid.json",
+      "tests/fixtures/catalog/catalog.json",
+      "tests/geometry/non-orthogonal.invalid.json",
+      "tests/geometry/off-grid.invalid.json",
+      "tests/geometry/overlap.invalid.json",
+      "tests/model-schema/incomplete-placement.invalid.json",
+      "tests/model-schema/malformed-part-reference.invalid.json",
+      "tests/static-validation/cycle.invalid.json",
+      "tests/static-validation/duplicate-instance.invalid.json",
+      "tests/static-validation/max-parts.invalid.json",
+      "tests/static-validation/scaled-rotation.invalid.json",
+      "tests/static-validation/self-reference.invalid.json",
+      "tests/static-validation/unknown-color.invalid.json",
+      "tests/static-validation/unreachable-submodel.invalid.json"
+    ]
+  },
+  "analysis_contract": {
+    "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+    "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+    "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+    "output": "platform-neutral reviewed project model before runtime configuration"
+  },
+  "release_ready": false,
+  "runtime_activated": false
+}

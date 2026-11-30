@@ -1,0 +1,8 @@
+# MIG-05 – dokumentation och filhygien
+
+- Originalmotorns 10 installerade filer/mallar matchar MIG-03 SHA-256. Projektlinten anpassad till gemensam byggkontroll och manuell tagg utan att ändra engine.
+- Fem-målsregistry härledd från projektkontrakt, kontrollerad mot deklarerade mål. CI vid push/PR, release endast workflow_dispatch mot befintlig tagg. Publiceringsgate kräver draft och release_ready true. Testläge får bygga; manuell Studio-gate blockerar stabil version.
+- Lokala kontroller: registry, workflowkontrakt, lint (0 fel, 4 varningar), elva domänkontroller inklusive katalog, 8/8 evals, resursspegling 20 checksummor, final hygiene, originalbygge och distributionsvalidering, exakt arkivset/manifest/checksummor PASS. 76 runtimekontroller (inklusive OpenCode-gapdetektion), samtliga fem PASS med fixture. Testläge för release tillåtet, publicering blockerad, stabil version blockerad och RC tillåten av Studio-gate. Den gemensamma körningen avbröts av verktygstimeout efter kanonisk validering; resterande kommandon kördes separat och gav dessa resultat.
+- Pakettestet skiljer fixture-blockering från tillåten verifierad export med official_release. Den senare grenen är inte verifierad med verklig officiell katalog. GitHub Actions, faktisk release, tagg/draft-beteende och hosttester ej körda.
+- Äldre 1.5-valideringar har tagits ur aktivt flöde; filerna bevarade för spårbarhet eftersom deras historiska beroenden inte är fullt avvecklade. Historiska huvudtexter och ersatta registry/validatorer arkiverade. Genererad spegling ignoreras i Git; redan spårade filer måste avindexeras vid GitHub-integration om de finns där.
+- GP504 och tre GP210 kvarstår. OpenCode-adaptergap och model robustness-avvikelse kvarstår. Inga GitHub-ändringar. Release_ready false.

@@ -1,0 +1,2 @@
+# Historiska 1.5-artefakter
+Dokumentation och ersatta registry-/workflowvalidatorer, bevarade för spårbarhet, inte körbara aktiva byggkontroller. De återstående 1.5-specifika validatorerna och äldre Custom GPT/paritetstesterna ligger kvar på tidigare sökvägar för historiska referenser; de anropas inte av nya workflows. Fysisk avveckling kräver referensgranskning. Originalmotorns installerade filer har inte ändrats. Den projektspecifika äldre linten har anpassats till det gemensamma byggskriptet och taggbaserad manuell release.

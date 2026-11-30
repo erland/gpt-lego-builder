@@ -1,0 +1,120 @@
+{
+  "migration": {
+    "source_class": "L1",
+    "target_contract_version": 1,
+    "status": "ready_with_manual_review"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "normalize",
+      "confidence": "safe_auto"
+    },
+    {
+      "area": "artifacts",
+      "action": "no_legacy_artifacts",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "derive",
+      "confidence": "auto_with_warning"
+    },
+    {
+      "area": "tools",
+      "action": "inventory_scripts",
+      "confidence": "manual_review",
+      "evidence": [
+        "scripts/build_distributions.py",
+        "scripts/build_ldraw_catalog.py",
+        "scripts/export_validated_model.py",
+        "scripts/failure_handling.py",
+        "scripts/geometry_validation.py",
+        "scripts/interpret_requirements.py",
+        "scripts/ldraw_catalog.py",
+        "scripts/ldraw_export.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/model_validation.py",
+        "scripts/project_hygiene.py",
+        "scripts/run_evals.py",
+        "scripts/run_reference_end_to_end.py",
+        "scripts/runtime_self_test.py",
+        "scripts/test_ci_release_workflows.py",
+        "scripts/test_construction_strategy.py",
+        "scripts/test_custom_gpt_distribution.py",
+        "scripts/test_end_to_end.py",
+        "scripts/test_failure_handling.py",
+        "scripts/test_geometry_validation.py",
+        "scripts/test_ldraw_catalog.py",
+        "scripts/test_ldraw_export.py",
+        "scripts/test_model_schema.py",
+        "scripts/test_requirement_interpretation.py",
+        "scripts/test_runtime_parity.py",
+        "scripts/test_static_model_validation.py",
+        "scripts/test_studio_compatibility.py",
+        "scripts/validate_catalog.py",
+        "scripts/validate_chat_gpt_builder_1_5.py",
+        "scripts/validate_claude_opencode_gpt_builder_1_5.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_gpt_builder_1_5_contract.py",
+        "scripts/validate_gpt_builder_1_5_migration.py",
+        "scripts/validate_model.py",
+        "scripts/validate_model_catalog.py",
+        "scripts/validate_model_schema.py",
+        "scripts/validate_runtime_distribution_registry.py",
+        "scripts/verify_release_artifacts.py"
+      ]
+    }
+  ],
+  "warnings": [
+    "Workspace/state was inferred without a structured workspace_file authority.",
+    "38 script candidate(s) were found but were not promoted to runtime tools automatically."
+  ],
+  "changes": {
+    "capabilities": {
+      "contract_version": 1,
+      "recommendation_mode": "inferred_from_use_case",
+      "ask_user_only_when_business_choice_is_ambiguous": true,
+      "requirements": {}
+    },
+    "workspace_state": {
+      "contract_version": 1,
+      "workspace": {
+        "requirement": "optional",
+        "persistence": "preferred",
+        "portable": true,
+        "separate_from_assistant": true
+      },
+      "state": {
+        "requirement": "optional",
+        "persistence": "preferred",
+        "authority": "conversation",
+        "conversation_fallback": true
+      },
+      "runtime_preferences": {
+        "chat": "conversation_or_file",
+        "agent": "runtime_managed"
+      }
+    }
+  },
+  "opencode": {
+    "status": "reduced",
+    "reasons": [
+      "Potential runtime scripts require manual tool inventory."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Classify required runtime scripts into an explicit tool contract."
+    ]
+  },
+  "plugin": {
+    "status": "reduced",
+    "reasons": [
+      "Potential runtime scripts require manual tool inventory."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Classify scripts before treating them as Plugin runtime resources."
+    ]
+  }
+}

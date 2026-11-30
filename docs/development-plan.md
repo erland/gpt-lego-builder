@@ -540,3 +540,6 @@ Den viktigaste invarianten för hela projektet är:
 > En modell får aldrig levereras som verifierad om den innehåller en delreferens som inte kan bekräftas mot den auktoritativa katalogen.
 
 När verifiering misslyckas ska systemet konstruera om, förenkla eller tydligt avstå.
+
+## Efterföljande migration
+Produktsteg 1–18 är historisk status. Aktuell migration och återstående gates finns i `docs/migration-1.6.33/plan.md`.

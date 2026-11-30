@@ -1,3 +1,5 @@
+> Historisk beskrivning från tidigare produktversion. Aktuella distributions- och releasekrav: `docs/ci-and-release.md`, `docs/runtime-parity-and-hygiene.md` och `STATUS.md`.
+
 # Stabil release 1.0
 
 Stabil **1.0.0** får endast publiceras när både de automatiska quality gates i release-workflowet och den manuella BrickLink Studio GUI-verifieringen är godkända.

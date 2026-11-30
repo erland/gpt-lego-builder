@@ -12,6 +12,7 @@ import jsonschema
 
 from ldraw_catalog import load_catalog, validate_color_code, validate_part_reference
 from geometry_validation import validate_geometry
+from runtime_paths import resource_path
 
 ROT_TOL = 1e-6
 
@@ -252,7 +253,7 @@ def load_json_strict(path: Path) -> dict:
 
 
 def load_schema(root: Path) -> dict:
-    return load_json_strict(root / "schemas/model.schema.json")
+    return load_json_strict(resource_path(root, "schemas/model.schema.json"))
 
 
 def load_and_validate(model_path: Path, catalog_path: Path, root: Path, *, allow_fixture: bool = False) -> tuple[dict, dict]:

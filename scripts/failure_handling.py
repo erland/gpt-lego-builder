@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from runtime_paths import resource_path
 
 
 PART_CODES = {"MV310"}
@@ -149,7 +150,7 @@ def main() -> int:
     ap.add_argument("report")
     ap.add_argument("catalog")
     ap.add_argument("--candidate", action="append", default=[])
-    ap.add_argument("--schema", default="schemas/failure-resolution.schema.json")
+    ap.add_argument("--schema", default=str(resource_path(Path(__file__).resolve().parents[1], "schemas/failure-resolution.schema.json")))
     ap.add_argument("--output")
     args = ap.parse_args()
 

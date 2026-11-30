@@ -1,0 +1,170 @@
+{
+  "activation": {
+    "status": "activated_pending_behavior_review",
+    "core": "canonical/core.md",
+    "skills": [
+      "lego-model-building"
+    ],
+    "original_instruction_preserved": true,
+    "source_coverage": "byte_exact_assembly",
+    "runtime_parity_verified": false
+  },
+  "byte_exact_projection": true,
+  "section_count": 12,
+  "scripts": [
+    {
+      "path": "scripts/build_distributions.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/build_ldraw_catalog.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/export_validated_model.py",
+      "classification": "runtime_tool"
+    },
+    {
+      "path": "scripts/failure_handling.py",
+      "classification": "runtime_tool"
+    },
+    {
+      "path": "scripts/geometry_validation.py",
+      "classification": "runtime_dependency"
+    },
+    {
+      "path": "scripts/interpret_requirements.py",
+      "classification": "runtime_tool"
+    },
+    {
+      "path": "scripts/ldraw_catalog.py",
+      "classification": "runtime_dependency"
+    },
+    {
+      "path": "scripts/ldraw_export.py",
+      "classification": "runtime_dependency"
+    },
+    {
+      "path": "scripts/lint_gpt_project.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/model_validation.py",
+      "classification": "runtime_dependency"
+    },
+    {
+      "path": "scripts/project_hygiene.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/run_evals.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/run_reference_end_to_end.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/runtime_self_test.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_ci_release_workflows.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_construction_strategy.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_custom_gpt_distribution.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_end_to_end.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_failure_handling.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_geometry_validation.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_ldraw_catalog.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_ldraw_export.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_model_schema.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_requirement_interpretation.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_runtime_parity.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_static_model_validation.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/test_studio_compatibility.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_catalog.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_chat_gpt_builder_1_5.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_claude_opencode_gpt_builder_1_5.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_distributions.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_gpt_builder_1_5_contract.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_gpt_builder_1_5_migration.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_model.py",
+      "classification": "runtime_tool"
+    },
+    {
+      "path": "scripts/validate_model_catalog.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_model_schema.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/validate_runtime_distribution_registry.py",
+      "classification": "development_release_test"
+    },
+    {
+      "path": "scripts/verify_release_artifacts.py",
+      "classification": "development_release_test"
+    }
+  ],
+  "schema_extension": "Project-local schema permits explicit resource_policy; original engine schema unchanged.",
+  "runtime_path_mapping": "Pending MIG-04: verify assets/references relocation and executable dependency paths for every host."
+}

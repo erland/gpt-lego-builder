@@ -1,3 +1,5 @@
+> Historisk beskrivning från tidigare produktversion. Aktuella distributions- och releasekrav: `docs/ci-and-release.md`, `docs/runtime-parity-and-hygiene.md` och `STATUS.md`.
+
 # Chat-runtime
 
 Chat ZIP är avsedd att vara en portabel runtime-distribution för LEGO Modellbyggaren.

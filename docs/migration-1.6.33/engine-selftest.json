@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "stages": [
+    {
+      "stage": "source",
+      "ok": true,
+      "detail": "62 source files discovered"
+    },
+    {
+      "stage": "materialize",
+      "ok": true,
+      "detail": "62 files copied to isolated workspace"
+    },
+    {
+      "stage": "integrity",
+      "ok": true,
+      "detail": "SHA-256 verified for 62 files"
+    },
+    {
+      "stage": "installer",
+      "ok": true,
+      "detail": "Canonical installer completed",
+      "output": "Installed scripts/build_distributions.py\nInstalled scripts/lib/project_model.py\nInstalled scripts/lib/canonical_skill_sources.py\nInstalled scripts/lib/engine_package.py\nInstalled scripts/lib/project_resource_audit.py\nInstalled scripts/validate_distributions.py\nInstalled scripts/validate_portable_skills.py\nInstalled templates/START-HERE.chat.md.tpl\nInstalled templates/README.plugin.md.tpl\nInstalled templates/README.claude.md.tpl\nInstalled templates/README.opencode.md.tpl\nInstalled .gitignore\n"
+    },
+    {
+      "stage": "build",
+      "ok": true,
+      "detail": "Canonical project and five peer distributions built",
+      "archive_count": 6
+    }
+  ],
+  "required_files": [
+    "gpt-project.yaml",
+    "scripts/build_distributions.py",
+    "scripts/install_distribution_engine.py",
+    "scripts/lib/project_model.py",
+    "scripts/validate_distributions.py",
+    "scripts/validate_portable_skills.py"
+  ]
+}

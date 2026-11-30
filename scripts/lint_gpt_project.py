@@ -196,6 +196,9 @@ def lint(root: Path) -> dict:
             findings.append(finding("GP400", "error", "CI workflow missing", wf))
         else:
             text = p.read_text(encoding="utf-8")
+            runner = root / "scripts/check_migration_build.py"
+            if "check_migration_build.py" in text and runner.is_file():
+                text += "\n" + runner.read_text(encoding="utf-8")
             if "build_distributions.py" not in text:
                 findings.append(finding("GP401", "error", "CI does not invoke build_distributions.py", wf))
             if "validate_distributions.py" not in text:
@@ -212,7 +215,7 @@ def lint(root: Path) -> dict:
             findings.append(finding("GP410", "error", "Release workflow missing", wf))
         else:
             text = p.read_text(encoding="utf-8")
-            if "github.event.release.tag_name" not in text:
+            if "github.event.release.tag_name" not in text and not all(marker in text for marker in ("inputs.tag", "refs/tags/", "gh release view", "validate_release_publication.py")):
                 findings.append(finding("GP411", "error", "Release workflow does not derive version from release tag", wf))
             if "gh release upload" not in text:
                 findings.append(finding("GP412", "error", "Release workflow does not upload built artifacts", wf))

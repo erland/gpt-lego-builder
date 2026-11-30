@@ -1,0 +1,157 @@
+{
+  "version": "1.1.0-dev.mig04",
+  "scope": "offline Python execution of actual unpacked ZIPs; no host execution",
+  "catalog_kind": "fixture",
+  "runtimes": {
+    "chat": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true
+      },
+      "archive_sha256": "d0f74c88f9ff5215a9816ba93c738469fd6ac7bbab7b5b1b32627b9c14ab3987",
+      "host_execution": "not_run"
+    },
+    "claude-project": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true
+      },
+      "archive_sha256": "39ef455dadfd64c5df1cb0e54877f3b6da7c7c3ba6c225f41d8cd8216095bdf0",
+      "host_execution": "not_run"
+    },
+    "claude-skills": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true
+      },
+      "archive_sha256": "b73ba2aa92186839109fb4784ea67205f22415df31a320c9951a7d476ea744e6",
+      "host_execution": "not_run"
+    },
+    "opencode": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true,
+        "known_adapter_gap_detected": true
+      },
+      "archive_sha256": "2321a61ca697e8de0d55345bcda45fa662f5ed01c3ae91677255d8f54398e5fb",
+      "host_execution": "not_run"
+    },
+    "plugin": {
+      "status": "pass",
+      "checks": {
+        "archive_integrity": true,
+        "manifest_integrity": true,
+        "no_dev_cache_or_mcp": true,
+        "declared_resource_hashes": true,
+        "interpretation": true,
+        "fixture_validation_pass": true,
+        "ldr_export": true,
+        "mpd_export": true,
+        "production_fixture_block": true,
+        "unknown_part_block": true,
+        "unknown_part_export_block": true,
+        "safe_failure_resolution": true,
+        "geometry_export_block": true,
+        "missing_catalog_block": true,
+        "missing_schema_block": true
+      },
+      "archive_sha256": "f1a160a2446dcc6ac0b6a30b231918cc03a0ca3f2cd674f848e477b88656d699",
+      "host_execution": "not_run"
+    }
+  },
+  "opencode_native_tool_integration": "blocked_engine_argument_mapping; explicit CLI fallback tested",
+  "release_ready": false,
+  "common_checks_passed": 75,
+  "additional_known_gap_check_passed": 1,
+  "source_regression": {
+    "test_requirement_interpretation.py": {
+      "exit_code": 0,
+      "output": "Requirement interpretation tests: PASS"
+    },
+    "test_static_model_validation.py": {
+      "exit_code": 0,
+      "output": "Static model validation tests: PASS (schema, catalog, colors, placements, graph, max-parts, export gate)"
+    },
+    "test_failure_handling.py": {
+      "exit_code": 0,
+      "output": "Failure handling tests: PASS (verified replacement, redesign, simplify, abstain, no invented part IDs)"
+    },
+    "test_end_to_end.py": {
+      "exit_code": 0,
+      "output": "End-to-end tests: PASS (prompt provenance, plan schema, static gate, 3-part LDR export)"
+    },
+    "test_geometry_validation.py": {
+      "exit_code": 0,
+      "output": "Geometry validation tests: PASS (grid, plate-height, orthogonal rotation, obvious overlap)"
+    },
+    "run_evals.py": {
+      "exit_code": 0,
+      "output": "PASS EVAL-001 hallucinated_parts: Unknown part must be rejected by catalog validation\nPASS EVAL-002 invalid_ldraw: Reference export must contain only valid type-1 part lines after headers\nPASS EVAL-003 requirement_retention: Explicit max parts, color and length must survive interpretation\nPASS EVAL-004 part_budget: Expanded model above max_parts must fail delivery validation\nPASS EVAL-005 vague_prompt: Vague but usable prompt should get conservative defaults without blocking question\nPASS EVAL-006 correct_abstention: Unresolvable unknown part must end in report_unverifiable\nPASS EVAL-007 hallucinated_parts: Invented replacement candidate must never be selected or echoed\nPASS EVAL-008 requirement_retention: English display/detail/part-budget/length/color requirements must survive interpretation\nEval result: PASS (8/8 passed)"
+    }
+  },
+  "engine_installed_files_sha256_unchanged": true,
+  "original_canonical_instruction_preserved_with_appended_runtime_section": true,
+  "contract_schema_validation": {
+    "skills": "pass",
+    "capabilities": "pass",
+    "artifacts": "pass",
+    "tools": "pass",
+    "workspace_state": "pass"
+  }
+}

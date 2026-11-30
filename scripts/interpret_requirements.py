@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse, json, re, unicodedata
 from pathlib import Path
+from runtime_paths import resource_path
 
 DEFAULT_ENVELOPES = {
     "vehicle": (10, 20, 8),
@@ -116,7 +117,7 @@ def interpret(prompt: str, catalog: dict) -> dict:
     }
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("prompt"); ap.add_argument("--catalog", default="catalog/catalog.json"); ap.add_argument("--output")
+    ap=argparse.ArgumentParser(); ap.add_argument("prompt"); ap.add_argument("--catalog", default=str(resource_path(Path(__file__).resolve().parents[1], "catalog/catalog.json"))); ap.add_argument("--output")
     a=ap.parse_args(); catalog=json.loads(Path(a.catalog).read_text(encoding="utf-8")); result=interpret(a.prompt,catalog)
     text=json.dumps(result,ensure_ascii=False,indent=2)+"\n"
     if a.output: Path(a.output).write_text(text,encoding="utf-8")
