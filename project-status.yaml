@@ -96,3 +96,11 @@ migration:
   active: true
   current_step: 6
   release_ready: false
+
+runtime_engine_development:
+  plan: docs/runtime-engine-contract.md
+  design: documented
+  completed: [DEV-01]
+  next_step: DEV-02
+  implementation: not_started
+  host_acceptance: not_run
