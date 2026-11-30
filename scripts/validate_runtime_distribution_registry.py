@@ -9,4 +9,6 @@ for k,v in t.items():
     assert p['runtime'][v['runtime_key']]['enabled'] and r['targets'][k]['status']=='active'
     assert r['targets'][k]['artifact_pattern']==v['filename_pattern'].replace('<project-id>',p['project']['id']).replace('<version>','{version}')
 assert r['release']['preserve_official_ldraw_catalog_build'] and r['release']['preserve_stable_release_gate']
+assert r['release']['include_engine_artifact'] is p['engine']['enabled'] is True
+assert r['engine_artifact']['artifact_pattern']==p['project']['id']+'-engine-{version}.zip'
 print('Runtime registry: PASS')
