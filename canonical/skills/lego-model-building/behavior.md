@@ -25,6 +25,7 @@
 
 ## Arbetsflöde
 
+0. Genomför obligatorisk Engine-preflight enligt kärnan; fortsätt endast efter faktiskt PASS.
 1. Tolka byggbeskrivningen och härled rimliga begränsningar.
 2. Sammanfatta intern konstruktionsplan.
 3. Välj endast delar som finns i den auktoritativa katalogen.
