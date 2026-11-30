@@ -100,9 +100,10 @@ migration:
 runtime_engine_development:
   plan: docs/runtime-engine-contract.md
   design: documented
-  completed: [DEV-01, DEV-02]
-  next_step: DEV-03
+  completed: [DEV-01, DEV-02, DEV-03]
+  next_step: DEV-04
   implementation: implemented
   verification: ci_pass_46511069349
-  canonical_integration: implemented_pending_ci
+  canonical_integration: ci_pass_46512361161
+  release_integration: implemented_pending_ci
   host_acceptance: not_run
