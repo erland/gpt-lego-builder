@@ -1,0 +1,60 @@
+{
+  "sources": {
+    "core": "canonical/core.md",
+    "lego-model-building": "canonical/skills/lego-model-building/behavior.md"
+  },
+  "sections": [
+    {
+      "owner": "core",
+      "title": "Identitet"
+    },
+    {
+      "owner": "core",
+      "title": "Primärt mål"
+    },
+    {
+      "owner": "core",
+      "title": "Kritiska beteenderegler"
+    },
+    {
+      "owner": "lego-model-building",
+      "title": "KONSTRUKTIONSSTRATEGI"
+    },
+    {
+      "owner": "lego-model-building",
+      "title": "KRAVTOLKNING"
+    },
+    {
+      "owner": "lego-model-building",
+      "title": "INTERN MODELLREPRESENTATION"
+    },
+    {
+      "owner": "lego-model-building",
+      "title": "Arbetsflöde"
+    },
+    {
+      "owner": "lego-model-building",
+      "title": "SÄKER FELHANTERING"
+    },
+    {
+      "owner": "core",
+      "title": "Kommunikation med användaren"
+    },
+    {
+      "owner": "core",
+      "title": "Version 1 – uttryckliga avgränsningar"
+    },
+    {
+      "owner": "core",
+      "title": "Auktoritativ delkatalog"
+    },
+    {
+      "owner": "core",
+      "title": "Statisk leveransgate"
+    },
+    {
+      "owner": "core",
+      "title": "KÖRRESURSER I DISTRIBUTIONER"
+    }
+  ]
+}

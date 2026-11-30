@@ -1,0 +1,103 @@
+{
+  "engine/lint_gpt_project.py": {
+    "exit_code": 1,
+    "output": "{\n  \"result\": \"fail\",\n  \"summary\": {\n    \"errors\": 1,\n    \"warnings\": 2,\n    \"findings\": 3\n  },\n  \"findings\": [\n    {\n      \"code\": \"GP504\",\n      \"severity\": \"warning\",\n      \"message\": \"Core workflow requires 4 supporting file hops; configured maximum is 1\"\n    },\n    {\n      \"code\": \"GP200\",\n      \"severity\": \"error\",\n      \"message\": \"Cache directory found in source tree\",\n      \"path\": \"scripts/lib/__pycache__\"\n    },\n    {\n      \"code\": \"GP210\",\n      \"severity\": \"warning\",\n      \"message\": \"Identical Markdown files detected: knowledge/construction-strategy.md, knowledge/construction-strategy-runtime-summary.md\"\n    }\n  ]\n}\n"
+  },
+  "engine/validate_model_robustness.py": {
+    "exit_code": 1,
+    "output": "MODEL-ROBUSTNESS-001: workflow.mode must be explicit_state_machine\n",
+    "assessment": "Validator hard-codes GPT Builder development workflow explicit_state_machine and model compatibility scenarios. Not a suitable pass/fail gate for this guided LEGO runtime; observed failure retained, applicability review in MIG-06. No invented state machine."
+  },
+  "test_model_schema.py": {
+    "exit_code": 0,
+    "output": "Model schema tests: PASS (valid=2, invalid=2)\n"
+  },
+  "validate_catalog.py": {
+    "exit_code": 0,
+    "output": "Catalog validation: PASS (2 indexed, 2 usable, 9 colors)\n"
+  },
+  "test_ldraw_catalog.py": {
+    "exit_code": 0,
+    "output": "LDraw catalog tests: PASS\n"
+  },
+  "test_ldraw_export.py": {
+    "exit_code": 0,
+    "output": "LDraw export tests: PASS (LDR, MPD, submodel refs, deterministic output)\n"
+  },
+  "test_static_model_validation.py": {
+    "exit_code": 0,
+    "output": "Static model validation tests: PASS (schema, catalog, colors, placements, graph, max-parts, export gate)\n"
+  },
+  "test_construction_strategy.py": {
+    "exit_code": 0,
+    "output": "Construction strategy tests: PASS\n"
+  },
+  "test_requirement_interpretation.py": {
+    "exit_code": 0,
+    "output": "Requirement interpretation tests: PASS\n"
+  },
+  "test_failure_handling.py": {
+    "exit_code": 0,
+    "output": "Failure handling tests: PASS (verified replacement, redesign, simplify, abstain, no invented part IDs)\n"
+  },
+  "test_end_to_end.py": {
+    "exit_code": 0,
+    "output": "End-to-end tests: PASS (prompt provenance, plan schema, static gate, 3-part LDR export)\n"
+  },
+  "test_geometry_validation.py": {
+    "exit_code": 0,
+    "output": "Geometry validation tests: PASS (grid, plate-height, orthogonal rotation, obvious overlap)\n"
+  },
+  "test_studio_compatibility.py": {
+    "exit_code": 0,
+    "output": "Stud.io compatibility tests: PASS (5 cases; file-format compatibility only, GUI import not asserted)\n"
+  },
+  "run_evals.py": {
+    "exit_code": 0,
+    "output": "PASS EVAL-001 hallucinated_parts: Unknown part must be rejected by catalog validation\nPASS EVAL-002 invalid_ldraw: Reference export must contain only valid type-1 part lines after headers\nPASS EVAL-003 requirement_retention: Explicit max parts, color and length must survive interpretation\nPASS EVAL-004 part_budget: Expanded model above max_parts must fail delivery validation\nPASS EVAL-005 vague_prompt: Vague but usable prompt should get conservative defaults without blocking question\nPASS EVAL-006 correct_abstention: Unresolvable unknown part must end in report_unverifiable\nPASS EVAL-007 hallucinated_parts: Invented replacement candidate must never be selected or echoed\nPASS EVAL-008 requirement_retention: English display/detail/part-budget/length/color requirements must survive interpretation\nEval result: PASS (8/8 passed)\n"
+  },
+  "build_distributions.py": {
+    "exit_code": 0,
+    "output": "Build complete: /mnt/data/mig03/gpt-lego-builder-main/dist\nDELIVERY-MANIFEST.json\nSHA256SUMS.txt\nlego-modellbyggaren-project-1.0.0-rc.2.zip\n"
+  },
+  "canonical_lint_final": {
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "{\n  \"result\": \"warning\",\n  \"summary\": {\n    \"errors\": 0,\n    \"warnings\": 1,\n    \"findings\": 1\n  },\n  \"findings\": [\n    {\n      \"code\": \"GP504\",\n      \"severity\": \"warning\",\n      \"message\": \"Core workflow requires 4 supporting file hops; configured maximum is 1\"\n    }\n  ]\n}\n"
+  },
+  "canonical_hygiene_checkpoint": {
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "{\n  \"result\": \"pass\",\n  \"mode\": \"checkpoint\",\n  \"removed\": [],\n  \"findings\": []\n}\n"
+  },
+  "release_gate_rc": {
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "LEGO RELEASE GATE: PASS — Prerelease: manual Studio gate remains pending for stable release\n"
+  },
+  "release_gate_stable_blocked": {
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "output": "LEGO RELEASE GATE: BLOCKED — Stable release requires manual BrickLink Studio verification status pass\n"
+  },
+  "legacy_workflow_contract": {
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "CI/RELEASE WORKFLOW TEST: PASS\n"
+  },
+  "release_gate_missing_report": {
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "output": "LEGO RELEASE GATE: BLOCKED — Manual BrickLink Studio verification results missing\n"
+  },
+  "release_gate_synthetic_approved": {
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "LEGO RELEASE GATE: PASS — Stable release manual Studio gate satisfied (recorded approval)\n"
+  },
+  "release_gate_ambiguous_report": {
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "output": "LEGO RELEASE GATE: BLOCKED — Stable release requires manual BrickLink Studio verification status pass\n"
+  }
+}

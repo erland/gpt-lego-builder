@@ -12,11 +12,11 @@ GPT:n ska inte själv behöva producera färdiga PDF-bygginstruktioner. Stud.io 
 
 ## Arkitekturprinciper
 
-- `assistant/instructions.md` är canonical beteendekontrakt.
+- `canonical/core.md` och `canonical/skills/lego-model-building/behavior.md` är kanoniskt beteendekontrakt.
 - En strukturerad intern modell införs före LDraw-serialisering.
 - LDraw-biblioteket blir primär sanningskälla för delreferenser.
 - Delvalidering är blockerande: overifierade delar får aldrig användas i en färdig verifierad modell.
-- Chat ZIP och Custom GPT byggs från samma canonical beteende.
+- Fem aktiva distributioner byggs från samma kanoniska kontrakt; Custom GPT är historisk.
 
 ## Projektprofil
 
@@ -29,3 +29,8 @@ Ingen full fysiksimulering, ingen prisoptimering och ingen garanti att varje gil
 ## Intern modellrepresentation
 
 Version 1.0 av mellanformatet finns i `schemas/model.schema.json`. Positioner uttrycks i LDraw Units (LDU), rotationer som 3×3-matris och varje del bär separat status för katalog- och placeringsvalidering. Se `docs/internal-model.md` för mapping mot LDraw type-1-rader.
+
+
+
+## Migration
+Se `docs/migration-1.6.33/plan.md` och `migration-status-1.6.33.yaml`.

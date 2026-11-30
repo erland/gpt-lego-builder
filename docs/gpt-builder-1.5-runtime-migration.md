@@ -1,3 +1,5 @@
+> Historisk beskrivning från tidigare produktversion. Aktuella distributions- och releasekrav: `docs/ci-and-release.md`, `docs/runtime-parity-and-hygiene.md` och `STATUS.md`.
+
 # GPT Byggaren 1.5.0 – migreringsplan
 
 Projekt: **LEGO Modellbyggaren**

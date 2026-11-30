@@ -3,8 +3,12 @@ project:
   id: lego-modellbyggaren
   name: LEGO Modellbyggaren
   profile: zip_first_advanced
+  language: sv
+  description: Omvandla byggbeskrivningar till katalogverifierade, statiskt validerade
+    LEGO-modeller i LDraw-format.
+  repository: https://github.com/erland/gpt-lego-builder
 instructions:
-  canonical: assistant/instructions.md
+  canonical: canonical/core.md
   core_contract:
     enabled: true
     required_markers:
@@ -16,8 +20,11 @@ instructions:
     - catalog/catalog.json
     - schemas/construction-plan.schema.json
     - schemas/interpreted-request.schema.json
-    max_required_file_hops: 4
+    max_required_file_hops: 1
     knowledge_may_not_be_required_for_core_behavior: true
+  mode: modular_skills
+  core: canonical/core.md
+  assembly: canonical/assembly.json
 structure:
   conversation_starters:
     path: conversation-starters
@@ -31,6 +38,12 @@ structure:
     path: templates
   catalog:
     path: catalog
+  instructions:
+    path: canonical
+    required: true
+  knowledge:
+    path: knowledge
+    required: true
 knowledge_architecture:
   canonical_root: knowledge
   custom_gpt:
@@ -39,25 +52,61 @@ runtime:
   chat_zip:
     enabled: true
     start_here_template: templates/START-HERE.chat.md.tpl
+    role: peer_distribution
+    bundle_distribution_engine: false
   custom_gpt:
-    enabled: true
-    instruction:
-      mode: compiled
-      max_characters: 8000
-      source: assistant/instructions.custom-gpt.md
-    knowledge:
-      strategy: prioritize
-      max_files: 20
-    templates:
-      capabilities: templates/capabilities.md.tpl
-      readme: templates/README.custom-gpt.md.tpl
-      compatibility: templates/COMPATIBILITY.md.tpl
+    enabled: false
   claude:
     enabled: true
     compatibility: reduced
+    role: peer_distribution
+    mode: claude_project
+    project:
+      instructions: project/instructions.md
+      knowledge: project/knowledge
+      runtime_contract: project/runtime-contract.json
+    templates:
+      readme: templates/README.lego-claude.md.tpl
+    validation:
+      require_instructions: true
+      require_runtime_contract: true
   opencode:
     enabled: true
-    compatibility: equivalent
+    compatibility: reduced
+    role: peer_distribution
+    mode: opencode_workspace
+    layout:
+      instructions: AGENTS.md
+      config: opencode.json
+      tools: .opencode/tools
+      runtime_scripts: scripts
+      runtime_contract: .opencode/runtime-contract.json
+      knowledge: knowledge
+    templates:
+      readme: templates/README.lego-opencode.md.tpl
+    validation:
+      require_agents_md: true
+      require_runtime_contract: true
+    skills:
+      enabled: true
+      directory: .opencode/skills
+  plugin:
+    enabled: true
+    role: peer_distribution
+    mode: openai_plugin
+    layout:
+      manifest_file: plugin.json
+      skills: skills
+      references: references
+      assets: assets
+      scripts: scripts
+    templates:
+      readme: templates/README.lego-plugin.md.tpl
+    validation:
+      require_manifest: true
+      require_skill: true
+      require_skill_frontmatter: true
+  primary: none
 ci:
   enabled: true
   workflow: .github/workflows/ci.yml
@@ -65,3 +114,209 @@ release:
   github:
     enabled: true
     workflow: .github/workflows/release.yml
+    version_source: github_release_tag
+    trigger: workflow_dispatch
+skills:
+  contract_version: 1
+  schema: schemas/lego-skill-contract.schema.json
+  mode: explicit
+  resource_policy: explicit
+  definitions:
+  - id: lego-model-building
+    name: lego-model-building
+    description: Omvandla byggbeskrivningar till katalogverifierade, statiskt validerade
+      LEGO-modeller i LDraw-format.
+    references:
+    - docs/construction-strategy.md
+    - knowledge/construction-strategy-runtime-summary.md
+    - assistant/policies/model-integrity.md
+    assets:
+    - catalog/catalog.json
+    - schemas/model.schema.json
+    - schemas/construction-plan.schema.json
+    - schemas/interpreted-request.schema.json
+    - schemas/failure-resolution.schema.json
+    - catalog/source.yaml
+    - schemas/catalog.schema.json
+    scripts:
+    - scripts/interpret_requirements.py
+    - scripts/validate_model.py
+    - scripts/export_validated_model.py
+    - scripts/failure_handling.py
+    - scripts/model_validation.py
+    - scripts/geometry_validation.py
+    - scripts/ldraw_catalog.py
+    - scripts/ldraw_export.py
+    - scripts/requirements.txt
+    - scripts/runtime_paths.py
+    source: canonical/skills/lego-model-building/behavior.md
+model_robustness:
+  level: guided
+  separate_model_instructions: false
+  prefer_deterministic_validation: true
+  max_core_policy_hops: 1
+capabilities:
+  contract_version: 1
+  schema: schemas/capability-contract.schema.json
+  recommendation_mode: explicit
+  ask_user_only_when_business_choice_is_ambiguous: true
+  requirements:
+    filesystem:
+      read: required
+      write: required
+    code_execution:
+      level: required
+    structured_data:
+      level: required
+    persistent_state:
+      level: optional
+    web:
+      level: optional
+tools:
+  contract_version: 1
+  schema: schemas/tool-contract.schema.json
+  tools:
+  - id: interpret-requirements
+    type: script
+    requirement: required
+    purpose: Normalisera byggbeskrivning
+    script: scripts/interpret_requirements.py
+    deterministic: true
+    mutates_workspace: true
+    working_directory: workspace
+    runtime_fallback: block
+  - id: validate-model
+    type: script
+    requirement: required
+    purpose: Blockerande statisk modellvalidering
+    script: scripts/validate_model.py
+    deterministic: true
+    mutates_workspace: false
+    working_directory: workspace
+    runtime_fallback: block
+  - id: export-validated-model
+    type: script
+    requirement: required
+    purpose: Validera och exportera MPD/LDR
+    script: scripts/export_validated_model.py
+    deterministic: true
+    mutates_workspace: true
+    working_directory: workspace
+    runtime_fallback: block
+  - id: failure-handling
+    type: script
+    requirement: required
+    purpose: Skapa verifierad reparationsplan
+    script: scripts/failure_handling.py
+    deterministic: true
+    mutates_workspace: true
+    working_directory: workspace
+    runtime_fallback: block
+artifacts:
+  contract_version: 1
+  schema: schemas/artifact-contract.schema.json
+  outputs:
+    interpreted_request:
+      kind: data
+      format: json
+      requirement: required
+      persistence: ephemeral
+    construction_plan:
+      kind: data
+      format: json
+      requirement: required
+      persistence: ephemeral
+    internal_model:
+      kind: data
+      format: json
+      requirement: required
+      persistence: ephemeral
+    report:
+      kind: report
+      format: json
+      requirement: required
+      persistence: persistent
+    model:
+      kind: data
+      format: mpd or ldr
+      requirement: conditional
+      persistence: persistent
+      condition: Blocking static validation PASS and official_release catalog for
+        production verification.
+workspace_state:
+  contract_version: 1
+  schema: schemas/workspace-state-contract.schema.json
+  workspace:
+    requirement: required
+    persistence: ephemeral
+    portable: true
+    separate_from_assistant: true
+  state:
+    requirement: optional
+    persistence: not_required
+    authority: none
+    conversation_fallback: false
+build_system:
+  build_script: scripts/build_distributions.py
+  validation_script: scripts/validate_distributions.py
+  targets:
+  - project
+  - chat
+  - claude_project
+  - claude_skills
+  - opencode
+  - plugin
+  runtime_targets:
+    chat:
+      runtime_id: chatgpt_chat
+      runtime_key: chat_zip
+      builder: chat
+      artifact_type: chat_zip
+      filename_pattern: <project-id>-chat-<version>.zip
+    claude_project:
+      runtime_id: claude_project
+      runtime_key: claude
+      builder: claude
+      artifact_type: claude_project_zip
+      filename_pattern: <project-id>-claude-project-<version>.zip
+    claude_skills:
+      runtime_id: claude_skills
+      runtime_key: claude
+      builder: claude_skills
+      artifact_type: claude_skills_zip
+      filename_pattern: <project-id>-claude-skills-<version>.zip
+    opencode:
+      runtime_id: opencode
+      runtime_key: opencode
+      builder: opencode
+      artifact_type: opencode_zip
+      filename_pattern: <project-id>-opencode-<version>.zip
+    plugin:
+      runtime_id: openai_plugin
+      runtime_key: plugin
+      builder: plugin
+      artifact_type: plugin_zip
+      filename_pattern: <project-id>-plugin-<version>.zip
+  output_root: dist
+  working_root: build
+  deterministic_zip: true
+  manifest: true
+  checksums: sha256
+  project_zip_excludes:
+  - build/**
+  - dist/**
+  - .git/**
+  - '**/__pycache__/**'
+  - '**/.pytest_cache/**'
+build:
+  deterministic: true
+  create_manifest: true
+  create_checksums: true
+  build_project_zip: true
+  build_chat_zip: true
+  build_custom_gpt_zip: false
+  build_claude_project_zip: true
+  build_claude_skills_zip: true
+  build_opencode_zip: true
+  build_plugin_zip: true
+  direct_downloads_without_github: true

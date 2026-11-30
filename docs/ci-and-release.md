@@ -1,34 +1,7 @@
-# CI och releasebygge
+# CI och release – Engine 1.6.33
 
-## CI
+CI kör vid push, PR och manuell start. `scripts/check_migration_build.py` verifierar pinning, registry, workflows, lint, domänregression, evals, resursspegling, hygiene, kanoniskt bygge, arkivmanifest och offlinepakettester. `gpt-project.yaml` styr målen; registry är en kontrollerad artefaktvy. VERSION ändras inte av byggidentiteten.
 
-`.github/workflows/ci.yml` kör lint, schema-/unit-/integrationstester, evals, checkpoint-hygiene, ett rent distributionsbygge, distributionsvalidering, runtime parity, releaseartefaktverifiering och workflow-kontraktstest. Resultatet laddas även upp som GitHub Actions-artifact.
+Release körs endast manuellt mot en befintlig GitHub Release-tag. Checkout sker på taggen; versionsnumret härleds från taggen. Officiell LDraw complete.zip hämtas och katalogen byggs innan resursförberedelse. Katalogens release anges som latest (inte verifierat specifikt LDraw-versionsnummer). Testläge laddar upp Actions-artefakter. Publiceringsläge kräver draft-release och `release_ready: true` i migrationsstatus; inga befintliga filer skrivs över. Stable-gate kräver manuell Studio-status pass. Slutligt publiceringsbeslut återstår i MIG-06. Full officiell katalog och GitHub-hostkörning har inte testats lokalt.
 
-CI använder projektets lilla fixture-katalog. Den är avsedd för reproducerbara regressionstester, inte för produktionsverifiering av godtyckliga LEGO-delar.
-
-## Release / testrelease
-
-`.github/workflows/release.yml` kan startas på två sätt:
-
-- automatiskt när en GitHub Release publiceras; GitHub Release-taggen är då auktoritativ version,
-- manuellt via `workflow_dispatch` med ett explicit versionsnummer för ett testrelease-bygge utan publicering till en GitHub Release.
-
-Ett inledande `v` tas bort, så taggen `v1.0.0` ger artefaktversion `1.0.0`.
-
-Releasebygget hämtar LDraw `complete.zip`, bygger om katalogindexet som `official_release`, kör hela test-/evalkedjan mot den katalogen, kör final hygiene, bygger samtliga distributioner och verifierar checksummor samt leveransmanifest.
-
-## Artefakter
-
-Ett bygge för version `X` producerar:
-
-- `lego-modellbyggaren-project-X.zip`
-- `lego-modellbyggaren-chat-X.zip`
-- `lego-modellbyggaren-custom-gpt-X.zip`
-- `SHA256SUMS.txt`
-- `DELIVERY-MANIFEST.json`
-
-`dist/` rensas före varje bygge. Därmed kan en äldre ZIP inte följa med av misstag. `verify_release_artifacts.py` kräver exakt de tre ZIP-filerna för den aktuella versionen och verifierar både SHA-256-filen och leveransmanifestet.
-
-## Kvarvarande manuell kontroll
-
-Automatiken kan verifiera LDraw-formatet men inte starta BrickLink Studio. Den manuella Studio-checklistan från steg 9 kvarstår därför som releaseinformation tills den har körts i en faktisk Studio-installation.
+Engine 1.6.33 levereras som installerade originalfiler, verifierade mot SHA-256 från MIG-03, separat från projektversionen. Fem runtime-ZIP, projekt-ZIP, manifest och checksummor produceras. Custom GPT och 1.5-validatorer är inte aktiva gates.

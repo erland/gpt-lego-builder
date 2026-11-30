@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "core": "canonical/core.md",
+  "modules": [
+    {
+      "id": "lego-model-building",
+      "skill": "canonical/skills/lego-model-building/behavior.md",
+      "references": [
+        "docs/construction-strategy.md",
+        "knowledge/construction-strategy-runtime-summary.md",
+        "assistant/policies/model-integrity.md"
+      ],
+      "assets": [
+        "catalog/catalog.json",
+        "schemas/model.schema.json",
+        "schemas/construction-plan.schema.json",
+        "schemas/interpreted-request.schema.json",
+        "schemas/failure-resolution.schema.json",
+        "catalog/source.yaml",
+        "schemas/catalog.schema.json"
+      ],
+      "scripts": [
+        {
+          "path": "scripts/interpret_requirements.py",
+          "engine": "python",
+          "dependencies": [
+            "runtime_paths.py"
+          ],
+          "requirements": {
+            "filesystem_read": "required",
+            "filesystem_write": "required",
+            "network": "none",
+            "code_execution": "required",
+            "persistent_state": "none"
+          },
+          "fallback": "block"
+        },
+        {
+          "path": "scripts/validate_model.py",
+          "engine": "python",
+          "dependencies": [
+            "runtime_paths.py",
+            "jsonschema>=4.23,<5",
+            "model_validation.py",
+            "geometry_validation.py",
+            "ldraw_catalog.py"
+          ],
+          "requirements": {
+            "filesystem_read": "required",
+            "filesystem_write": "required",
+            "network": "none",
+            "code_execution": "required",
+            "persistent_state": "none"
+          },
+          "fallback": "block"
+        },
+        {
+          "path": "scripts/export_validated_model.py",
+          "engine": "python",
+          "dependencies": [
+            "runtime_paths.py",
+            "jsonschema>=4.23,<5",
+            "model_validation.py",
+            "geometry_validation.py",
+            "ldraw_catalog.py",
+            "ldraw_export.py"
+          ],
+          "requirements": {
+            "filesystem_read": "required",
+            "filesystem_write": "required",
+            "network": "none",
+            "code_execution": "required",
+            "persistent_state": "none"
+          },
+          "fallback": "block"
+        },
+        {
+          "path": "scripts/failure_handling.py",
+          "engine": "python",
+          "dependencies": [
+            "runtime_paths.py",
+            "jsonschema>=4.23,<5"
+          ],
+          "requirements": {
+            "filesystem_read": "required",
+            "filesystem_write": "required",
+            "network": "none",
+            "code_execution": "required",
+            "persistent_state": "none"
+          },
+          "fallback": "block"
+        }
+      ]
+    }
+  ],
+  "fallback": {
+    "chat_zip": "Materialisera komplett knowledge/lego-runtime och kör Python; annars blockera leverans.",
+    "plugin": "Materialisera och kör Skill-resurser; annars blockera leverans.",
+    "claude": "Materialisera Project- eller Skill-resurser och kör Python; annars blockera leverans.",
+    "opencode": "Direkt CLI från Skill-resurser med explicit argument; genererade native-adaptrar är blockerade. Om CLI saknas blockera leverans."
+  }
+}

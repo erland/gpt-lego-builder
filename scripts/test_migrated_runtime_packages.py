@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Exercise the five actual ZIPs with isolated workspaces; never simulate hosts."""
+from __future__ import annotations
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import zipfile
+import yaml
+from jsonschema import Draft202012Validator
+
+LAYOUTS = {
+    'chat': ('knowledge/lego-runtime', False),
+    'claude-project': ('project/knowledge/lego-runtime', False),
+    'claude-skills': ('skills/lego-model-building', True),
+    'opencode': ('.opencode/skills/lego-model-building', True),
+    'plugin': ('skills/lego-model-building', True),
+}
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--project-root', type=Path, default=Path(__file__).resolve().parents[1])
+    ap.add_argument('--version', required=True)
+    ap.add_argument('--report', type=Path)
+    a = ap.parse_args()
+    root = a.project_root.resolve()
+    cfg = yaml.safe_load((root/'gpt-project.yaml').read_text())
+    skill, = cfg['skills']['definitions']
+    checks = {}
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+    def exercise(target, layout, flat):
+        archive = root/'dist'/f'lego-modellbyggaren-{target}-{a.version}.zip'
+        results = {}
+        def test(name, condition):
+            results[name] = bool(condition)
+            if not condition: raise AssertionError(name)
+        with tempfile.TemporaryDirectory(prefix=f'lego-{target}-') as temp:
+            base = Path(temp)
+            package = base/'package'; package.mkdir()
+            workspace = base/'workspace'; workspace.mkdir()
+            with zipfile.ZipFile(archive) as z:
+                names = z.namelist()
+                test('archive_integrity', z.testzip() is None and len(names)==len(set(names)) and all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in names))
+                m = json.loads(z.read('MANIFEST.json'))
+                test('manifest_integrity', m['version']==a.version and set(names)=={'MANIFEST.json',*(f['path'] for f in m['files'])} and all(digest(z.read(f['path']))==f['sha256'] and len(z.read(f['path']))==f['size'] for f in m['files']))
+                test('no_dev_cache_or_mcp', not any(any(p in {'__pycache__','.git','tests','evals'} for p in Path(n).parts) or Path(n).name in {'.gitignore','mcp.json'} or n.endswith('.pyc') for n in names))
+                z.extractall(package)
+            r = package/layout
+            test('declared_resource_hashes', all((r/(f'{cat}/{Path(ref).name}' if flat else ref)).is_file() and digest((r/(f'{cat}/{Path(ref).name}' if flat else ref)).read_bytes())==digest((root/ref).read_bytes()) for cat in ('references','assets','scripts') for ref in skill[cat]))
+            catalog = r/('assets/catalog.json' if flat else 'catalog/catalog.json')
+            schema = r/('assets' if flat else 'schemas')
+            scripts = r/'scripts'
+            good = root/'schemas/examples/simple-table.valid.json'
+            unknown = root/'tests/catalog/unknown-part.invalid.json'
+            geom = root/'tests/geometry/overlap.invalid.json'
+            mpd = root/'examples/studio-compatibility/03-submodels-mpd/model.json'
+            def run(script, *args, expected=0):
+                p = subprocess.run([sys.executable,str(scripts/script),*map(str,args)],cwd=workspace,env=env,capture_output=True,text=True,timeout=60)
+                if p.returncode != expected: raise AssertionError(f'{script}: expected {expected}; got {p.returncode}\n{p.stdout}\n{p.stderr}')
+                return p
+            request=workspace/'request.json'
+            run('interpret_requirements.py','Bygg en liten röd traktor, 20 studs lång och max 250 delar.','--output',request)
+            data=json.loads(request.read_text()); Draft202012Validator(json.loads((schema/'interpreted-request.schema.json').read_text())).validate(data)
+            test('interpretation',data['max_parts']==250 and data['target_envelope_studs']['depth']==20)
+            report=workspace/'report.json'
+            run('validate_model.py',good,catalog,'--allow-fixture','--report',report)
+            test('fixture_validation_pass',json.loads(report.read_text())['result']=='pass')
+            ldr=workspace/'model.ldr'; run('export_validated_model.py',good,catalog,ldr,'--format','ldr','--allow-fixture')
+            test('ldr_export',ldr.exists() and '3001.dat' in ldr.read_text())
+            out=workspace/'model.mpd'; run('export_validated_model.py',mpd,catalog,out,'--format','mpd','--allow-fixture')
+            test('mpd_export',out.exists() and '0 FILE ' in out.read_text())
+            bad=workspace/'blocked.ldr'
+            kind=json.loads(catalog.read_text())['source']['kind']
+            if kind=='fixture':
+                run('export_validated_model.py',good,catalog,bad,'--format','ldr',expected=1)
+                test('production_fixture_block',not bad.exists())
+            elif kind=='official_release':
+                run('export_validated_model.py',good,catalog,bad,'--format','ldr')
+                test('production_official_export',bad.is_file())
+                bad.unlink()
+            else: raise AssertionError(f'Unsupported catalog kind: {kind}')
+            run('validate_model.py',unknown,catalog,'--allow-fixture','--report',report,expected=1)
+            test('unknown_part_block',json.loads(report.read_text())['result']=='fail')
+            run('export_validated_model.py',unknown,catalog,bad,'--allow-fixture',expected=1)
+            test('unknown_part_export_block',not bad.exists())
+            resolution=workspace/'resolution.json'; run('failure_handling.py',report,catalog,'--output',resolution)
+            data=json.loads(resolution.read_text()); Draft202012Validator(json.loads((schema/'failure-resolution.schema.json').read_text())).validate(data)
+            test('safe_failure_resolution',data['delivery_allowed'] is False)
+            run('export_validated_model.py',geom,catalog,bad,'--allow-fixture',expected=1)
+            test('geometry_export_block',not bad.exists())
+            run('validate_model.py',good,workspace/'missing.json','--allow-fixture','--report',report,expected=1)
+            test('missing_catalog_block',json.loads(report.read_text())['result']=='fail')
+            (schema/'model.schema.json').rename(schema/'model.schema.json.disabled')
+            run('validate_model.py',good,catalog,'--allow-fixture','--report',report,expected=1)
+            test('missing_schema_block',json.loads(report.read_text())['result']=='fail')
+            if target=='opencode':
+                adapters=list((package/'.opencode/tools').glob('gpt_*.ts'))
+                test('known_adapter_gap_detected',len(adapters)==4 and all('const cmd = ["python3", script]' in x.read_text() for x in adapters))
+        return results
+    def safe_exercise(item):
+        target,(layout,flat)=item
+        try: result={'status':'pass','checks':exercise(target,layout,flat)}
+        except Exception as exc: result={'status':'fail','error':str(exc)}
+        print(f"{target}: {result['status']}", file=sys.stderr, flush=True)
+        return target,result
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        checks=dict(pool.map(safe_exercise,LAYOUTS.items()))
+    report={'version':a.version,'scope':'offline Python execution of actual unpacked ZIPs; no host execution','catalog_kind':json.loads((root/'catalog/catalog.json').read_text())['source']['kind'],'runtimes':checks,'opencode_native_tool_integration':'blocked_engine_argument_mapping; explicit CLI fallback tested','release_ready':False}
+    if a.report: a.report.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    print(json.dumps(report,indent=2,ensure_ascii=False))
+    return int(any(v['status']!='pass' for v in checks.values()))
+
+if __name__=='__main__': raise SystemExit(main())

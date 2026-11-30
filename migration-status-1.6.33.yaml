@@ -1,0 +1,50 @@
+schema_version: 1
+migration:
+  target_builder_version: 1.6.33
+  source_version: 1.0.0-rc.2
+  proposed_version: 1.1.0-rc.1
+  workflow: github
+  plan: docs/migration-1.6.33/plan.md
+  strategy: behavior_preserving
+progress:
+  completed_steps:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  total_steps: 6
+  next_step: 6
+  final_review: complete_locally
+  pending: resolve_release_blockers_and_host_verification
+state:
+  overall: local_final_review_complete_release_blocked
+  engine_selftest: pass
+  source_inventory: complete
+  runtime_build: pass_five_canonical_distributions
+  product_regression: mig06_11_domain_checks_8_evals_pass_fixture
+  remote_main_verified: false
+  manual_studio: not_run
+  stable_release: blocked
+  skill_architecture: activated_sources_verified
+  project_model_lint: warning_no_errors
+  engine_install: pass_sha256_10_files
+  project_build: pass
+  model_robustness_validator: fail_MODEL-ROBUSTNESS-001_builder_specific_state_machine_required
+  stable_release_gate: pass_blocked_with_manual_not_run
+  ci_migration: local_workflow_contract_and_build_checks_pass_remote_not_run
+  runtime_package_execution: mig06_76_offline_checks_pass_fixture
+  runtime_host_execution: not_run_all_five
+  runtime_full_parity: not_verified
+  opencode_native_adapter: blocked_missing_cli_argument_mapping_and_generated_instruction_conflict
+  opencode_direct_cli: pass_offline
+  resource_mirror: pass_20_sha256_files_prepare_after_catalog_update
+  release_ready: false
+  build_version: 1.1.0-rc.1
+  release_blockers:
+  - manual Studio GUI verification missing for stable release
+  - OpenCode native adapters do not forward required arguments; generic generated
+    adapter instruction conflicts with CLI fallback
+  - Model robustness validator applicability unresolved
+  - Full official_release catalog not built for these development artifacts
+  - Actual GitHub Actions run and official catalog release path unverified

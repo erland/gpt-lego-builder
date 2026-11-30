@@ -1,0 +1,30 @@
+{
+  "result": "warning",
+  "summary": {
+    "errors": 0,
+    "warnings": 4,
+    "findings": 4
+  },
+  "findings": [
+    {
+      "code": "GP504",
+      "severity": "warning",
+      "message": "Core workflow requires 4 supporting file hops; configured maximum is 1"
+    },
+    {
+      "code": "GP210",
+      "severity": "warning",
+      "message": "Identical Markdown files detected: knowledge/construction-strategy-runtime-summary.md, knowledge/lego-runtime/knowledge/construction-strategy-runtime-summary.md"
+    },
+    {
+      "code": "GP210",
+      "severity": "warning",
+      "message": "Identical Markdown files detected: docs/construction-strategy.md, knowledge/lego-runtime/docs/construction-strategy.md"
+    },
+    {
+      "code": "GP210",
+      "severity": "warning",
+      "message": "Identical Markdown files detected: assistant/policies/model-integrity.md, knowledge/lego-runtime/assistant/policies/model-integrity.md"
+    }
+  ]
+}

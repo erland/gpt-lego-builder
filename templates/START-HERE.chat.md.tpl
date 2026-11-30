@@ -1,46 +1,11 @@
 # {{GPT_NAME}} – Chat ZIP
 
-Detta är den portabla Chat-runtime-distributionen för **{{GPT_NAME}}**.
+Version: {{VERSION}}
 
-## Start
+1. Packa upp hela ZIP-filen i en miljö med läs- och skrivåtkomst och Python-körning.
+2. Läs `assistant/instructions.md` som sammanställd canonical instruktion.
+3. Använd `knowledge/lego-runtime/` som körresursrot. Där finns kompletta skript med Python-beroenden, katalog, scheman och konstruktionsstrategi. `assistant/skills/lego-model-building/` är dessutom en portabel Skill-resurs. Toppnivåns `scripts/` är genererade verktygskopior, inte den kompletta körresursroten.
+4. Skapa modellfiler och rapporter i en separat skrivbar arbetskatalog. Använd verkliga CLI-argument enligt instruktionen och installera vid behov Python-beroenden från körresursrotens `scripts/requirements.txt`.
+5. En katalog med `source.kind=fixture` får aldrig användas för produktionsleverans. Om officiell katalog eller faktisk kodkörning saknas, stoppa leveransen.
 
-1. Läs detta dokument.
-2. Läs därefter `assistant/instructions.md` och följ den som GPT:ns canonical runtimeinstruktion.
-3. Använd endast de runtimefiler som finns i ZIP:en; utvecklingsprojektet ska inte behövas.
-4. Läs `RUNTIME.md` för körflöde och katalogregler.
-
-## Kritisk verifieringsregel
-
-En slutlig användarmodell får endast kallas katalogverifierad när
-`catalog/catalog.json` anger `source.kind = official_release`.
-
-Om den medföljande katalogen är `fixture` är den bara avsedd för utvecklings- och
-självtest. Ska en riktig modell levereras måste en aktuell officiell LDraw-katalog
-byggas först enligt `RUNTIME.md` och `catalog/source.yaml`. Om det inte går ska
-runtime falla stängt och inte hitta på delar.
-
-## Runtimeinnehåll
-
-- `assistant/instructions.md` – canonical runtimeinstruktion
-- `assistant/policies/` – runtimepolicies
-- `knowledge/` – kompletterande referensmaterial
-- `docs/` – dokument som canonical instruktion hänvisar till
-- `schemas/` – interna runtime-scheman
-- `scripts/` – endast de script som behövs för kärnflödet
-- `catalog/` – delkatalog/index och källmetadata
-- `RUNTIME.md` – portabilitets- och körinstruktion
-- `MANIFEST.json` – maskinläsbar fil- och checksummeförteckning
-
-## Självtest
-
-Om Python-runtime finns tillgänglig kan paketet verifieras med:
-
-```bash
-python scripts/runtime_self_test.py
-```
-
-Självtestet använder fixture-katalog och är inte ett bevis på produktionsverifiering.
-
-## Version
-
-{{VERSION}}
+Detta är ett offline-byggt paket. Värdmiljöns faktiska åtkomst till resurser, kodkörning och filbilagor måste kontrolleras i sessionen.
