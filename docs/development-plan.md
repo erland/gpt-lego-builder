@@ -543,3 +543,7 @@ När verifiering misslyckas ska systemet konstruera om, förenkla eller tydligt 
 
 ## Efterföljande migration
 Produktsteg 1–18 är historisk status. Aktuell migration och återstående gates finns i `docs/migration-1.6.33/plan.md`.
+
+## Fortsatt utveckling – separat runtime-Engine
+
+DEV-01–05 följer [runtime-Engine-kontraktet](runtime-engine-contract.md). DEV-01 dokumenterar arkitektur och inventering, DEV-02 implementerar och verifierar paketet, DEV-03 integrerar preflight, DEV-04 integrerar release och DEV-05 verifierar faktisk ChatGPT Chat-körning.
