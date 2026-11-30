@@ -8,15 +8,19 @@ from engine_preflight import verify
 
 p=argparse.ArgumentParser()
 p.add_argument('--version',required=True)
+p.add_argument('--require-official',action='store_true')
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
 archive=root/'dist'/f'lego-modellbyggaren-engine-{a.version}.zip'
 kind=json.loads((root/'catalog/catalog.json').read_text())['source']['kind']
 fixture=kind=='fixture'
+if a.require_official and kind!='official_release':
+    raise SystemExit('Production Engine requires official_release catalog')
 with tempfile.TemporaryDirectory() as td:
     w=Path(td)
     result=verify(archive,a.version,w/'valid',hashlib.sha256(archive.read_bytes()).hexdigest(),fixture)
     assert result['result']=='pass' and result['catalog_kind']==kind
+    assert result['selftest']['fingerprint']==json.loads((root/'catalog/catalog.json').read_text())['source']['fingerprint']
     def reject(path,version,allow=fixture,sha=None):
         target=w/'rejected'
         try:
