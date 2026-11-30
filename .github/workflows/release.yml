@@ -9,7 +9,7 @@ on:
         required: true
         type: string
       publish:
-        description: Upload to existing GitHub Release (requires final migration approval)
+        description: Upload to existing GitHub Release
         type: boolean
         default: false
 jobs:
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r scripts/requirements.txt
-      - name: Resolve tag and verify release gates
+      - name: Resolve tag, verify release identity and report Studio status
         id: version
         env:
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
