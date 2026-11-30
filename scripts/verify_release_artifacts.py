@@ -40,7 +40,9 @@ def expected_zip_names(root: Path, version: str) -> set[str]:
         expected.add(entry["artifact_pattern"].format(version=version))
     cfg = yaml.safe_load((root / 'gpt-project.yaml').read_text(encoding='utf-8'))
     if cfg.get('engine', {}).get('enabled'):
-        expected.add(f"{cfg['project']['id']}-engine-{version}.zip")
+        if registry['release'].get('include_engine_artifact') is not True:
+            raise ValueError('Engine missing from release registry')
+        expected.add(registry['engine_artifact']['artifact_pattern'].format(version=version))
     return expected
 
 
