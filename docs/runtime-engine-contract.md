@@ -40,3 +40,6 @@ Självtest: kontrollera beroenden, katalogschema och källa, kravtolkning, LDR o
 
 ## Öppna risker
 Skill-resursernas åtkomstfel är observerat i användarens körning, inte ett bevis att alla hostar saknar åtkomst. Tidigare offlinepakettester bevisar inte ChatGPT-exekvering. Python/jsonschema-tillgång, bilagematerialisering, storlek/prestanda och licensvillkor för full katalog måste verifieras. Befintliga OpenCode-adaptrar och guided-robusthetsvalidator är separata frågor. Ingen releaseversion ändras i DEV-01.
+
+## DEV-02 – implementation
+Engine-konfiguration, betrodd bootstrap, självtest och paketregression finns. Den gemensamma byggkedjan verifierar nu sjunde ZIP-paketet. Engine testas isolerat med explicit fixture-läge i CI och officiell katalog vid release. CI-resultat, kataloglicens och faktisk hostacceptans återstår; DEV-02 markeras inte godkänt före verifiering. Bootstrap måste komma från betrodd källa, inte exekveras direkt ur okontrollerad ZIP. SHA-256 internt bevisar integritet, inte äkthet. Ingen version ändrad.
