@@ -38,6 +38,9 @@ def expected_zip_names(root: Path, version: str) -> set[str]:
         if entry.get("status") != "active":
             raise SystemExit(f"Registry target {target!r} is listed active but status is {entry.get('status')!r}")
         expected.add(entry["artifact_pattern"].format(version=version))
+    cfg = yaml.safe_load((root / 'gpt-project.yaml').read_text(encoding='utf-8'))
+    if cfg.get('engine', {}).get('enabled'):
+        expected.add(f"{cfg['project']['id']}-engine-{version}.zip")
     return expected
 
 
