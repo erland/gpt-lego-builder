@@ -14,3 +14,5 @@ run('verify_release_artifacts.py','--version',a.version)
 run('test_migrated_runtime_packages.py','--version',a.version)
 
 run('test_engine_package.py','--version',a.version)
+
+run('test_engine_handoff.py','--version',a.version)
