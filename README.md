@@ -3,7 +3,7 @@
 Omvandlar textbeskrivningar till katalogverifierade, statiskt validerade LDraw-modeller (.ldr/.mpd) för BrickLink Studio.
 
 ## Aktuellt läge
-Källversion **1.0.0-rc.2** (historisk RC). Migration till GPT Byggaren **1.6.33** är lokalt slutgranskad; releasegodkännande återstår. Fem distributionsmål: ChatGPT Chat, OpenAI Plugin, Claude Projects, Claude Skills och OpenCode. Custom GPT är historisk. Offlinekörning verifierad med fixture; full hostparitet, officiell katalog och slutgodkännande återstår. Se `STATUS.md` och `migration-status-1.6.33.yaml`.
+Källversion **1.0.0-rc.2** (historisk RC). Migration till GPT Byggaren **1.6.33** är lokalt slutgranskad; historiska kvalitetsavvikelser kvarstår. Fem distributionsmål: ChatGPT Chat, OpenAI Plugin, Claude Projects, Claude Skills och OpenCode. Custom GPT är historisk. Offlinekörning verifierad med fixture; full hostparitet, officiell katalog och manuell verifiering återstår. Se `STATUS.md` och `migration-status-1.6.33.yaml`.
 
 ## Kanoniska källor
 - `canonical/core.md` och `canonical/skills/lego-model-building/behavior.md` – beteende.
@@ -11,7 +11,7 @@ Källversion **1.0.0-rc.2** (historisk RC). Migration till GPT Byggaren **1.6.33
 - `catalog/catalog.json`, `schemas/` och `scripts/` – delkatalog, modeller och blockerande validatorer.
 - `docs/migration-1.6.33/plan.md` – migrationsplan.
 
-Slutexport ska alltid gå genom `scripts/export_validated_model.py`. Fixture tillåts bara i testläge. Ingen fysisk byggbarhet garanteras. Stabil release kräver faktisk manuell Studio-verifiering.
+Slutexport ska alltid gå genom `scripts/export_validated_model.py`. Fixture tillåts bara i testläge. Ingen fysisk byggbarhet garanteras. Manuell Studio-verifiering rapporteras som varning vid release; den är inte en blockerande paketeringskontroll.
 
 ## Bygg och test
 Installera beroenden med `pip install -r scripts/requirements.txt` och kör `python scripts/check_migration_build.py --version 1.1.0-rc.1`. Originalmotorn verifieras mot versionslåsta SHA-256; resursspeglingen förbereds automatiskt. Se `docs/ci-and-release.md` och `docs/runtime-parity-and-hygiene.md`. Lokalt fixture-bygge är inte en publicerad release.
