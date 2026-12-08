@@ -113,10 +113,17 @@ renderer_integration:
   renderer_baseline: 01acd40503845fdde98a3c7422885d73a9422054
   builder_baseline: f064a549d3bc89ea25468af98697b091843299f9
   plan: docs/renderer-integration.md
-  current_step: DEV-013B
-  status: complete
+  current_step: DEV-013B1
+  status: pending_ci
   completed: [DEV-013A]
-  next_step: DEV-013B
+  next_step: verify_DEV-013B1
+  build_sequence:
+    status: pending_ci
+    baseline_main: 19d4f04340cb3367184d3dbbaa564107a71856cb
+    implementation: a281dc3b4003aecdf4bf5a7f2c6d7522999efe19
+    scope: optional complete per-submodel sequence, structural gate, export refusal until B2
+    step_export: pending_DEV-013B2
+    physical_assembly_validation: not_supported
   verification:
     status: pass
     pr: 11

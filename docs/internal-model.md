@@ -86,3 +86,13 @@ Kontrollerar senare grundläggande placering och kollisioner. **Inte implementer
 Fältet `part.validation.catalog_reference` är en rapporterad status, inte ett bevis i sig. Beviset kommer från en lyckad kontroll av `ldraw_part` mot `catalog/catalog.json` där katalogens `source.kind` måste vara `official_release` i produktionsflödet.
 
 Utvecklings-fixtures får endast användas i tester. Okänd delreferens eller otillgänglig katalog är ett blockerande katalogfel.
+
+## Byggsekvens (DEV-013B1)
+Additivt valfritt fält `submodels[].build_steps` i schema 1.0. Exempel för en delmodell med två lokala delar och en lokal placerad delmodellinstans:
+```json
+"build_steps": [
+  ["p001", "p002"],
+  ["submodel-instance-01"]
+]
+```
+Listordningen är stegordningen och ordningen inom respektive lista bevaras. Referenser är instans-ID:n, inte delnummer eller delmodell-ID:n. Varje lokal del och lokal placerad delmodellinstans ska förekomma exakt en gång. Om någon delmodell har build_steps ska alla ha en fullständig icke-tom sekvens. Återanvända delmodellernas interna sekvens lagras endast i deras definition. Färg och transformation ligger fortsatt i instansen. En sekvenslös modell är fortfarande giltig. Rapportens checks.build_sequence kontrollerar struktur, inte mekanisk monteringsbarhet. B1 blockerar export med sekvens tills B2 implementerar STEP; ingen sekvens tappas tyst.

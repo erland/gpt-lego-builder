@@ -21,3 +21,6 @@ Separat LEGO Engine ZIP byggs tillsammans med projekt och fem runtimepaket. För
 
 ## Valfri LEGO Renderer-integration (DEV-013A)
 MCP v2 efter validerad lokal export: ladda upp en modell eller ny immutable version, verifiera exakt original och hämta resultat efter separat godkänd renderingskostnad. Utan Renderer fortsätter kärnflödet oförändrat. [Integrationskontrakt](docs/renderer-integration.md). DEV-013A tekniskt verifierad i PR #11 (CI 48136574850); faktisk hostacceptans återstår i DEV-013C. Ingen ny release. Nästa: DEV-013B, validerad byggsekvens och STEP-export.
+
+## Byggsekvens (DEV-013B1)
+Valfritt strukturerat build_steps per delmodell med blockerande kontroll av exakt lokal instanstäckning. Under CI-verifiering. MPD/STEP-export av sekvensen väntar på DEV-013B2; befintlig sekvenslös export oförändrad. Se [intern modell](docs/internal-model.md) och [integrationskontrakt](docs/renderer-integration.md).
