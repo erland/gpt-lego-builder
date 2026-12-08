@@ -79,6 +79,20 @@ def main():
             test('ldr_export',ldr.exists() and '3001.dat' in ldr.read_text())
             out=workspace/'model.mpd'; run('export_validated_model.py',mpd,catalog,out,'--format','mpd','--allow-fixture')
             test('mpd_export',out.exists() and '0 FILE ' in out.read_text())
+            sequence=json.loads(mpd.read_text())
+            sequence['submodels'][0]['build_steps']=[['sm001'],['sm002']]
+            sequence['submodels'][1]['build_steps']=[['p001'],['p002']]
+            seq_path=workspace/'sequence.json'; seq_path.write_text(json.dumps(sequence))
+            run('validate_model.py',seq_path,catalog,'--allow-fixture','--report',report)
+            sr=json.loads(report.read_text())
+            test('build_sequence_valid',sr['checks']['build_sequence']=='passed' and sr['statistics']['expanded_parts']==4)
+            seq_output=workspace/'sequence.mpd'
+            run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture',expected=1)
+            test('build_sequence_export_blocked_until_b2',not seq_output.exists())
+            sequence['submodels'][0]['build_steps']=[['sm001'],['sm001']]
+            seq_path.write_text(json.dumps(sequence))
+            run('validate_model.py',seq_path,catalog,'--allow-fixture','--report',report,expected=1)
+            test('build_sequence_invalid',json.loads(report.read_text())['checks']['build_sequence']=='failed')
             # Test actual packaged helper on the actual validated export.
             handoff=workspace/'handoff.json'
             run('renderer_handoff.py','prepare',out,'--output',handoff)

@@ -17,3 +17,6 @@ Tal normaliseras utan onödiga decimaler och submodeller/delar behåller den exp
 ## Ansvarsfördelning
 
 Exportören verifierar serialisering och submodellreferenser, men ersätter inte katalogvalidering eller den statiska/geometriska validering som införs i kommande steg. En exporterad fil är därför inte automatiskt en verifierad LEGO-konstruktion.
+
+## DEV-013B1 – temporär exportgrind
+Intern modell kan innehålla `build_steps` efter B1:s blockerande strukturella validering. STEP-serialisering levereras i B2. För att undvika dataförlust avvisar exportören sekvensbärande modeller innan någon fil skrivs, även när sekvensen är giltig. Sekvenslösa exporter behåller befintliga bytes. Ingen automatiskt härledd byggsekvens.

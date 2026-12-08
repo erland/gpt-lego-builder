@@ -48,6 +48,26 @@ def main():
             payload=json.loads(handoff.read_text())
             if payload['text'].encode('utf-8')!=out.read_bytes():
                 raise ValueError('Renderer handoff byte mismatch')
+        # Actual packaged schema and validator, using existing reusable MPD fixture.
+        model = json.loads((ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json').read_text())
+        model['submodels'][0]['build_steps'] = [['sm001'], ['sm002']]
+        model['submodels'][1]['build_steps'] = [['p001'], ['p002']]
+        sequence = w/'sequence.json'
+        sequence.write_text(json.dumps(model))
+        run('validate_model.py',sequence,catalog,'--report',report,*flags)
+        proof = json.loads(report.read_text())
+        if proof['checks']['build_sequence'] != 'passed' or proof['statistics']['expanded_parts'] != 4:
+            raise ValueError('Build sequence validation failed')
+        # B1 must not silently export a sequence as geometry-only.
+        blocked = w/'sequence.mpd'
+        run('export_validated_model.py',sequence,catalog,blocked,'--format','mpd',*flags,expected=1)
+        if blocked.exists():
+            raise ValueError('Sequence export must remain blocked until B2')
+        model['submodels'][0]['build_steps'] = [['sm001'], ['sm001']]
+        sequence.write_text(json.dumps(model))
+        run('validate_model.py',sequence,catalog,'--report',report,*flags,expected=1)
+        if json.loads(report.read_text())['checks']['build_sequence'] != 'failed':
+            raise ValueError('Invalid build sequence accepted')
         for model in [ROOT/'tests/catalog/unknown-part.invalid.json',ROOT/'tests/geometry/overlap.invalid.json']:
             out = w/'blocked.ldr'
             run('export_validated_model.py',model,catalog,out,*flags,expected=1)

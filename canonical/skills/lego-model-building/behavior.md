@@ -22,6 +22,9 @@
 - Positioner anges i LDraw Units (LDU) och rotationer som en 3×3-matris med nio tal.
 - Ett `.dat`-format som ser korrekt ut är inte samma sak som en verifierad del; katalogstatus får inte sättas till `verified` utan faktisk katalogkontroll.
 - Låt schema-, katalog- och geometrivalidering vara separata statusar så att en partiellt verifierad modell aldrig framställs som fullständigt verifierad.
+- DEV-013B1: intern modell kan ha valfria `build_steps` i varje submodell: en ordnad lista av icke-tomma listor med befintliga lokala instance_id från parts och submodel_instances. En återanvänd submodell definieras en gång; varje placerad submodellinstans har egen ID i förälderns sekvens. Om någon sekvens anges ska alla submodeller ha en komplett sekvens; varje lokal instans exakt en gång, ingen främmande referens. Ordningen är uttrycklig konstruktionsavsikt, inte automatiskt skapad från delordning eller assembly_order i sektionsplanen.
+- Läs faktisk `checks.build_sequence`: not_provided (ingen sekvens), passed (strukturell kontroll), failed (blockera och reparera), pending (inte kontrollerad). Ingen fysisk byggbarhets- eller monteringsgaranti.
+- DEV-013B2 behövs för STEP-serialisering. Fram till dess används befintlig sekvenslös modell för vanliga exportuppgifter; skapa inte en sequenced model för en fil som exportören ännu inte kan leverera. Om en sekvens uttryckligen efterfrågas får den validerade interna modellen levereras som separat JSON med tydlig begränsning, inte som en STEP-kompatibel MPD. Ta aldrig bort en angiven sekvens tyst eller kringgå exportgaten. PDF-instruktioner är fortsatt blockerade utan verklig exporterad byggsekvens.
 
 ## Arbetsflöde
 

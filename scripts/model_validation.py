@@ -82,6 +82,32 @@ def _expanded_part_count(root_id: str, by_id: dict[str, dict], graph: dict[str, 
     return count(root_id)
 
 
+def _validate_build_sequence(submodels: list[dict], findings: list[Finding]) -> str:
+    """Check explicit local instance coverage, not physical assembly feasibility."""
+    if not any("build_steps" in sm for sm in submodels):
+        return "not_provided"
+
+    before = len(findings)
+    for sm_idx, sm in enumerate(submodels):
+        path = f"submodels.{sm_idx}.build_steps"
+        if "build_steps" not in sm:
+            findings.append(Finding("MV230", "error", "Build sequence must be supplied for every submodel when any sequence is supplied", path))
+            continue
+        expected = {item["instance_id"] for item in sm.get("parts", []) + sm.get("submodel_instances", [])}
+        seen: set[str] = set()
+        for step_idx, step in enumerate(sm["build_steps"]):
+            for item_idx, instance_id in enumerate(step):
+                item_path = f"{path}.{step_idx}.{item_idx}"
+                if instance_id not in expected:
+                    findings.append(Finding("MV231", "error", f"Build step references unknown or nonlocal instance: {instance_id}", item_path))
+                if instance_id in seen:
+                    findings.append(Finding("MV232", "error", f"Instance occurs more than once in build sequence: {instance_id}", item_path))
+                seen.add(instance_id)
+        for instance_id in sorted(expected - seen):
+            findings.append(Finding("MV233", "error", f"Instance missing from build sequence: {instance_id}", path))
+    return "failed" if len(findings) != before else "passed"
+
+
 def validate_model(model: dict, schema: dict, catalog: dict, *, allow_fixture: bool = False) -> dict:
     findings: list[Finding] = []
 
@@ -201,6 +227,7 @@ def validate_model(model: dict, schema: dict, catalog: dict, *, allow_fixture: b
         if max_parts is not None and expanded_parts > max_parts:
             findings.append(Finding("MV400", "error", f"Expanded model has {expanded_parts} parts, exceeding max_parts={max_parts}", "requirements.max_parts"))
 
+    sequence_status = _validate_build_sequence(submodels, findings)
     placement_failures = any(f.code.startswith("MV22") for f in findings)
     structural_failures = any(f.code.startswith("MV20") or f.code == "MV400" for f in findings)
     catalog_ok = not catalog_failures and not any(f.code == "MV300" for f in findings)
@@ -211,10 +238,10 @@ def validate_model(model: dict, schema: dict, catalog: dict, *, allow_fixture: b
         geometry_findings, geometry_status = validate_geometry(model, catalog)
         findings.extend(Finding(**item) for item in geometry_findings)
 
-    return _report(model, catalog, findings, schema_ok=True, catalog_ok=catalog_ok, structural_ok=structural_ok, expanded_parts=expanded_parts, geometry_status=geometry_status)
+    return _report(model, catalog, findings, schema_ok=True, catalog_ok=catalog_ok, structural_ok=structural_ok, expanded_parts=expanded_parts, geometry_status=geometry_status, sequence_status=sequence_status)
 
 
-def _report(model: dict, catalog: dict, findings: list[Finding], *, schema_ok: bool, catalog_ok: bool, structural_ok: bool, expanded_parts: int | None, geometry_status: str = "pending") -> dict:
+def _report(model: dict, catalog: dict, findings: list[Finding], *, schema_ok: bool, catalog_ok: bool, structural_ok: bool, expanded_parts: int | None, geometry_status: str = "pending", sequence_status: str = "pending") -> dict:
     errors = sum(f.severity == "error" for f in findings)
     warnings = sum(f.severity == "warning" for f in findings)
     return {
@@ -230,7 +257,8 @@ def _report(model: dict, catalog: dict, findings: list[Finding], *, schema_ok: b
             "schema": "passed" if schema_ok else "failed",
             "catalog": "passed" if catalog_ok else "failed",
             "static_structure": "passed" if structural_ok else "failed",
-            "geometry": geometry_status
+            "geometry": geometry_status,
+            "build_sequence": sequence_status
         },
         "statistics": {
             "errors": errors,
@@ -241,7 +269,8 @@ def _report(model: dict, catalog: dict, findings: list[Finding], *, schema_ok: b
         "findings": [asdict(f) for f in findings],
         "limitations": [
             "Geometry v1 only checks basic Brick/Plate grid alignment and obvious AABB overlaps for unrotated profiled parts; it does not prove connectivity, stability, or full collision freedom.",
-            "Color validation confirms an LDraw color code, not historical availability of a specific part/color combination."
+            "Color validation confirms an LDraw color code, not historical availability of a specific part/color combination.",
+            "Build sequence validation checks explicit local instance coverage and order representation, not physical buildability or assembly feasibility."
         ]
     }
 

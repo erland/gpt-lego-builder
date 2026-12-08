@@ -42,3 +42,6 @@ Validatorn producerar en maskinläsbar rapport med resultat, delkontroller, stat
 - historisk tillgänglighet av en viss del/färg-kombination.
 
 Dessa egenskaper får därför inte påstås vara verifierade av steg 5.
+
+## Byggsekvensvalidering (DEV-013B1)
+Separat blockerande kontroll `checks.build_sequence`: not_provided (helt utelämnad), passed (komplett lokal instanstäckning), failed (semantiskt fel), pending (schema eller läsning ej passerad). MV230 saknad sekvens i någon delmodell, MV231 okänd/icke-lokal instans, MV232 upprepad instans över steg, MV233 saknad instans. MV100 för tomma listor, ogiltiga datatyper/ID och dubbletter inom steg. Inga undantag från befintlig schema-, katalog-, graf-, delbudget- eller geometrivalidering. Validerad sekvens bevisar inte fysisk monteringsordning. B1:s säkra export nekar även korrekt sekvensbärande JSON tills B2 serialiserar den; legacy export förblir oförändrad.
