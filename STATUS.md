@@ -21,3 +21,6 @@ DEV-03 verifierad i CI 46512361161. Release-registry omfattar nu separat Engine;
 
 ## DEV-013B1 – intern byggsekvens
 PR #11 mergad; main CI 48137884485 PASS. Ägaren godkände B1 i Modellbyggaren före B2. Optional build_steps, lokal instanstäckning, rapport och blockerande semantisk validering implementerade; temporär exportgrind tills B2. Tekniskt COMPLETE i PR #12 på verifierat implementationsträd 5159ed9b1c522411f3c1eca042f731dadbce6c38 (PR-CI 48138966636, branch-CI 48138927788). DEV-013A-evidens bevarad. Ingen release, Renderer-ändring eller Modal. Nästa efter verifierad B1: DEV-013B2.
+
+## DEV-013B2 – STEP-export
+PR #12 mergad; main CI 48140078144 PASS. Deterministisk STEP-export implementerad i Modellbyggaren, med bevarad legacy-export och blockerande validering. Verklig versionslåst Renderer-parser testas i full PR-CI; inga runtime-beroenden till Renderer. Under CI, ej liveverifierad. Nästa efter verifierad B2: DEV-013C. Ingen release, Renderer-ändring eller Modal.
