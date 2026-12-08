@@ -23,17 +23,48 @@ def submodel_filename(submodel_id: str) -> str:
     return f'{submodel_id}.ldr'
 
 def render_submodel(sm):
-    # DEV-013B1 validates the sequence; B2 will serialize it. Never silently lose it.
-    if "build_steps" in sm:
-        raise ValueError("Build sequence export requires DEV-013B2")
-    lines = [f"0 {sm['name']}", f"0 Name: {submodel_filename(sm['id'])}", '0 !LDRAW_ORG Model']
+    sequenced = "build_steps" in sm
+    # In new sequenced exports, free text cannot masquerade as STEP/FILE or
+    # introduce a new line. Keep the existing legacy header byte-for-byte.
+    title = sm['name']
+    if sequenced:
+        title = '// ' + ' '.join(title.splitlines())
+    lines = [f"0 {title}", f"0 Name: {submodel_filename(sm['id'])}", '0 !LDRAW_ORG Model']
     if sm.get('description'):
-        lines.append('0 // ' + sm['description'].replace('\n', ' '))
+        description = ' '.join(sm['description'].splitlines()) if sequenced else sm['description'].replace('\n', ' ')
+        lines.append('0 // ' + description)
     lines.append('')
-    for part in sm.get('parts', []):
-        lines.append(type1_line(part['color'], part['placement'], part['ldraw_part']))
-    for inst in sm.get('submodel_instances', []):
-        lines.append(type1_line(inst.get('color', 16), inst['placement'], submodel_filename(inst['submodel_id'])))
+    if sequenced:
+        placements = {}
+        for item, line in [
+            *((p, type1_line(p['color'], p['placement'], p['ldraw_part'])) for p in sm.get('parts', [])),
+            *((i, type1_line(i.get('color', 16), i['placement'], submodel_filename(i['submodel_id']))) for i in sm.get('submodel_instances', [])),
+        ]:
+            key = item['instance_id']
+            if key in placements:
+                raise ValueError('Duplicate local instance ID')
+            placements[key] = line
+        steps = sm['build_steps']
+        if not isinstance(steps, list) or not steps:
+            raise ValueError('Invalid build sequence')
+        seen = set()
+        for index, step in enumerate(steps):
+            if not isinstance(step, list) or not step:
+                raise ValueError('Empty or invalid build step')
+            if index:
+                lines.append('0 STEP')
+            for key in step:
+                if not isinstance(key, str) or key not in placements or key in seen:
+                    raise ValueError('Unknown or repeated build step instance')
+                seen.add(key)
+                lines.append(placements[key])
+        if seen != set(placements):
+            raise ValueError('Incomplete build sequence')
+    else:
+        for part in sm.get('parts', []):
+            lines.append(type1_line(part['color'], part['placement'], part['ldraw_part']))
+        for inst in sm.get('submodel_instances', []):
+            lines.append(type1_line(inst.get('color', 16), inst['placement'], submodel_filename(inst['submodel_id'])))
     return '\n'.join(lines).rstrip() + '\n'
 
 def validate_submodel_refs(model):
@@ -51,6 +82,8 @@ def validate_submodel_refs(model):
 def export_model(model, output: Path, force_format=None):
     validate_submodel_refs(model)
     submodels = model['submodels']
+    if any('build_steps' in sm for sm in submodels) and not all('build_steps' in sm for sm in submodels):
+        raise ValueError('Partial build sequence')
     fmt = force_format or ('ldr' if len(submodels) == 1 and not submodels[0].get('submodel_instances') else 'mpd')
     if fmt not in {'ldr','mpd'}: raise ValueError('format must be ldr or mpd')
     if fmt == 'ldr' and len(submodels) != 1:

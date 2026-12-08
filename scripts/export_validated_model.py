@@ -25,10 +25,11 @@ def main() -> int:
             print(f" - {finding['code']}: {finding['message']}")
         return 1
 
-    if report["checks"]["build_sequence"] == "passed":
-        print("Validated LDraw export: BLOCKED (build sequence export requires DEV-013B2)")
+    try:
+        fmt = export_model(model, args.output, args.format)
+    except ValueError as exc:
+        print(f"Validated LDraw export: BLOCKED ({exc})")
         return 1
-    fmt = export_model(model, args.output, args.format)
     print(f"Validated LDraw export: PASS ({fmt.upper()} -> {args.output})")
     return 0
 

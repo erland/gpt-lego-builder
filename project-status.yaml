@@ -113,16 +113,45 @@ renderer_integration:
   renderer_baseline: 01acd40503845fdde98a3c7422885d73a9422054
   builder_baseline: f064a549d3bc89ea25468af98697b091843299f9
   plan: docs/renderer-integration.md
-  current_step: DEV-013B2
+  current_step: DEV-013C
   status: complete
-  completed: [DEV-013A, DEV-013B1]
-  next_step: DEV-013B2
+  completed: [DEV-013A, DEV-013B1, DEV-013B2]
+  next_step: DEV-013C
+  step_export:
+    status: complete
+    baseline_main: 670091d79b5307cce46a3dbfbab649ce26cb66f2
+    implementation: cfdf67e3a283e6f76cdef916d2fa46c3616c74a1
+    renderer_parser_revision: 01acd40503845fdde98a3c7422885d73a9422054
+    renderer_parser_git_blob: bd5e3b7f1cb2753f5a60aef4441968e4a254ee65
+    renderer_parser_ci: pass
+    live_rendering: not_run
+    verification:
+      status: pass
+      pr: 13
+      implementation_sha: 0073fcc15635b00bac19a58c0ee125da05c11f35
+      merge_sha: 22a486edc3b427f4b689a507f825c1d326afafcb
+      verified_tree: 91c0d1e6c0a69b9c3b159b00af9c5634fbeda501
+      pr_ci: 48140957220
+      push_ci: 48140919463
+      job: 147742109432
+      catalog_kind: official_release
+      catalog_parts: 25235
+      catalog_colors: 322
+      evals: 8/8
+      runtime_packages: five_pass_offline
+      engine_package: pass
+      hygiene: pass
+      renderer_parser: pass_fixture_library
+      expanded_step_boundary: 200_pass_201_rejected
+      ci_artifact: 16206540242
+      ci_artifact_reported_sha256: 7e04993845d4f4d7ab0171ce1ec643bee00244a013bcfb30339dea37e15a4f36
+      lint_warning: GP504
   build_sequence:
     status: complete
     baseline_main: 19d4f04340cb3367184d3dbbaa564107a71856cb
     implementation: a281dc3b4003aecdf4bf5a7f2c6d7522999efe19
     scope: optional complete per-submodel sequence, structural gate, export refusal until B2
-    step_export: pending_DEV-013B2
+    step_export: complete
     physical_assembly_validation: not_supported
     verification:
       status: pass

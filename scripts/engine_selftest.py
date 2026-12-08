@@ -58,16 +58,23 @@ def main():
         proof = json.loads(report.read_text())
         if proof['checks']['build_sequence'] != 'passed' or proof['statistics']['expanded_parts'] != 4:
             raise ValueError('Build sequence validation failed')
-        # B1 must not silently export a sequence as geometry-only.
-        blocked = w/'sequence.mpd'
-        run('export_validated_model.py',sequence,catalog,blocked,'--format','mpd',*flags,expected=1)
-        if blocked.exists():
-            raise ValueError('Sequence export must remain blocked until B2')
+        stepped = w/'sequence.mpd'
+        run('export_validated_model.py',sequence,catalog,stepped,'--format','mpd',*flags)
+        original = stepped.read_bytes()
+        if original.count(b'\n0 STEP\n') != 2:
+            raise ValueError('Sequence export lost steps')
+        handoff=w/'handoff-sequence.json'
+        run('renderer_handoff.py','prepare',stepped,'--output',handoff)
+        if json.loads(handoff.read_text())['text'].encode('utf-8') != original:
+            raise ValueError('Sequence handoff byte mismatch')
         model['submodels'][0]['build_steps'] = [['sm001'], ['sm001']]
         sequence.write_text(json.dumps(model))
         run('validate_model.py',sequence,catalog,'--report',report,*flags,expected=1)
         if json.loads(report.read_text())['checks']['build_sequence'] != 'failed':
             raise ValueError('Invalid build sequence accepted')
+        run('export_validated_model.py',sequence,catalog,stepped,'--format','mpd',*flags,expected=1)
+        if stepped.read_bytes() != original:
+            raise ValueError('Invalid sequence overwrote valid output')
         for model in [ROOT/'tests/catalog/unknown-part.invalid.json',ROOT/'tests/geometry/overlap.invalid.json']:
             out = w/'blocked.ldr'
             run('export_validated_model.py',model,catalog,out,*flags,expected=1)

@@ -23,6 +23,13 @@ jobs:
           python scripts/build_ldraw_catalog.py /tmp/ldraw-complete.zip catalog/catalog.json --release latest --kind official_release --canonical-url https://library.ldraw.org/library/updates/complete.zip
           python scripts/validate_catalog.py catalog/catalog.json
       - run: python scripts/check_migration_build.py --version 1.1.0-ci.${{ github.run_number }}
+      - name: Verify STEP export against pinned Renderer parser
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: |
+          CORE="$RUNNER_TEMP/lego-renderer-core.py"
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/erland/mcp-lego-renderer/01acd40503845fdde98a3c7422885d73a9422054/renderer/core.py --output "$CORE"
+          test "$(git hash-object "$CORE")" = bd5e3b7f1cb2753f5a60aef4441968e4a254ee65
+          python -B scripts/test_renderer_step_compatibility.py "$CORE"
       - uses: actions/upload-artifact@v4
         with:
           name: lego-modellbyggaren-ci-distributions

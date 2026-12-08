@@ -19,6 +19,12 @@ assert commands.index('check_migration_build.py') < commands.index('--require-of
 ci_steps=ci['jobs']['validate']['steps']
 ci_commands='\n'.join(x.get('run','') for x in ci_steps)
 assert ci_commands.index('--kind official_release') < ci_commands.index('check_migration_build.py')
+parser_step, = [x for x in ci_steps if x.get('name') == 'Verify STEP export against pinned Renderer parser']
+assert parser_step['if'] == "github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'"
+assert '01acd40503845fdde98a3c7422885d73a9422054/renderer/core.py' in parser_step['run']
+assert 'bd5e3b7f1cb2753f5a60aef4441968e4a254ee65' in parser_step['run']
+assert parser_step['run'].index('git hash-object') < parser_step['run'].index('test_renderer_step_compatibility.py')
+assert ci_steps.index(parser_step) < next(i for i,x in enumerate(ci_steps) if x.get('uses','').startswith('actions/upload-artifact@'))
 print('Workflow contracts: PASS')
 
 # Regression tests for advisory Studio verification and release identity.

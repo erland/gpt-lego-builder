@@ -87,12 +87,20 @@ def main():
             sr=json.loads(report.read_text())
             test('build_sequence_valid',sr['checks']['build_sequence']=='passed' and sr['statistics']['expanded_parts']==4)
             seq_output=workspace/'sequence.mpd'
-            run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture',expected=1)
-            test('build_sequence_export_blocked_until_b2',not seq_output.exists())
+            run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture')
+            seq_bytes=seq_output.read_bytes()
+            test('build_sequence_step_export',seq_bytes.count(b'\n0 STEP\n')==2)
+            run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture')
+            test('build_sequence_deterministic',seq_output.read_bytes()==seq_bytes)
+            seq_handoff=workspace/'sequence-handoff.json'
+            run('renderer_handoff.py','prepare',seq_output,'--output',seq_handoff)
+            test('build_sequence_handoff',json.loads(seq_handoff.read_text())['text'].encode('utf-8')==seq_bytes)
             sequence['submodels'][0]['build_steps']=[['sm001'],['sm001']]
             seq_path.write_text(json.dumps(sequence))
             run('validate_model.py',seq_path,catalog,'--allow-fixture','--report',report,expected=1)
             test('build_sequence_invalid',json.loads(report.read_text())['checks']['build_sequence']=='failed')
+            run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture',expected=1)
+            test('build_sequence_no_overwrite',seq_output.read_bytes()==seq_bytes)
             # Test actual packaged helper on the actual validated export.
             handoff=workspace/'handoff.json'
             run('renderer_handoff.py','prepare',out,'--output',handoff)
