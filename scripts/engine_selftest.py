@@ -43,6 +43,11 @@ def main():
             run('export_validated_model.py',model,catalog,out,'--format',fmt,*flags)
             if not out.is_file() or not out.stat().st_size:
                 raise ValueError('Export missing')
+            handoff=w/f'handoff-{fmt}.json'
+            run('renderer_handoff.py','prepare',out,'--output',handoff)
+            payload=json.loads(handoff.read_text())
+            if payload['text'].encode('utf-8')!=out.read_bytes():
+                raise ValueError('Renderer handoff byte mismatch')
         for model in [ROOT/'tests/catalog/unknown-part.invalid.json',ROOT/'tests/geometry/overlap.invalid.json']:
             out = w/'blocked.ldr'
             run('export_validated_model.py',model,catalog,out,*flags,expected=1)

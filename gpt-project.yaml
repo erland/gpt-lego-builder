@@ -150,6 +150,7 @@ skills:
     - scripts/requirements.txt
     - scripts/runtime_paths.py
     - scripts/engine_preflight.py
+    - scripts/renderer_handoff.py
     source: canonical/skills/lego-model-building/behavior.md
 model_robustness:
   level: guided
@@ -343,6 +344,7 @@ engine:
   - scripts/requirements.txt
   - scripts/engine_selftest.py
   - scripts/engine_preflight.py
+  - scripts/renderer_handoff.py
   - catalog/catalog.json
   - catalog/source.yaml
   - schemas/examples/simple-table.valid.json
@@ -368,6 +370,7 @@ engine:
   - scripts/requirements.txt
   - scripts/engine_selftest.py
   - scripts/engine_preflight.py
+  - scripts/renderer_handoff.py
   - catalog/catalog.json
   - catalog/source.yaml
   - schemas/examples/simple-table.valid.json

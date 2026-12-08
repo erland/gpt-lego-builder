@@ -79,6 +79,20 @@ def main():
             test('ldr_export',ldr.exists() and '3001.dat' in ldr.read_text())
             out=workspace/'model.mpd'; run('export_validated_model.py',mpd,catalog,out,'--format','mpd','--allow-fixture')
             test('mpd_export',out.exists() and '0 FILE ' in out.read_text())
+            # Test actual packaged helper on the actual validated export.
+            handoff=workspace/'handoff.json'
+            run('renderer_handoff.py','prepare',out,'--output',handoff)
+            payload=json.loads(handoff.read_text())
+            test('renderer_handoff_exact_bytes',payload['text'].encode('utf-8')==out.read_bytes() and payload['sourceBytes']==out.stat().st_size and payload['sourceSha256']==digest(out.read_bytes()))
+            # Synthetic receipt/source tests exercise client-side checks only.
+            receipt={'modelId':'11111111-1111-4111-8111-111111111111','versionId':'22222222-2222-4222-8222-222222222222','versionNumber':1,'validationStatus':'valid','sourceBytes':payload['sourceBytes'],'sourceSha256':payload['sourceSha256']}
+            rp=workspace/'receipt.json';sp=workspace/'source.json'
+            rp.write_text(json.dumps(receipt));sp.write_text(json.dumps({**receipt,'encoding':'utf-8','text':payload['text']}))
+            proof=run('renderer_handoff.py','verify',out,'--receipt',rp,'--source',sp)
+            test('renderer_handoff_receipt',json.loads(proof.stdout)['result']=='pass')
+            sp.write_text(json.dumps({**receipt,'encoding':'utf-8','text':payload['text']+'\n'}))
+            run('renderer_handoff.py','verify',out,'--receipt',rp,'--source',sp,expected=1)
+            test('renderer_handoff_mismatch_rejected',True)
             bad=workspace/'blocked.ldr'
             kind=json.loads(catalog.read_text())['source']['kind']
             if kind=='fixture':
