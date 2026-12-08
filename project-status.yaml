@@ -107,3 +107,17 @@ runtime_engine_development:
   canonical_integration: ci_pass_46512361161
   release_integration: implemented_pending_ci
   host_acceptance: not_run
+
+renderer_integration:
+  renderer_repository: erland/mcp-lego-renderer
+  renderer_baseline: 01acd40503845fdde98a3c7422885d73a9422054
+  builder_baseline: f064a549d3bc89ea25468af98697b091843299f9
+  plan: docs/renderer-integration.md
+  current_step: DEV-013A
+  status: pending_ci
+  completed: []
+  next_step: verify_DEV-013A
+  original_renderer_DEV-012_dependency: pending
+  live_host_acceptance: not_run
+  cost_authorization: false
+  release_authorization: false
