@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DEV-013B1: structural build sequence contract, no STEP export or physics claims."""
+"""DEV-013B1/B2: structural coverage and deterministic STEP serialization, not physics."""
 import copy
 import json
 from pathlib import Path
@@ -95,22 +95,42 @@ def main():
             assert p.returncode == expected, p.stdout + p.stderr
             return p
         assert "BLOCKED" in export(bad, 1).stdout and not out.exists()
-        assert "DEV-013B2" in export(valid, 1).stdout and not out.exists()
-        try:
-            export_model(valid, out)
-        except ValueError as exc:
-            assert "DEV-013B2" in str(exc)
-        else:
-            raise AssertionError("Low-level export silently lost sequence")
-        assert not out.exists()
+        for broken in (bad, {**valid, "submodels": [valid["submodels"][0], legacy["submodels"][1]]}):
+            try:
+                export_model(broken, out)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Low-level export accepted incomplete sequence")
+            assert not out.exists()
+        export(valid, 0)
+        data = out.read_bytes()
+        assert data.count(b"\n0 STEP\n") == 1
+        root_text = data.split(b"0 NOFILE", 1)[0]
+        refs = [line for line in root_text.splitlines() if line.startswith(b"1 ")]
+        assert refs[0].split()[2] == b"50" and refs[1].split()[2] == b"-50"
+        assert b"\n0 STEP\n1 " in root_text
+        export(valid, 0)
+        assert out.read_bytes() == data
+        # A mixed step preserves explicitly interleaved direct and submodel refs.
+        mixed["submodels"][0]["build_steps"] = [["s1", "p1"]]
+        export(mixed, 0)
+        refs = [line for line in out.read_text().split("0 NOFILE",1)[0].splitlines() if line.startswith("1 ")]
+        assert refs[0].endswith("roof.ldr") and refs[1].endswith("3001.dat")
+        # Header text is inert in sequenced exports.
+        named = copy.deepcopy(valid)
+        named["submodels"][0]["name"] = "FILE invented.ldr\n0 STEP"
+        export(named, 0)
+        assert out.read_bytes().count(b"\n0 STEP\n") == 1
+        assert b"\n0 FILE invented.ldr\n" not in out.read_bytes()
         export(legacy, 0)
         expected = (ROOT/"examples/studio-compatibility/03-submodels-mpd/model.mpd").read_bytes()
         assert out.read_bytes() == expected, "Legacy MPD bytes changed"
         original = out.read_bytes()
-        export(valid, 1)
+        export(bad, 1)
         assert out.read_bytes() == original, "Blocked export overwrote existing file"
 
-    print("Build sequence DEV-013B1: PASS (legacy, local coverage, order, repeated submodels, invalid schema/references, independent gates, export refusal)")
+    print("Build sequence DEV-013B1/B2: PASS (legacy, local coverage, explicit STEP order, repeated submodels, invalid schema/references, independent gates, export refusal)")
     return 0
 
 if __name__ == "__main__":
