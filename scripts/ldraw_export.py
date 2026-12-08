@@ -23,6 +23,9 @@ def submodel_filename(submodel_id: str) -> str:
     return f'{submodel_id}.ldr'
 
 def render_submodel(sm):
+    # DEV-013B1 validates the sequence; B2 will serialize it. Never silently lose it.
+    if "build_steps" in sm:
+        raise ValueError("Build sequence export requires DEV-013B2")
     lines = [f"0 {sm['name']}", f"0 Name: {submodel_filename(sm['id'])}", '0 !LDRAW_ORG Model']
     if sm.get('description'):
         lines.append('0 // ' + sm['description'].replace('\n', ' '))

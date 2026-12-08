@@ -15,6 +15,7 @@ DIMENSION_CODES = {"MV222", "MV223", "MV400"}
 STRUCTURE_CODES = {"MV200", "MV201", "MV202", "MV203", "MV204", "MV205"}
 COLOR_CODES = {"MV311"}
 ROTATION_CODES = {"MV220", "MV221"}
+SEQUENCE_CODES = {"MV230", "MV231", "MV232", "MV233"}
 
 
 def _catalog_part_set(catalog: dict) -> set[str]:
@@ -114,6 +115,15 @@ def resolve_failure(report: dict, catalog: dict, replacement_candidates: list[st
             "action": "simplify_section",
             "reason": "Submodellstrukturen är ogiltig; bygg om till en enklare acyklisk och nåbar struktur.",
             "finding_codes": sorted(codes & STRUCTURE_CODES),
+        })
+        priority += 1
+
+    if codes & SEQUENCE_CODES:
+        actions.append({
+            "priority": priority,
+            "action": "simplify_section",
+            "reason": "Korrigera byggsekvensen så att varje lokal del- eller submodellinstans förekommer exakt en gång. Bevara modellens avsedda geometri; ta inte bort sekvensen för att kringgå ett fel.",
+            "finding_codes": sorted(codes & SEQUENCE_CODES),
         })
         priority += 1
 

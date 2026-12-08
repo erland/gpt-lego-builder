@@ -17,6 +17,8 @@ for target in ('chat','plugin','claude-project','claude-skills','opencode'):
         assert any(all(marker in z.read(n).decode('utf-8') for marker in markers) for n in instructions), (target, instructions)
         renderer_markers = ('FRIVILLIG LEGO RENDERER-INTEGRATION (DEV-013A)', 'lego_create_model', 'lego_upload_version', 'lego_get_version_source', 'renderer_handoff.py', 'Ingen automatisk retry med ny key', 'inte kärnleveransen')
         assert any(all(marker in z.read(n).decode('utf-8') for marker in renderer_markers) for n in instructions), (target, 'optional Renderer contract missing')
+        sequence_markers = ('DEV-013B1', 'build_steps', 'checks.build_sequence', 'DEV-013B2')
+        assert any(all(marker in z.read(n).decode('utf-8') for marker in sequence_markers) for n in instructions), (target, 'build sequence contract missing')
         copies = [n for n in names if n.endswith('/engine_preflight.py') and z.read(n)==bootstrap]
         assert copies, (target, 'trusted bootstrap copy missing')
     print(f'{target}: Engine handoff projection PASS')

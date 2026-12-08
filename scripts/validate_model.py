@@ -24,7 +24,7 @@ def main() -> int:
             "report_version": "1.0",
             "model_id": None,
             "result": "fail",
-            "checks": {"schema": "failed", "catalog": "failed", "static_structure": "failed", "geometry": "pending"},
+            "checks": {"schema": "failed", "catalog": "failed", "static_structure": "failed", "geometry": "pending", "build_sequence": "pending"},
             "statistics": {"errors": 1, "warnings": 0, "findings": 1, "expanded_parts": None},
             "findings": [{"code": "MV001", "severity": "error", "message": str(exc), "path": None}],
             "limitations": []
@@ -38,6 +38,7 @@ def main() -> int:
     print(f" - schema: {report['checks']['schema']}")
     print(f" - catalog: {report['checks']['catalog']}")
     print(f" - static_structure: {report['checks']['static_structure']}")
+    print(f" - build_sequence: {report['checks']['build_sequence']}")
     if report["statistics"].get("expanded_parts") is not None:
         print(f" - expanded parts: {report['statistics']['expanded_parts']}")
     for f in report.get("findings", [])[:20]:
