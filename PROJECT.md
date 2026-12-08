@@ -34,3 +34,6 @@ Version 1.0 av mellanformatet finns i `schemas/model.schema.json`. Positioner ut
 
 ## Migration
 Se `docs/migration-1.6.33/plan.md` och `migration-status-1.6.33.yaml`.
+
+## Valfri integration med LEGO Renderer
+Renderer är ett separat MCP-system. Modellbyggaren äger konstruktion, statisk validering och LDraw-export; Renderer äger privat lagring/versioner och explicita renderingsjobb. Ingen hård dependency, ingen implicit byggsekvens och ingen fysisk garanti. Se docs/renderer-integration.md.

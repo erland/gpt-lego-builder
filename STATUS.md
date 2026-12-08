@@ -15,3 +15,6 @@ DEV-02 CI PASS (46511069349). Obligatorisk tidig Engine-preflight och versionsbu
 
 ## DEV-04
 DEV-03 verifierad i CI 46512361161. Release-registry omfattar nu separat Engine; officiell katalog testas på PR/manuell CI och release kräver explicit production Engine-verifiering före uppladdning. DEV-04 väntar på CI. Faktisk värdacceptans och kataloglicens återstår. Ingen releaseversion ändrad.
+
+## DEV-013A – valfri Renderer-integration
+Ägaren prioriterar förberedande builder-arbete. Runtime-Engine DEV-04: main CI 46512993694 PASS; publicerad v1.2.3 med Engine och fem runtimes observerad, hostacceptans fortfarande ej verifierad. Historiska MIG-06/Studio/OpenCode-varningar ej avskrivna. Ny canonical MCP v2-handoff, lokal byte/receipt-check och offlineprov i alla fem paket. Tekniskt COMPLETE i PR #11 på implementation 2ac2da696c79d2f5326ffdb23fd21a259bda5c5d (PR-CI 48136574850, branch-CI 48136557180), inte liveverifierad. DEV-013B byggsekvens/STEP, DEV-013C end-to-end/Studio återstår; se docs/renderer-integration.md.

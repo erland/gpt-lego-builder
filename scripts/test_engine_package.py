@@ -35,16 +35,23 @@ with tempfile.TemporaryDirectory() as td:
     if fixture:
         reject(archive,a.version,False)
     with zipfile.ZipFile(archive) as src:
-        for mode in ('tamper','traversal','missing','duplicate'):
+        for mode in ('tamper','traversal','missing','duplicate','handoff_missing','handoff_tamper','unexpected_resource'):
             bad=w/f'{mode}.zip'
             with zipfile.ZipFile(bad,'w') as dst:
                 for n in src.namelist():
-                    if mode=='missing' and n=='scripts/validate_model.py':
+                    if (mode=='missing' and n=='scripts/validate_model.py') or (mode=='handoff_missing' and n=='scripts/renderer_handoff.py'):
                         continue
                     data=src.read(n)
-                    if mode=='tamper' and n=='scripts/validate_model.py':
+                    if (mode=='tamper' and n=='scripts/validate_model.py') or (mode=='handoff_tamper' and n=='scripts/renderer_handoff.py'):
                         data+=b'\n# modified'
+                    if mode=='unexpected_resource' and n=='engine-package.json':
+                        manifest=json.loads(data)
+                        manifest['files']['scripts/unexpected.py']=hashlib.sha256(b'bad').hexdigest()
+                        manifest['required_files'].append('scripts/unexpected.py')
+                        data=json.dumps(manifest).encode('utf-8')
                     dst.writestr(n,data)
+                if mode=='unexpected_resource':
+                    dst.writestr('scripts/unexpected.py',b'bad')
                 if mode=='traversal':
                     dst.writestr('../escape',b'bad')
                 if mode=='duplicate':

@@ -107,3 +107,37 @@ runtime_engine_development:
   canonical_integration: ci_pass_46512361161
   release_integration: implemented_pending_ci
   host_acceptance: not_run
+
+renderer_integration:
+  renderer_repository: erland/mcp-lego-renderer
+  renderer_baseline: 01acd40503845fdde98a3c7422885d73a9422054
+  builder_baseline: f064a549d3bc89ea25468af98697b091843299f9
+  plan: docs/renderer-integration.md
+  current_step: DEV-013B
+  status: complete
+  completed: [DEV-013A]
+  next_step: DEV-013B
+  verification:
+    status: pass
+    pr: 11
+    implementation_sha: 2ac2da696c79d2f5326ffdb23fd21a259bda5c5d
+    merge_sha: 0f4ecd0130ab46386656af703d93af7082ddc794
+    verified_tree: aa0f41c16ca8477058be718fc3ab4be2e6d62173
+    pr_ci: 48136574850
+    push_ci: 48136557180
+    job: 147726587031
+    catalog_kind: official_release
+    catalog_parts: 25235
+    catalog_colors: 322
+    evals: 8/8
+    runtime_packages: five_pass_offline
+    engine_package: pass
+    hygiene: pass
+    ci_artifact: 16202252869
+    ci_artifact_reported_sha256: 0cba98b980772f56eb331252fb9bd7b8abd73d0786be4db7fa71d395289aad53
+    lint_warning: GP504
+    live_mcp_handoff: not_run
+  original_renderer_DEV-012_dependency: pending
+  live_host_acceptance: not_run
+  cost_authorization: false
+  release_authorization: false

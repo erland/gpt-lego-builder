@@ -547,3 +547,9 @@ Produktsteg 1–18 är historisk status. Aktuell migration och återstående gat
 ## Fortsatt utveckling – separat runtime-Engine
 
 DEV-01–05 följer [runtime-Engine-kontraktet](runtime-engine-contract.md). DEV-01 dokumenterar arkitektur och inventering, DEV-02 implementerar och verifierar paketet, DEV-03 integrerar preflight, DEV-04 integrerar release och DEV-05 verifierar faktisk ChatGPT Chat-körning.
+
+## DEV-013 – valfri integration med mcp-lego-renderer
+Renderer-projektets DEV-013 har DEV-012 som formellt beroende. Ägaren 2026-12-08 vill påbörja förberedande builder-arbete nu; inte avskriva rendererns kvarvarande liveacceptans. Builderns egna DEV-04/05 och manuella Studio-gates följs separat.
+- DEV-013A: frivillig MCP v2-handoff efter oförändrad validerad export, exakt lokal SHA/bytekontroll och version/receipt/readback, kostnadsgrind, säkert fallback utan MCP, projicera alla fem runtimes; offline test av faktiskt exporterad fil och syntetiska receipts, CI på officiell katalog och sju ZIP. Ingen ny network dependency, live mutation, release eller Modal. Tekniskt COMPLETE efter CI 48136574850 och 48136557180; hostacceptans kvar i C.
+- DEV-013B: separat validerad byggsekvens i intern modell, täckning exakt en gång av instans-ID per delmodell, explicit ordning och STEP-export, negativa regressionsprov, inga påhittade steg eller fysisk garanti. Bevara export utan sekvens.
+- DEV-013C: faktisk värdacceptans med riktig cirka 100-delars modell från Modellbyggaren (validerad official_release, faktisk export), exakt versionsbunden upload och, efter separat kostnadsgodkännande, PNG/PDF/BOM/JSON, jämförelse i Studio av operatör. Först därefter samlad DEV-013 i Renderer efter DEV-012. Se [integrationskontrakt](renderer-integration.md).

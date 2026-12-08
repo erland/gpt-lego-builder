@@ -18,3 +18,6 @@ Installera beroenden med `pip install -r scripts/requirements.txt` och kör `pyt
 
 ## Runtime-Engine
 Separat LEGO Engine ZIP byggs tillsammans med projekt och fem runtimepaket. Före modellarbete krävs godkänd Engine-preflight. Använd exakt matchande releaseversion och verifierad checksumma; bifoga ZIP om lokala körresurser inte är åtkomliga. Se `docs/runtime-engine-contract.md`. DEV-04 CI och faktisk ChatGPT-acceptans återstår.
+
+## Valfri LEGO Renderer-integration (DEV-013A)
+MCP v2 efter validerad lokal export: ladda upp en modell eller ny immutable version, verifiera exakt original och hämta resultat efter separat godkänd renderingskostnad. Utan Renderer fortsätter kärnflödet oförändrat. [Integrationskontrakt](docs/renderer-integration.md). DEV-013A tekniskt verifierad i PR #11 (CI 48136574850); faktisk hostacceptans återstår i DEV-013C. Ingen ny release. Nästa: DEV-013B, validerad byggsekvens och STEP-export.
