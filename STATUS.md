@@ -24,3 +24,6 @@ PR #11 mergad; main CI 48137884485 PASS. Ägaren godkände B1 i Modellbyggaren f
 
 ## DEV-013B2 – STEP-export
 PR #12 mergad; main CI 48140078144 PASS. Deterministisk STEP-export implementerad i Modellbyggaren, med bevarad legacy-export och blockerande validering. Verklig versionslåst Renderer-parser testas i full PR-CI; inga runtime-beroenden till Renderer. Tekniskt COMPLETE i PR #13 på verifierat implementationsträd 91c0d1e6c0a69b9c3b159b00af9c5634fbeda501 (PR-CI 48140957220, branch-CI 48140919463). Versionslåst faktisk Renderer-parser PASS med fixture-bibliotek. Ej liveverifierad. Nästa: DEV-013C. Ingen release, Renderer-ändring eller Modal.
+
+## DEV-013C – teknisk liveacceptans
+v1.3.0 installerad och faktisk Engine-export/Renderer MCP-kedja verifierad: 100 delar, 47 expanderade steg, två completed jobb och nedladdad 50-sidig A4-PDF med exakt hash, steg och BOM PASS. Se docs/dev-013c-live-acceptance.md. Full JSON och Studio kvar, därför inte komplett DEV-013C. Ingen ny release; PDF-presentation planeras separat i Renderer.

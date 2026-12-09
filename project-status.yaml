@@ -114,9 +114,22 @@ renderer_integration:
   builder_baseline: f064a549d3bc89ea25468af98697b091843299f9
   plan: docs/renderer-integration.md
   current_step: DEV-013C
-  status: complete
+  status: technical_pass_manual_pending
   completed: [DEV-013A, DEV-013B1, DEV-013B2]
-  next_step: DEV-013C
+  next_step: verify_DEV-013C_JSON_and_Studio
+  dev013c:
+    status: technical_pass_manual_pending
+    builder_release: v1.3.0
+    evidence: docs/dev-013c-live-acceptance.md
+    parts: 100
+    expanded_steps: 47
+    pdf_pages: 50
+    pdf_sha256: c1e8d2fe36b7a5ddac3430f2d8e0fe118873df56159a7dcb40e6e5727f2a6595
+    paid_jobs_completed: 2
+    active_jobs_after: 0
+    json_content: pending
+    studio_import: pending
+    automated_same_session_handoff: not_verified
   step_export:
     status: complete
     baseline_main: 670091d79b5307cce46a3dbfbab649ce26cb66f2
@@ -193,6 +206,6 @@ renderer_integration:
     lint_warning: GP504
     live_mcp_handoff: not_run
   original_renderer_DEV-012_dependency: pending
-  live_host_acceptance: not_run
+  live_host_acceptance: pass_technical_chat_scope_manual_pending
   cost_authorization: false
   release_authorization: false
