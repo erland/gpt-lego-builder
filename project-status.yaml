@@ -219,7 +219,7 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: DEV-014F3_verify
+  next_step: DEV-014F4
   steps:
     DEV-014A: complete
     DEV-014B: complete
@@ -448,7 +448,7 @@ buildability_development:
     manual_studio: not_run
     evidence: docs/dev-014e-reference-acceptance.md
   dev014f:
-    status: experimental_f3_pending_ci
+    status: experimental_f3_complete
     baseline_main: 0e3410c77b01ab6df12dd400f1e08f9f28213106
     baseline_main_ci: 48624634301
     owner_decision: study_authorized_2026-12-10
@@ -481,13 +481,12 @@ buildability_development:
     raw_mixed_candidates_without_direct_shadow: 15896
     ambiguous_geometry_references: 9
     resolved_connector_coverage: not_measured
-    production_activation: f3_implemented_pending_ci
+    production_activation: f3_verified_offline
     license_handling: upstream_license_and_attribution_with_data
     experiment_plan: simplified_F1_F4
-    approved_delivery_profiles: 3
-    proposed_delivery_profiles: 10
-    distribution_authorization: false
-    production_gate_changed: false
+    approved_delivery_profiles: 10
+    distribution_authorization: experimental_data_bundled_existing_packages_only
+    production_gate_changed: true
     f1:
       verified_head: 9b03ebf9f0c9444ad4e2352e228e3f22d29e55ca
       official_ci: 48632438018
@@ -526,11 +525,52 @@ buildability_development:
       independent_tube_position_check: pass
       runtime_regression: 14_cases_all_7_zips_448_cli
       physical_studio_acceptance: not_run
+    f3:
+      baseline_main: a1049168154ec0b6276f0d0e35bbe6130b2ab2e6
+      baseline_main_ci: 48640753710
+      verified_head: 39d929029e2b0001f70cec4dfe9da4e20e6a6d27
+      official_ci: 48641895489
+      push_ci: 48641861511
+      source_ci: 48641895565
+      build_version: 1.1.0-ci.263
+      profile_version: basic-stud-seating-v2
+      production_profiles: 10
+      new_data_resource: catalog/verified-stud-profiles.json
+      new_data_sha256: 6e1f9de5ee86ba3cf2acc9cee0ef7f4ecfa39cc1326811c9e3bc7c5edeb4093b
+      license_sha256: 23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2
+      notice_sha256: 06a51defbbeb8131e30c87d935bdda0a40fbcf93c7260003b32190d4305cd53c
+      official_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+      reference_cases_per_target: 21
+      positive_cases: 8
+      negative_or_partial_cases: 13
+      official_cli_calls: 679
+      fixture_cases_per_target: 11
+      fixture_cli_calls: 350
+      fixture_official_only_skips: 10
+      reference_evidence_artifact_id: 16452544506
+      reference_evidence_sha256: a29a1294e6010fa13b7e198b73657537df458b02f5fa082f48f874b3700667cb
+      reference_summary_sha256: 64b66552791c7be00d92e6df5eb63802006e80b8fcc773bd485d31cd80a248bf
+      distributions_artifact_id: 16452144508
+      distributions_artifact_sha256: c05191269e6c42d14a1d1fb88fe733391f65e5d6a74925d57286f0e2f6d13455
+      source_evidence_artifact_id: 16454745732
+      source_evidence_artifact_sha256: dd7fd2aea35f1d1fd3010db40a23c2f90c99268ded9b04de2ee85c529bd935e5
+      engine_zip_sha256: 570bb261a81c84ce8d43e3d76a04abcb2af187facf2312e90d4e868cd4920ffc
+      independent_artifact_crc_sha256: pass
+      independent_cli_calls: 679
+      independent_evidence_file_parity: 359_byte_identical
+      pilot_plate_stack_export_sha256: bed2eeced50470c404eaa141fc80fd8b9047b3174963743247507f7dc538c1be
+      pilot_chassis_export_sha256: 015590d169d674032c2ce1a75f983f3f0843eebeb0642d16d5dd48fb645bbbf6
+      source_graph_cases: 438
+      engine_preflight_and_negative_tests: pass
+      renderer_parser: pass
+      evals: 8/8
+      lint_warning: GP504
+      physical_studio_acceptance: not_run
     steps:
       DEV-014F0: complete
       DEV-014F1: complete
       DEV-014F2: complete
-      DEV-014F3: implemented_pending_ci
+      DEV-014F3: complete
       DEV-014F4: pending
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
