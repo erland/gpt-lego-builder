@@ -14,7 +14,7 @@ from math import isfinite
 from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
-PROFILE_VERSION = "basic-stud-seating-v2"
+PROFILE_VERSION = "standard-stud-wheel-pilot-v3"
 TOL = 1e-6  # LDU for coordinates, absolute component tolerance for rotation.
 PITCH = 20
 IDENTITY = (1,0,0,0,1,0,0,0,1)
@@ -115,33 +115,72 @@ def load_pilot_profiles(root=Path(__file__).resolve().parents[1]):
                 or dimensions[0]%10 or dimensions[1]%10 or dimensions[2]!=8):
             raise ValueError("Invalid verified plate dimensions: "+ident)
         result[ident]=Profile(ident,*dimensions,"F2 verified official LDraw snapshot",data["shadow_source"])
-    return MappingProxyType(result),data["catalog_fingerprint"]
+    return MappingProxyType(result),data["catalog_fingerprint"],data["wheel_kit"]
 
-PILOT_PROFILES, SHADOW_CATALOG_FINGERPRINT = load_pilot_profiles()
+PILOT_PROFILES, SHADOW_CATALOG_FINGERPRINT, WHEEL_KIT = load_pilot_profiles()
 PROFILES = MappingProxyType({**BASE_PROFILES,**PILOT_PROFILES})
+HOLDER = WHEEL_KIT["holder"]
+WHEEL = WHEEL_KIT["wheel"]
+HOLDER_PROFILE = Profile(HOLDER,*WHEEL_KIT["holder_body_half_x_z_height"],
+                         "F4 official LDraw snapshot","https://library.ldraw.org/parts/9108")
+WHEEL_PARTS = frozenset((HOLDER,WHEEL))
+
+def box_at(pose,low,high):
+    corners=[pose.point((x,y,z)) for x in (low[0],high[0])
+             for y in (low[1],high[1]) for z in (low[2],high[2])]
+    return (tuple(min(p[i] for p in corners) for i in range(3)),
+            tuple(max(p[i] for p in corners) for i in range(3)))
+
+@dataclass(frozen=True)
+class Pin:
+    anchor: Vec
+    outward: Vec
+    low: Vec
+    high: Vec
 
 @dataclass(frozen=True)
 class PlacedProfile:
-    profile: Profile
+    profile: Profile|None
     top: tuple[Vec,...]
     underside: tuple[Vec,...]
     # Nominal exterior BODY envelope; studs excluded. No mesh collision claim.
     body_min: Vec
     body_max: Vec
+    pins: tuple[Pin,...]=()
+    wheel_pose: Pose|None=None
 
 def place(part_id,pose,*,profiles=PROFILES):
-    profile=profiles.get(part_id.lower())
+    ident=part_id.lower()
     yaw=pose.yaw()
-    if profile is None or yaw is None:
+    if yaw is None:
+        return None
+    actual=Pose(pose.position,yaw)
+    # Wheel support exists only in the default, evidence-bound profile set.
+    if profiles is PROFILES and ident==WHEEL:
+        lo,hi=box_at(actual,WHEEL_KIT["wheel_min"],WHEEL_KIT["wheel_max"])
+        return PlacedProfile(None,(),(),lo,hi,wheel_pose=actual)
+    holder=profiles is PROFILES and ident==HOLDER
+    profile=HOLDER_PROFILE if holder else profiles.get(ident)
+    if profile is None:
         return None
     def point(p):
         return transform(pose.position,yaw,p)
     corners=[point((x,y,z)) for x in (-profile.x_half,profile.x_half)
              for y in (0,profile.height) for z in (-profile.z_half,profile.z_half)]
+    pins=[]
+    if holder:
+        for anchor in WHEEL_KIT['pin_anchors']:
+            sign=1 if anchor[0]>0 else -1
+            inner=sign*WHEEL_KIT['pin_inner_x']
+            end=anchor[0]+sign*WHEEL_KIT['pin_length']
+            radius=WHEEL_KIT['pin_radial_envelope']
+            lo,hi=box_at(actual,(min(inner,end),anchor[1]-radius,-radius),
+                         (max(inner,end),anchor[1]+radius,radius))
+            pins.append(Pin(actual.point(anchor),apply(yaw,(sign,0,0)),lo,hi))
     return PlacedProfile(profile,tuple(sorted(map(point,profile.top_centres))),
                          tuple(sorted(map(point,profile.seating_centres))),
                          tuple(min(p[i] for p in corners) for i in range(3)),
-                         tuple(max(p[i] for p in corners) for i in range(3)))
+                         tuple(max(p[i] for p in corners) for i in range(3)),tuple(pins))
 
 @dataclass(frozen=True)
 class Match:
@@ -150,6 +189,7 @@ class Match:
     centres: tuple[Vec,...]=()
     # Which argument supplies the upper-facing studs.
     stud_owner: int|None=None
+    kind: str="standard_stud_seating"
 
 def match_pair(a,b):
     """Match only conventional parallel studs-up seating.
@@ -161,6 +201,17 @@ def match_pair(a,b):
     """
     if a is None or b is None:
         return Match("unsupported")
+    if a.wheel_pose is not None or b.wheel_pose is not None:
+        for owner,holder,wheel in ((0,a,b),(1,b,a)):
+            if wheel.wheel_pose is None or not holder.pins:
+                continue
+            opening=wheel.wheel_pose.point(WHEEL_KIT["wheel_opening"])
+            inward=apply(wheel.wheel_pose.rotation,(0,0,1))
+            for pin in holder.pins:
+                if all(near(x,y) for x,y in zip(opening,pin.anchor)) and all(
+                        near(x,-y) for x,y in zip(inward,pin.outward)):
+                    return Match("matched",(pin.anchor,),owner,"wheel_pin_seating")
+        return Match("no_standard_match")
     for owner,lower,upper in ((0,a,b),(1,b,a)):
         if not near(lower.body_min[1],upper.body_max[1]):
             continue

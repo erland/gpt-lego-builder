@@ -49,10 +49,15 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
     def union(a,b):
         a,b=find(a),find(b)
         if a!=b: parent[max(a,b)]=min(a,b)
+    def solid(p):
+        return ((p.body_min[0],p.body_min[1]-(4 if p.top else 0),p.body_min[2]),p.body_max)
+    def depths(box_a,box_b):
+        lo,hi=box_a; other_lo,other_hi=box_b
+        return tuple(min(hi[k],other_hi[k])-max(lo[k],other_lo[k]) for k in range(3))
     def cells(p):
-        # Include protruding studs to identify ambiguous shallow engagement.
-        low=(p.body_min[0]-TOL,p.body_min[1]-4-TOL,p.body_min[2]-TOL)
-        high=tuple(v+TOL for v in p.body_max)
+        low,high=solid(p)
+        low=tuple(min([low[k],*(pin.low[k] for pin in p.pins)])-TOL for k in range(3))
+        high=tuple(max([high[k],*(pin.high[k] for pin in p.pins)])+TOL for k in range(3))
         return product(*(range(floor(a/80),floor(b/80)+1) for a,b in zip(low,high)))
     def path(i): return list(nodes[i].path)
     edges=[]; collisions=[]; uncertain=[]
@@ -74,18 +79,34 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
                 limited="pair_tests"; break
             pair_tests+=1
             b=profiles[j]
-            depths=tuple(min(a.body_max[k],b.body_max[k])-max(a.body_min[k],b.body_min[k]) for k in range(3))
-            if all(d>TOL for d in depths):
-                collisions.append({"a":path(j),"b":path(i),"overlap_ldu":list(depths)})
-                continue
             match=match_pair(b,a)
+            body_depths=depths((a.body_min,a.body_max),(b.body_min,b.body_max))
+            overlap=body_depths
+            if a.wheel_pose is not None or b.wheel_pose is not None:
+                overlap=depths(solid(a),solid(b))
+            hits=[overlap] if all(d>TOL for d in overlap) else []
+            # Only the exact oriented matching pin may enter its own wheel.
+            for owner,holder,other in ((0,b,a),(1,a,b)):
+                for pin in holder.pins:
+                    exempt=(match.status=="matched" and match.kind=="wheel_pin_seating"
+                            and match.stud_owner==owner and match.centres==(pin.anchor,))
+                    if not exempt:
+                        d=depths((pin.low,pin.high),solid(other))
+                        if all(v>TOL for v in d): hits.append(d)
+            for ap in a.pins:
+                for bp in b.pins:
+                    d=depths((ap.low,ap.high),(bp.low,bp.high))
+                    if all(v>TOL for v in d): hits.append(d)
+            if hits:
+                collisions.append({"a":path(j),"b":path(i),"overlap_ldu":list(hits[0])})
+                continue
             if match.status=="matched":
-                edges.append({"a":path(j),"b":path(i),"type":"standard_stud_seating",
-                              "stud_owner":path(j if match.stud_owner==0 else i),
+                edges.append({"a":path(j),"b":path(i),"type":match.kind,
+                              ("pin_owner" if match.kind=="wheel_pin_seating" else "stud_owner"):path(j if match.stud_owner==0 else i),
                               "centres_ldu":[list(p) for p in match.centres]})
                 union(j,i)
             elif match.status=="unsupported" or (
-                depths[0]>TOL and depths[2]>TOL and
+                a.top and b.top and body_depths[0]>TOL and body_depths[2]>TOL and
                 min(a.body_max[1],b.body_max[1])-max(a.body_min[1]-4,b.body_min[1]-4)>TOL
             ):
                 uncertain.append({"a":path(j),"b":path(i),"reason":"unverified_seating_or_lattice"})
@@ -103,15 +124,15 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
     if limited: findings.append({"code":"BV093","severity":"warning","budget":limited})
     if connectivity=="failed":
         findings.append({"code":"BV101","severity":"error","component_count":len(components),
-                         "message":"Disconnected within verified upright standard-stud scope"})
+                         "message":"Disconnected within verified standard-stud and fixed wheel-pin scope"})
     findings.extend({"code":"BV201","severity":"error",**p,
-                     "message":"Overlapping nominal upright profiled bodies"} for p in collisions)
+                     "message":"Overlapping conservative profiled bodies or unmatched wheel pins"} for p in collisions)
     return {
         "result":"fail" if "failed" in (connectivity,geometry) else "partial" if partial else "pass",
         "checks":{"connectivity":connectivity,"assembly_geometry":geometry,
                   "sequence_connectivity":"not_checked","stability":"not_checked"},
         "profile_version":PROFILE_VERSION,
-        "scope":"upright nominal standard-stud seating and rectangular body envelopes only",
+        "scope":"upright nominal standard-stud seating and one fixed wheel-pin assembly; conservative envelopes only",
         "nodes":[{"path":path(i),"part_id":p.part_id,"position_ldu":list(p.pose.position),
                   "rotation":list(p.pose.rotation),"profile_supported":profiles[i] is not None}
                  for i,p in enumerate(nodes)],

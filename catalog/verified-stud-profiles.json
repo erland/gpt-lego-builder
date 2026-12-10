@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "profile_version": "basic-stud-seating-v2",
+  "profile_version": "standard-stud-wheel-pilot-v3",
   "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
   "shadow_source": "https://github.com/RolandMelkert/LDCadShadowLibrary/tree/9b1131fb1991f8c0bfc072325e4e12f6271aba35",
   "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
   "license": "CC-BY-SA-4.0",
-  "attribution": "LDCad Shadow Library; Roland Melkert",
-  "changes": "Converted verified standard-stud grids into nominal rectangular body half-width, half-depth and height in LDU; only seven reviewed plates, other snap types omitted. Geometry cross-checked against official LDraw snapshot; no LDraw mesh copied.",
+  "attribution": "LDCad Shadow Library; Roland Melkert, Philippe Hurbain, Kevin",
+  "changes": "Converted verified standard-stud grids into nominal rectangular body half-width, half-depth and height in LDU; only seven reviewed plates, other snap types omitted. Geometry cross-checked against official LDraw snapshot; no LDraw mesh copied. F4 adds only the reviewed 4600 integrated twin-pin holder and official 4624c01 rim+tyre assembly; fixed pin/socket placement and conservative envelopes from LDraw; no generalized wheel semantics.",
   "source_files": [
     "p/stud.dat",
     "parts/3021.dat",
@@ -15,7 +15,12 @@
     "parts/3032.dat",
     "parts/3034.dat",
     "parts/3035.dat",
-    "parts/3795.dat"
+    "parts/3795.dat",
+    "parts/4600.dat",
+    "p/wpin2.dat",
+    "p/wpin.dat",
+    "parts/4624.dat",
+    "parts/3641.dat"
   ],
   "parts": {
     "3021.dat": [
@@ -50,6 +55,47 @@
     ],
     "3795.dat": [
       60,
+      20,
+      8
+    ]
+  },
+  "wheel_kit": {
+    "holder": "4600.dat",
+    "wheel": "4624c01.dat",
+    "rim": "4624.dat",
+    "tyre": "3641.dat",
+    "holder_body_half_x_z_height": [
+      20,
+      20,
+      8
+    ],
+    "pin_anchors": [
+      [
+        -22,
+        5,
+        0
+      ],
+      [
+        22,
+        5,
+        0
+      ]
+    ],
+    "pin_length": 12,
+    "pin_radial_envelope": 6,
+    "pin_inner_x": 20,
+    "wheel_opening": [
+      0,
+      0,
+      8
+    ],
+    "wheel_min": [
+      -20,
+      -20,
+      -8
+    ],
+    "wheel_max": [
+      20,
       20,
       8
     ]

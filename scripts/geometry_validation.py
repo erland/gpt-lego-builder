@@ -5,7 +5,7 @@ import math
 import re
 from dataclasses import dataclass
 from typing import Any
-from connection_profiles import PROFILES
+from connection_profiles import PROFILES, HOLDER, HOLDER_PROFILE
 
 GRID_XZ_LDU = 10.0
 PLATE_HEIGHT_LDU = 8.0
@@ -92,7 +92,8 @@ def validate_geometry(model: dict, catalog: dict) -> tuple[list[dict], str]:
             entry = catalog.get("parts", {}).get(part["ldraw_part"].lower())
             if not entry:
                 continue
-            verified = PROFILES.get(part["ldraw_part"].lower())
+            ident=part["ldraw_part"].lower()
+            verified = HOLDER_PROFILE if ident==HOLDER else PROFILES.get(ident)
             profile = (BasicProfile(2*verified.x_half,verified.height,2*verified.z_half,
                                     "plate" if verified.height==8 else "brick")
                        if verified else infer_basic_profile(entry.get("description", "")))

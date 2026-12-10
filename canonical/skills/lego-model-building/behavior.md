@@ -9,6 +9,8 @@
 
 - DEV-014F3: välj helst bland 3001.dat, 3003.dat, 3020.dat och sju plattor i `assets/verified-stud-profiles.json` (eller `catalog/verified-stud-profiles.json` i käll-/text-runtime). Använd faktiska lokala X/Z-mått, 20 LDU studpitch och 8 LDU plattans höjd; kontrollera katalog och hela leveransgaten. Datafilen har separat CC BY-SA 4.0-attribution.
 
+- DEV-014F4: för små fordon använd endast den verifierade 4600/4624c01-kombinationen med axeltappar integrerade i 4600. Två hjul per hållare; använd fasta lokala hjulposer i kärnan och bygg chassi med vanliga plattor. Hjulgenvägen representerar fälg och däck, redovisa båda vid fysisk BOM. Andra hjul-/axeltyper blockeras.
+
 ## KRAVTOLKNING
 
 - Normalisera användarens fria text enligt `schemas/interpreted-request.schema.json` innan konstruktionsplanen skapas.
