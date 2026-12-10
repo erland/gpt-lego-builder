@@ -1,10 +1,10 @@
 # DEV-014F0 – förstudie av LDCad Shadow Library
 
-**Beslutsläge:** förstudie och utvecklingsplan; ingen runtimeimplementation eller ändrad exportgate. Ägaren 2026-12-10 godkänner att F påbörjas med förstudie. Baslinje `0e3410c77b01ab6df12dd400f1e08f9f28213106`, PR #20 mergad, main CI [48624634301](https://github.com/erland/gpt-lego-builder/actions/runs/48624634301) PASS. DEV-014E:s manuella fysisk/Studio-acceptans kvarstår parallellt. F0 COMPLETE som förstudie efter källaudit och grön CI; inte ett godkännande av bred byggbarhet eller dataredistribution. F1–F6 ett avgränsat steg per PR. G fortsatt deferred.
+**Beslutsläge:** förstudie och utvecklingsplan; ingen runtimeimplementation eller ändrad exportgate. Ägaren 2026-12-10 godkänner att F påbörjas med förstudie. Baslinje `0e3410c77b01ab6df12dd400f1e08f9f28213106`, PR #20 mergad, main CI [48624634301](https://github.com/erland/gpt-lego-builder/actions/runs/48624634301) PASS. DEV-014E:s manuella fysisk/Studio-acceptans kvarstår parallellt. F0 COMPLETE som förstudie efter källaudit och grön CI; inte ett godkännande av bred byggbarhet eller dataredistribution. Ägarbeslut 2026-12-10: förenklad experimentplan F1–F4. F1 påbörjas i befintlig ännu ej mergad PR #21. G fortsatt deferred.
 
 ## Samlad rekommendation
 
-Använd Shadow Library som versionslåst datakälla, inte som en fysikmotor eller en ny LDCad-runtime. Bygg en separat normaliserad connector-datamängd från LDraw-geometri och Shadow-data med egen licens/manifest; behåll befintlig Python-valideringskedja. Behåll de tre handgranskade profilerna som regressionsorakel. Börja med standardstuds och rektangulär nominell kroppskollision, sedan särskilt prövade SNOT/Technic/clip-familjer. Gör inte ett generiskt "snap = fysisk PASS". LDraw är auktoritet för del-ID/geometri, Shadow för kandidater till kopplingar och våra regler för leveransbeslut. Renderer äger fortsatt presentation.
+Fokusera på faktisk byggbarhet. Hämta Shadow Library från fixerad Git-commit, läs den tillsammans med officiella LDraw-delar och generera en enkel JSON-katalog med kopplingskandidater. Återanvänd befintlig Python-kod, CI och distributionspaket. Ingen separat datarelease, licensmotor, förvaltningsprocess, ny databas eller tjänst. De tre verifierade profilerna är kvar som orakel och produktionsgrind tills nya profiler faktiskt verifierats.
 
 ## Primärkällor och pin
 
@@ -14,17 +14,9 @@ Granskade 2026-12-10:
 - [LDraw legal information](https://library.ldraw.org/documentation/licenses-and-legal/legal-information), [parts policy](https://library.ldraw.org/documentation/policies-and-procedures/parts-library-policies-and-faq), [contributor agreement](https://ldraw.org/ldraw-org-contributor-agreement). Separata licenser per del; dagens CC BY 4.0/CC0, historisk CC BY 2.0 förekommer. Befintlig officiell katalog: DEV-014E, 25235 modell-delar, fingerprint `sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a`, LDraw 2026-11 evidens.
 - [Upstream forum – etablering](https://forums.ldraw.org/showthread.php?mode=threaded&pid=47273&tid=26604) och [rapporterade snap-fel](https://forums.ldraw.org/printthread.php?page=3&tid=23807) visar att data underhålls men att fel och avsiktligt ofullständiga definitioner förekommer.
 
-## Licens och distributionsbeslut
+## Enkel käll- och licenshantering
 
-Shadow Library: CC BY-SA 4.0, användning och bearbetning tillåten även kommersiellt. Vid delning bevara attribution, käll-URI, licenslänk, förbehåll och ändringsinformation; härledd skyddad datamängd under samma/kompatibel licens. Databasrättigheter kan omfattas; normaliserad JSON är inte en licensmässig nollställning. LDraw-geometrikällor behåller sina egna attributioner. Ingen LDCad-applikationskod eller Studio-proprietär data ska hämtas in. Ingen slutsats om att hela programkoden måste eller aldrig måste licensieras om: bedöm faktisk derivation/aggregation och plattforms-/EULA-villkor före distribution; detta är teknisk licensanalys, inte juridiskt besked.
-
-Alternativ:
-1. **Rekommenderat:** separat dataartefakt (rådata ej nödvändiga i runtime) med CC BY-SA 4.0, source lock, licens/NOTICE, upphovs-/historikspår, ändringslogg, hash och formatversion. Samma verifierade datamängd kan senare inkluderas som avgränsad resurs i Engine och fem runtimes efter licens- och storleksgrind. Ingen extra runtime-nätåtkomst, cache eller ny tjänst. Automatisk distribution och ordinarie leveransaktivering först vid separat godkännande i F5.
-2. Separat användarhämtad dataset-ZIP från fixerad revision om villkoren för paketering inte är förenliga; sämre UX och fler obligatoriska beroenden, men reservväg.
-3. Fortsatt handskrivna profiler: enkel juridik och hög evidenskvalitet men dålig skalbarhet; behåll för orakel/explicita undantag, inte som huvudstrategi.
-4. Generell mesh-/fysiksimulering eller körning av LDCad/Studio: kostnad/komplexitet, plattformsberoende och licensrisk; inte F0–F5.
-
-F1–F4 får undersöka råmaterial på fixerad källrevision och testdata i CI utan att publicera själva biblioteket eller bearbetade dataset i projekt-ZIP, release eller runtime. Licensgodkännande är explicit grind; inga råfiler eller utdrag i denna PR. F1 ska fastställa lagrings-/paketeringskontrakt inklusive metadata per källa och kontroll av vilka data som är härledda. Projektets baslinje innehåller ingen identifierad LICENSE/NOTICE/COPYRIGHT-fil i Git-trädet; därför ska F1 också klargöra egen kodlicens och plattformsvillkor, utan att förutsätta att egen kod har en viss öppen licens. Inga restriktioner eller DRM på CC-materialet. Om osäkerhet kvarstår: ingen redistribution.
+Shadow Library är CC BY-SA 4.0. Hämta fixerad commit, behåll licenstext, attribution inklusive angivna upphovspersoner/källor, ändringsinformation och ShareAlike för distribuerad härledd data. LDraws källattributioner/licenser bevaras separat. Ingen ny licensmotor, källkodsarkivering, separat dataartefakt eller omfattande proveniensmodell. En JSON med commit, LDraw-fingerprint, källfil/linje och licensuppgift räcker tekniskt; vid F3 inkluderar vi datafilen och nödvändig licens/attribution i befintliga paket om distributionens villkor medger det. Ingen ändring av egen kodlicens antas. Inga nya formella beslutsgates utöver att villkoren respekteras. I F1/F2 är data endast temporär i CI; aggregerad mätstatistik publiceras som evidens. Ingen LDCad-applikationskod eller proprietär Studio-data tas in.
 
 ## Faktiskt inventerad källstruktur
 
@@ -59,46 +51,22 @@ LDraw-filer kan referera till p/, p/48/, p/8/, parts/s/ och andra delar/shortcut
 
 Kropps-/mesh-kollision, fysisk gripkraft, rotationslåsning, toleranser, insertion path och hållfasthet är egna problem. Matchning av punkt/radie/axel räcker inte: korrekt axialt säte, overlap/insertion depth, caps, komplementära sektioner, group/klass, orientering och kompatibilitet, eventuell glidning och rotationsfrihet måste beaktas. Kopplingsgeometri är inte collision mesh. SNOT, clips, hjul och Technic kan ha legitima kroppsenvelopper som överlappar; grova AABB får varken acceptera allt eller ge falsk FAIL. Vid osäker collision eller anslutning förblir leverans blockerad som PARTIAL, kända kollisioner fortfarande FAIL.
 
-## Målarkitektur
+## Förenklad utvecklingsplan (ersätter tidigare F1–F6)
 
-```text
-LDraw official snapshot + pinned Shadow snapshot
-               | (build-time offline compiler; source lock)
-               v
-   versioned connector dataset + provenance + license
-               | read-only lookup / explicit support classification
-               v
-  placed connectors + bounded candidate match + collision policy
-               |
-   existing expanded assembly graph + STEP graph + failure handling
-               |
-  unchanged fail-closed validated export / byte-bound Renderer handoff
-```
+LDraw + fixerad Shadow-källa → enkel JSON med kopplingskandidater → befintlig validator/export/Renderer-handoff. En Python-läsare, en JSON, befintliga byggtester. Uppdatera commit manuellt när det behövs. Ingen separat runtime-tjänst.
 
-En gemensam datakatalog med lookup för konstruktion (delval och föreslagna kompatibla kopplingar) och validering. LLM får inte beräkna/snappa om verifierade positioner på eget antagande; deterministic helper kan senare ge placeringsförslag i separat operation, aldrig tyst förändra input. Ingen ny MCP, extra LLM, databas, fristående tjänst eller nätverksanrop i runtime. Kompilatorn är utvecklings-/buildverktyg, inte publikt runtime-tool. Data med versions-/fingerprint mismatch, saknad manifest/fil eller okänd typ stänger berörd verifiering. Befintliga profiler kvar som fallback enbart i sitt explicit verifierade scope, inte bypass för andra delar.
+| Steg | Leverans och acceptans |
+|---|---|
+| F1 | Läs Shadow CYL, lokal grid/pose, geometriarv, enkel icke-rekursiv INCL och CLEAR. Kandidat-JSON för vanliga klossar/plattor. Faktisk källkörning, 3001/3003/3020-centra jämförs med befintliga oberoende orakel. Okända/skalade/speglade fall blir partial; inga nya leveransprofiler. |
+| F2 | Verifiera standardstuds-matchning och kroppskollision för en liten användbar grupp vanliga brick/plate-ID. Återanvänd befintliga geometri-/grafprimitiver. Positiva och negativa kopplingar, förskjutning, yaw, luftglapp, kroppskollision. Utöka bara verifierat scope; osäkra delar är partial. |
+| F3 | Integrera godkända profiler i befintlig validator och STEP/export/handoff, paketera enkel JSON och licensinformation med de fem befintliga runtimepaketen + Engine. Full regression av DEV-014E, nya modeller, faktisk paketparitet, ingen svagare gate. Bevara pin 1.6.33. |
+| F4 | Prioritera en verklig hjul-/axel-/hållarkombination för små fordon; därefter Technic, SNOT och clips när orakel stödjer det. Ett användbart fall i taget, ingen generell fysikmotor. |
 
-Föreslaget record (inte kontrakt ännu): part_id, source refs (path, line, SHA256, upstream commit, geometry fingerprint, ancestry + applied clear), canonical local frame, connector type + class + gender/group + sections/radius/length/caps/placement/slide, confidence/support state, body-collision capability/limits, validated-pair policy, normalized-data version, license attribution. Distinkta statusar: no_data / raw_candidate / resolved / match_supported / collision_supported / delivery_verified; per del **och** per kopplingsklass/part-par, inte bara en boolean. Rapporter binder dataset hash och matchningsregel, behåller instansvägar, STEP-resultat och separata BV/MV/GE-koder. Budgetar för source ZIP, filstorlek, depth, visits, referenser, grid-celler, normaliserade connectors, par, spatial buckets och sekvensarbetet; inga tysta truncationer.
+F1 körs i befintlig PR #21 eftersom den ännu inte är mergad. F2–F4 i avgränsade PR. F0:s källaudit och uppmätta råa täckning bevaras som historisk evidens. Ingen separat F5/F6, release eller Renderer-förändring. Manuell fysisk byggnation/Studio kvarstår separat; inga falska fysiska garantier.
 
-## Utvecklingsplan – ett steg per PR
+### F1 implementation
 
-| Steg | Leverans | Acceptansgrind |
-|---|---|---|
-| F0 (denna PR) | Källstudie, licensalternativ, inventering, mätbar audit, plan | Pinned tree, faktiskt audit-resultat och grön befintlig CI. Ingen produktionsändring |
-| F1 | Source lock, licens-/NOTICE-/datasetkontrakt, säker lokal ingest och syntaktisk parser | Arkiv-/blobhashar, officiell geometri-/katalogpin, path safety, budget, alla observerade meta-/parametertyper kategoriserade, kommentarer ignoreras, okänd/malformed ger explicit unsupported, syntetiska negativa tests; ingen redistribution |
-| F2 | Resolver och deterministisk compiler: geometriarv, SNAP_INCL/CLEAR, grid, transforms, dedup och proveniens | Oberoende 3001/3003/3020-orakel inklusive signed Y, include+geometriarv och clear-ID/ordning, skalning/spegling, cycle/missing/ambiguous; jämför med faktiskt LDCad-observation där möjligt, dokumentera avvikelser. Full coverage funnel, ingen ny leverans-PASS |
-| F3 | Pilot standardstuds: normaliserad data, konservativ matchning och nominell kroppskollision för 15–25 vanliga brick/plate-ID, delvalshjälp | Minst 15 godkända ID totalt (inkl. tre tidigare) om faktisk evidens stöder dem; annars dokumenterat blockerad expansion, inga godtyckliga ID. Handorakel för storlek/axel, brick/plate-säte, glapp, offset, side contact, felrotation, oprofilerad del, korrekt steg/montering och reparationsloop. Diagnostik jämför gamla tre profiler; allt unsupported fortsatt partial |
-| F4 | Integrera utökad studs-only validator i befintlig pipeline i isolerat utvecklings-/acceptansläge; ingen aktivering i ordinarie leverans före F5 | Ingen regression i samtliga 14 DEV-014E-fall, inklusive tidigare unsupported-fall som endast omklassas med ny evidens och separat orakel. Behåll en fryst treprofil-baslinje. Faktiska godkända och nekade exporter, reparation/ny validering, STEP/BOM och handoff; bounded 10k-part sparse test och tät-budget partial; same source hash/fingerprint. Ingen skiss/override |
-| F5 | Licensbeslut, datadistribution, integrerad offlineacceptans och först därefter aktivering i ordinarie leverans; operatörsprov | Separat licensbeslut före redistribution, notice/attribution, dataset-/manifesthash, strikt Engine allowlist, five runtimes + project + Engine på official snapshot, positiva/negativa paket-CLI, saknad/tamper/version mismatch fail closed, oberoende ZIP-test, ny manual fysisk/Studio-checklista. Inga ändringar på distributionsmotor 1.6.33, version eller release utan ägarbeslut |
-| F6 (senare separat beslut) | En kopplingsfamilj i taget: SNOT, pin/axel/hål, clips/bars, hjul/däck, hinge/ball | Särskilda matchnings- och collision-orakel, tillåtna frihetsgrader, partial/unsupported för övrigt. Praktisk provbyggnation före påstående om faktisk fysisk acceptans. Inte generell fysik; G fortsatt separat |
-
-Prioritera vanliga bricks/plates för att snabbt öka användbarheten. För hjulförsedda fordon (användarens tidigare racerbil) krävs minst verifierad hjul-/axel-/hållarkombination; ett direkt snap-ID för ett hjul räcker inte. En första hjulvertikal slice efter F5 kan väljas framför bred Technic-täckning, med verkliga delar och separat test.
-
-Mät varje steg: (1) officiella katalog-ID, (2) direkt patch-ID, (3) rå reachable declarations, (4) fullt resolverade utan blockerande okänd semantik, (5) match_supported per klass, (6) geometry_supported, (7) faktiskt godkända leveransprofiler + positiva/negativa par och modeller. Komplettera med representativ vanliga-delar-korg (explicit ID och källa; inte påstådd marknadsandel), felorsaker, max arbetstid/minne och datasetstorlek. Inga procentlöften innan oraklen passerat. Hög rå nåbarhet utan collision-stöd är inte byggbarhet.
-
-## Stopplinjer och kvarstående arbete
-
-Ingen produktionskopplingsdata, ny profil, ny release, Renderer-ändring, Modal-kostnad eller versionsuppgradering i F0. Shadow är en assisterande källa med egna fel/versionsdrift; ingen full fysisk garanti. Tidigare GP504/OpenCode-/host-/Studio-/fysisk acceptansgrindar kvarstår. Efter F0-merge med grön CI: F1, med explicit licensgranskning och read-only ingest. DEV-014E-manualen kan slutföras oberoende.
-
+`scripts/read_shadow_connectors.py` läser arkiven med den befintliga auditens säkra indexering, återanvänder `Pose` och transformerar cylindriska kandidater genom geometry type-1 och icke-rekursiv SNAP_INCL. Lokal grid och CLEAR stöds; okända metas, parametervärden och skalade/speglade ärvda kopplingar flaggas partial. Exakt dedup, enkel begränsning av grid/djup/arbetet; inte en full LDCad-implementation. Tre tidigare handgranskade delars stud-/sätescentra är ett separat orakel. Liten pilot på 18 vanliga ID; de är inte godkända byggprofiler. JSON är en utvecklingsartefakt i temporär CI, inte en leveransresurs. Ingen runtime-modul eller fysisk exportgate ändras. Syntetiska tests körs i ordinarie CI; pinned-source workflow kör läsaren två gånger och jämför byte. Licensdata behöver inte genereras eller återpubliceras förrän F3.
 
 ## Faktiskt audit-resultat (F0)
 
@@ -113,7 +81,7 @@ Verifierad implementation `1bd2ba354a4c1e15b6b4704a1732cb4cb0fa6a2a`. [Ordinarie
 | Därav utan direkt shadowfil | 15 896 | 62,99% |
 | Verifierade leveransprofiler, fortfarande | 3 | 0,01% |
 
-39 direkta Shadow-filer saknar katalogmatchning. 9 tvetydiga LDraw-referensförekomster lämnades oresolveerade i forskningsauditen. Rå reach är inte en matematisk övre/nedre garanti för faktisk täckning: kan inkludera bortklarerade/inkompatibla/skalade/ogiltiga snaps, och kan missa data genom ej resolveerad semantik. Den räknar minst en nåbar deklaration, inte ett komplett kopplingspar, inte en komplett partprofil eller kroppskollision. F2 måste mäta verklig resolverad täckning. F3–F5 måste mäta verifierad leveranskapacitet.
+39 direkta Shadow-filer saknar katalogmatchning. 9 tvetydiga LDraw-referensförekomster lämnades oresolveerade i forskningsauditen. Rå reach är inte en matematisk övre/nedre garanti för faktisk täckning: kan inkludera bortklarerade/inkompatibla/skalade/ogiltiga snaps, och kan missa data genom ej resolveerad semantik. Den räknar minst en nåbar deklaration, inte ett komplett kopplingspar, inte en komplett partprofil eller kroppskollision. F1–F2 undersöker resolverade kandidater för pilotdelar. F2–F3 verifierar faktisk leveranskapacitet.
 
 | Aktiv metatyp | Deklarationsrader | Filer |
 |---|---:|---:|
@@ -124,8 +92,8 @@ Verifierad implementation `1bd2ba354a4c1e15b6b4704a1732cb4cb0fa6a2a`. [Ordinarie
 | SNAP_GEN | 328 | 254 |
 | SNAP_CLP | 160 | 113 |
 
-Rå syntaxinventering ger också 3 366 CYL-gridförekomster, 1 553 CYL-slide, 58 CYL-mirror, 22 CYL-scale, 118 CLEAR-id, 134 GEN-match, 121 GEN-placement, två INCL-slide (inte i granskad äldre include-tabell), en CLP-gender och fyra CLP-group. Parsern i F1 ska inventera, klassificera och testa sådana avvikelser i stället för att gissa. Ingen aktiv SNAP_SPH i denna revision. Detaljer per typ/parameter och 38 handvalda del-ID finns i audit-JSON.
+Rå syntaxinventering ger också 3 366 CYL-gridförekomster, 1 553 CYL-slide, 58 CYL-mirror, 22 CYL-scale, 118 CLEAR-id, 134 GEN-match, 121 GEN-placement, två INCL-slide (inte i granskad äldre include-tabell), en CLP-gender och fyra CLP-group. Okänd semantik i F1 flaggas partial i stället för att gissas. Ingen aktiv SNAP_SPH i denna revision. Detaljer per typ/parameter och 38 handvalda del-ID finns i audit-JSON.
 
 Korgobservation: 3001, 3005, 3010, 3009, 3622, 3023, 3068b/3069b saknar direkt shadowfil men är rått nåbara, liksom 30027b, 56902 och 6249; 92912 och 6014b är kataloggiltiga men saknar rå nåbar deklaration i denna audit. 4624 och 3641 är direkt rådeklarerade. Det är kandidater till framtida hjul-/däckstudie, inte verifierade hjulpar. Dessa siffror motiverar fokus på arv och standardstuds före generell matchmotor. Ingen runtimeändring i F0.
 
-**Nästa steg:** F1 efter merge av PR #21 och slutligt gröna checks. Separat licensbeslut, säker source lock/ingest och syntaktisk parser; varken redistribution, produktions-PASS för nya delar eller ändrad exportpolicy. Manuell DEV-014E-acceptans fortsatt öppen.
+**Nästa steg:** F1 påbörjad enligt förenklad plan i PR #21. Ingen produktions-PASS för nya delar eller ändrad exportpolicy. Manuell DEV-014E-acceptans fortsatt öppen.

@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'scripts/audit_shadow_sources.py'
+      - 'scripts/read_shadow_connectors.py'
+      - 'scripts/test_shadow_connector_reader.py'
       - '.github/workflows/shadow-study.yml'
       - 'docs/dev-014f-shadow-study.md'
   workflow_dispatch:
@@ -33,8 +35,17 @@ jobs:
       - name: Aggregate study counts (no upstream files published)
         run: |
           python -B scripts/audit_shadow_sources.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/shadow-study.json"
+      - name: Experimental connector reader (no upstream dataset published)
+        run: |
+          python -B scripts/test_shadow_connector_reader.py
+          python -B scripts/read_shadow_connectors.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/candidates.json" --summary "$RUNNER_TEMP/shadow-candidate-summary.json"
+          python -B scripts/read_shadow_connectors.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/candidates-repeat.json" --summary "$RUNNER_TEMP/shadow-candidate-summary-repeat.json"
+          cmp "$RUNNER_TEMP/candidates.json" "$RUNNER_TEMP/candidates-repeat.json"
+          cmp "$RUNNER_TEMP/shadow-candidate-summary.json" "$RUNNER_TEMP/shadow-candidate-summary-repeat.json"
       - uses: actions/upload-artifact@v4
         with:
           name: dev-014f-shadow-study
-          path: ${{ runner.temp }}/shadow-study.json
+          path: |
+            ${{ runner.temp }}/shadow-study.json
+            ${{ runner.temp }}/shadow-candidate-summary.json
           if-no-files-found: error
