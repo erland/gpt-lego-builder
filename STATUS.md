@@ -40,3 +40,8 @@ DEV-014A COMPLETE i PR #16, verifierad implementation 0585a38e892679c49089a8f79b
 PR #16 mergad, main CI 48593102386 PASS. Ren expanderad kopplingsgraf och separat diagnostik implementerade; tre profiler, fasta budgeter, scope-bundna fel och partial. Faktiska gamla Studio-fixturen ingår som negativ fysisk regression. Full official CI, fem runtimepaket och Engine-verifiering återstår. Ingen exportpolicy-/Renderer-/releaseändring.
 
 DEV-014B COMPLETE i PR #17, verifierad implementation 6466723aff627ff638a68d5d3f38f0a21da02b5a, official CI 48595060054 PASS. Sju faktiska paket CRC/hash/paritet PASS, lokal graph-regression och faktisk diagnostik i fem runtimes + Engine PASS. Legacy Studio-fixture FAIL BV101, fyra delar/två komponenter, befintlig statisk validering PASS. Gles 10000-delars regression 4999 kandidatpar. Ingen exportgate, Renderer eller release ändrad. Nästa C efter merge och gröna checks.
+
+## DEV-014C
+PR #17 mergad, main CI 48598354989 PASS. Lokala byggstegsdiagnostik och atomiska montage implementerade, separata gemensamma arbetsbudgeter. Inga exportpolicy-/Renderer-/releaseändringar. Official CI och faktiska distributionspaket återstår.
+
+DEV-014C COMPLETE i PR #18, verifierad implementation 25fb0af19641f0d4c306c973cf1973fb34a916fa, official CI 48599389774 PASS. Sju faktiska paket CRC/hash/paritet PASS, lokal sekvensregression och 24 CLI-körprov i fem runtimes + Engine PASS. Sammanhängande slutmodell kan få BV302 vid felaktigt mellanliggande steg, korrigerad sekvens PASS. Ingen exportgate, Renderer eller release ändrad. Nästa D efter merge och gröna checks.

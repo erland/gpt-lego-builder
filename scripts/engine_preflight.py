@@ -14,7 +14,7 @@ import zipfile
 ENGINE_ID = 'lego-modellbyggaren'
 ENTRY = 'scripts/engine_selftest.py'
 REQUIRED = {
-    'scripts/'+n for n in ('interpret_requirements.py','validate_model.py','export_validated_model.py','failure_handling.py','model_validation.py','geometry_validation.py','connection_profiles.py','assembly_graph.py','buildability_diagnostics.py','ldraw_catalog.py','ldraw_export.py','runtime_paths.py','validate_catalog.py','requirements.txt','engine_selftest.py','engine_preflight.py','renderer_handoff.py')
+    'scripts/'+n for n in ('interpret_requirements.py','validate_model.py','export_validated_model.py','failure_handling.py','model_validation.py','geometry_validation.py','connection_profiles.py','assembly_graph.py','buildability_diagnostics.py','sequence_connectivity.py','ldraw_catalog.py','ldraw_export.py','runtime_paths.py','validate_catalog.py','requirements.txt','engine_selftest.py','engine_preflight.py','renderer_handoff.py')
 } | {'catalog/catalog.json','catalog/source.yaml','schemas/examples/simple-table.valid.json','examples/studio-compatibility/03-submodels-mpd/model.json','tests/catalog/unknown-part.invalid.json','tests/geometry/overlap.invalid.json'} | {
     'schemas/'+n+'.schema.json' for n in ('model','catalog','construction-plan','interpreted-request','failure-resolution')
 }
