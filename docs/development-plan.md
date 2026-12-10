@@ -568,3 +568,6 @@ DEV-014C COMPLETE offline: [fysisk byggsekvens](dev-014c-sequence-connectivity.m
 
 
 DEV-014D COMPLETE offline i PR #19: blockerande fysisk leveransgate, korrigeringsloop och byte-exakt återvaliderad handoff. Official PR-CI 48619555501 PASS, push CI 48619548979 PASS. Sju faktiska ZIP, nio modulhashar, officiell geometrievidens och 150 oberoende CLI-entrypoint-prov i fem runtimepaket + Engine PASS; sju rapporter byte-identiska mellan alla sex. Nästa DEV-014E efter merge och gröna checks. Ingen release, Renderer-ändring eller Modal. Se [DEV-014D](dev-014d-delivery-gate.md).
+
+
+DEV-014E: 14 frysta referensmodeller och oberoende orakel; kör samma CLI-ingångar ur faktiskt projekt-ZIP, fem runtimepaket och LEGO Engine. CI och oberoende artefaktkontroll återstår; fysisk provbyggnation och Studio not_run. Ingen runtime-/release-/Renderer-ändring. Se [DEV-014E](dev-014e-reference-acceptance.md).

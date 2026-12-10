@@ -33,3 +33,6 @@ DEV-014A COMPLETE offline: [kopplingsprofiler för tre standarddelar](docs/dev-0
 DEV-014B COMPLETE offline: [fysisk kopplingsgraf](docs/dev-014b-connectivity-graph.md), CI 48595060054 PASS. Separat diagnostik av standardkopplingar, komponenter och nominella kroppskollisioner över delmodellgränser; okänt/partial skiljs från fail. Fem runtimepaket + Engine verifierade. Ännu ingen blockerande exportvalidering. Nästa DEV-014C efter merge PR #17 och gröna checks.
 
 DEV-014C COMPLETE offline: [byggsekvensens sammanfogning](docs/dev-014c-sequence-connectivity.md), CI 48599389774 PASS. Lokala STEP-slutlägen och montage kontrolleras deterministiskt; fem runtimepaket + Engine verifierade. Ännu ingen blockerande exportvalidering. Nästa DEV-014D efter merge PR #18 och gröna checks.
+
+
+DEV-014E: 14 frysta referensmodeller och oberoende orakel; kör samma CLI-ingångar ur faktiskt projekt-ZIP, fem runtimepaket och LEGO Engine. CI och oberoende artefaktkontroll återstår; fysisk provbyggnation och Studio not_run. Ingen runtime-/release-/Renderer-ändring. Se [DEV-014E](docs/dev-014e-reference-acceptance.md).
