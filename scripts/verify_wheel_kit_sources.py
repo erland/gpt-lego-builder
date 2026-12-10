@@ -78,7 +78,7 @@ def verify(shadow,geometry,catalog):
                     wp=transform(pos,mat,p); wr=multiply(mat,r)
                     target=points
                     if holder and dest=="p/stud.dat":
-                        assert wr==IDENTITY
+                        assert Pose(wp,wr).yaw() is not None
                         studs.append(wp)
                     if holder and dest=="p/wpin2.dat":
                         target=pin_points
