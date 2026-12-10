@@ -69,7 +69,7 @@ Version 1 behöver inte generera PDF-bygginstruktioner, garantera historisk till
 - Om katalogen saknas, inte kan läsas eller inte innehåller delen ska kontrollen falla stängt: konstruera om eller avstå.
 
 
-## Blockerande leveransgate (DEV-014D)
+## Statisk leveransgate
 
 - En modell får endast lämnas som verifierad när hela rapporten har result=pass, schema/katalog/static_structure samt connectivity/assembly_geometry är passed och sequence_connectivity är passed (eller not_provided för geometri utan begärd byggsekvens). Fysisk PARTIAL blockerar leverans; förenkla eller konstruera om med de tre evidensbundna profilerna 3001.dat, 3003.dat, 3020.dat, eller avstå. Okända kopplingar är inte bevisade fel. Ingen skissexport/override och ingen direkt låg-nivå-export. Stability är not_checked; ingen full fysisk garanti.
 - Färgkod ska finnas i katalogens index från `LDConfig.ldr`; detta bevisar inte att en viss del har producerats i färgen.

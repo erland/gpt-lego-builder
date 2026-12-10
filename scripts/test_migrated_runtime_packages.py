@@ -111,6 +111,20 @@ def main():
             run('buildability_diagnostics.py',connected_path,catalog,'--report',diagnostic,'--allow-fixture')
             sd=json.loads(diagnostic.read_text())
             test('connected_mount_sequence',sd['checks']['sequence_connectivity']=='passed' and [s['physical_parts'] for s in sd['sequence']['steps']]==[1,2,2,4])
+            partial=json.loads(connected_path.read_text())
+            partial['submodels'][0]['submodel_instances'][1]['placement']['position']['x']=-40
+            partial_path=workspace/'partial.json'; partial_path.write_text(json.dumps(partial))
+            run('validate_model.py',partial_path,catalog,'--allow-fixture','--report',report,expected=1)
+            pr=json.loads(report.read_text())
+            test('partial_delivery_block',pr['result']=='fail' and pr['buildability']['result']=='partial' and pr['checks']['connectivity']=='partial')
+            blocked_partial=workspace/'partial.mpd'
+            run('export_validated_model.py',partial_path,catalog,blocked_partial,'--allow-fixture',expected=1)
+            test('partial_no_export',not blocked_partial.exists())
+            repair=workspace/'physical-repair.json'
+            run('failure_handling.py',report,catalog,'--output',repair)
+            rr=json.loads(repair.read_text())
+            Draft202012Validator(json.loads((schema/'failure-resolution.schema.json').read_text())).validate(rr)
+            test('physical_repair_plan',not rr['delivery_allowed'] and rr['status']=='repair_planned' and any('BV092' in a['finding_codes'] for a in rr['actions']))
             seq_output=workspace/'sequence.mpd'
             run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture',expected=1)
             test('sequence_no_export',not seq_output.exists())

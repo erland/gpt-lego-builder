@@ -70,6 +70,10 @@ def main():
         run('renderer_handoff.py','prepare',output,'--output',handoff,'--internal-model',mp,'--catalog',cp,'--allow-fixture')
         assert json.loads(handoff.read_text())['text'].encode()==original
         handoff.unlink()
+        output.write_bytes(original+b'0 changed\n')
+        run('renderer_handoff.py','prepare',output,'--output',handoff,'--internal-model',mp,'--catalog',cp,'--allow-fixture',expected=1)
+        assert not handoff.exists()
+        output.write_bytes(original)
         mp.write_text(json.dumps(bad))
         run('export_validated_model.py',mp,cp,output,'--allow-fixture',expected=1)
         assert output.read_bytes()==original

@@ -9,3 +9,5 @@ Baslinje 2e7ac81d3d8e2245f893d94cc7bc5ce207faeddc, main CI 48606148029 PASS. DEV
 - Tre stödda profiler. Ingen allmän mesh-, clutch-, stabilitets- eller monteringsåtkomstgaranti. Ingen release, extern Renderer-ändring eller Modal. Versionspinning 1.6.33 oförändrad.
 
 Full CI, faktiskt projekt-ZIP, fem runtimepaket och LEGO Engine samt oberoende artefaktkontroll krävs innan COMPLETE. Lokal GPT Byggaren Engine saknas i aktuell arbetsyta; ingen lokal paketering eller hostacceptans påstås.
+
+Initial official CI [48619296113](https://github.com/erland/gpt-lego-builder/actions/runs/48619296113): official catalog 25235 parts/322 colors, pinned geometrievidence PASS, DEV-014A–D and 8/8 evals PASS; distribution build failed because assembly section title changed. Restore canonical section identifier without reverting gate semantics; extend partial/repair package tests and exact-byte mismatch test. Full fresh CI still required.

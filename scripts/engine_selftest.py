@@ -90,6 +90,21 @@ def main():
         seqdiag=json.loads(diagnostic.read_text())
         if seqdiag['checks']['sequence_connectivity']!='passed' or [s['physical_parts'] for s in seqdiag['sequence']['steps']]!=[1,2,2,4]:
             raise ValueError('Connected mounting sequence failed')
+        partial=json.loads(connected_path.read_text())
+        partial['submodels'][0]['submodel_instances'][1]['placement']['position']['x']=-40
+        partial_path=w/'partial.json'; partial_path.write_text(json.dumps(partial))
+        run('validate_model.py',partial_path,catalog,'--report',report,*flags,expected=1)
+        pr=json.loads(report.read_text())
+        if pr['buildability']['result']!='partial' or pr['checks']['connectivity']!='partial':
+            raise ValueError('Partial model was not distinguished from known failure')
+        repair=w/'repair.json'
+        run('failure_handling.py',report,catalog,'--output',repair)
+        rr=json.loads(repair.read_text())
+        if rr['delivery_allowed'] or rr['status']!='repair_planned' or not any('BV092' in a['finding_codes'] for a in rr['actions']):
+            raise ValueError('Physical repair plan missing')
+        partial_out=w/'partial.mpd'
+        run('export_validated_model.py',partial_path,catalog,partial_out,*flags,expected=1)
+        if partial_out.exists(): raise ValueError('Partial model exported')
         stepped = w/'sequence.mpd'
         run('export_validated_model.py',sequence,catalog,stepped,'--format','mpd',*flags,expected=1)
         if stepped.exists(): raise ValueError('Disconnected sequence exported')
