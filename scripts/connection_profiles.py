@@ -108,8 +108,8 @@ class PlacedProfile:
     body_min: Vec
     body_max: Vec
 
-def place(part_id,pose):
-    profile=PROFILES.get(part_id.lower())
+def place(part_id,pose,*,profiles=PROFILES):
+    profile=profiles.get(part_id.lower())
     yaw=pose.yaw()
     if profile is None or yaw is None:
         return None
