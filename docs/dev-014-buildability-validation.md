@@ -55,4 +55,4 @@ Modellbyggaren äger konstruktionsregler, deterministisk fysisk kontroll, korrig
 
 DEV-014 plan upprättad; inga fysiska kontroller implementerade ännu. Nästa DEV-014A efter planens CI/merge. Övriga befintliga blockerare och separata användarbeslut oförändrade.
 
-DEV-014A implementation in progress: three explicit standard-stud profiles and pure pose/seat matching; official archive evidence gate, five runtime smoke tests and Engine selftest extended. See [A implementation](dev-014a-connection-profiles.md). No export gate change; B remains pending until A verification.
+DEV-014A COMPLETE offline: three explicit standard-stud profiles, pure pose/seat matching, verified actual official 2026-11 geometry with 15 dependency hashes pinned, CI 48590194741 and five runtime/Engine verification PASS. See [A verification](dev-014a-connection-profiles.md). No export gate change. Next B after owner merge PR #16 and latest green checks.
