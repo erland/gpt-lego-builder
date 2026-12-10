@@ -29,7 +29,7 @@ def candidate_profiles(data):
         raise ValueError("Unexpected F1 candidate snapshot")
     profiles=dict(PROFILES)
     for ident,(x,z,h) in PILOT_DIMENSIONS.items():
-        p=Profile(ident,x,z,h,"official 2026-11","https://library.ldraw.org/")
+        p=Profile(ident,x,z,h,"not separately reviewed; see actual archive header","https://library.ldraw.org/")
         raw=data["parts"][ident]
         if raw["status"]!="candidate" or raw["issues"]:
             raise ValueError(f"{ident}: unresolved candidate")
@@ -103,11 +103,9 @@ def main():
     if data["ldraw_archive_sha256"]!=sha(a.geometry):
         raise ValueError("Candidate geometry mismatch")
     profiles=candidate_profiles(data)
-    # Reuse A's actual mesh traversal and literal rim checks. For the larger
-    # plates, stud4 tube placement need not match A's special 2-row formula.
-    # Check actual upright studs, nominal body bounds, both rim corners,
-    # protrusion and actual geometry dependency hashes.
-    evidence=check(a.geometry,{k:profiles[k] for k in PILOT_DIMENSIONS},legacy_tubes=False)
+    # Reuse A's actual geometry traversal and generalize the rectangular tube
+    # grid to both axes. Check studs, body bounds, rim, tubes and protrusion.
+    evidence=check(a.geometry,{k:profiles[k] for k in PILOT_DIMENSIONS})
     count=exercise(profiles)
     report={"scope":"offline experimental nominal standard-stud profiles; not runtime or physical acceptance",
             "shadow_commit":PIN,"catalog_fingerprint":CATALOG_PIN,
