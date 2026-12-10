@@ -219,17 +219,17 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: DEV-014F4_verify
+  next_step: DEV-014E_F4_manual_acceptance
   steps:
     DEV-014A: complete
     DEV-014B: complete
     DEV-014C: complete
     DEV-014D: complete
     DEV-014E: technical_pass_manual_pending
-    DEV-014F: in_progress
+    DEV-014F: complete_offline_manual_pending
     DEV-014G: deferred
-  implementation: dev014e_offline_acceptance_complete
-  physical_validation: blocking_standard_stud_scope_verified_offline
+  implementation: dev014f4_offline_acceptance_complete
+  physical_validation: blocking_standard_stud_and_fixed_wheel_scope_verified_offline
   dev014a:
     profile_version: basic-stud-seating-v1
     part_ids: [3001.dat, 3003.dat, 3020.dat]
@@ -448,7 +448,7 @@ buildability_development:
     manual_studio: not_run
     evidence: docs/dev-014e-reference-acceptance.md
   dev014f:
-    status: experimental_f4_pending_ci
+    status: experimental_f4_complete_offline
     baseline_main: 0e3410c77b01ab6df12dd400f1e08f9f28213106
     baseline_main_ci: 48624634301
     owner_decision: study_authorized_2026-12-10
@@ -481,10 +481,12 @@ buildability_development:
     raw_mixed_candidates_without_direct_shadow: 15896
     ambiguous_geometry_references: 9
     resolved_connector_coverage: not_measured
-    production_activation: f3_verified_offline
+    production_activation: f4_verified_offline
     license_handling: upstream_license_and_attribution_with_data
     experiment_plan: simplified_F1_F4
-    approved_delivery_profiles: 10
+    approved_delivery_profiles: 12
+    approved_standard_stud_profiles: 10
+    approved_fixed_wheel_kit_part_ids: [4600.dat, 4624c01.dat]
     distribution_authorization: experimental_data_bundled_existing_packages_only
     production_gate_changed: true
     f1:
@@ -566,12 +568,59 @@ buildability_development:
       evals: 8/8
       lint_warning: GP504
       physical_studio_acceptance: not_run
+    f4:
+      baseline_main: 81449b89c359a95d3bd4b4dd6ced2651f1e6c316
+      baseline_main_ci: 48645302570
+      verified_head: fc5e38601de26bf19f38fbf450fc9ab6a0327977
+      official_ci: 48648029096
+      push_ci: 48648018231
+      source_ci: 48648029198
+      build_version: 1.1.0-ci.279
+      profile_version: standard-stud-wheel-pilot-v3
+      holder: 4600.dat
+      wheel_assembly: 4624c01.dat
+      rim: 4624.dat
+      tyre: 3641.dat
+      axle: molded_into_holder
+      graph_cases: 12
+      standard_stud_regression_cases: 438
+      actual_pin_tip_radius_ldu: 4.333443
+      actual_min_sampled_rim_retaining_cavity_radius_ldu: 5.884344
+      source_geometry_dependency_files: 58
+      source_shadow_files: 5
+      source_evidence_artifact_id: 16455548647
+      source_evidence_sha256: 7011091eb95278b6ef2009b6d579e607f03cdbfc748cd645fa48f3139c45d487
+      wheel_kit_report_sha256: e7d442c8b9f9c61839fc3aefbdb5d37d892ff6917148dff84c3fb4714dea81ff
+      profile_asset_sha256: a45e2dffd9fc97a889b1b6a64103695aa25e11aeea1cac3d9ba69051c0798096
+      reference_cases_per_target: 28
+      positive_cases: 9
+      negative_or_partial_cases: 19
+      official_cli_calls: 917
+      fixture_cases_per_target: 11
+      fixture_official_only_skips: 17
+      racer_ldraw_instances: 9
+      racer_physical_pieces: 13
+      racer_steps: 7
+      racer_edges: 8
+      racer_wheel_edges: 4
+      racer_export_sha256: 096d24910d754966a5f5b391c3f620f33f263a395f4f9a649401c09c12a1cf66
+      racer_report_sha256: 757e753a4f3d969d416371d82b8bc966b7ff7641431ce4e496e5cf3726805708
+      reference_evidence_artifact_id: 16455578720
+      reference_evidence_sha256: f91c2d4b66ec72c3ff79ab45ad08d1dacf04a981c0324edf7a871792e4c9de70
+      reference_summary_sha256: 0a3b198fbfe95cc1aadb691ca635ab8810606fb1f17dc5ca5dc003f618e8aaad
+      distributions_artifact_id: 16457250654
+      distributions_artifact_sha256: b6e8ccdd95d0d3e3cbfb7a71d7798ea67785da523c9ca35b66e4dac10eb4fe07
+      engine_zip_sha256: c8e1e31464ed9b0f7864018c9def242e5c2c0db5183d0f3096576bf0145ad923
+      independent_artifact_crc_sha256: pass
+      independent_cli_calls: 917
+      independent_evidence_file_parity: 464_byte_identical
+      physical_studio_rolling_acceptance: not_run
     steps:
       DEV-014F0: complete
       DEV-014F1: complete
       DEV-014F2: complete
       DEV-014F3: complete
-      DEV-014F4: implemented_pending_ci
+      DEV-014F4: complete
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

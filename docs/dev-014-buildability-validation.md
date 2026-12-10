@@ -78,3 +78,6 @@ DEV-014F2 COMPLETE (experiment): sju nya plattor, totalt tio testade standardstu
 
 
 DEV-014F3 COMPLETE offline: tio ordinarie nominella standardstudsprofiler, liten JSON med sju nya plattor, originallicens och attribution. Official CI 48641895489 PASS, push 48641861511 PASS, pinned-source 48641895565 PASS. 21/21 referenser per paket (679 CLI-anrop i sju ZIP), oberoende lokal omkörning 679/679 och 359 evidensfiler byte-identiska. Två nya LDR-exporter med exakt BOM/STEP, fem negativa fall blockeras inklusive stale export/handoff. Fysisk/Studio not_run; inga ändringar i Renderer, release eller distributionsmotorpin. Nästa F4: verifierad hjul-/axel-/hållarkombination efter merge.
+
+
+DEV-014F4 COMPLETE offline (avgränsad hjulpilot); förenklad F0–F4-plan slutförd tekniskt. Tio studprofiler + 4600/4624c01, exakt fyra hjulkanter i racer, 9 LDraw-instanser/13 lösa delar, sju byggsteg. Faktisk källaudit 48648029198, official CI 48648029096, push 48648018231 PASS. 28/28 referenser i sju ZIP, 917 CLI-anrop; lokal omkörning 917/917, 464 byte-identiska evidensfiler. Fysisk/Studio/rullning not_run. Nästa: fysisk provbyggnation och Studio-acceptans för racer och DEV-014E, G deferred.
