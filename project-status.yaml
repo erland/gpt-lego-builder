@@ -219,14 +219,14 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: verify_DEV-014E_manual
+  next_step: DEV-014F2
   steps:
     DEV-014A: complete
     DEV-014B: complete
     DEV-014C: complete
     DEV-014D: complete
     DEV-014E: technical_pass_manual_pending
-    DEV-014F: deferred
+    DEV-014F: in_progress
     DEV-014G: deferred
   implementation: dev014e_offline_acceptance_complete
   physical_validation: blocking_standard_stud_scope_verified_offline
@@ -447,6 +447,68 @@ buildability_development:
     manual_physical_build: not_run
     manual_studio: not_run
     evidence: docs/dev-014e-reference-acceptance.md
+  dev014f:
+    status: experimental_f1_complete
+    baseline_main: 0e3410c77b01ab6df12dd400f1e08f9f28213106
+    baseline_main_ci: 48624634301
+    owner_decision: study_authorized_2026-12-10
+    plan: docs/dev-014f-shadow-study.md
+    shadow_commit: 9b1131fb1991f8c0bfc072325e4e12f6271aba35
+    shadow_tree: b498373d9258a0a723e5ac549171b09208da5bb2
+    shadow_license: CC-BY-SA-4.0
+    shadow_dat_files: 4285
+    shadow_top_level_part_files: 3349
+    shadow_subpart_files: 849
+    shadow_primitive_files: 87
+    verified_study_head: 1bd2ba354a4c1e15b6b4704a1732cb4cb0fa6a2a
+    verified_pr_ci: 48626019613
+    verified_push_ci: 48626007698
+    coverage_audit: pass
+    audit_ci: 48626019699
+    audit_job: 149436815482
+    audit_artifact_id: 16445297693
+    audit_artifact_sha256: 5582ff4310dc38183f376b470f0e567a153137cfd4aa05806b5eb9a24be6639a
+    audit_json_sha256: 25986856c0c65b7da93225561442af6ccde90b298d11dd87455f2aad4617887b
+    audit_artifact_crc_sha256_verified: true
+    shadow_git_archive_sha256: f79c6861871ca3b204177c40aafc8bc591190eaff4f1660a9fd4b247f4f6979d
+    ldraw_archive_sha256: 5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241
+    catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    official_catalog_parts: 25235
+    direct_shadow_catalog_matches: 3310
+    direct_declaration_catalog_matches: 2965
+    raw_geometry_reachable_candidates: 19088
+    raw_mixed_reachable_candidates: 19190
+    raw_mixed_candidates_without_direct_shadow: 15896
+    ambiguous_geometry_references: 9
+    resolved_connector_coverage: not_measured
+    production_activation: blocked_until_F3_verified_integration
+    license_handling: upstream_license_and_attribution_with_data
+    experiment_plan: simplified_F1_F4
+    approved_delivery_profiles: 3
+    distribution_authorization: false
+    production_gate_changed: false
+    f1:
+      verified_head: 9b03ebf9f0c9444ad4e2352e228e3f22d29e55ca
+      official_ci: 48632438018
+      push_ci: 48632419090
+      source_ci: 48632438066
+      candidate_parts: 18
+      cylinder_candidates: 313
+      candidate_without_reported_issue: 12
+      partial: 6
+      standard_centres_both_sides_without_reported_issue: 10
+      existing_profile_oracle: pass_3_of_3
+      deterministic_repeat: pass_byte_identical
+      candidate_json_sha256: 14a9b2975d72ab721ad08e2ba30d300ce9a8d885a505369995187b0dcba9f823
+      summary_artifact_id: 16450575330
+      summary_artifact_sha256: 1910f22e9edf0a021ec6e9599dfc78feea90708025e9afd4cd8e540a024f4ccc
+      independent_summary_crc_sha256: pass
+    steps:
+      DEV-014F0: complete
+      DEV-014F1: complete
+      DEV-014F2: pending
+      DEV-014F3: pending
+      DEV-014F4: pending
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

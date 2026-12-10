@@ -1,0 +1,51 @@
+# Research evidence only. No production runtime dependency or release asset.
+name: DEV-014F shadow study
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_shadow_sources.py'
+      - 'scripts/read_shadow_connectors.py'
+      - 'scripts/test_shadow_connector_reader.py'
+      - '.github/workflows/shadow-study.yml'
+      - 'docs/dev-014f-shadow-study.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify pinned upstream data only
+        env:
+          SHADOW_COMMIT: 9b1131fb1991f8c0bfc072325e4e12f6271aba35
+          SHADOW_TREE: b498373d9258a0a723e5ac549171b09208da5bb2
+        run: |
+          git init "$RUNNER_TEMP/shadow"
+          git -C "$RUNNER_TEMP/shadow" fetch --no-tags --depth=1 https://github.com/RolandMelkert/LDCadShadowLibrary.git "$SHADOW_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/shadow" rev-parse FETCH_HEAD)" = "$SHADOW_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/shadow" rev-parse 'FETCH_HEAD^{tree}')" = "$SHADOW_TREE"
+          git -C "$RUNNER_TEMP/shadow" archive --format=zip --prefix=shadow/ --output="$RUNNER_TEMP/shadow.zip" FETCH_HEAD
+          curl --fail --location --retry 3 https://library.ldraw.org/library/updates/complete.zip --output "$RUNNER_TEMP/ldraw.zip"
+          python -B scripts/build_ldraw_catalog.py "$RUNNER_TEMP/ldraw.zip" "$RUNNER_TEMP/catalog.json" --release latest --kind official_release --canonical-url https://library.ldraw.org/library/updates/complete.zip
+      - name: Aggregate study counts (no upstream files published)
+        run: |
+          python -B scripts/audit_shadow_sources.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/shadow-study.json"
+      - name: Experimental connector reader (no upstream dataset published)
+        run: |
+          python -B scripts/test_shadow_connector_reader.py
+          python -B scripts/read_shadow_connectors.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/candidates.json" --summary "$RUNNER_TEMP/shadow-candidate-summary.json"
+          python -B scripts/read_shadow_connectors.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/candidates-repeat.json" --summary "$RUNNER_TEMP/shadow-candidate-summary-repeat.json"
+          cmp "$RUNNER_TEMP/candidates.json" "$RUNNER_TEMP/candidates-repeat.json"
+          cmp "$RUNNER_TEMP/shadow-candidate-summary.json" "$RUNNER_TEMP/shadow-candidate-summary-repeat.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-014f-shadow-study
+          path: |
+            ${{ runner.temp }}/shadow-study.json
+            ${{ runner.temp }}/shadow-candidate-summary.json
+          if-no-files-found: error
