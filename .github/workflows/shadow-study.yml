@@ -6,6 +6,11 @@ on:
       - 'scripts/audit_shadow_sources.py'
       - 'scripts/read_shadow_connectors.py'
       - 'scripts/test_shadow_connector_reader.py'
+      - 'scripts/shadow_stud_pilot.py'
+      - 'scripts/test_shadow_stud_pilot.py'
+      - 'scripts/connection_profiles.py'
+      - 'scripts/assembly_graph.py'
+      - 'scripts/verify_connection_profile_sources.py'
       - '.github/workflows/shadow-study.yml'
       - 'docs/dev-014f-shadow-study.md'
   workflow_dispatch:
@@ -42,10 +47,15 @@ jobs:
           python -B scripts/read_shadow_connectors.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/candidates-repeat.json" --summary "$RUNNER_TEMP/shadow-candidate-summary-repeat.json"
           cmp "$RUNNER_TEMP/candidates.json" "$RUNNER_TEMP/candidates-repeat.json"
           cmp "$RUNNER_TEMP/shadow-candidate-summary.json" "$RUNNER_TEMP/shadow-candidate-summary-repeat.json"
+      - name: Verify experimental standard-stud pilot
+        run: |
+          python -B scripts/test_shadow_stud_pilot.py
+          python -B scripts/shadow_stud_pilot.py --candidates "$RUNNER_TEMP/candidates.json" --geometry "$RUNNER_TEMP/ldraw.zip" --output "$RUNNER_TEMP/shadow-stud-pilot.json"
       - uses: actions/upload-artifact@v4
         with:
           name: dev-014f-shadow-study
           path: |
             ${{ runner.temp }}/shadow-study.json
             ${{ runner.temp }}/shadow-candidate-summary.json
+            ${{ runner.temp }}/shadow-stud-pilot.json
           if-no-files-found: error

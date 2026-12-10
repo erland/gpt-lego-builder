@@ -12,7 +12,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from connection_profiles import PROFILES, PROFILE_VERSION, IDENTITY, transform, multiply
 
-def check(archive):
+def check(archive,profiles=PROFILES):
     report={}
     with ZipFile(archive) as z:
         names={}
@@ -24,7 +24,7 @@ def check(archive):
                 if norm in names:
                     raise ValueError(f"Duplicate geometry path: {norm}")
                 names[norm]=name
-        for part,profile in PROFILES.items():
+        for part,profile in profiles.items():
             hashes={}
             studs=[]
             tubes=[]
@@ -91,8 +91,9 @@ def check(archive):
                 for xx in (-x,x):
                     for zz in (-zhalf,zhalf):
                         assert (xx,profile.height,zz) in body,(part,xx,zz,"rim")
-            expected_tubes=[((x,4,0),(1,0,0,0,-(profile.height-4)/4,0,0,0,1))
-                            for x in range(-profile.x_half+20,profile.x_half,20)]
+            expected_tubes=[((x,4,z),(1,0,0,0,-(profile.height-4)/4,0,0,0,1))
+                            for x in range(-profile.x_half+20,profile.x_half,20)
+                            for z in range(-profile.z_half+20,profile.z_half,20)]
             assert sorted(tubes)==sorted(expected_tubes),(part,tubes)
             assert min(p[1] for p in all_points)==-4,(part,"stud protrusion")
             report[part]={"tracker_reviewed_update":profile.source_update,
