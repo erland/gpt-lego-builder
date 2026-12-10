@@ -7,6 +7,8 @@ on:
       - 'scripts/read_shadow_connectors.py'
       - 'scripts/test_shadow_connector_reader.py'
       - 'scripts/shadow_stud_pilot.py'
+      - 'scripts/verify_wheel_kit_sources.py'
+      - 'scripts/test_wheel_kit.py'
       - 'catalog/verified-stud-profiles.json'
       - 'catalog/SHADOW-LICENSE.txt'
       - 'catalog/SHADOW-NOTICE.md'
@@ -54,6 +56,10 @@ jobs:
         run: |
           python -B scripts/test_shadow_stud_pilot.py
           python -B scripts/shadow_stud_pilot.py --candidates "$RUNNER_TEMP/candidates.json" --geometry "$RUNNER_TEMP/ldraw.zip" --output "$RUNNER_TEMP/shadow-stud-pilot.json"
+      - name: Verify fixed wheel kit against official geometry and Shadow
+        run: |
+          python -B scripts/test_wheel_kit.py
+          python -B scripts/verify_wheel_kit_sources.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/wheel-kit-evidence.json"
       - uses: actions/upload-artifact@v4
         with:
           name: dev-014f-shadow-study
@@ -61,4 +67,5 @@ jobs:
             ${{ runner.temp }}/shadow-study.json
             ${{ runner.temp }}/shadow-candidate-summary.json
             ${{ runner.temp }}/shadow-stud-pilot.json
+            ${{ runner.temp }}/wheel-kit-evidence.json
           if-no-files-found: error

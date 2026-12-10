@@ -539,6 +539,186 @@
         ]
       },
       "repair_reference": "pilot-chassis"
+    },
+    {
+      "id": "pilot-racer",
+      "file": "pilot-racer.json",
+      "description": "Liten racerbil med två hjulfästen och fyra kompletta hjul",
+      "official_only": true,
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "passed",
+        "edges": 8,
+        "components": 1,
+        "step_components": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "format": "ldr",
+        "records": [
+          "1 0 0 0 -60 1 0 0 0 1 0 0 0 1 4600.dat",
+          "0 STEP",
+          "1 4 0 -8 0 0 0 1 0 1 0 -1 0 0 3034.dat",
+          "0 STEP",
+          "1 0 0 0 60 1 0 0 0 1 0 0 0 1 4600.dat",
+          "0 STEP",
+          "1 7 -30 5 -60 0 0 1 0 1 0 -1 0 0 4624c01.dat",
+          "1 7 30 5 -60 0 0 -1 0 1 0 1 0 0 4624c01.dat",
+          "0 STEP",
+          "1 7 -30 5 60 0 0 1 0 1 0 -1 0 0 4624c01.dat",
+          "1 7 30 5 60 0 0 -1 0 1 0 1 0 0 4624c01.dat",
+          "0 STEP",
+          "1 14 0 -16 -40 1 0 0 0 1 0 0 0 1 3022.dat",
+          "0 STEP",
+          "1 4 0 -32 20 1 0 0 0 1 0 0 0 1 3003.dat"
+        ],
+        "bom": {
+          "0:4600.dat": 2,
+          "4:3034.dat": 1,
+          "7:4624c01.dat": 4,
+          "14:3022.dat": 1,
+          "4:3003.dat": 1
+        },
+        "wheel_edges": 4,
+        "parts": 9
+      }
+    },
+    {
+      "id": "wheel-gap",
+      "file": "wheel-gap.json",
+      "description": "Hjul utanför axeltappen",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "not_provided",
+        "edges": 0,
+        "components": 2,
+        "required_codes": [
+          "BV101"
+        ],
+        "parts": 2
+      },
+      "repair_reference": "pilot-racer"
+    },
+    {
+      "id": "wheel-reversed",
+      "file": "wheel-reversed.json",
+      "description": "Hjul felvänt på axeltappen",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "failed",
+        "sequence_connectivity": "not_provided",
+        "edges": 0,
+        "components": 2,
+        "required_codes": [
+          "BV201"
+        ],
+        "parts": 2
+      },
+      "repair_reference": "pilot-racer"
+    },
+    {
+      "id": "wheel-duplicate",
+      "file": "wheel-duplicate.json",
+      "description": "Två hjul på samma tapp",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "passed",
+        "assembly_geometry": "failed",
+        "sequence_connectivity": "not_provided",
+        "edges": 2,
+        "components": 1,
+        "required_codes": [
+          "BV201"
+        ],
+        "parts": 3
+      },
+      "repair_reference": "pilot-racer"
+    },
+    {
+      "id": "wheel-chassis-collision",
+      "file": "wheel-chassis-collision.json",
+      "description": "Pinne blockerad av annan kloss",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "failed",
+        "sequence_connectivity": "not_provided",
+        "edges": 0,
+        "components": 2,
+        "required_codes": [
+          "BV201"
+        ],
+        "parts": 2
+      },
+      "repair_reference": "pilot-racer"
+    },
+    {
+      "id": "wheel-unknown",
+      "file": "wheel-unknown.json",
+      "description": "Bar fälg utan verifierad profil",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "partial",
+        "connectivity": "partial",
+        "assembly_geometry": "partial",
+        "sequence_connectivity": "not_provided",
+        "edges": 0,
+        "components": 2,
+        "required_codes": [
+          "BV091"
+        ],
+        "parts": 2
+      },
+      "repair_reference": "pilot-racer"
+    },
+    {
+      "id": "wheel-bad-step",
+      "file": "wheel-bad-step.json",
+      "description": "Racer med frånkopplat andra byggsteg",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "failed",
+        "edges": 8,
+        "components": 1,
+        "required_codes": [
+          "BV302"
+        ],
+        "step_components": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "parts": 9
+      },
+      "repair_reference": "pilot-racer"
     }
   ]
 }

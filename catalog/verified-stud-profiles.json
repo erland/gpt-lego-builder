@@ -82,7 +82,7 @@
       ]
     ],
     "pin_length": 12,
-    "pin_radial_envelope": 6,
+    "pin_radial_envelope": 10,
     "pin_inner_x": 20,
     "wheel_opening": [
       0,

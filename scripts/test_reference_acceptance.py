@@ -98,7 +98,7 @@ def worker(runtime,refs,output,flat):
             require(code==expected,f'{script}: expected {expected}, got {code}: {capture.getvalue()}')
         finally: sys.argv=old
     cases=load(refs/'cases.json')['cases']
-    require(len(cases)==21 and len({c['id'] for c in cases})==21,'Reference inventory drift')
+    require(len(cases)==28 and len({c['id'] for c in cases})==28,'Reference inventory drift')
     results={}
     for case in cases:
         cid=case['id']; expected=case['expected']; model=refs/case['file']
@@ -123,6 +123,8 @@ def worker(runtime,refs,output,flat):
                            ('edges',physical['statistics']['verified_edges']),
                            ('step_components',[s['component_count'] for s in physical['sequence']['steps']])]:
             if key in expected: require(expected[key]==actual,f'{cid}: {key}: {actual}')
+        if 'wheel_edges' in expected:
+            require(sum(e['type']=='wheel_pin_seating' for e in physical['edges'])==expected['wheel_edges'],f'{cid}: wheel edges')
         codes={f['code'] for f in r['findings']}
         require(set(expected.get('required_codes',[]))<=codes,f'{cid}: missing diagnostic codes {codes}')
         result={'status':'pass','delivery':r['result'],'physical':physical['result'],
@@ -170,10 +172,10 @@ def worker(runtime,refs,output,flat):
                 require(kind=='fixture','Official repair skipped')
             else: require(repaired['delivery']=='pass','Repaired reference did not pass')
     passed=sum(v['status']=='pass' for v in results.values())
-    require(passed==(21 if kind=='official_release' else 11),'Unexpected case count')
+    require(passed==(28 if kind=='official_release' else 11),'Unexpected case count')
     save(output/'results.json',{'catalog_kind':kind,'catalog_fingerprint':load(catalog)['source']['fingerprint'],
          'cases':results,'passed_cases':passed,'cli_entrypoint_calls':calls})
-    print(f'{runtime}: {passed}/21 references, {calls} actual CLI entrypoint calls PASS')
+    print(f'{runtime}: {passed}/28 references, {calls} actual CLI entrypoint calls PASS')
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -257,5 +259,5 @@ def main():
                  'cases':baseline['cases'],'manual_physical_build':'not_run','manual_studio':'not_run'}
         save(evidence/'summary.json',summary)
         (evidence/'manual-acceptance.md').write_bytes((refs/'manual-acceptance.md').read_bytes())
-        print(f"DEV-014E/F3 PASS: {len(result)} actual ZIPs, {baseline['passed_cases']}/21 references per target, {summary['total_cli_entrypoint_calls']} CLI entrypoint calls; manual not_run")
+        print(f"DEV-014E/F4 PASS: {len(result)} actual ZIPs, {baseline['passed_cases']}/28 references per target, {summary['total_cli_entrypoint_calls']} CLI entrypoint calls; manual not_run")
 if __name__=='__main__': main()
