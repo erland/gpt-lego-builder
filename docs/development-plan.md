@@ -556,3 +556,6 @@ Renderer-projektets DEV-013 har DEV-012 som formellt beroende. Ägaren 2026-12-0
 - DEV-013C: faktisk värdacceptans med riktig cirka 100-delars modell från Modellbyggaren (validerad official_release, faktisk export), exakt versionsbunden upload och, efter separat kostnadsgodkännande, PNG/PDF/BOM/JSON, jämförelse i Studio av operatör. Först därefter samlad DEV-013 i Renderer efter DEV-012. Se [integrationskontrakt](renderer-integration.md).
 
 DEV-013C: teknisk liveacceptans PASS inom verifierat scope; [evidens](dev-013c-live-acceptance.md). Fullständig JSON/Studio kvar. Ingen omdefinition av done-kriterier. Separat PDF-förbättring i Renderer.
+
+## DEV-014 – Fysisk sammanfogning och byggbarhetsvalidering
+Ägarprioritering 2026-12-10. [DEV-014 design, delsteg och acceptans](dev-014-buildability-validation.md): A evidensbundna profiler/matchning, B expanderad kopplingsgraf och kroppskollision, C lokal sekvens/montering, D blockerande validerings- och reparationsloop, E integrerad acceptans i fem runtimes + Engine. F/G senare separat beslut för bredare profiler/stabilitet/Renderer. Default sammanhängande fysisk konstruktion; tydlig partial/unsupported, ingen generell fysikgaranti. Planerad, ingen implementation ännu. Nästa A efter planens CI och merge. DEV-013C och tidigare release-/värdgrindar kvar.

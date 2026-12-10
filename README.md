@@ -24,3 +24,6 @@ MCP v2 efter validerad lokal export: ladda upp en modell eller ny immutable vers
 
 ## Byggsekvens (DEV-013B1)
 Valfritt strukturerat build_steps per delmodell med blockerande kontroll av exakt lokal instanstäckning. Tekniskt COMPLETE i PR #12 (CI 48138966636). DEV-013B2 tekniskt COMPLETE i PR #13 (CI 48140957220): MPD/LDR STEP-export med bevarad sekvenslös export och godkänt test mot faktisk versionslåst Renderer-parser. Liveacceptans kvar i DEV-013C. Se [intern modell](docs/internal-model.md) och [integrationskontrakt](docs/renderer-integration.md).
+
+## DEV-014 – Fysisk sammanfogning (planerad)
+Modellbyggaren ska kontrollera verkliga kopplingar, inte enbart delnummer, koordinater och formell STEP-täckning. [Plan och acceptanskriterier](docs/dev-014-buildability-validation.md): evidensbundna profiler, expanderad kopplingsgraf, sekvenskontroll, blockerande export/reparation och fem runtimepaket + Engine. Inga fysiska kontroller tillagda ännu; partial är inte fysisk verifiering. Nästa DEV-014A efter planens CI/merge. Separata Studio-/livegrindar kvar.

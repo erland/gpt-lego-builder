@@ -209,3 +209,28 @@ renderer_integration:
   live_host_acceptance: pass_technical_chat_scope_manual_pending
   cost_authorization: false
   release_authorization: false
+
+buildability_development:
+  plan: docs/dev-014-buildability-validation.md
+  owner_priority: develop_connectivity_before_further_presentation
+  baseline_main: d8eaeca839636e938ac47d4353ef0764c41d60a0
+  baseline_main_ci: 48235630481
+  design: documented_pending_ci
+  status: planned
+  next_step: DEV-014A
+  steps:
+    DEV-014A: pending
+    DEV-014B: pending
+    DEV-014C: pending
+    DEV-014D: pending
+    DEV-014E: pending
+    DEV-014F: deferred
+    DEV-014G: deferred
+  implementation: not_started
+  physical_validation: not_supported_yet
+  distribution_engine_pin: '1.6.33'
+  builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
+  previous_gates_preserved: true
+  release_authorization: false
+  renderer_changes_authorized: false
+  paid_cost_authorization: false

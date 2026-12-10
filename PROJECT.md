@@ -37,3 +37,6 @@ Se `docs/migration-1.6.33/plan.md` och `migration-status-1.6.33.yaml`.
 
 ## Valfri integration med LEGO Renderer
 Renderer är ett separat MCP-system. Modellbyggaren äger konstruktion, statisk validering och LDraw-export; Renderer äger privat lagring/versioner och explicita renderingsjobb. Ingen hård dependency, ingen implicit byggsekvens och ingen fysisk garanti. Se docs/renderer-integration.md.
+
+## Planerad fysisk validering (DEV-014)
+Modellbyggaren äger konstruktion, kopplingsvalidering och korrigeringsloop. Ren deterministisk Python-kärna, först begränsad till evidensbundna standardkopplingar. Renderer äger fortsatt presentation; eventuell delad validator först efter separat beslut. [DEV-014](docs/dev-014-buildability-validation.md). Ingen fullständig fysik-/hållfasthets- eller monteringsgaranti. Befintligt beteende oförändrat tills implementation och acceptans.
