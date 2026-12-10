@@ -132,6 +132,9 @@ skills:
     - assistant/policies/model-integrity.md
     assets:
     - catalog/catalog.json
+    - catalog/verified-stud-profiles.json
+    - catalog/SHADOW-LICENSE.txt
+    - catalog/SHADOW-NOTICE.md
     - schemas/model.schema.json
     - schemas/construction-plan.schema.json
     - schemas/interpreted-request.schema.json
@@ -354,6 +357,9 @@ engine:
   - scripts/engine_preflight.py
   - scripts/renderer_handoff.py
   - catalog/catalog.json
+  - catalog/verified-stud-profiles.json
+  - catalog/SHADOW-LICENSE.txt
+  - catalog/SHADOW-NOTICE.md
   - catalog/source.yaml
   - schemas/examples/simple-table.valid.json
   - examples/studio-compatibility/03-submodels-mpd/model.json
@@ -384,6 +390,9 @@ engine:
   - scripts/engine_preflight.py
   - scripts/renderer_handoff.py
   - catalog/catalog.json
+  - catalog/verified-stud-profiles.json
+  - catalog/SHADOW-LICENSE.txt
+  - catalog/SHADOW-NOTICE.md
   - catalog/source.yaml
   - schemas/examples/simple-table.valid.json
   - examples/studio-compatibility/03-submodels-mpd/model.json

@@ -10,9 +10,9 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from zipfile import ZipFile
-from connection_profiles import PROFILES, PROFILE_VERSION, IDENTITY, transform, multiply
+from connection_profiles import BASE_PROFILES, BASE_PROFILE_VERSION, IDENTITY, transform, multiply
 
-def check(archive,profiles=PROFILES):
+def check(archive,profiles=BASE_PROFILES):
     report={}
     with ZipFile(archive) as z:
         names={}
@@ -102,7 +102,7 @@ def check(archive,profiles=PROFILES):
                           "body_min":lo,"body_max":hi,"stud_centres":sorted(studs),
                           "underside_tubes":tubes,"stud_protrusion_ldu":4,
                           "scope":"nominal standard stud seating; not physical clutch proof"}
-    return {"result":"pass","profile_version":PROFILE_VERSION,"parts":report}
+    return {"result":"pass","profile_version":BASE_PROFILE_VERSION,"parts":report}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

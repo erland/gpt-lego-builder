@@ -71,7 +71,7 @@ Version 1 behöver inte generera PDF-bygginstruktioner, garantera historisk till
 
 ## Statisk leveransgate
 
-- En modell får endast lämnas som verifierad när hela rapporten har result=pass, schema/katalog/static_structure samt connectivity/assembly_geometry är passed och sequence_connectivity är passed (eller not_provided för geometri utan begärd byggsekvens). Fysisk PARTIAL blockerar leverans; förenkla eller konstruera om med de tre evidensbundna profilerna 3001.dat, 3003.dat, 3020.dat, eller avstå. Okända kopplingar är inte bevisade fel. Ingen skissexport/override och ingen direkt låg-nivå-export. Stability är not_checked; ingen full fysisk garanti.
+- En modell får endast lämnas som verifierad när hela rapporten har result=pass, schema/katalog/static_structure samt connectivity/assembly_geometry är passed och sequence_connectivity är passed (eller not_provided för geometri utan begärd byggsekvens). Fysisk PARTIAL blockerar leverans; förenkla eller konstruera om med de tio evidensbundna standardprofilerna (3001.dat, 3003.dat, 3020.dat och del-ID i `catalog/verified-stud-profiles.json` / `assets/verified-stud-profiles.json`), eller avstå. Okända kopplingar är inte bevisade fel. Ingen skissexport/override och ingen direkt låg-nivå-export. Stability är not_checked; ingen full fysisk garanti.
 - Färgkod ska finnas i katalogens index från `LDConfig.ldr`; detta bevisar inte att en viss del har producerats i färgen.
 - Rotationer i version 1 ska vara proper ortonormala 3×3-matriser med determinant +1; skalning och spegling blockeras.
 - Saknade, cykliska eller från root onåbara submodeller samt dubbla instans-ID:n blockeras.
@@ -86,6 +86,8 @@ Version 1 behöver inte generera PDF-bygginstruktioner, garantera historisk till
 - `interpret_requirements.py "<byggbeskrivning>" --catalog <katalog> --output <request.json>`; `validate_model.py <model.json> <katalog> --report <report.json>`; `export_validated_model.py <model.json> <katalog> <modell.mpd> --format mpd` (eller ldr); `failure_handling.py <report.json> <katalog> --schema <failure-resolution.schema.json> --output <resolution.json>`. Använd absoluta sökvägar vid separat arbetskatalog. Ingen `--allow-fixture` i användarleverans.
 - OpenCode: använd shell/Bash med uttryckliga argument och värdens godkännanderegler. De automatiskt genererade `gpt_*`-adaptrarna i Engine 1.6.33 kan inte vidarebefordra LEGO-verktygens CLI-argument; anropa dem inte. Detta är en reducerad integration, inte ett undantag från valideringsgaten.
 - Resursfiler i ett paket eller ett lyckat offline-test är inte i sig bevis för att värdplattformen exekverar verktygen. Verifiera faktisk katalogkälla, resultat och exportfil i aktuell session. Falla stängt vid saknad resurs, nekad kodkörning eller FAIL.
+
+- Läs delprofilresursen för verifierade nominella mått och studgrid (inte en generell kollisionsmodell); den officiella katalogen krävs fortfarande. Hjul, axlar, halvstuds och sidledes kopplingar utan separat verifiering är inte godkända.
 
 ## FRIVILLIG LEGO RENDERER-INTEGRATION (DEV-013A)
 
