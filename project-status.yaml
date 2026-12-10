@@ -222,14 +222,14 @@ buildability_development:
   next_step: DEV-014B
   steps:
     DEV-014A: complete
-    DEV-014B: pending
+    DEV-014B: implemented_pending_ci
     DEV-014C: pending
     DEV-014D: pending
     DEV-014E: pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: dev014a_primitives_complete
-  physical_validation: not_supported_yet
+  implementation: dev014b_diagnostics_implemented_pending_ci
+  physical_validation: diagnostic_only_pending_ci
   dev014a:
     profile_version: basic-stud-seating-v1
     part_ids: [3001.dat, 3003.dat, 3020.dat]
@@ -275,6 +275,18 @@ buildability_development:
     package_tests: five_runtime_and_engine_pass_offline_ci
     export_gate_changed: false
     evidence: docs/dev-014a-connection-profiles.md
+  dev014b:
+    baseline_main: 1e0e0091db6b749f93c34e5e0f3943b833083a66
+    baseline_main_ci: 48593102386
+    status: implemented_pending_ci
+    profile_version: basic-stud-seating-v1
+    max_expanded_parts: 10000
+    max_depth: 32
+    max_visits: 20000
+    max_pair_tests: 200000
+    max_bucket_visits: 1000000
+    export_gate_changed: false
+    evidence: docs/dev-014b-connectivity-graph.md
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

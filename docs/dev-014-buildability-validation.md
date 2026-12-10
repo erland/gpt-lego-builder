@@ -56,3 +56,5 @@ Modellbyggaren äger konstruktionsregler, deterministisk fysisk kontroll, korrig
 DEV-014 plan upprättad; inga fysiska kontroller implementerade ännu. Nästa DEV-014A efter planens CI/merge. Övriga befintliga blockerare och separata användarbeslut oförändrade.
 
 DEV-014A COMPLETE offline: three explicit standard-stud profiles, pure pose/seat matching, verified actual official 2026-11 geometry with 15 dependency hashes pinned, CI 48590194741 and five runtime/Engine verification PASS. See [A verification](dev-014a-connection-profiles.md). No export gate change. Next B after owner merge PR #16 and latest green checks.
+
+DEV-014B IN_PROGRESS: [bounded expanded graph and separate diagnostic report](dev-014b-connectivity-graph.md). Scope-limited standard connectivity and nominal body overlap, explicit partial/unsupported and resource limits; old export gate retained. Full CI/package verification pending.
