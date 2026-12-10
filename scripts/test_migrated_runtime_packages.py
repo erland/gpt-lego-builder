@@ -70,6 +70,12 @@ def main():
                 return p
             proof=run('connection_profiles.py')
             test('connection_profile_primitives', 'Connection profile primitive smoke: PASS' in proof.stdout)
+            diagnostic=workspace/'buildability.json'
+            run('buildability_diagnostics.py',mpd,catalog,'--report',diagnostic,'--allow-fixture',expected=1)
+            d=json.loads(diagnostic.read_text())
+            test('disconnected_format_fixture',d['checks']['connectivity']=='failed' and d['statistics']['component_count']==2 and d['statistics']['expanded_parts']==4 and d['static_preflight']['result']=='pass')
+            run('buildability_diagnostics.py',good,catalog,'--report',diagnostic,'--allow-fixture')
+            test('single_part_diagnostic',json.loads(diagnostic.read_text())['checks']['connectivity']=='passed')
             request=workspace/'request.json'
             run('interpret_requirements.py','Bygg en liten röd traktor, 20 studs lång och max 250 delar.','--output',request)
             data=json.loads(request.read_text()); Draft202012Validator(json.loads((schema/'interpreted-request.schema.json').read_text())).validate(data)

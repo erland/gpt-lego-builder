@@ -219,17 +219,17 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: DEV-014B
+  next_step: DEV-014C
   steps:
     DEV-014A: complete
-    DEV-014B: pending
+    DEV-014B: complete
     DEV-014C: pending
     DEV-014D: pending
     DEV-014E: pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: dev014a_primitives_complete
-  physical_validation: not_supported_yet
+  implementation: dev014b_diagnostics_complete
+  physical_validation: diagnostic_only_standard_stud_scope
   dev014a:
     profile_version: basic-stud-seating-v1
     part_ids: [3001.dat, 3003.dat, 3020.dat]
@@ -275,6 +275,50 @@ buildability_development:
     package_tests: five_runtime_and_engine_pass_offline_ci
     export_gate_changed: false
     evidence: docs/dev-014a-connection-profiles.md
+  dev014b:
+    baseline_main: 1e0e0091db6b749f93c34e5e0f3943b833083a66
+    baseline_main_ci: 48593102386
+    status: complete
+    verified_head_sha: 6466723aff627ff638a68d5d3f38f0a21da02b5a
+    verified_pr_ci: 48595060054
+    verified_job: 149325258942
+    ci_build_version: 1.1.0-ci.212
+    official_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    official_profile_evidence: pass_identical_to_dev014a_pin
+    ci_distribution_artifact_id: 16428082625
+    ci_distribution_artifact_sha256: 0781d8eb8878f6e40af1519958ab5439937904ed3a299871846934ec25686cc6
+    ci_geometry_evidence_artifact_id: 16426773954
+    ci_geometry_evidence_artifact_sha256: e77eb5c319ca4e8bc3e7e2852955a1c2d3d04fdbb45b5b67ff7de742a089a83e
+    independent_artifact_crc_and_checksums: seven_pass
+    independent_profile_graph_diagnostic_copies: byte_identical
+    assembly_graph_sha256: 375457016918da76c6c711e7e6bb629dff687168c1f5b6c98648529a5df921e1
+    buildability_diagnostics_sha256: 59df9d2dbb99f9769eabc3d475187cc24cb5b626bfdccd4db6becb9d23c560f8
+    independent_project_graph_regression: pass
+    independent_runtime_and_engine_diagnostics: six_pass
+    independent_disconnected_report_parity: six_identical
+    disconnected_report_sha256: dc37f6cae7ae45553234cbf425440f44d7595ff79960a88856dbc0b2c73ef0f1
+    disconnected_fixture_parts: 4
+    disconnected_fixture_edges: 2
+    disconnected_fixture_components: 2
+    disconnected_fixture_static_gate: pass
+    disconnected_fixture_diagnostic: fail_BV101
+    sparse_parts: 10000
+    sparse_pair_tests: 4999
+    sparse_bucket_visits: 19996
+    engine_zip_sha256: 037ff0b28602046ab5f2f8aa875ea0f27f21fb2a2cfe5dd0664f0eda0f9cdca3
+    engine_resources: 28
+    engine_full_preflight_and_negative_tests_ci: pass
+    evals: 8/8
+    renderer_step_compatibility: pass
+    lint_warning: GP504
+    profile_version: basic-stud-seating-v1
+    max_expanded_parts: 10000
+    max_depth: 32
+    max_visits: 20000
+    max_pair_tests: 200000
+    max_bucket_visits: 1000000
+    export_gate_changed: false
+    evidence: docs/dev-014b-connectivity-graph.md
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true
