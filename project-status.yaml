@@ -219,14 +219,14 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: verify_DEV-014E_manual
+  next_step: DEV-014F0_verify_study
   steps:
     DEV-014A: complete
     DEV-014B: complete
     DEV-014C: complete
     DEV-014D: complete
     DEV-014E: technical_pass_manual_pending
-    DEV-014F: deferred
+    DEV-014F: study_pending_ci
     DEV-014G: deferred
   implementation: dev014e_offline_acceptance_complete
   physical_validation: blocking_standard_stud_scope_verified_offline
@@ -447,6 +447,31 @@ buildability_development:
     manual_physical_build: not_run
     manual_studio: not_run
     evidence: docs/dev-014e-reference-acceptance.md
+  dev014f:
+    status: study_pending_ci
+    baseline_main: 0e3410c77b01ab6df12dd400f1e08f9f28213106
+    baseline_main_ci: 48624634301
+    owner_decision: study_authorized_2026-12-10
+    plan: docs/dev-014f-shadow-study.md
+    shadow_commit: 9b1131fb1991f8c0bfc072325e4e12f6271aba35
+    shadow_tree: b498373d9258a0a723e5ac549171b09208da5bb2
+    shadow_license: CC-BY-SA-4.0
+    shadow_dat_files: 4285
+    shadow_top_level_part_files: 3349
+    shadow_subpart_files: 849
+    shadow_primitive_files: 87
+    coverage_audit: pending
+    approved_delivery_profiles: 3
+    distribution_authorization: false
+    production_gate_changed: false
+    steps:
+      DEV-014F0: study_pending_ci
+      DEV-014F1: pending
+      DEV-014F2: pending
+      DEV-014F3: pending
+      DEV-014F4: pending
+      DEV-014F5: pending
+      DEV-014F6: deferred
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

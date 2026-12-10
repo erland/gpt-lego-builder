@@ -38,3 +38,6 @@ DEV-014C COMPLETE offline: [byggsekvensens sammanfogning](docs/dev-014c-sequence
 DEV-014E tekniskt COMPLETE offline i PR #20: official CI 48623469264 PASS, push CI 48623453626 PASS. 14/14 referenser i sju faktiska ZIP (448 CLI-anrop); oberoende lokal omkörning 448/448 PASS och 247 evidensfiler byte-identiska. Samtliga 13 runtime-moduler oförändrade från DEV-014D. Fysisk provbyggnation/Studio not_run; samlad manuell acceptans återstår. Ingen runtime-/release-/Renderer-ändring. DEV-014F/G fortsatt deferred, separat ägarbeslut. Se [DEV-014E](docs/dev-014e-reference-acceptance.md).
 
 DEV-014D COMPLETE offline: [blockerande leveransgate](docs/dev-014d-delivery-gate.md), CI 48619555501 PASS. Fysisk partial blockerar leverans, och Renderer-handoff återvaliderar internmodellen och jämför exakta exporterade bytes. Tre verifierade standardprofiler; ingen full fysisk garanti.
+
+
+DEV-014F0: ägaren har aktiverat förstudie av LDCad Shadow Library. Pinned upstream, licens, semantik, deltäckningsaudit och stegvis F1–F6-plan; ingen produktionsändring. DEV-014E fysisk/Studio not_run kvar; F/G får inte påstås verifierade. Se [DEV-014F0](docs/dev-014f-shadow-study.md).
