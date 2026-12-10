@@ -42,3 +42,8 @@ jobs:
           name: connection-profile-evidence
           path: /tmp/connection-profile-evidence.json
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-014e-reference-evidence
+          path: build/reference-acceptance/
+          if-no-files-found: error

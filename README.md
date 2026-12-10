@@ -25,11 +25,16 @@ MCP v2 efter validerad lokal export: ladda upp en modell eller ny immutable vers
 ## Byggsekvens (DEV-013B1)
 Valfritt strukturerat build_steps per delmodell med blockerande kontroll av exakt lokal instanstäckning. Tekniskt COMPLETE i PR #12 (CI 48138966636). DEV-013B2 tekniskt COMPLETE i PR #13 (CI 48140957220): MPD/LDR STEP-export med bevarad sekvenslös export och godkänt test mot faktisk versionslåst Renderer-parser. Liveacceptans kvar i DEV-013C. Se [intern modell](docs/internal-model.md) och [integrationskontrakt](docs/renderer-integration.md).
 
-## DEV-014 – Fysisk sammanfogning (planerad)
-Modellbyggaren ska kontrollera verkliga kopplingar, inte enbart delnummer, koordinater och formell STEP-täckning. [Plan och acceptanskriterier](docs/dev-014-buildability-validation.md): evidensbundna profiler, expanderad kopplingsgraf, sekvenskontroll, blockerande export/reparation och fem runtimepaket + Engine. Inga fysiska kontroller tillagda ännu; partial är inte fysisk verifiering. Nästa DEV-014A efter planens CI/merge. Separata Studio-/livegrindar kvar.
+## DEV-014 – Fysisk sammanfogning
+Modellbyggaren ska kontrollera verkliga kopplingar, inte enbart delnummer, koordinater och formell STEP-täckning. [Plan och acceptanskriterier](docs/dev-014-buildability-validation.md): evidensbundna profiler, expanderad kopplingsgraf, sekvenskontroll, blockerande export/reparation och fem runtimepaket + Engine. Historisk plan; A–D är genomförda och E:s offlineacceptans verifierad. Fysisk partial blockerar verifierad export. Separata Studio-/livegrindar kvar.
 
 DEV-014A COMPLETE offline: [kopplingsprofiler för tre standarddelar](docs/dev-014a-connection-profiles.md), CI 48590194741 PASS med faktisk officiell 2026-11-geometrievidens och fem runtimepaket + Engine. Separat ren matchningskärna, ännu inte inkopplad i exportvalideringen. Nästa DEV-014B efter merge av PR #16 och gröna senaste checks.
 
 DEV-014B COMPLETE offline: [fysisk kopplingsgraf](docs/dev-014b-connectivity-graph.md), CI 48595060054 PASS. Separat diagnostik av standardkopplingar, komponenter och nominella kroppskollisioner över delmodellgränser; okänt/partial skiljs från fail. Fem runtimepaket + Engine verifierade. Ännu ingen blockerande exportvalidering. Nästa DEV-014C efter merge PR #17 och gröna checks.
 
 DEV-014C COMPLETE offline: [byggsekvensens sammanfogning](docs/dev-014c-sequence-connectivity.md), CI 48599389774 PASS. Lokala STEP-slutlägen och montage kontrolleras deterministiskt; fem runtimepaket + Engine verifierade. Ännu ingen blockerande exportvalidering. Nästa DEV-014D efter merge PR #18 och gröna checks.
+
+
+DEV-014E tekniskt COMPLETE offline i PR #20: official CI 48623469264 PASS, push CI 48623453626 PASS. 14/14 referenser i sju faktiska ZIP (448 CLI-anrop); oberoende lokal omkörning 448/448 PASS och 247 evidensfiler byte-identiska. Samtliga 13 runtime-moduler oförändrade från DEV-014D. Fysisk provbyggnation/Studio not_run; samlad manuell acceptans återstår. Ingen runtime-/release-/Renderer-ändring. DEV-014F/G fortsatt deferred, separat ägarbeslut. Se [DEV-014E](docs/dev-014e-reference-acceptance.md).
+
+DEV-014D COMPLETE offline: [blockerande leveransgate](docs/dev-014d-delivery-gate.md), CI 48619555501 PASS. Fysisk partial blockerar leverans, och Renderer-handoff återvaliderar internmodellen och jämför exakta exporterade bytes. Tre verifierade standardprofiler; ingen full fysisk garanti.

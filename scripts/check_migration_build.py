@@ -16,3 +16,5 @@ run('test_migrated_runtime_packages.py','--version',a.version)
 run('test_engine_package.py','--version',a.version)
 
 run('test_engine_handoff.py','--version',a.version)
+
+run('test_reference_acceptance.py','--version',a.version)

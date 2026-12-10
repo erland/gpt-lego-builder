@@ -219,16 +219,16 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: DEV-014E
+  next_step: verify_DEV-014E_manual
   steps:
     DEV-014A: complete
     DEV-014B: complete
     DEV-014C: complete
     DEV-014D: complete
-    DEV-014E: pending
+    DEV-014E: technical_pass_manual_pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: dev014d_gate_complete
+  implementation: dev014e_offline_acceptance_complete
   physical_validation: blocking_standard_stud_scope_verified_offline
   dev014a:
     profile_version: basic-stud-seating-v1
@@ -405,6 +405,48 @@ buildability_development:
     host_acceptance: not_run
     manual_studio_and_physical_build: not_run
     evidence: docs/dev-014d-delivery-gate.md
+  dev014e:
+    status: technical_pass_manual_pending
+    baseline_main: a59303a418bd029d39194b9191d2c553771aab85
+    baseline_main_ci: 48622471905
+    reference_cases: 14
+    positive_cases: 6
+    negative_or_partial_cases: 8
+    verified_head_sha: facf315f443dbaf812c2345f7aa80f17c24952cd
+    verified_pr_ci: 48623469264
+    verified_push_ci: 48623453626
+    verified_job: 149427733563
+    ci_build_version: 1.1.0-ci.236
+    full_ci: pass
+    official_catalog_parts: 25235
+    official_catalog_colors: 322
+    official_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    official_profile_evidence: pass_identical_to_dev014a_pin
+    ci_distribution_artifact_id: 16442472846
+    ci_distribution_artifact_sha256: fdf1224c403424edf081a45ff72fbcf2acee575860493b130535c8136eb6f39c
+    ci_geometry_evidence_artifact_id: 16442362881
+    ci_geometry_evidence_artifact_sha256: 4700d573b37b63027a835b9634232f69bd44129207b193802d08c88f9f3555ed
+    ci_reference_evidence_artifact_id: 16442922055
+    ci_reference_evidence_artifact_sha256: a85190b5d745fd2306173dafb4e4044b05b8f84a023facf3d854b5d139f05640
+    ci_reference_summary_sha256: 2e9b1807a1b94939f8447ee534d5ffc5d8b037199e7dd8b9a3241d092472566d
+    engine_zip_sha256: 6d100388bc7ccc0a4393b853c2c51ac21d65f09f44043355d6231cd5a3825fe0
+    independent_artifact_verification: seven_zip_crc_sha256_manifest_pass
+    official_cases_per_target: 14
+    official_cli_entrypoint_calls: 448
+    fixture_cases_per_target: 11
+    fixture_cli_entrypoint_calls: 350
+    fixture_official_only_skips: 3
+    independent_cli_entrypoint_calls: 448
+    independent_evidence_file_parity: 247_byte_identical
+    runtime_module_parity: 13_byte_identical_to_dev014d
+    engine_full_preflight_and_negative_tests_ci: pass
+    evals: 8/8
+    renderer_step_compatibility: pass
+    offline_acceptance: complete
+    lint_warning: GP504
+    manual_physical_build: not_run
+    manual_studio: not_run
+    evidence: docs/dev-014e-reference-acceptance.md
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true
