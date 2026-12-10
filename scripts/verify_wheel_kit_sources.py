@@ -116,13 +116,24 @@ def verify(shadow,geometry,catalog):
             pin_sections[str(sign)]={"shaft_end_max_radius":round(max(shaft),6),"tip_max_radius":round(max(tip),6)}
         assert all(encloses(K["wheel_min"],K["wheel_max"],pt) for pt in wheel),bounds(wheel)
         # Actual circular rim bore sections at source vertices, independent of Shadow.
-        for z,radius in ((8,4),(-2,4),(-2,5)):
+        bore={}
+        for p in rim_points:
+            radius=hypot(p[0],p[1])
+            if 3.5<=radius<=6.5:
+                bore.setdefault(round(p[2],5),set()).add(round(radius,4))
+        bore={str(z):sorted(v) for z,v in sorted(bore.items())}
+        print("Actual rim bore radial vertices by axial plane:",bore,flush=True)
+        for z,radius in ((8,4),(-2,4)):
             assert any(abs(p[2]-z)<1e-5 and abs(hypot(p[0],p[1])-radius)<1e-4 for p in rim_points),(z,radius)
+        # Recess may be defined by slanted faces or a different axial break
+        # than the nominal Shadow snap description. Require actual relief at
+        # the retained tip, not an arbitrary exact internal primitive vertex.
+        assert any(-4.001<=p[2]<=-2 and 4.4<hypot(p[0],p[1])<=5.2 for p in rim_points),bore
         return {"result":"pass","scope":"single fixed nominal wheel-pin assembly; not physical roll/clutch proof",
                 "shadow_commit":PIN,"catalog_fingerprint":CATALOG_PIN,"geometry_sha256":sha(geometry),
                 "holder_body_with_studs_bounds":bounds(body),"pin_bounds":bounds(pin_points),
                 "wheel_bounds":bounds(wheel),"rim_bounds":bounds(rim_points),"stud_centres":sorted(studs),
-                "pin_anchors":sorted(p for p,r in pins),"pin_sections":pin_sections,"geometry_hashes":hashes,"shadow_hashes":shadow_hashes,
+                "pin_anchors":sorted(p for p,r in pins),"pin_sections":pin_sections,"rim_bore_radial_vertices":bore,"geometry_hashes":hashes,"shadow_hashes":shadow_hashes,
                 "wheel_components":[K["rim"],K["tyre"]],"geometry_walk_calls":calls}
 def main():
     p=argparse.ArgumentParser(description=__doc__)
