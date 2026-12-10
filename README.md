@@ -30,4 +30,4 @@ Modellbyggaren ska kontrollera verkliga kopplingar, inte enbart delnummer, koord
 
 DEV-014A COMPLETE offline: [kopplingsprofiler för tre standarddelar](docs/dev-014a-connection-profiles.md), CI 48590194741 PASS med faktisk officiell 2026-11-geometrievidens och fem runtimepaket + Engine. Separat ren matchningskärna, ännu inte inkopplad i exportvalideringen. Nästa DEV-014B efter merge av PR #16 och gröna senaste checks.
 
-DEV-014B IN_PROGRESS: [fysisk kopplingsgraf](docs/dev-014b-connectivity-graph.md). Separat diagnostik av standardkopplingar, komponenter och nominella kroppskollisioner över delmodellgränser; okänt/partial skiljs från fail. Ännu ingen blockerande exportvalidering. CI återstår.
+DEV-014B COMPLETE offline: [fysisk kopplingsgraf](docs/dev-014b-connectivity-graph.md), CI 48595060054 PASS. Separat diagnostik av standardkopplingar, komponenter och nominella kroppskollisioner över delmodellgränser; okänt/partial skiljs från fail. Fem runtimepaket + Engine verifierade. Ännu ingen blockerande exportvalidering. Nästa DEV-014C efter merge PR #17 och gröna checks.
