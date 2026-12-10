@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from assembly_graph import PhysicalPart, Limits, BudgetExceeded, analyze, check_position
 from connection_profiles import Pose, PROFILE_VERSION
+from sequence_connectivity import check_sequence, SequenceLimits
 
 def expand(model,limits=Limits()):
     definitions=model["submodels"]
@@ -51,15 +52,15 @@ def expand(model,limits=Limits()):
     if reached!=set(by_id) or not physical: raise ValueError("Unreachable submodel or empty assembly")
     return physical
 
-def diagnose(model,catalog,limits=Limits(),*,expected_parts=None):
+def diagnose(model,catalog,limits=Limits(),*,expected_parts=None,sequence_budget=SequenceLimits()):
     """Use after static preflight in construction flows; catalog is provenance."""
     digest=sha256(json.dumps(model,sort_keys=True,separators=(",",":"),ensure_ascii=False,
                              allow_nan=False).encode("utf-8")).hexdigest()
-    binding={"report_version":"buildability-diagnostic-1.0","model_sha256":digest,
+    binding={"report_version":"buildability-diagnostic-1.1","model_sha256":digest,
              "catalog":{k:catalog.get("source",{}).get(k) for k in ("kind","release","fingerprint")},
              "profile_version":PROFILE_VERSION,"export_gate":"unchanged",
              "limitations":["Nominal upright standard connections only; no general mesh or clutch proof",
-                            "Sequence, stability, insertion path and physical build not verified"]}
+                            "Sequence checks local STEP end states only; stability, insertion path and physical build not verified"]}
     try:
         parts=expand(model,limits)
         if expected_parts is not None and len(parts)!=expected_parts:
@@ -72,6 +73,16 @@ def diagnose(model,catalog,limits=Limits(),*,expected_parts=None):
                 "unknown_parts":None,"uncertain_pairs":None,"body_overlaps":None,
                 "findings":[{"code":"BV093","severity":"warning","budget":str(exc)}],
                 "statistics":{"expanded_parts":None,"component_count":None,"complete":False}}
+    if report["statistics"]["expanded_parts"] is not None:
+        sequence=check_sequence(model,limits,sequence_budget)
+    else:
+        sequence={"status":"partial" if any("build_steps" in s for s in model["submodels"]) else "not_provided",
+                  "complete":False,"steps":[],"findings":[],"statistics":{}, "scope":"root expansion unavailable"}
+    report["sequence"]=sequence
+    report["checks"]["sequence_connectivity"]=sequence["status"]
+    report["findings"].extend(sequence["findings"])
+    if sequence["status"]=="failed": report["result"]="fail"
+    elif sequence["status"]=="partial" and report["result"]=="pass": report["result"]="partial"
     return {**binding,**report}
 
 def main():
