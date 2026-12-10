@@ -219,16 +219,16 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: DEV-014C
+  next_step: DEV-014D
   steps:
     DEV-014A: complete
     DEV-014B: complete
-    DEV-014C: implemented_pending_ci
+    DEV-014C: complete
     DEV-014D: pending
     DEV-014E: pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: dev014c_sequence_diagnostics_implemented_pending_ci
+  implementation: dev014c_sequence_diagnostics_complete
   physical_validation: diagnostic_only_standard_stud_scope
   dev014a:
     profile_version: basic-stud-seating-v1
@@ -322,7 +322,42 @@ buildability_development:
   dev014c:
     baseline_main: c00b6730c1c1863a5a96d38badf1ba7a6925738a
     baseline_main_ci: 48598354989
-    status: implemented_pending_ci
+    status: complete
+    verified_head_sha: 25fb0af19641f0d4c306c973cf1973fb34a916fa
+    verified_pr_ci: 48599389774
+    verified_job: 149341041341
+    ci_build_version: 1.1.0-ci.219
+    official_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    official_profile_evidence: pass_identical_to_dev014a_pin
+    ci_distribution_artifact_id: 16428754701
+    ci_distribution_artifact_sha256: 2bc2bfc4ec8315d141c0f3975d3c6abfdd829c7555bd963235b30a3436b4f01c
+    ci_geometry_evidence_artifact_id: 16431161111
+    ci_geometry_evidence_artifact_sha256: 4cb5e23134552242b31c67b04b0c532c75196ee2efcbb17e31d6afc00f84a839
+    independent_artifact_crc_and_checksums: seven_pass
+    independent_module_copies: byte_identical
+    sequence_connectivity_sha256: ab100e45553e9b7212f7f98c681602c8df3957b23324c8bfcf7a9e0336bd988f
+    buildability_diagnostics_sha256: 504450379c2d05686d39ace80a5a6769eb94c45a3bbbc7c9db8687654b3ca8f0
+    independent_project_sequence_regression: pass
+    independent_runtime_and_engine_sequence_cli: twenty_four_pass
+    independent_report_parity: four_cases_six_identical_each
+    mount_fail_report_sha256: 6fb1bb8f0a006ef5f4b986193be365edcc0317680a37982bb91da39a8f80dbf4
+    mount_pass_report_sha256: b0963c3dbb7ef69907441daafc5e50dc5aa3dd2a4db64ef2eaecc16bb1605142
+    intermediate_fail_report_sha256: 95ad132ce3d1307349914564b97dc2c9b5bdea36adbae92d84424593287c7b31
+    intermediate_pass_report_sha256: 411126ecad01d5872e3dcae9c13dcd3a597a661a32b8390f7fbafa4b8b237cc2
+    intermediate_fail_component_counts: [1, 2, 1]
+    intermediate_pass_component_counts: [1, 1]
+    intermediate_fail_final_connectivity: passed
+    intermediate_fail_sequence: failed_BV302
+    intermediate_pass_sequence: passed
+    mount_fail_component_counts: [1, 1, 1, 2]
+    mount_pass_component_counts: [1, 1, 1, 1]
+    static_preflight_all_four_cases: pass
+    engine_zip_sha256: 77d8571865834007a980bae89987f8ddbfedf8a418aa6279c60beb6706d41448
+    engine_resources: 29
+    engine_full_preflight_and_negative_tests_ci: pass
+    evals: 8/8
+    renderer_step_compatibility: pass
+    lint_warning: GP504
     report_version: buildability-diagnostic-1.1
     max_sequence_steps: 10000
     max_local_parts: 100000

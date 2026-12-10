@@ -564,4 +564,4 @@ DEV-014A COMPLETE offline: [explicit connection profiles](dev-014a-connection-pr
 
 DEV-014B COMPLETE offline: [kopplingsgraf och separat diagnostik](dev-014b-connectivity-graph.md), official CI 48595060054 PASS, oberoende artefaktgranskning och faktisk diagnostik i fem runtimepaket + Engine PASS. Legacy Studio-fixture: 4 delar, 2 komponenter, BV101, exportgate oförändrad. Nästa DEV-014C efter merge PR #17 och gröna checks.
 
-DEV-014C IN_PROGRESS: [fysisk byggsekvens](dev-014c-sequence-connectivity.md). Separata lokala byggsteg och atomiskt montage; diagnostik av tillfälligt lösa komponenter och scope-bundna kroppskollisioner; gemensam sekvensbudget. Full CI, fem runtimepaket och Engine återstår. Ingen exportpolicyändring.
+DEV-014C COMPLETE offline: [fysisk byggsekvens](dev-014c-sequence-connectivity.md), official CI 48599389774 PASS, 24 oberoende CLI-körprov i fem runtimepaket + Engine PASS; sju faktiska ZIP verifierade. Sammanhängande slutmodell med felaktigt steg identifieras, korrigerad sekvens godkänns. Ingen exportpolicyändring. Nästa DEV-014D efter merge PR #18 och gröna checks.
