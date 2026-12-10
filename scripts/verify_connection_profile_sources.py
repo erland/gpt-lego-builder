@@ -31,8 +31,9 @@ def check(archive):
             body=set()
             all_points=set()
             calls=0
+            observed_header=None
             def walk(path,pos,mat,trail,body_geometry=True,recognize=True):
-                nonlocal calls
+                nonlocal calls, observed_header
                 calls+=1
                 if calls>20000 or len(trail)>24 or path in trail:
                     raise ValueError(f"Geometry traversal budget/cycle: {path}")
@@ -42,7 +43,14 @@ def check(archive):
                 hashes[path]=sha256(raw).hexdigest()
                 lines=raw.decode("utf-8-sig",errors="replace").splitlines()
                 if not trail:
-                    assert any(f"!LDRAW_ORG Part UPDATE {profile.source_update}" in l for l in lines),part
+                    headers=[" ".join(l.split()) for l in lines
+                             if l.split()[:3]==["0","!LDRAW_ORG","Part"]]
+                    assert len(headers)==1,(part,"official part header",headers)
+                    observed_header=headers[0]
+                    # Web tracker metadata and the current complete.zip may
+                    # differ. Establish the initial archive evidence from its
+                    # actual header/hash, not a guessed release string.
+                    print(f"{part}: archive header {observed_header}; tracker reviewed update {profile.source_update}",flush=True)
                 for line in lines:
                     words=line.split()
                     if not words: continue
@@ -87,7 +95,8 @@ def check(archive):
                             for x in range(-profile.x_half+20,profile.x_half,20)]
             assert sorted(tubes)==sorted(expected_tubes),(part,tubes)
             assert min(p[1] for p in all_points)==-4,(part,"stud protrusion")
-            report[part]={"source_update":profile.source_update,
+            report[part]={"tracker_reviewed_update":profile.source_update,
+                          "archive_part_header":observed_header,
                           "source_url":profile.source_url,"files_sha256":dict(sorted(hashes.items())),
                           "body_min":lo,"body_max":hi,"stud_centres":sorted(studs),
                           "underside_tubes":tubes,"stud_protrusion_ldu":4,
