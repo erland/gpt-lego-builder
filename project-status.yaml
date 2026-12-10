@@ -219,7 +219,7 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: DEV-014F2_verify
+  next_step: DEV-014F3
   steps:
     DEV-014A: complete
     DEV-014B: complete
@@ -448,7 +448,7 @@ buildability_development:
     manual_studio: not_run
     evidence: docs/dev-014e-reference-acceptance.md
   dev014f:
-    status: experimental_f2_pending_ci
+    status: experimental_f2_complete
     baseline_main: 0e3410c77b01ab6df12dd400f1e08f9f28213106
     baseline_main_ci: 48624634301
     owner_decision: study_authorized_2026-12-10
@@ -503,10 +503,32 @@ buildability_development:
       summary_artifact_id: 16450575330
       summary_artifact_sha256: 1910f22e9edf0a021ec6e9599dfc78feea90708025e9afd4cd8e540a024f4ccc
       independent_summary_crc_sha256: pass
+    f2:
+      baseline_main: 9f4b1f64f7116081137ad60ec049ca965e8d5a57
+      baseline_main_ci: 48633710382
+      verified_head: 6725eae26744d2ba6cbfe0450cc77905830b8922
+      official_ci: 48634426184
+      push_ci: 48634416484
+      source_ci: 48634426060
+      new_plate_profiles: [3021.dat, 3022.dat, 3795.dat, 3031.dat, 3032.dat, 3034.dat, 3035.dat]
+      experimental_profiles: 10
+      production_profiles: 3
+      graph_cases: 438
+      verified_new_stud_centres: 110
+      verified_new_underside_tubes: 60
+      geometry_evidence: pass
+      candidate_json_sha256: 14a9b2975d72ab721ad08e2ba30d300ce9a8d885a505369995187b0dcba9f823
+      source_artifact_id: 16449228412
+      source_artifact_sha256: 3cffbcbf1fdffdaeb8524b281e7b8e5a83a413ac5ad4858b52c374b80f8a2ccf
+      pilot_report_sha256: f5b47559831a71e6d8cbe4c54dfc1e091beadeb6f9367778b54407f9f0ba26e3
+      independent_evidence_crc_sha256: pass
+      independent_tube_position_check: pass
+      runtime_regression: 14_cases_all_7_zips_448_cli
+      physical_studio_acceptance: not_run
     steps:
       DEV-014F0: complete
       DEV-014F1: complete
-      DEV-014F2: implemented_pending_ci
+      DEV-014F2: complete
       DEV-014F3: pending
       DEV-014F4: pending
   distribution_engine_pin: '1.6.33'
