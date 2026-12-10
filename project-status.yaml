@@ -242,6 +242,9 @@ buildability_development:
     unique_dat_dependencies: 15
     prior_engine_package_failure: missing_profile_module_in_strict_preflight_allowlist
     engine_preflight_repair: pending_ci
+    evidence_comparison_ci: 48589903598
+    evidence_comparison_failure: python_tuple_vs_json_list
+    evidence_comparison_repair: normalize_json_values_before_exact_comparison
     initial_pr_ci: 48588778203
     initial_pr_ci_failure: archive_header_differs_from_reviewed_tracker_metadata
     pure_primitive_tests: pass_prior_ci_pending_reverification
