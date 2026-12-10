@@ -223,12 +223,12 @@ buildability_development:
   steps:
     DEV-014A: complete
     DEV-014B: complete
-    DEV-014C: pending
+    DEV-014C: implemented_pending_ci
     DEV-014D: pending
     DEV-014E: pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: dev014b_diagnostics_complete
+  implementation: dev014c_sequence_diagnostics_implemented_pending_ci
   physical_validation: diagnostic_only_standard_stud_scope
   dev014a:
     profile_version: basic-stud-seating-v1
@@ -319,6 +319,18 @@ buildability_development:
     max_bucket_visits: 1000000
     export_gate_changed: false
     evidence: docs/dev-014b-connectivity-graph.md
+  dev014c:
+    baseline_main: c00b6730c1c1863a5a96d38badf1ba7a6925738a
+    baseline_main_ci: 48598354989
+    status: implemented_pending_ci
+    report_version: buildability-diagnostic-1.1
+    max_sequence_steps: 10000
+    max_local_parts: 100000
+    max_snapshot_parts: 100000
+    max_sequence_pair_tests: 200000
+    max_sequence_bucket_visits: 1000000
+    export_gate_changed: false
+    evidence: docs/dev-014c-sequence-connectivity.md
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

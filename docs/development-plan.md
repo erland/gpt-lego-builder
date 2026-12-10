@@ -563,3 +563,5 @@ DEV-013C: teknisk liveacceptans PASS inom verifierat scope; [evidens](dev-013c-l
 DEV-014A COMPLETE offline: [explicit connection profiles](dev-014a-connection-profiles.md) for 3001.dat/3003.dat/3020.dat, CI 48590194741 PASS with actual official 2026-11 evidence (15 unique DAT dependencies pinned), five runtime packages and Engine tests PASS, independent downloaded ZIP integrity/parity and primitive smoke PASS. No export or Renderer change. Next DEV-014B after PR #16 merge and latest green checks.
 
 DEV-014B COMPLETE offline: [kopplingsgraf och separat diagnostik](dev-014b-connectivity-graph.md), official CI 48595060054 PASS, oberoende artefaktgranskning och faktisk diagnostik i fem runtimepaket + Engine PASS. Legacy Studio-fixture: 4 delar, 2 komponenter, BV101, exportgate oförändrad. Nästa DEV-014C efter merge PR #17 och gröna checks.
+
+DEV-014C IN_PROGRESS: [fysisk byggsekvens](dev-014c-sequence-connectivity.md). Separata lokala byggsteg och atomiskt montage; diagnostik av tillfälligt lösa komponenter och scope-bundna kroppskollisioner; gemensam sekvensbudget. Full CI, fem runtimepaket och Engine återstår. Ingen exportpolicyändring.
