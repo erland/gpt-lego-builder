@@ -22,6 +22,7 @@ with tempfile.TemporaryDirectory() as td:
     assert result['result']=='pass' and result['catalog_kind']==kind
     assert result['selftest']['connection_profile_primitives']=='passed'
     assert result['selftest']['buildability_diagnostics']=='passed'
+    assert result['selftest']['sequence_connectivity']=='passed'
     assert result['selftest']['fingerprint']==json.loads((root/'catalog/catalog.json').read_text())['source']['fingerprint']
     def reject(path,version,allow=fixture,sha=None):
         target=w/'rejected'
@@ -37,14 +38,14 @@ with tempfile.TemporaryDirectory() as td:
     if fixture:
         reject(archive,a.version,False)
     with zipfile.ZipFile(archive) as src:
-        for mode in ('tamper','traversal','missing','duplicate','handoff_missing','handoff_tamper','profile_missing','profile_tamper','graph_missing','graph_tamper','diagnostic_missing','diagnostic_tamper','unexpected_resource'):
+        for mode in ('tamper','traversal','missing','duplicate','handoff_missing','handoff_tamper','profile_missing','profile_tamper','graph_missing','graph_tamper','diagnostic_missing','diagnostic_tamper','sequence_missing','sequence_tamper','unexpected_resource'):
             bad=w/f'{mode}.zip'
             with zipfile.ZipFile(bad,'w') as dst:
                 for n in src.namelist():
-                    if (mode=='missing' and n=='scripts/validate_model.py') or (mode=='handoff_missing' and n=='scripts/renderer_handoff.py') or (mode=='profile_missing' and n=='scripts/connection_profiles.py') or (mode=='graph_missing' and n=='scripts/assembly_graph.py') or (mode=='diagnostic_missing' and n=='scripts/buildability_diagnostics.py'):
+                    if (mode=='missing' and n=='scripts/validate_model.py') or (mode=='handoff_missing' and n=='scripts/renderer_handoff.py') or (mode=='profile_missing' and n=='scripts/connection_profiles.py') or (mode=='graph_missing' and n=='scripts/assembly_graph.py') or (mode=='diagnostic_missing' and n=='scripts/buildability_diagnostics.py') or (mode=='sequence_missing' and n=='scripts/sequence_connectivity.py'):
                         continue
                     data=src.read(n)
-                    if (mode=='tamper' and n=='scripts/validate_model.py') or (mode=='handoff_tamper' and n=='scripts/renderer_handoff.py') or (mode=='profile_tamper' and n=='scripts/connection_profiles.py') or (mode=='graph_tamper' and n=='scripts/assembly_graph.py') or (mode=='diagnostic_tamper' and n=='scripts/buildability_diagnostics.py'):
+                    if (mode=='tamper' and n=='scripts/validate_model.py') or (mode=='handoff_tamper' and n=='scripts/renderer_handoff.py') or (mode=='profile_tamper' and n=='scripts/connection_profiles.py') or (mode=='graph_tamper' and n=='scripts/assembly_graph.py') or (mode=='diagnostic_tamper' and n=='scripts/buildability_diagnostics.py') or (mode=='sequence_tamper' and n=='scripts/sequence_connectivity.py'):
                         data+=b'\n# modified'
                     if mode=='unexpected_resource' and n=='engine-package.json':
                         manifest=json.loads(data)

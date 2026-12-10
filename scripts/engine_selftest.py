@@ -67,6 +67,18 @@ def main():
         proof = json.loads(report.read_text())
         if proof['checks']['build_sequence'] != 'passed' or proof['statistics']['expanded_parts'] != 4:
             raise ValueError('Build sequence validation failed')
+        run('buildability_diagnostics.py',sequence,catalog,'--report',diagnostic,*flags,expected=1)
+        seqdiag=json.loads(diagnostic.read_text())
+        if seqdiag['checks']['sequence_connectivity']!='failed' or not any(f['code']=='BV302' and f['submodel']=='main' and f['step']==2 for f in seqdiag['findings']):
+            raise ValueError('Disconnected mounting step was not detected')
+        connected=json.loads(sequence.read_text())
+        connected['submodels'][0]['submodel_instances'][1]['placement']['position'].update(x=-50,y=-48)
+        connected_path=w/'connected-sequence.json'
+        connected_path.write_text(json.dumps(connected))
+        run('buildability_diagnostics.py',connected_path,catalog,'--report',diagnostic,*flags)
+        seqdiag=json.loads(diagnostic.read_text())
+        if seqdiag['checks']['sequence_connectivity']!='passed' or [s['physical_parts'] for s in seqdiag['sequence']['steps']]!=[1,2,2,4]:
+            raise ValueError('Connected mounting sequence failed')
         stepped = w/'sequence.mpd'
         run('export_validated_model.py',sequence,catalog,stepped,'--format','mpd',*flags)
         original = stepped.read_bytes()
@@ -92,7 +104,7 @@ def main():
         run('validate_model.py',good,w/'missing.json','--report',report,*flags,expected=1)
         if kind == 'fixture':
             run('export_validated_model.py',good,catalog,w/'fixture-blocked.ldr',expected=1)
-    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'connection_profile_primitives':'passed','buildability_diagnostics':'passed','scope':'static validation, actual file export and scope-limited standard seating primitives, not GUI or physical verification'}))
+    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'connection_profile_primitives':'passed','buildability_diagnostics':'passed','sequence_connectivity':'passed','scope':'static validation, actual file export and scope-limited standard seating primitives, not GUI or physical verification'}))
     return 0
 
 if __name__ == '__main__':

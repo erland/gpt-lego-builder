@@ -148,6 +148,7 @@ skills:
     - scripts/connection_profiles.py
     - scripts/assembly_graph.py
     - scripts/buildability_diagnostics.py
+    - scripts/sequence_connectivity.py
     - scripts/ldraw_catalog.py
     - scripts/ldraw_export.py
     - scripts/requirements.txt
@@ -343,6 +344,7 @@ engine:
   - scripts/connection_profiles.py
   - scripts/assembly_graph.py
   - scripts/buildability_diagnostics.py
+  - scripts/sequence_connectivity.py
   - scripts/ldraw_catalog.py
   - scripts/ldraw_export.py
   - scripts/runtime_paths.py
@@ -372,6 +374,7 @@ engine:
   - scripts/connection_profiles.py
   - scripts/assembly_graph.py
   - scripts/buildability_diagnostics.py
+  - scripts/sequence_connectivity.py
   - scripts/ldraw_catalog.py
   - scripts/ldraw_export.py
   - scripts/runtime_paths.py
