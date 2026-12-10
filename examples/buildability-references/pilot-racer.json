@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "model_id": "pilot-racer",
+    "name": "Liten racerbil med två hjulfästen och fyra kompletta hjul",
+    "description": "DEV-014F4 reference; physical/Studio not_run",
+    "status": "draft"
+  },
+  "requirements": {
+    "source_prompt": "Liten racerbil med två hjulfästen och fyra kompletta hjul",
+    "design_intent": "Hand-authored reference for nominal standard stud seating and explicit assembly.",
+    "max_parts": 9,
+    "detail_level": "simple",
+    "constraints": [
+      "Reference acceptance only"
+    ]
+  },
+  "dimensions": {
+    "unit": "LDU",
+    "min": {
+      "x": -120,
+      "y": -120,
+      "z": -120
+    },
+    "max": {
+      "x": 120,
+      "y": 48,
+      "z": 120
+    }
+  },
+  "submodels": [
+    {
+      "id": "main",
+      "name": "main",
+      "parts": [
+        {
+          "instance_id": "front",
+          "ldraw_part": "4600.dat",
+          "color": 0,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": -60
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "deck",
+          "ldraw_part": "3034.dat",
+          "color": 4,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -8,
+              "z": 0
+            },
+            "rotation": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "rear",
+          "ldraw_part": "4600.dat",
+          "color": 0,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 60
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "fl",
+          "ldraw_part": "4624c01.dat",
+          "color": 7,
+          "placement": {
+            "position": {
+              "x": -30,
+              "y": 5,
+              "z": -60
+            },
+            "rotation": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "fr",
+          "ldraw_part": "4624c01.dat",
+          "color": 7,
+          "placement": {
+            "position": {
+              "x": 30,
+              "y": 5,
+              "z": -60
+            },
+            "rotation": [
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "rl",
+          "ldraw_part": "4624c01.dat",
+          "color": 7,
+          "placement": {
+            "position": {
+              "x": -30,
+              "y": 5,
+              "z": 60
+            },
+            "rotation": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "rr",
+          "ldraw_part": "4624c01.dat",
+          "color": 7,
+          "placement": {
+            "position": {
+              "x": 30,
+              "y": 5,
+              "z": 60
+            },
+            "rotation": [
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "hood",
+          "ldraw_part": "3022.dat",
+          "color": 14,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -16,
+              "z": -40
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "cockpit",
+          "ldraw_part": "3003.dat",
+          "color": 4,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -32,
+              "z": 20
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        }
+      ],
+      "submodel_instances": [],
+      "build_steps": [
+        [
+          "front"
+        ],
+        [
+          "deck"
+        ],
+        [
+          "rear"
+        ],
+        [
+          "fl",
+          "fr"
+        ],
+        [
+          "rl",
+          "rr"
+        ],
+        [
+          "hood"
+        ],
+        [
+          "cockpit"
+        ]
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "pending",
+    "catalog": "pending",
+    "geometry": "pending",
+    "messages": []
+  }
+}

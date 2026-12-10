@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "model_id": "wheel-unknown",
+    "name": "Bar fälg utan verifierad profil",
+    "description": "DEV-014F4 reference; physical/Studio not_run",
+    "status": "draft"
+  },
+  "requirements": {
+    "source_prompt": "Bar fälg utan verifierad profil",
+    "design_intent": "Hand-authored reference for nominal standard stud seating and explicit assembly.",
+    "max_parts": 2,
+    "detail_level": "simple",
+    "constraints": [
+      "Reference acceptance only"
+    ]
+  },
+  "dimensions": {
+    "unit": "LDU",
+    "min": {
+      "x": -120,
+      "y": -120,
+      "z": -120
+    },
+    "max": {
+      "x": 120,
+      "y": 48,
+      "z": 120
+    }
+  },
+  "submodels": [
+    {
+      "id": "main",
+      "name": "main",
+      "parts": [
+        {
+          "instance_id": "h",
+          "ldraw_part": "4600.dat",
+          "color": 0,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "r",
+          "ldraw_part": "4624.dat",
+          "color": 7,
+          "placement": {
+            "position": {
+              "x": 30,
+              "y": 5,
+              "z": 0
+            },
+            "rotation": [
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        }
+      ],
+      "submodel_instances": []
+    }
+  ],
+  "validation": {
+    "schema": "pending",
+    "catalog": "pending",
+    "geometry": "pending",
+    "messages": []
+  }
+}

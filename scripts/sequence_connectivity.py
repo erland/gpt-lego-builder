@@ -110,7 +110,7 @@ def check_sequence(model, limits=Limits(), budget=SequenceLimits()):
             if c["connectivity"]=="failed":
                 findings.append({"code":"BV302","severity":"error","submodel":sid,"step":number,
                                  "components":[{"representative":v[0],"size":len(v)} for v in comps],
-                                 "message":"Disconnected at local STEP end within standard-stud scope"})
+                                 "message":"Disconnected at local STEP end within verified connection scope"})
             for collision in g["body_overlaps"]:
                 findings.append({"code":"BV303","severity":"error","submodel":sid,"step":number,**collision})
             if "partial" in (c["connectivity"],c["assembly_geometry"]):

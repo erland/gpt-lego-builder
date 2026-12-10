@@ -87,7 +87,9 @@ Version 1 behöver inte generera PDF-bygginstruktioner, garantera historisk till
 - OpenCode: använd shell/Bash med uttryckliga argument och värdens godkännanderegler. De automatiskt genererade `gpt_*`-adaptrarna i Engine 1.6.33 kan inte vidarebefordra LEGO-verktygens CLI-argument; anropa dem inte. Detta är en reducerad integration, inte ett undantag från valideringsgaten.
 - Resursfiler i ett paket eller ett lyckat offline-test är inte i sig bevis för att värdplattformen exekverar verktygen. Verifiera faktisk katalogkälla, resultat och exportfil i aktuell session. Falla stängt vid saknad resurs, nekad kodkörning eller FAIL.
 
-- Läs delprofilresursen för verifierade nominella mått och studgrid (inte en generell kollisionsmodell); den officiella katalogen krävs fortfarande. Hjul, axlar, halvstuds och sidledes kopplingar utan separat verifiering är inte godkända.
+- Läs delprofilresursen för verifierade nominella mått och studgrid (inte en generell kollisionsmodell); den officiella katalogen krävs fortfarande. Endast den specifika 4600.dat-hållaren med integrerade tappar och 4624c01.dat (4624-fälg + 3641-däck) är verifierad som hjulkombination. Andra hjul, axlar, halvstuds och sidledes kopplingar utan separat verifiering är inte godkända.
+
+- DEV-014F4: för 4600 i lokal studs-up identitet, montera 4624c01 vid (-30,5,0) med yaw +90° och (+30,5,0) med yaw -90° relativt hållaren; använd samma föräldrayaw/translation för båda. Hjulgenvägen innehåller två verkliga komponenter (fälg och svart däck); antal LDraw-instanser är inte antal lösa bitar. Kontrollera alltid faktisk leveransrapport och hjulkanter. Inga påståenden om fysisk provbyggnation eller rullmotstånd.
 
 ## FRIVILLIG LEGO RENDERER-INTEGRATION (DEV-013A)
 

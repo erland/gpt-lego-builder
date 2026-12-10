@@ -26,3 +26,7 @@ Ingen av dessa kontroller utförd av CI. Inga påståenden om generell hållfast
 - pilot-chassis: provbygg vänster 2×6, 4×4-brygga, höger 2×6 under bryggan. Kontrollera korrekt nominell passning och separat stabilitet; inga hjul i modellen.
 - Öppna de faktiska LDR-filerna i Studio och verifiera placering, BOM och STEP. Negativa referenser ska nekas export, inte framställas som byggbara.
 - Status: fysisk byggnation not_run; Studio not_run.
+
+## DEV-014F4 – racer (not_run)
+
+- pilot-racer: 9 LDraw-instanser, 13 separata fysiska bitar (4 rim 4624 + 4 tyre 3641, 2 holder 4600, 3034, 3022, 3003). Tappen ingår i hållaren. Kontrollera båda hjul per hållare, orientering, fri rotation, markfrigång och hållfasthet. Kontrollera Studio, sju byggsteg, BOM. Ingen fysisk/Studio-acceptans utförd.
