@@ -68,6 +68,8 @@ def main():
                 p = subprocess.run([sys.executable,str(scripts/script),*map(str,args)],cwd=workspace,env=env,capture_output=True,text=True,timeout=60)
                 if p.returncode != expected: raise AssertionError(f'{script}: expected {expected}; got {p.returncode}\n{p.stdout}\n{p.stderr}')
                 return p
+            proof=run('connection_profiles.py')
+            test('connection_profile_primitives', 'Connection profile primitive smoke: PASS' in proof.stdout)
             request=workspace/'request.json'
             run('interpret_requirements.py','Bygg en liten röd traktor, 20 studs lång och max 250 delar.','--output',request)
             data=json.loads(request.read_text()); Draft202012Validator(json.loads((schema/'interpreted-request.schema.json').read_text())).validate(data)

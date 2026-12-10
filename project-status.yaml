@@ -215,19 +215,66 @@ buildability_development:
   owner_priority: develop_connectivity_before_further_presentation
   baseline_main: d8eaeca839636e938ac47d4353ef0764c41d60a0
   baseline_main_ci: 48235630481
-  design: documented_pending_ci
-  status: planned
-  next_step: DEV-014A
+  design: documented
+  plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
+  plan_main_ci: 48587756185
+  status: in_progress
+  next_step: DEV-014B
   steps:
-    DEV-014A: pending
+    DEV-014A: complete
     DEV-014B: pending
     DEV-014C: pending
     DEV-014D: pending
     DEV-014E: pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: not_started
+  implementation: dev014a_primitives_complete
   physical_validation: not_supported_yet
+  dev014a:
+    profile_version: basic-stud-seating-v1
+    part_ids: [3001.dat, 3003.dat, 3020.dat]
+    official_geometry_evidence: pass_pinned_official_archive
+    status: complete
+    verified_head_sha: 0585a38e892679c49089a8f79b2d3f4cfc32e722
+    verified_pr_ci: 48590194741
+    verified_job: 149307652353
+    ci_build_version: 1.1.0-ci.204
+    official_catalog_parts: 25235
+    official_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    ci_distribution_artifact_id: 16426437372
+    ci_distribution_artifact_sha256: da85c63c9cc43612608fd9aead73eaa8e8e05488634cdae07889025214d213e2
+    ci_geometry_evidence_artifact_id: 16425454701
+    ci_geometry_evidence_artifact_sha256: 65dd47100275469d67f52abf4dd1a3749c146a57fb59d477abe3065b63415bf4
+    independent_artifact_crc_and_checksums: seven_pass
+    independent_evidence_json_equality: pass
+    independent_all_profile_module_copies: byte_identical
+    connection_profile_sha256: 03c796cc17e9d82ba4141c0504c5cfab5a5dc69cc121430c5aacb37b4c373fc8
+    independent_project_primitive_regression: pass
+    independent_five_runtime_primitive_smoke: pass
+    engine_zip_sha256: 14442301eb205a5612d8f5d3271b731c7d772b24bfb9ad8da09836fecbcea16c
+    engine_resources: 26
+    engine_package_and_negative_preflight_ci: pass
+    independent_local_full_engine_preflight: timed_out_ci_pass
+    evals: 8/8
+    renderer_step_compatibility: pass
+    lint_warning: GP504
+    observed_geometry_ci: 48589051609
+    observed_geometry_job: 149303532736
+    observed_archive_update: '2026-11'
+    observed_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    evidence_pin: docs/dev-014a-profile-evidence.json
+    unique_dat_dependencies: 15
+    prior_engine_package_failure: missing_profile_module_in_strict_preflight_allowlist
+    engine_preflight_repair: pass
+    evidence_comparison_ci: 48589903598
+    evidence_comparison_failure: python_tuple_vs_json_list
+    evidence_comparison_repair: normalize_json_values_before_exact_comparison
+    initial_pr_ci: 48588778203
+    initial_pr_ci_failure: archive_header_differs_from_reviewed_tracker_metadata
+    pure_primitive_tests: pass
+    package_tests: five_runtime_and_engine_pass_offline_ci
+    export_gate_changed: false
+    evidence: docs/dev-014a-connection-profiles.md
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

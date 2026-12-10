@@ -27,6 +27,7 @@ def main():
             if r.returncode != expected:
                 raise RuntimeError(f'{script}: expected {expected}, got {r.returncode}: {r.stdout} {r.stderr}')
         run('validate_catalog.py', catalog)
+        run('connection_profiles.py')
         request = w/'request.json'
         run('interpret_requirements.py', 'Bygg en röd traktor, 20 studs lång och max 100 delar.', '--catalog', catalog, '--output', request)
         from jsonschema import Draft202012Validator
@@ -83,7 +84,7 @@ def main():
         run('validate_model.py',good,w/'missing.json','--report',report,*flags,expected=1)
         if kind == 'fixture':
             run('export_validated_model.py',good,catalog,w/'fixture-blocked.ldr',expected=1)
-    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'scope':'static validation and actual file export, not GUI or physical verification'}))
+    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'connection_profile_primitives':'passed','scope':'static validation, actual file export and scope-limited standard seating primitives, not GUI or physical verification'}))
     return 0
 
 if __name__ == '__main__':
