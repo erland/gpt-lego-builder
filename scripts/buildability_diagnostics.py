@@ -75,7 +75,7 @@ def diagnose(model,catalog,limits=Limits(),*,expected_parts=None):
     return {**binding,**report}
 
 def main():
-    from model_validation import load_json_strict, load_and_validate
+    from model_validation import load_json_strict, load_schema, validate_model
     from ldraw_catalog import load_catalog
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("model",type=Path); p.add_argument("catalog",type=Path)
@@ -90,12 +90,21 @@ def main():
     # Bounded expansion BEFORE legacy recursive static validation.
     report=diagnose(model,catalog)
     if report["statistics"]["expanded_parts"] is not None:
-        _,static=load_and_validate(a.model,a.catalog,Path(__file__).resolve().parents[1],allow_fixture=a.allow_fixture)
-        report["static_preflight"]={"result":static["result"],"checks":static["checks"],
-                                   "expanded_parts":static["statistics"]["expanded_parts"]}
-        if static["statistics"]["expanded_parts"]!=report["statistics"]["expanded_parts"]:
-            raise ValueError("Expanded physical count differs from static preflight")
-        if static["result"]!="pass": report["result"]="fail"
+        # Legacy local AABB loop is quadratic. Bound its potential work too.
+        legacy_pairs=sum(len(s.get("parts",[]))*(len(s.get("parts",[]))-1)//2 for s in model["submodels"])
+        if legacy_pairs>Limits().pair_tests:
+            report["static_preflight"]={"result":"not_checked","reason":"legacy_pair_budget"}
+            report["findings"].append({"code":"BV093","severity":"warning","budget":"legacy_pair_tests"})
+            if report["result"]=="pass": report["result"]="partial"
+        else:
+            static=validate_model(model,load_schema(Path(__file__).resolve().parents[1]),catalog,allow_fixture=a.allow_fixture)
+            report["static_preflight"]={"result":static["result"],"checks":static["checks"],
+                                       "expanded_parts":static["statistics"]["expanded_parts"]}
+            if static["statistics"]["expanded_parts"] is not None and static["statistics"]["expanded_parts"]!=report["statistics"]["expanded_parts"]:
+                raise ValueError("Expanded physical count differs from static preflight")
+            if static["result"]!="pass": report["result"]="fail"
+    else:
+        report["static_preflight"]={"result":"not_checked","reason":"expansion_budget"}
     a.report.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print("Buildability diagnostic:",report["result"])
     return 0 if report["result"]=="pass" else 1 if report["result"]=="fail" else 2
