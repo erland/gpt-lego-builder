@@ -58,7 +58,9 @@ def verify(shadow,geometry,catalog):
         for p,r in pins:
             sign=1 if p[0]>0 else -1
             assert multiply(r,IDENTITY)==r and (r[1],r[4],r[7])==(-sign,0,0)
-        assert any(ref=="wpin.dat" and p==(0,0,0) and r==IDENTITY for p,r,ref,c in refs("p/wpin2.dat"))
+        # Shadow includes wpin semantics; official geometry may implement the
+        # same pin with different internal primitives. Verify its actual surfaces.
+        print("Official wpin2 direct references:",refs("p/wpin2.dat"),flush=True)
         known=set(g)
         calls=0; studs=[]; body=[]; pin_points=[]; wheel=[]; rim_points=[]
         def walk(path,pos,mat,trail,points,holder=False):
@@ -91,6 +93,7 @@ def verify(shadow,geometry,catalog):
             assert points
             return [[round(min(p[i] for p in points),6) for i in range(3)],
                     [round(max(p[i] for p in points),6) for i in range(3)]]
+        print("Actual holder, pin, wheel, rim bounds:",bounds(body),bounds(pin_points),bounds(wheel),bounds(rim_points),flush=True)
         assert sorted(studs)==sorted((x,0,z) for x in (-10,10) for z in (-10,10))
         assert bounds(body)==[[-20,-4,-20],[20,8,20]],bounds(body)
         for x,y,z in [(x,8,z) for x in (-20,-16,16,20) for z in (-20,-16,16,20) if abs(x)==abs(z)]:
@@ -98,6 +101,10 @@ def verify(shadow,geometry,catalog):
         holder=place(HOLDER,Pose())
         def encloses(lo,hi,pt): return all(a-1e-5<=v<=b+1e-5 for a,b,v in zip(lo,hi,pt))
         assert all(any(encloses(p.low,p.high,pt) for p in holder.pins) for pt in pin_points),bounds(pin_points)
+        for sign in (-1,1):
+            for axial,radial in ((33,4.0),(34,4.25)):
+                observed=[hypot(p[1]-5,p[2]) for p in pin_points if abs(p[0]-sign*axial)<1e-5]
+                assert observed and abs(max(observed)-radial)<0.15,(sign,axial,radial,max(observed,default=-1))
         assert all(encloses(K["wheel_min"],K["wheel_max"],pt) for pt in wheel),bounds(wheel)
         # Actual circular rim bore sections at source vertices, independent of Shadow.
         for z,radius in ((8,4),(-2,4),(-2,5)):
