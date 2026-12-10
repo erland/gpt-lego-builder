@@ -112,7 +112,13 @@ def main():
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(evidence,indent=2,sort_keys=True)+"\n")
     print(json.dumps(evidence,sort_keys=True))
-    print("DEV-014A official LDraw profile evidence: PASS")
+    # Independent reviewed archive evidence, captured from actual official
+    # CI 48589051609. Any dependency drift requires explicit profile review.
+    baseline=Path(__file__).resolve().parents[1]/"docs/dev-014a-profile-evidence.json"
+    expected=json.loads(baseline.read_text(encoding="utf-8"))
+    if evidence!=expected:
+        raise ValueError("Official connection profile source drift: review actual evidence against the pinned archive before updating profiles")
+    print("DEV-014A official LDraw profile evidence: PASS (reviewed source hashes match)")
 
 if __name__=="__main__":
     main()

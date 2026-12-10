@@ -84,7 +84,7 @@ def main():
         run('validate_model.py',good,w/'missing.json','--report',report,*flags,expected=1)
         if kind == 'fixture':
             run('export_validated_model.py',good,catalog,w/'fixture-blocked.ldr',expected=1)
-    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'scope':'static validation and actual file export, not GUI or physical verification'}))
+    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'connection_profile_primitives':'passed','scope':'static validation, actual file export and scope-limited standard seating primitives, not GUI or physical verification'}))
     return 0
 
 if __name__ == '__main__':

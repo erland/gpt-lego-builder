@@ -233,11 +233,19 @@ buildability_development:
   dev014a:
     profile_version: basic-stud-seating-v1
     part_ids: [3001.dat, 3003.dat, 3020.dat]
-    official_geometry_evidence: pending_corrected_pr_ci
+    official_geometry_evidence: pass_observed_pending_pinned_reverification
+    observed_geometry_ci: 48589051609
+    observed_geometry_job: 149303532736
+    observed_archive_update: '2026-11'
+    observed_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    evidence_pin: docs/dev-014a-profile-evidence.json
+    unique_dat_dependencies: 15
+    prior_engine_package_failure: missing_profile_module_in_strict_preflight_allowlist
+    engine_preflight_repair: pending_ci
     initial_pr_ci: 48588778203
     initial_pr_ci_failure: archive_header_differs_from_reviewed_tracker_metadata
-    pure_primitive_tests: pending_ci
-    package_tests: pending_ci
+    pure_primitive_tests: pass_prior_ci_pending_reverification
+    package_tests: five_runtime_pass_prior_ci_engine_pending
     export_gate_changed: false
     evidence: docs/dev-014a-connection-profiles.md
   distribution_engine_pin: '1.6.33'
