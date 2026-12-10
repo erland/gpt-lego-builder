@@ -106,7 +106,9 @@ class Reader:
             try:
                 p=parameters(args)
                 if cmd=="SNAP_CYL":
-                    rows.extend(cylinder(p,src))
+                    new=cylinder(p,src)
+                    need(len(rows)+len(new)<=20000,"connector budget")
+                    rows.extend(new)
                 elif cmd=="SNAP_CLEAR" and not include:
                     need(not(set(p)-{"id"}),"unknown clear parameter")
                     rows=[x for x in rows if p.get("id") and x["id"]!=p["id"]]
@@ -178,7 +180,7 @@ def compile_candidates(shadow,geometry,ids=PILOT):
             except (ValueError,UnicodeError) as exc:
                 parts[ident+".dat"]={"connectors":[],"issues":[str(exc)],"status":"partial"}
         return {"format":1,"scope":"experimental cylinder candidates only; not verified buildability",
-                "shadow_commit":PIN,"shadow_archive_sha256":sha(shadow),
+                "shadow_archive_sha256":sha(shadow),
                 "ldraw_archive_sha256":sha(geometry),"license":"CC-BY-SA-4.0","parts":parts}
 
 def standard_points(part,gender):
@@ -209,6 +211,10 @@ def main():
     need(all(i+".dat" in catalog["parts"] for i in PILOT),"Pilot IDs absent from catalogue")
     result=compile_candidates(a.shadow,a.geometry)
     oracle=official_oracle(result)
+    # The study workflow verifies the Git tree before creating this archive.
+    with zipfile.ZipFile(a.shadow) as source:
+        need(source.comment.decode("ascii")==PIN,"Use the pinned Git archive")
+    result.update(shadow_commit=PIN,catalog_fingerprint=CATALOG_PIN)
     a.output.write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
     summary={"scope":"candidate data, never physical validation","oracle":oracle,
              "candidate_json_sha256":sha(a.output),"shadow_commit":PIN,
