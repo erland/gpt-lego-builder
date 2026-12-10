@@ -29,6 +29,8 @@ def main():
     lib = renderer.Library.load(ROOT/'tests/fixtures/ldraw')
     legacy = json.loads((ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json').read_text())
     model = copy.deepcopy(legacy)
+    # Connected stack for validated parser integration; original format oracle preserved.
+    model['submodels'][0]['submodel_instances'][1]['placement']['position'].update(x=-50,y=-48)
     # Two uses of one child definition, different inherited colors, reversed root order.
     for i, color in zip(model['submodels'][0]['submodel_instances'], (4,1)):
         i['color'] = color

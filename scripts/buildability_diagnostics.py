@@ -58,7 +58,7 @@ def diagnose(model,catalog,limits=Limits(),*,expected_parts=None,sequence_budget
                              allow_nan=False).encode("utf-8")).hexdigest()
     binding={"report_version":"buildability-diagnostic-1.1","model_sha256":digest,
              "catalog":{k:catalog.get("source",{}).get(k) for k in ("kind","release","fingerprint")},
-             "profile_version":PROFILE_VERSION,"export_gate":"unchanged",
+             "profile_version":PROFILE_VERSION,"export_gate":"diagnostic_only",
              "limitations":["Nominal upright standard connections only; no general mesh or clutch proof",
                             "Sequence checks local STEP end states only; stability, insertion path and physical build not verified"]}
     try:
@@ -86,7 +86,7 @@ def diagnose(model,catalog,limits=Limits(),*,expected_parts=None,sequence_budget
     return {**binding,**report}
 
 def main():
-    from model_validation import load_json_strict, load_schema, validate_model
+    from model_validation import load_json_strict, load_schema, validate_static_model
     from ldraw_catalog import load_catalog
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("model",type=Path); p.add_argument("catalog",type=Path)
@@ -108,7 +108,7 @@ def main():
             report["findings"].append({"code":"BV093","severity":"warning","budget":"legacy_pair_tests"})
             if report["result"]=="pass": report["result"]="partial"
         else:
-            static=validate_model(model,load_schema(Path(__file__).resolve().parents[1]),catalog,allow_fixture=a.allow_fixture)
+            static=validate_static_model(model,load_schema(Path(__file__).resolve().parents[1]),catalog,allow_fixture=a.allow_fixture)
             report["static_preflight"]={"result":static["result"],"checks":static["checks"],
                                        "expanded_parts":static["statistics"]["expanded_parts"]}
             if static["statistics"]["expanded_parts"] is not None and static["statistics"]["expanded_parts"]!=report["statistics"]["expanded_parts"]:

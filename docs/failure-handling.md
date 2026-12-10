@@ -22,3 +22,5 @@ Fältet `delivery_allowed` är alltid `false` när källrapporten är `fail`. `r
 ## Begränsning
 
 Version 1 reparerar inte godtycklig geometri automatiskt. Den producerar en säker, prioriterad reparationsplan som språkmodellen kan använda för att skapa ett nytt förslag. Detta är avsiktligt: deterministisk avhållsamhet är bättre än en automatisk men overifierbar reparation.
+
+DEV-014D: BV101 kräver sammanfogning, BV201/BV303 korrigerade positioner/montage, BV301/BV302 omplanerad sekvens, BV09x/BV304 verifierad förenkling. Hela valideringskedjan körs om efter reparation; partiell fysisk kontroll är inte bevisad omöjlighet men blockerar verifierad leverans.

@@ -219,17 +219,17 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: DEV-014D
+  next_step: DEV-014E
   steps:
     DEV-014A: complete
     DEV-014B: complete
     DEV-014C: complete
-    DEV-014D: pending
+    DEV-014D: complete
     DEV-014E: pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: dev014c_sequence_diagnostics_complete
-  physical_validation: diagnostic_only_standard_stud_scope
+  implementation: dev014d_gate_complete
+  physical_validation: blocking_standard_stud_scope_verified_offline
   dev014a:
     profile_version: basic-stud-seating-v1
     part_ids: [3001.dat, 3003.dat, 3020.dat]
@@ -366,6 +366,45 @@ buildability_development:
     max_sequence_bucket_visits: 1000000
     export_gate_changed: false
     evidence: docs/dev-014c-sequence-connectivity.md
+  dev014d:
+    status: complete
+    baseline_main: 2e7ac81d3d8e2245f893d94cc7bc5ce207faeddc
+    baseline_main_ci: 48606148029
+    verified_head_sha: 1aab29d2aa20fb52617326b58f4d7092bdccafca
+    verified_pr_ci: 48619555501
+    verified_push_ci: 48619548979
+    verified_job: 149413763917
+    ci_build_version: 1.1.0-ci.229
+    full_ci: pass
+    official_catalog_parts: 25235
+    official_catalog_colors: 322
+    official_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    official_profile_evidence: pass_identical_to_dev014a_pin
+    ci_distribution_artifact_id: 16440195799
+    ci_distribution_artifact_sha256: 1e0b4c36c41a5be17566bac500a09d858a11485fea488c9791453b694e772d35
+    ci_geometry_evidence_artifact_id: 16440846116
+    ci_geometry_evidence_artifact_sha256: 9c9e6bd8537c293fea28c927315f2157ef0c075ce62b1107b3edf3355bb7476f
+    independent_artifact_verification: seven_zip_crc_sha256_manifest_pass
+    independent_module_copies: nine_modules_byte_identical
+    independent_cli_entrypoint_calls: 150
+    independent_report_parity: seven_cases_six_identical_each
+    engine_zip_sha256: 4c852545389a4942ff9328ec2630b595f929f079e429790c4e5979ee5629c9e5
+    engine_resources: 29
+    engine_full_preflight_and_negative_tests_ci: pass
+    evals: 8/8
+    renderer_step_compatibility: pass
+    report_version: '1.1'
+    export_gate_changed: true
+    partial_delivery: blocked
+    lint_warning: GP504
+    initial_pr_ci: 48619296113
+    initial_ci_failure: changed_canonical_assembly_section_title
+    repair: restored_canonical_section_identifier
+    independent_first_subprocess_batch: timed_out
+    independent_entrypoint_retest: pass_explicit_mpd_format
+    host_acceptance: not_run
+    manual_studio_and_physical_build: not_run
+    evidence: docs/dev-014d-delivery-gate.md
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

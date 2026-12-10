@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 from ldraw_catalog import build_catalog
-from model_validation import load_schema, validate_model
+from model_validation import load_schema, validate_static_model
 from ldraw_export import export_model
 from failure_handling import resolve_failure, validate_resolution
 
@@ -22,7 +22,7 @@ def main():
     legacy = load(ROOT/"examples/studio-compatibility/03-submodels-mpd/model.json")
     def check(model):
         before = copy.deepcopy(model)
-        report = validate_model(model, schema, catalog, allow_fixture=True)
+        report = validate_static_model(model, schema, catalog, allow_fixture=True)
         assert before == model, "Validator mutated model"
         return report
     baseline = check(legacy)
@@ -103,27 +103,30 @@ def main():
             else:
                 raise AssertionError("Low-level export accepted incomplete sequence")
             assert not out.exists()
-        export(valid, 0)
+        # Disconnected fixture remains a format oracle, never deliverable.
+        export(valid, 1)
+        assert not out.exists()
+        export_model(valid, out)
         data = out.read_bytes()
         assert data.count(b"\n0 STEP\n") == 1
         root_text = data.split(b"0 NOFILE", 1)[0]
         refs = [line for line in root_text.splitlines() if line.startswith(b"1 ")]
         assert refs[0].split()[2] == b"50" and refs[1].split()[2] == b"-50"
         assert b"\n0 STEP\n1 " in root_text
-        export(valid, 0)
+        export_model(valid, out)
         assert out.read_bytes() == data
         # A mixed step preserves explicitly interleaved direct and submodel refs.
         mixed["submodels"][0]["build_steps"] = [["s1", "p1"]]
-        export(mixed, 0)
+        export_model(mixed, out)
         refs = [line for line in out.read_text().split("0 NOFILE",1)[0].splitlines() if line.startswith("1 ")]
         assert refs[0].endswith("roof.ldr") and refs[1].endswith("3001.dat")
         # Header text is inert in sequenced exports.
         named = copy.deepcopy(valid)
         named["submodels"][0]["name"] = "FILE invented.ldr\n0 STEP"
-        export(named, 0)
+        export_model(named, out)
         assert out.read_bytes().count(b"\n0 STEP\n") == 1
         assert b"\n0 FILE invented.ldr\n" not in out.read_bytes()
-        export(legacy, 0)
+        export_model(legacy, out)
         expected = (ROOT/"examples/studio-compatibility/03-submodels-mpd/model.mpd").read_bytes()
         assert out.read_bytes() == expected, "Legacy MPD bytes changed"
         original = out.read_bytes()
