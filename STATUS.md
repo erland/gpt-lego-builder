@@ -46,7 +46,5 @@ PR #17 mergad, main CI 48598354989 PASS. Lokala byggstegsdiagnostik och atomiska
 
 DEV-014C COMPLETE i PR #18, verifierad implementation 25fb0af19641f0d4c306c973cf1973fb34a916fa, official CI 48599389774 PASS. Sju faktiska paket CRC/hash/paritet PASS, lokal sekvensregression och 24 CLI-körprov i fem runtimes + Engine PASS. Sammanhängande slutmodell kan få BV302 vid felaktigt mellanliggande steg, korrigerad sekvens PASS. Ingen exportgate, Renderer eller release ändrad. Nästa D efter merge och gröna checks.
 
-## DEV-014D – pågående
-Källändringar för blockerande fysisk gate, reparationsplan och återvaliderad handoff; testanpassning och full CI återstår. Ingen release, Renderer-ändring eller Modal. Inte COMPLETE.
-
-DEV-014D: gate-, repair- och handoffregressioner samt fem runtimepaket/Engine-körprov uppdaterade. Full official CI och oberoende artefaktkontroll återstår; se docs/dev-014d-delivery-gate.md.
+## DEV-014D – COMPLETE (offline)
+DEV-014D COMPLETE offline i PR #19: blockerande fysisk leveransgate, korrigeringsloop och byte-exakt återvaliderad handoff. Official PR-CI 48619555501 PASS, push CI 48619548979 PASS. Sju faktiska ZIP, nio modulhashar, officiell geometrievidens och 150 oberoende CLI-entrypoint-prov i fem runtimepaket + Engine PASS; sju rapporter byte-identiska mellan alla sex. Nästa DEV-014E efter merge och gröna checks. Ingen release, Renderer-ändring eller Modal. Se docs/dev-014d-delivery-gate.md.
