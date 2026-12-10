@@ -27,3 +27,6 @@ PR #12 mergad; main CI 48140078144 PASS. Deterministisk STEP-export implementera
 
 ## DEV-013C – teknisk liveacceptans
 v1.3.0 installerad och faktisk Engine-export/Renderer MCP-kedja verifierad: 100 delar, 47 expanderade steg, två completed jobb och nedladdad 50-sidig A4-PDF med exakt hash, steg och BOM PASS. Se docs/dev-013c-live-acceptance.md. Full JSON och Studio kvar, därför inte komplett DEV-013C. Ingen ny release; PDF-presentation planeras separat i Renderer.
+
+## DEV-014 – Buildability validation (plan)
+Main d8eaeca839636e938ac47d4353ef0764c41d60a0 / CI 48235630481 PASS. Ägaren prioriterar faktisk sammanfogning. Nulägesinventering bekräftar att två separata torn i Studio-formatfixturen passerar befintlig statisk gate. [Design och steg A–G](docs/dev-014-buildability-validation.md) upprättade. Första leverans A–E; F/G uppskjutna. Ingen produktionskod eller exportpolicy ändrad. Nästa DEV-014A – evidensbundna kopplingsprofiler och matchning. GPT Byggaren 1.6.34 självtest PASS; projektets 1.6.33-pin bevarad. Plan-PR:s CI återstår. DEV-013C JSON/Studio och övriga tidigare release-/värdgrindar kvar.
