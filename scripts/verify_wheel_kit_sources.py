@@ -101,10 +101,19 @@ def verify(shadow,geometry,catalog):
         holder=place(HOLDER,Pose())
         def encloses(lo,hi,pt): return all(a-1e-5<=v<=b+1e-5 for a,b,v in zip(lo,hi,pt))
         assert all(any(encloses(p.low,p.high,pt) for p in holder.pins) for pt in pin_points),bounds(pin_points)
+        # Shadow's _L is a nominal retaining lip, not the shaft radius.
+        # At x=33 both the shaft end and the wider retaining lip may occur.
+        pin_sections={}
         for sign in (-1,1):
-            for axial,radial in ((33,4.0),(34,4.25)):
-                observed=[hypot(p[1]-5,p[2]) for p in pin_points if abs(p[0]-sign*axial)<1e-5]
-                assert observed and abs(max(observed)-radial)<0.15,(sign,axial,radial,max(observed,default=-1))
+            shaft=[hypot(p[1]-5,p[2]) for p in pin_points
+                   if abs(p[0]-sign*33)<1e-5]
+            tip=[hypot(p[1]-5,p[2]) for p in pin_points
+                 if abs(p[0]-sign*34)<1e-5]
+            print("Actual pin shaft/lip radii",sign,sorted(set(round(r,5) for r in shaft)),sorted(set(round(r,5) for r in tip)),flush=True)
+            assert shaft and tip and any(abs(r-4)<0.15 for r in shaft),(sign,shaft)
+            assert 4<max(shaft)<5 and 4<max(tip)<5,(sign,max(shaft),max(tip))
+            assert abs(max(shaft)-4.25)<0.15 and abs(max(tip)-4.25)<0.15
+            pin_sections[str(sign)]={"shaft_end_max_radius":round(max(shaft),6),"tip_max_radius":round(max(tip),6)}
         assert all(encloses(K["wheel_min"],K["wheel_max"],pt) for pt in wheel),bounds(wheel)
         # Actual circular rim bore sections at source vertices, independent of Shadow.
         for z,radius in ((8,4),(-2,4),(-2,5)):
@@ -113,7 +122,7 @@ def verify(shadow,geometry,catalog):
                 "shadow_commit":PIN,"catalog_fingerprint":CATALOG_PIN,"geometry_sha256":sha(geometry),
                 "holder_body_with_studs_bounds":bounds(body),"pin_bounds":bounds(pin_points),
                 "wheel_bounds":bounds(wheel),"rim_bounds":bounds(rim_points),"stud_centres":sorted(studs),
-                "pin_anchors":sorted(p for p,r in pins),"geometry_hashes":hashes,"shadow_hashes":shadow_hashes,
+                "pin_anchors":sorted(p for p,r in pins),"pin_sections":pin_sections,"geometry_hashes":hashes,"shadow_hashes":shadow_hashes,
                 "wheel_components":[K["rim"],K["tyre"]],"geometry_walk_calls":calls}
 def main():
     p=argparse.ArgumentParser(description=__doc__)
