@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "model_id": "pilot-side-contact",
+    "name": "Två pilotplattor utan bryggplatta",
+    "description": "DEV-014F3 reference fixture; manual physical and Studio verification not yet run.",
+    "status": "draft"
+  },
+  "requirements": {
+    "source_prompt": "Två pilotplattor utan bryggplatta",
+    "design_intent": "Hand-authored reference for nominal standard stud seating and explicit assembly.",
+    "max_parts": 2,
+    "detail_level": "simple",
+    "constraints": [
+      "Reference acceptance only"
+    ]
+  },
+  "dimensions": {
+    "unit": "LDU",
+    "min": {
+      "x": -120,
+      "y": -120,
+      "z": -120
+    },
+    "max": {
+      "x": 120,
+      "y": 48,
+      "z": 120
+    }
+  },
+  "submodels": [
+    {
+      "id": "main",
+      "name": "main",
+      "parts": [
+        {
+          "instance_id": "left",
+          "ldraw_part": "3795.dat",
+          "color": 4,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": -20
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "right",
+          "ldraw_part": "3795.dat",
+          "color": 1,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 20
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        }
+      ],
+      "submodel_instances": []
+    }
+  ],
+  "validation": {
+    "schema": "pending",
+    "catalog": "pending",
+    "geometry": "pending",
+    "messages": []
+  }
+}

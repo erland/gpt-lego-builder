@@ -19,3 +19,10 @@
 4. Rapportera per modell och per kontroll pass/fail/not_run, datum, operatör, faktiskt använda delar och eventuella avvikelser. Bifoga foto/skärmbild om möjligt. Vid fail: skapa ett nytt regressionstest och korrigera innan fysisk acceptans påstås.
 
 Ingen av dessa kontroller utförd av CI. Inga påståenden om generell hållfasthet, clutch, monteringsåtkomst eller full kollisionsfrihet.
+
+## DEV-014F3 – pilotplattor (not_run)
+
+- pilot-plate-stack: provbygg sju plattor i ordningen i JSON/LDR, inklusive 90° vridning av 3034 och 10 LDU x-förskjutning av 3021. Bekräfta faktisk koppling vid varje lager.
+- pilot-chassis: provbygg vänster 2×6, 4×4-brygga, höger 2×6 under bryggan. Kontrollera korrekt nominell passning och separat stabilitet; inga hjul i modellen.
+- Öppna de faktiska LDR-filerna i Studio och verifiera placering, BOM och STEP. Negativa referenser ska nekas export, inte framställas som byggbara.
+- Status: fysisk byggnation not_run; Studio not_run.

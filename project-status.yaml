@@ -219,7 +219,7 @@ buildability_development:
   plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
   plan_main_ci: 48587756185
   status: in_progress
-  next_step: DEV-014F3
+  next_step: DEV-014F3_verify
   steps:
     DEV-014A: complete
     DEV-014B: complete
@@ -448,7 +448,7 @@ buildability_development:
     manual_studio: not_run
     evidence: docs/dev-014e-reference-acceptance.md
   dev014f:
-    status: experimental_f2_complete
+    status: experimental_f3_pending_ci
     baseline_main: 0e3410c77b01ab6df12dd400f1e08f9f28213106
     baseline_main_ci: 48624634301
     owner_decision: study_authorized_2026-12-10
@@ -481,10 +481,11 @@ buildability_development:
     raw_mixed_candidates_without_direct_shadow: 15896
     ambiguous_geometry_references: 9
     resolved_connector_coverage: not_measured
-    production_activation: blocked_until_F3_verified_integration
+    production_activation: f3_implemented_pending_ci
     license_handling: upstream_license_and_attribution_with_data
     experiment_plan: simplified_F1_F4
     approved_delivery_profiles: 3
+    proposed_delivery_profiles: 10
     distribution_authorization: false
     production_gate_changed: false
     f1:
@@ -529,7 +530,7 @@ buildability_development:
       DEV-014F0: complete
       DEV-014F1: complete
       DEV-014F2: complete
-      DEV-014F3: pending
+      DEV-014F3: implemented_pending_ci
       DEV-014F4: pending
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'

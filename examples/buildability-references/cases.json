@@ -348,6 +348,197 @@
       },
       "official_only": true,
       "repair_reference": "offset"
+    },
+    {
+      "id": "pilot-plate-stack",
+      "file": "pilot-plate-stack.json",
+      "description": "Sju pilotplattor i en sammanhängande stapel",
+      "official_only": true,
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "passed",
+        "edges": 6,
+        "components": 1,
+        "step_components": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "format": "ldr",
+        "records": [
+          "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3035.dat",
+          "0 STEP",
+          "1 1 0 -8 0 1 0 0 0 1 0 0 0 1 3032.dat",
+          "0 STEP",
+          "1 14 0 -16 0 1 0 0 0 1 0 0 0 1 3031.dat",
+          "0 STEP",
+          "1 4 0 -24 0 0 0 1 0 1 0 -1 0 0 3034.dat",
+          "0 STEP",
+          "1 1 0 -32 0 1 0 0 0 1 0 0 0 1 3795.dat",
+          "0 STEP",
+          "1 14 0 -40 0 1 0 0 0 1 0 0 0 1 3022.dat",
+          "0 STEP",
+          "1 4 10 -48 0 1 0 0 0 1 0 0 0 1 3021.dat"
+        ],
+        "bom": {
+          "4:3035.dat": 1,
+          "1:3032.dat": 1,
+          "14:3031.dat": 1,
+          "4:3034.dat": 1,
+          "1:3795.dat": 1,
+          "14:3022.dat": 1,
+          "4:3021.dat": 1
+        },
+        "parts": 7
+      }
+    },
+    {
+      "id": "pilot-chassis",
+      "file": "pilot-chassis.json",
+      "description": "Två kantställda 2×6-plattor sammanfogade med en 4×4-platta",
+      "official_only": true,
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "passed",
+        "edges": 2,
+        "components": 1,
+        "step_components": [
+          1,
+          1,
+          1
+        ],
+        "format": "ldr",
+        "records": [
+          "1 4 0 0 -20 1 0 0 0 1 0 0 0 1 3795.dat",
+          "0 STEP",
+          "1 14 0 -8 0 1 0 0 0 1 0 0 0 1 3031.dat",
+          "0 STEP",
+          "1 1 0 0 20 1 0 0 0 1 0 0 0 1 3795.dat"
+        ],
+        "bom": {
+          "4:3795.dat": 1,
+          "1:3795.dat": 1,
+          "14:3031.dat": 1
+        },
+        "parts": 3
+      }
+    },
+    {
+      "id": "pilot-gap",
+      "file": "pilot-gap.json",
+      "description": "8 LDU luftglapp mellan två pilotplattor",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "failed",
+        "edges": 0,
+        "components": 2,
+        "required_codes": [
+          "BV101"
+        ],
+        "step_components": [
+          1,
+          2
+        ],
+        "parts": 2
+      },
+      "repair_reference": "pilot-plate-stack"
+    },
+    {
+      "id": "pilot-half-stud",
+      "file": "pilot-half-stud.json",
+      "description": "Halvstudsförskjutning mellan två pilotplattor",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "partial",
+        "connectivity": "partial",
+        "assembly_geometry": "partial",
+        "sequence_connectivity": "partial",
+        "edges": 0,
+        "components": 2,
+        "required_codes": [
+          "BV092"
+        ],
+        "parts": 2
+      },
+      "repair_reference": "pilot-plate-stack"
+    },
+    {
+      "id": "pilot-side-contact",
+      "file": "pilot-side-contact.json",
+      "description": "Två pilotplattor utan bryggplatta",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "not_provided",
+        "edges": 0,
+        "components": 2,
+        "required_codes": [
+          "BV101"
+        ],
+        "parts": 2
+      },
+      "repair_reference": "pilot-chassis"
+    },
+    {
+      "id": "pilot-bad-step",
+      "file": "pilot-bad-step.json",
+      "description": "Korrekt chassi men frånkopplat andra byggsteg",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "failed",
+        "edges": 2,
+        "components": 1,
+        "required_codes": [
+          "BV302"
+        ],
+        "step_components": [
+          1,
+          2,
+          1
+        ],
+        "parts": 3
+      },
+      "repair_reference": "pilot-chassis"
+    },
+    {
+      "id": "pilot-world-overlap",
+      "file": "pilot-world-overlap.json",
+      "description": "Överlappande pilotplattor i återanvända moduler",
+      "official_only": true,
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "passed",
+        "assembly_geometry": "failed",
+        "sequence_connectivity": "failed",
+        "parts": 4,
+        "required_codes": [
+          "BV201"
+        ]
+      },
+      "repair_reference": "pilot-chassis"
     }
   ]
 }

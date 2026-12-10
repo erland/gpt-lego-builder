@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "model_id": "pilot-plate-stack",
+    "name": "Sju pilotplattor i en sammanhängande stapel",
+    "description": "DEV-014F3 reference fixture; manual physical and Studio verification not yet run.",
+    "status": "draft"
+  },
+  "requirements": {
+    "source_prompt": "Sju pilotplattor i en sammanhängande stapel",
+    "design_intent": "Hand-authored reference for nominal standard stud seating and explicit assembly.",
+    "max_parts": 7,
+    "detail_level": "simple",
+    "constraints": [
+      "Reference acceptance only"
+    ]
+  },
+  "dimensions": {
+    "unit": "LDU",
+    "min": {
+      "x": -120,
+      "y": -120,
+      "z": -120
+    },
+    "max": {
+      "x": 120,
+      "y": 48,
+      "z": 120
+    }
+  },
+  "submodels": [
+    {
+      "id": "main",
+      "name": "main",
+      "parts": [
+        {
+          "instance_id": "p1",
+          "ldraw_part": "3035.dat",
+          "color": 4,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "p2",
+          "ldraw_part": "3032.dat",
+          "color": 1,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -8,
+              "z": 0
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "p3",
+          "ldraw_part": "3031.dat",
+          "color": 14,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -16,
+              "z": 0
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "p4",
+          "ldraw_part": "3034.dat",
+          "color": 4,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -24,
+              "z": 0
+            },
+            "rotation": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "p5",
+          "ldraw_part": "3795.dat",
+          "color": 1,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -32,
+              "z": 0
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "p6",
+          "ldraw_part": "3022.dat",
+          "color": 14,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -40,
+              "z": 0
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "p7",
+          "ldraw_part": "3021.dat",
+          "color": 4,
+          "placement": {
+            "position": {
+              "x": 10,
+              "y": -48,
+              "z": 0
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        }
+      ],
+      "submodel_instances": [],
+      "build_steps": [
+        [
+          "p1"
+        ],
+        [
+          "p2"
+        ],
+        [
+          "p3"
+        ],
+        [
+          "p4"
+        ],
+        [
+          "p5"
+        ],
+        [
+          "p6"
+        ],
+        [
+          "p7"
+        ]
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "pending",
+    "catalog": "pending",
+    "geometry": "pending",
+    "messages": []
+  }
+}

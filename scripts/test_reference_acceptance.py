@@ -98,7 +98,7 @@ def worker(runtime,refs,output,flat):
             require(code==expected,f'{script}: expected {expected}, got {code}: {capture.getvalue()}')
         finally: sys.argv=old
     cases=load(refs/'cases.json')['cases']
-    require(len(cases)==14 and len({c['id'] for c in cases})==14,'Reference inventory drift')
+    require(len(cases)==21 and len({c['id'] for c in cases})==21,'Reference inventory drift')
     results={}
     for case in cases:
         cid=case['id']; expected=case['expected']; model=refs/case['file']
@@ -112,6 +112,7 @@ def worker(runtime,refs,output,flat):
         run('validate_model.py',model,catalog,'--report',report,*flags,expected=exitcode)
         r=load(report); physical=r['buildability']
         require(r['report_version']=='1.1' and r['result']==expected['delivery'],f'{cid}: delivery')
+        require(physical['profile_version']=='basic-stud-seating-v2',f'{cid}: active profile version')
         require(r['checks']['catalog']=='passed' and r['checks']['schema']=='passed',f'{cid}: static preflight')
         require(physical['result']==expected['physical'],f'{cid}: physical result {physical["result"]}')
         require(r['statistics']['expanded_parts']==expected['parts'],f'{cid}: expanded count')
@@ -169,10 +170,10 @@ def worker(runtime,refs,output,flat):
                 require(kind=='fixture','Official repair skipped')
             else: require(repaired['delivery']=='pass','Repaired reference did not pass')
     passed=sum(v['status']=='pass' for v in results.values())
-    require(passed==(14 if kind=='official_release' else 11),'Unexpected case count')
+    require(passed==(21 if kind=='official_release' else 11),'Unexpected case count')
     save(output/'results.json',{'catalog_kind':kind,'catalog_fingerprint':load(catalog)['source']['fingerprint'],
          'cases':results,'passed_cases':passed,'cli_entrypoint_calls':calls})
-    print(f'{runtime}: {passed}/14 references, {calls} actual CLI entrypoint calls PASS')
+    print(f'{runtime}: {passed}/21 references, {calls} actual CLI entrypoint calls PASS')
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -223,6 +224,13 @@ def main():
             source=(ROOT/'scripts'/module).read_bytes()
             module_hashes[module]=digest(source)
             for target,(runtime,_) in runtimes.items(): require((runtime/'scripts'/module).read_bytes()==source,f'{target}: module parity {module}')
+        profile_assets={}
+        for name in ('verified-stud-profiles.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
+            source=(ROOT/'catalog'/name).read_bytes()
+            profile_assets[name]=digest(source)
+            for target,(runtime,flat) in runtimes.items():
+                require((runtime/('assets' if flat else 'catalog')/name).read_bytes()==source,
+                        f'{target}: profile/attribution parity {name}')
         catalog_hash=digest((project/'catalog/catalog.json').read_bytes())
         for target,(runtime,flat) in runtimes.items():
             require(digest((runtime/('assets/catalog.json' if flat else 'catalog/catalog.json')).read_bytes())==catalog_hash,f'{target}: catalog parity')
@@ -242,12 +250,12 @@ def main():
             require(actual==baseline,f'{target}: reference result/byte hash parity')
         summary={'result':'pass','scope':'offline actual package CLI; no host, Studio or physical build',
                  'version':args.version,'catalog_kind':baseline['catalog_kind'],'catalog_fingerprint':baseline['catalog_fingerprint'],
-                 'catalog_sha256':catalog_hash,'archives':archive_hashes,'module_hashes':module_hashes,
+                 'catalog_sha256':catalog_hash,'archives':archive_hashes,'module_hashes':module_hashes,'profile_assets_sha256':profile_assets,
                  'reference_sha256':{p.name:digest(p.read_bytes()) for p in sorted(refs.iterdir())},
                  'targets':list(result),'cases_per_target':baseline['passed_cases'],
                  'total_cli_entrypoint_calls':sum(v['cli_entrypoint_calls'] for v in result.values()),
                  'cases':baseline['cases'],'manual_physical_build':'not_run','manual_studio':'not_run'}
         save(evidence/'summary.json',summary)
         (evidence/'manual-acceptance.md').write_bytes((refs/'manual-acceptance.md').read_bytes())
-        print(f"DEV-014E PASS: {len(result)} actual ZIPs, {baseline['passed_cases']}/14 references per target, {summary['total_cli_entrypoint_calls']} CLI entrypoint calls; manual not_run")
+        print(f"DEV-014E/F3 PASS: {len(result)} actual ZIPs, {baseline['passed_cases']}/21 references per target, {summary['total_cli_entrypoint_calls']} CLI entrypoint calls; manual not_run")
 if __name__=='__main__': main()
