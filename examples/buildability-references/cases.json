@@ -1,0 +1,353 @@
+{
+  "version": "1.0",
+  "scope": "Literal, manually authored reference oracles; no physical build or Studio claim.",
+  "cases": [
+    {
+      "id": "single",
+      "file": "single.json",
+      "description": "En ensam 2×4-kloss",
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "not_provided",
+        "parts": 1,
+        "edges": 0,
+        "components": 1,
+        "step_components": [],
+        "format": "ldr",
+        "records": [
+          "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+        ],
+        "bom": {
+          "4:3001.dat": 1
+        }
+      }
+    },
+    {
+      "id": "tower",
+      "file": "tower.json",
+      "description": "Tre sammanfogade 2×4-klossar",
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "passed",
+        "parts": 3,
+        "edges": 2,
+        "components": 1,
+        "step_components": [
+          1,
+          1,
+          1
+        ],
+        "format": "ldr",
+        "records": [
+          "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat",
+          "0 STEP",
+          "1 1 0 -24 0 1 0 0 0 1 0 0 0 1 3001.dat",
+          "0 STEP",
+          "1 14 0 -48 0 1 0 0 0 1 0 0 0 1 3001.dat"
+        ],
+        "bom": {
+          "4:3001.dat": 1,
+          "1:3001.dat": 1,
+          "14:3001.dat": 1
+        }
+      }
+    },
+    {
+      "id": "offset",
+      "file": "offset.json",
+      "description": "2×2-kloss på ena halvan av en 2×4",
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "passed",
+        "parts": 2,
+        "edges": 1,
+        "components": 1,
+        "step_components": [
+          1,
+          1
+        ],
+        "format": "ldr",
+        "records": [
+          "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat",
+          "0 STEP",
+          "1 1 20 -24 0 1 0 0 0 1 0 0 0 1 3003.dat"
+        ],
+        "bom": {
+          "4:3001.dat": 1,
+          "1:3003.dat": 1
+        }
+      }
+    },
+    {
+      "id": "yaw-cross",
+      "file": "yaw-cross.json",
+      "description": "Två 2×4-klossar korslagda i 90°",
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "passed",
+        "parts": 2,
+        "edges": 1,
+        "components": 1,
+        "step_components": [
+          1,
+          1
+        ],
+        "format": "ldr",
+        "records": [
+          "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat",
+          "0 STEP",
+          "1 1 0 -24 0 0 0 1 0 1 0 -1 0 0 3001.dat"
+        ],
+        "bom": {
+          "4:3001.dat": 1,
+          "1:3001.dat": 1
+        }
+      }
+    },
+    {
+      "id": "plate-bridge",
+      "file": "plate-bridge.json",
+      "description": "Två 2×2-klossar sammanfogade med en 2×4-platta",
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "passed",
+        "parts": 3,
+        "edges": 2,
+        "components": 1,
+        "step_components": [
+          1,
+          1,
+          1
+        ],
+        "format": "ldr",
+        "records": [
+          "1 4 -20 0 0 1 0 0 0 1 0 0 0 1 3003.dat",
+          "0 STEP",
+          "1 14 0 -8 0 1 0 0 0 1 0 0 0 1 3020.dat",
+          "0 STEP",
+          "1 1 20 0 0 1 0 0 0 1 0 0 0 1 3003.dat"
+        ],
+        "bom": {
+          "4:3003.dat": 1,
+          "1:3003.dat": 1,
+          "14:3020.dat": 1
+        }
+      },
+      "official_only": true
+    },
+    {
+      "id": "reused-module",
+      "file": "reused-module.json",
+      "description": "Två återanvända tvåklossmoduler med färgarv",
+      "expected": {
+        "delivery": "pass",
+        "physical": "pass",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "passed",
+        "parts": 4,
+        "edges": 3,
+        "components": 1,
+        "step_components": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "format": "mpd",
+        "records": [
+          "0 FILE main.ldr",
+          "1 4 0 0 0 1 0 0 0 1 0 0 0 1 module.ldr",
+          "0 STEP",
+          "1 1 0 -48 0 1 0 0 0 1 0 0 0 1 module.ldr",
+          "0 NOFILE",
+          "0 FILE module.ldr",
+          "1 16 0 0 0 1 0 0 0 1 0 0 0 1 3003.dat",
+          "0 STEP",
+          "1 16 0 -24 0 1 0 0 0 1 0 0 0 1 3003.dat",
+          "0 NOFILE"
+        ],
+        "bom": {
+          "4:3003.dat": 2,
+          "1:3003.dat": 2
+        }
+      }
+    },
+    {
+      "id": "air-gap",
+      "file": "air-gap.json",
+      "description": "Övre kloss svävar med 8 LDU glapp",
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "failed",
+        "parts": 3,
+        "required_codes": [
+          "BV101"
+        ],
+        "components": 2,
+        "edges": 1,
+        "step_components": [
+          1,
+          1,
+          2
+        ]
+      },
+      "repair_reference": "tower"
+    },
+    {
+      "id": "side-contact",
+      "file": "side-contact.json",
+      "description": "Två 2×4-klossar med enbart kantkontakt",
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "not_provided",
+        "parts": 2,
+        "required_codes": [
+          "BV101"
+        ],
+        "components": 2,
+        "edges": 0
+      }
+    },
+    {
+      "id": "missing-bridge",
+      "file": "missing-bridge.json",
+      "description": "Bryggplattan saknas",
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "not_provided",
+        "parts": 2,
+        "required_codes": [
+          "BV101"
+        ],
+        "components": 2,
+        "edges": 0
+      },
+      "repair_reference": "plate-bridge"
+    },
+    {
+      "id": "bad-step",
+      "file": "bad-step.json",
+      "description": "Slutmodell sammanfogad men steg 2 frånkopplat",
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "passed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "failed",
+        "parts": 3,
+        "required_codes": [
+          "BV302"
+        ],
+        "components": 1,
+        "edges": 2,
+        "step_components": [
+          1,
+          2,
+          1
+        ]
+      },
+      "official_only": true,
+      "repair_reference": "plate-bridge"
+    },
+    {
+      "id": "world-overlap",
+      "file": "world-overlap.json",
+      "description": "Modulerna överlappar vid montage",
+      "expected": {
+        "delivery": "fail",
+        "physical": "fail",
+        "connectivity": "passed",
+        "assembly_geometry": "failed",
+        "sequence_connectivity": "failed",
+        "parts": 4,
+        "required_codes": [
+          "BV201"
+        ]
+      },
+      "repair_reference": "reused-module"
+    },
+    {
+      "id": "half-stud",
+      "file": "half-stud.json",
+      "description": "Halvstudsoffset som inte kan styrkas av profilen",
+      "expected": {
+        "delivery": "fail",
+        "physical": "partial",
+        "connectivity": "partial",
+        "assembly_geometry": "partial",
+        "sequence_connectivity": "partial",
+        "parts": 2,
+        "required_codes": [
+          "BV092"
+        ],
+        "components": 2,
+        "edges": 0
+      },
+      "repair_reference": "offset"
+    },
+    {
+      "id": "sideways",
+      "file": "sideways.json",
+      "description": "Sidledes orientering utan verifierad profil",
+      "expected": {
+        "delivery": "fail",
+        "physical": "partial",
+        "connectivity": "partial",
+        "assembly_geometry": "partial",
+        "sequence_connectivity": "partial",
+        "parts": 2,
+        "required_codes": [
+          "BV091"
+        ],
+        "components": 2,
+        "edges": 0
+      },
+      "repair_reference": "offset"
+    },
+    {
+      "id": "unknown-profile",
+      "file": "unknown-profile.json",
+      "description": "Kataloggiltig 1×2-kloss utan kopplingsprofil",
+      "expected": {
+        "delivery": "fail",
+        "physical": "partial",
+        "connectivity": "partial",
+        "assembly_geometry": "partial",
+        "sequence_connectivity": "partial",
+        "parts": 2,
+        "required_codes": [
+          "BV091"
+        ],
+        "components": 2,
+        "edges": 0
+      },
+      "official_only": true,
+      "repair_reference": "offset"
+    }
+  ]
+}

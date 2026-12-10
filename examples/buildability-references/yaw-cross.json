@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "model_id": "yaw-cross",
+    "name": "Två 2×4-klossar korslagda i 90°",
+    "description": "DEV-014E reference fixture; manual physical and Studio verification not yet run.",
+    "status": "draft"
+  },
+  "requirements": {
+    "source_prompt": "Två 2×4-klossar korslagda i 90°",
+    "design_intent": "Hand-authored reference for nominal standard stud seating and explicit assembly.",
+    "max_parts": 2,
+    "detail_level": "simple",
+    "constraints": [
+      "Reference acceptance only"
+    ]
+  },
+  "dimensions": {
+    "unit": "LDU",
+    "min": {
+      "x": -120,
+      "y": -120,
+      "z": -120
+    },
+    "max": {
+      "x": 120,
+      "y": 48,
+      "z": 120
+    }
+  },
+  "submodels": [
+    {
+      "id": "main",
+      "name": "main",
+      "parts": [
+        {
+          "instance_id": "a",
+          "ldraw_part": "3001.dat",
+          "color": 4,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        },
+        {
+          "instance_id": "b",
+          "ldraw_part": "3001.dat",
+          "color": 1,
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": -24,
+              "z": 0
+            },
+            "rotation": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          "validation": {
+            "catalog_reference": "unverified",
+            "placement": "unchecked",
+            "messages": []
+          }
+        }
+      ],
+      "submodel_instances": [],
+      "build_steps": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "pending",
+    "catalog": "pending",
+    "geometry": "pending",
+    "messages": []
+  }
+}
