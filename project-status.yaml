@@ -224,11 +224,11 @@ buildability_development:
     DEV-014A: complete
     DEV-014B: complete
     DEV-014C: complete
-    DEV-014D: in_progress
+    DEV-014D: implemented_pending_ci
     DEV-014E: pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: dev014d_gate_source_pending_tests
+  implementation: dev014d_gate_pending_ci
   physical_validation: blocking_standard_stud_scope_pending_verification
   dev014a:
     profile_version: basic-stud-seating-v1
@@ -367,11 +367,12 @@ buildability_development:
     export_gate_changed: false
     evidence: docs/dev-014c-sequence-connectivity.md
   dev014d:
-    status: in_progress
+    status: implemented_pending_ci
     baseline_main: 2e7ac81d3d8e2245f893d94cc7bc5ce207faeddc
     baseline_main_ci: 48606148029
     full_ci: pending
     independent_artifact_verification: pending
+    evidence: docs/dev-014d-delivery-gate.md
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

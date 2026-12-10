@@ -85,13 +85,21 @@ def main():
             test('fixture_validation_pass',json.loads(report.read_text())['result']=='pass')
             ldr=workspace/'model.ldr'; run('export_validated_model.py',good,catalog,ldr,'--format','ldr','--allow-fixture')
             test('ldr_export',ldr.exists() and '3001.dat' in ldr.read_text())
-            out=workspace/'model.mpd'; run('export_validated_model.py',mpd,catalog,out,'--format','mpd','--allow-fixture')
+            out=workspace/'model.mpd'
+            run('validate_model.py',mpd,catalog,'--allow-fixture','--report',report,expected=1)
+            test('disconnected_delivery_block',json.loads(report.read_text())['checks']['connectivity']=='failed')
+            run('export_validated_model.py',mpd,catalog,out,'--format','mpd','--allow-fixture',expected=1)
+            test('disconnected_no_export',not out.exists())
+            positive=json.loads(mpd.read_text())
+            positive['submodels'][0]['submodel_instances'][1]['placement']['position'].update(x=-50,y=-48)
+            positive_path=workspace/'connected.json'; positive_path.write_text(json.dumps(positive))
+            run('export_validated_model.py',positive_path,catalog,out,'--format','mpd','--allow-fixture')
             test('mpd_export',out.exists() and '0 FILE ' in out.read_text())
             sequence=json.loads(mpd.read_text())
             sequence['submodels'][0]['build_steps']=[['sm001'],['sm002']]
             sequence['submodels'][1]['build_steps']=[['p001'],['p002']]
             seq_path=workspace/'sequence.json'; seq_path.write_text(json.dumps(sequence))
-            run('validate_model.py',seq_path,catalog,'--allow-fixture','--report',report)
+            run('validate_model.py',seq_path,catalog,'--allow-fixture','--report',report,expected=1)
             sr=json.loads(report.read_text())
             test('build_sequence_valid',sr['checks']['build_sequence']=='passed' and sr['statistics']['expanded_parts']==4)
             run('buildability_diagnostics.py',seq_path,catalog,'--report',diagnostic,'--allow-fixture',expected=1)
@@ -104,13 +112,18 @@ def main():
             sd=json.loads(diagnostic.read_text())
             test('connected_mount_sequence',sd['checks']['sequence_connectivity']=='passed' and [s['physical_parts'] for s in sd['sequence']['steps']]==[1,2,2,4])
             seq_output=workspace/'sequence.mpd'
-            run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture')
+            run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture',expected=1)
+            test('sequence_no_export',not seq_output.exists())
+            run('export_validated_model.py',connected_path,catalog,seq_output,'--allow-fixture')
             seq_bytes=seq_output.read_bytes()
             test('build_sequence_step_export',seq_bytes.count(b'\n0 STEP\n')==2)
-            run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture')
+            run('export_validated_model.py',connected_path,catalog,seq_output,'--allow-fixture')
             test('build_sequence_deterministic',seq_output.read_bytes()==seq_bytes)
             seq_handoff=workspace/'sequence-handoff.json'
-            run('renderer_handoff.py','prepare',seq_output,'--output',seq_handoff)
+            run('renderer_handoff.py','prepare',seq_output,'--output',seq_handoff,'--internal-model',connected_path,'--catalog',catalog,'--allow-fixture')
+            denied=workspace/'denied.json'
+            run('renderer_handoff.py','prepare',seq_output,'--output',denied,'--internal-model',seq_path,'--catalog',catalog,'--allow-fixture',expected=1)
+            test('blocked_sequence_handoff',not denied.exists())
             test('build_sequence_handoff',json.loads(seq_handoff.read_text())['text'].encode('utf-8')==seq_bytes)
             sequence['submodels'][0]['build_steps']=[['sm001'],['sm001']]
             seq_path.write_text(json.dumps(sequence))
@@ -120,7 +133,7 @@ def main():
             test('build_sequence_no_overwrite',seq_output.read_bytes()==seq_bytes)
             # Test actual packaged helper on the actual validated export.
             handoff=workspace/'handoff.json'
-            run('renderer_handoff.py','prepare',out,'--output',handoff)
+            run('renderer_handoff.py','prepare',out,'--output',handoff,'--internal-model',positive_path,'--catalog',catalog,'--allow-fixture')
             payload=json.loads(handoff.read_text())
             test('renderer_handoff_exact_bytes',payload['text'].encode('utf-8')==out.read_bytes() and payload['sourceBytes']==out.stat().st_size and payload['sourceSha256']==digest(out.read_bytes()))
             # Synthetic receipt/source tests exercise client-side checks only.

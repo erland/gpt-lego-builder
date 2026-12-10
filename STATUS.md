@@ -48,3 +48,5 @@ DEV-014C COMPLETE i PR #18, verifierad implementation 25fb0af19641f0d4c306c973cf
 
 ## DEV-014D – pågående
 Källändringar för blockerande fysisk gate, reparationsplan och återvaliderad handoff; testanpassning och full CI återstår. Ingen release, Renderer-ändring eller Modal. Inte COMPLETE.
+
+DEV-014D: gate-, repair- och handoffregressioner samt fem runtimepaket/Engine-körprov uppdaterade. Full official CI och oberoende artefaktkontroll återstår; se docs/dev-014d-delivery-gate.md.

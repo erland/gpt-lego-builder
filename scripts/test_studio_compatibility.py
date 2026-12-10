@@ -7,7 +7,8 @@ import tempfile
 from pathlib import Path
 
 from ldraw_export import export_model
-from model_validation import load_and_validate
+from model_validation import load_json_strict, load_schema, validate_static_model
+from ldraw_catalog import load_catalog
 
 TYPE1 = re.compile(r'^1\s+\d+\s+(?:-?(?:\d+(?:\.\d+)?|\.\d+)\s+){12}\S+$')
 
@@ -21,7 +22,8 @@ def main() -> int:
 
     for case in manifest['cases']:
         model_path = suite_root / case['model']
-        model, report = load_and_validate(model_path, root/'catalog/catalog.json', root, allow_fixture=True)
+        model = load_json_strict(model_path)
+        report = validate_static_model(model, load_schema(root), load_catalog(root/'catalog/catalog.json'), allow_fixture=True)
         if report['result'] != 'pass':
             failures.append(f"{case['id']}: validation failed: {report['findings']}")
             continue

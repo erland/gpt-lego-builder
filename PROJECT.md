@@ -40,3 +40,6 @@ Renderer är ett separat MCP-system. Modellbyggaren äger konstruktion, statisk 
 
 ## Planerad fysisk validering (DEV-014)
 Modellbyggaren äger konstruktion, kopplingsvalidering och korrigeringsloop. Ren deterministisk Python-kärna, först begränsad till evidensbundna standardkopplingar. Renderer äger fortsatt presentation; eventuell delad validator först efter separat beslut. [DEV-014](docs/dev-014-buildability-validation.md). Ingen fullständig fysik-/hållfasthets- eller monteringsgaranti. Befintligt beteende oförändrat tills implementation och acceptans.
+
+
+DEV-014D: blockerande leveransgate och fysisk reparationsplan implementerade som källändringar; full official CI, faktisk paketering och oberoende verifiering återstår. Ingen release, Renderer-ändring eller Modal. DEV-014D är inte COMPLETE. Se [DEV-014D](docs/dev-014d-delivery-gate.md).

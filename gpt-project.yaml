@@ -194,7 +194,7 @@ tools:
   - id: validate-model
     type: script
     requirement: required
-    purpose: Blockerande statisk modellvalidering
+    purpose: Blockerande statisk och fysisk modellvalidering
     script: scripts/validate_model.py
     deterministic: true
     mutates_workspace: false
@@ -247,7 +247,7 @@ artifacts:
       format: mpd or ldr
       requirement: conditional
       persistence: persistent
-      condition: Blocking static validation PASS and official_release catalog for
+      condition: Blocking static and scope-bounded physical validation PASS and official_release catalog for
         production verification.
 workspace_state:
   contract_version: 1

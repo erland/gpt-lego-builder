@@ -47,13 +47,24 @@ def main():
         run('validate_model.py',good,catalog,'--report',report,*flags)
         if json.loads(report.read_text())['result'] != 'pass':
             raise ValueError('Model validation failed')
-        for fmt, model in [('ldr',good),('mpd',ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json')]:
+        legacy = ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json'
+        blocked = w/'disconnected.mpd'
+        run('validate_model.py',legacy,catalog,'--report',report,*flags,expected=1)
+        if json.loads(report.read_text())['checks']['connectivity']!='failed':
+            raise ValueError('Physical delivery gate not enforced')
+        run('export_validated_model.py',legacy,catalog,blocked,*flags,expected=1)
+        if blocked.exists():
+            raise ValueError('Disconnected export created')
+        positive = json.loads(legacy.read_text())
+        positive['submodels'][0]['submodel_instances'][1]['placement']['position'].update(x=-50,y=-48)
+        positive_path=w/'connected.json'; positive_path.write_text(json.dumps(positive))
+        for fmt, model in [('ldr',good),('mpd',positive_path)]:
             out = w/f'model.{fmt}'
             run('export_validated_model.py',model,catalog,out,'--format',fmt,*flags)
             if not out.is_file() or not out.stat().st_size:
                 raise ValueError('Export missing')
             handoff=w/f'handoff-{fmt}.json'
-            run('renderer_handoff.py','prepare',out,'--output',handoff)
+            run('renderer_handoff.py','prepare',out,'--output',handoff,'--internal-model',model,'--catalog',catalog,*flags)
             payload=json.loads(handoff.read_text())
             if payload['text'].encode('utf-8')!=out.read_bytes():
                 raise ValueError('Renderer handoff byte mismatch')
@@ -63,7 +74,7 @@ def main():
         model['submodels'][1]['build_steps'] = [['p001'], ['p002']]
         sequence = w/'sequence.json'
         sequence.write_text(json.dumps(model))
-        run('validate_model.py',sequence,catalog,'--report',report,*flags)
+        run('validate_model.py',sequence,catalog,'--report',report,*flags,expected=1)
         proof = json.loads(report.read_text())
         if proof['checks']['build_sequence'] != 'passed' or proof['statistics']['expanded_parts'] != 4:
             raise ValueError('Build sequence validation failed')
@@ -80,12 +91,17 @@ def main():
         if seqdiag['checks']['sequence_connectivity']!='passed' or [s['physical_parts'] for s in seqdiag['sequence']['steps']]!=[1,2,2,4]:
             raise ValueError('Connected mounting sequence failed')
         stepped = w/'sequence.mpd'
-        run('export_validated_model.py',sequence,catalog,stepped,'--format','mpd',*flags)
+        run('export_validated_model.py',sequence,catalog,stepped,'--format','mpd',*flags,expected=1)
+        if stepped.exists(): raise ValueError('Disconnected sequence exported')
+        run('export_validated_model.py',connected_path,catalog,stepped,'--format','mpd',*flags)
         original = stepped.read_bytes()
         if original.count(b'\n0 STEP\n') != 2:
             raise ValueError('Sequence export lost steps')
         handoff=w/'handoff-sequence.json'
-        run('renderer_handoff.py','prepare',stepped,'--output',handoff)
+        run('renderer_handoff.py','prepare',stepped,'--output',handoff,'--internal-model',connected_path,'--catalog',catalog,*flags)
+        denied=w/'denied.json'
+        run('renderer_handoff.py','prepare',stepped,'--output',denied,'--internal-model',sequence,'--catalog',catalog,*flags,expected=1)
+        if denied.exists(): raise ValueError('Blocked handoff created')
         if json.loads(handoff.read_text())['text'].encode('utf-8') != original:
             raise ValueError('Sequence handoff byte mismatch')
         model['submodels'][0]['build_steps'] = [['sm001'], ['sm001']]

@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 from ldraw_catalog import build_catalog
-from model_validation import load_schema, validate_model
+from model_validation import load_schema, validate_static_model
 
 
 def load(path: Path):
@@ -21,7 +21,7 @@ def main() -> int:
     schema = load_schema(root)
 
     for path in sorted((root / "schemas/examples").glob("*.valid.json")):
-        report = validate_model(load(path), schema, catalog, allow_fixture=True)
+        report = validate_static_model(load(path), schema, catalog, allow_fixture=True)
         assert report["result"] == "pass", f"Expected PASS for {path.name}: {report}"
         assert report["checks"]["geometry"] in {"passed", "partial"}
 
@@ -35,11 +35,11 @@ def main() -> int:
         "cycle.invalid.json": "MV204",
     }
     for name, code in expected_codes.items():
-        report = validate_model(load(root / "tests/static-validation" / name), schema, catalog, allow_fixture=True)
+        report = validate_static_model(load(root / "tests/static-validation" / name), schema, catalog, allow_fixture=True)
         assert report["result"] == "fail", f"Expected FAIL for {name}"
         assert code in {f["code"] for f in report["findings"]}, f"Expected {code} for {name}: {report}"
 
-    production_gate = validate_model(load(root / "schemas/examples/simple-table.valid.json"), schema, catalog, allow_fixture=False)
+    production_gate = validate_static_model(load(root / "schemas/examples/simple-table.valid.json"), schema, catalog, allow_fixture=False)
     assert production_gate["result"] == "fail"
     assert "MV300" in {f["code"] for f in production_gate["findings"]}
 
