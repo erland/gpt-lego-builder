@@ -559,3 +559,5 @@ DEV-013C: teknisk liveacceptans PASS inom verifierat scope; [evidens](dev-013c-l
 
 ## DEV-014 – Fysisk sammanfogning och byggbarhetsvalidering
 Ägarprioritering 2026-12-10. [DEV-014 design, delsteg och acceptans](dev-014-buildability-validation.md): A evidensbundna profiler/matchning, B expanderad kopplingsgraf och kroppskollision, C lokal sekvens/montering, D blockerande validerings- och reparationsloop, E integrerad acceptans i fem runtimes + Engine. F/G senare separat beslut för bredare profiler/stabilitet/Renderer. Default sammanhängande fysisk konstruktion; tydlig partial/unsupported, ingen generell fysikgaranti. Planerad, ingen implementation ännu. Nästa A efter planens CI och merge. DEV-013C och tidigare release-/värdgrindar kvar.
+
+DEV-014A IN_PROGRESS: [explicit connection profiles](dev-014a-connection-profiles.md) for 3001.dat/3003.dat/3020.dat, world pose composition and conservative standard seating match. Literal regression oracles, actual official library verification of studs/body/rim/tubes and dependency hashes in PR-CI/release, actual packaged smoke tests for five runtimes and Engine. No export or Renderer change. Full CI/evidence pending.

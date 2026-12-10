@@ -30,3 +30,6 @@ v1.3.0 installerad och faktisk Engine-export/Renderer MCP-kedja verifierad: 100 
 
 ## DEV-014 – Buildability validation (plan)
 Main d8eaeca839636e938ac47d4353ef0764c41d60a0 / CI 48235630481 PASS. Ägaren prioriterar faktisk sammanfogning. Nulägesinventering bekräftar att två separata torn i Studio-formatfixturen passerar befintlig statisk gate. [Design och steg A–G](docs/dev-014-buildability-validation.md) upprättade. Första leverans A–E; F/G uppskjutna. Ingen produktionskod eller exportpolicy ändrad. Nästa DEV-014A – evidensbundna kopplingsprofiler och matchning. GPT Byggaren 1.6.34 självtest PASS; projektets 1.6.33-pin bevarad. Plan-PR:s CI återstår. DEV-013C JSON/Studio och övriga tidigare release-/värdgrindar kvar.
+
+## DEV-014A
+Plan PR #15 mergad; main CI 48587756185 PASS. Tre explicita kopplingsprofiler och deterministiska transform-/matchningsprimitiver implementerade. Full CI och officiell geometrievidens krävs innan COMPLETE. Ingen produktionsvaliderings-/exportpolicyändring, ingen release eller Renderer-ändring.

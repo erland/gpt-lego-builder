@@ -145,6 +145,7 @@ skills:
     - scripts/failure_handling.py
     - scripts/model_validation.py
     - scripts/geometry_validation.py
+    - scripts/connection_profiles.py
     - scripts/ldraw_catalog.py
     - scripts/ldraw_export.py
     - scripts/requirements.txt
@@ -337,6 +338,7 @@ engine:
   - scripts/failure_handling.py
   - scripts/model_validation.py
   - scripts/geometry_validation.py
+  - scripts/connection_profiles.py
   - scripts/ldraw_catalog.py
   - scripts/ldraw_export.py
   - scripts/runtime_paths.py
@@ -363,6 +365,7 @@ engine:
   - scripts/failure_handling.py
   - scripts/model_validation.py
   - scripts/geometry_validation.py
+  - scripts/connection_profiles.py
   - scripts/ldraw_catalog.py
   - scripts/ldraw_export.py
   - scripts/runtime_paths.py

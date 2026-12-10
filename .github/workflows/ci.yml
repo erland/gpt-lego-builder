@@ -22,6 +22,7 @@ jobs:
           curl --fail --location --retry 3 https://library.ldraw.org/library/updates/complete.zip --output /tmp/ldraw-complete.zip
           python scripts/build_ldraw_catalog.py /tmp/ldraw-complete.zip catalog/catalog.json --release latest --kind official_release --canonical-url https://library.ldraw.org/library/updates/complete.zip
           python scripts/validate_catalog.py catalog/catalog.json
+          python scripts/verify_connection_profile_sources.py /tmp/ldraw-complete.zip --report /tmp/connection-profile-evidence.json
       - run: python scripts/check_migration_build.py --version 1.1.0-ci.${{ github.run_number }}
       - name: Verify STEP export against pinned Renderer parser
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
@@ -34,4 +35,10 @@ jobs:
         with:
           name: lego-modellbyggaren-ci-distributions
           path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        with:
+          name: connection-profile-evidence
+          path: /tmp/connection-profile-evidence.json
           if-no-files-found: error

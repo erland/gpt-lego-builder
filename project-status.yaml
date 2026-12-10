@@ -215,19 +215,29 @@ buildability_development:
   owner_priority: develop_connectivity_before_further_presentation
   baseline_main: d8eaeca839636e938ac47d4353ef0764c41d60a0
   baseline_main_ci: 48235630481
-  design: documented_pending_ci
-  status: planned
+  design: documented
+  plan_merge: 0c4454e75125c17f874dfce92df076ba18d54f99
+  plan_main_ci: 48587756185
+  status: in_progress
   next_step: DEV-014A
   steps:
-    DEV-014A: pending
+    DEV-014A: implemented_pending_ci
     DEV-014B: pending
     DEV-014C: pending
     DEV-014D: pending
     DEV-014E: pending
     DEV-014F: deferred
     DEV-014G: deferred
-  implementation: not_started
+  implementation: dev014a_primitives_implemented_pending_ci
   physical_validation: not_supported_yet
+  dev014a:
+    profile_version: basic-stud-seating-v1
+    part_ids: [3001.dat, 3003.dat, 3020.dat]
+    official_geometry_evidence: pending_pr_ci
+    pure_primitive_tests: pending_ci
+    package_tests: pending_ci
+    export_gate_changed: false
+    evidence: docs/dev-014a-connection-profiles.md
   distribution_engine_pin: '1.6.33'
   builder_engine_selftest: '1.6.34_pass_62_files_six_smoke_archives'
   previous_gates_preserved: true

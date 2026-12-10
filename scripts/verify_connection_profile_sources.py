@@ -1,0 +1,109 @@
+"""Verify fixed nominal profiles against the actual official LDraw ZIP.
+
+Not a generic parser; bounded dependency traversal of these specific parts.
+Records raw hashes of all referenced geometry files, no third-party geometry
+is copied into the project or runtime packages.
+"""
+from __future__ import annotations
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZipFile
+from connection_profiles import PROFILES, PROFILE_VERSION, IDENTITY, transform, multiply
+
+def check(archive):
+    report={}
+    with ZipFile(archive) as z:
+        names={}
+        for name in z.namelist():
+            norm=name.replace("\\","/").lower()
+            if norm.startswith("ldraw/"):
+                norm=norm[6:]
+            if norm.startswith(("parts/","p/")) and norm.endswith(".dat"):
+                if norm in names:
+                    raise ValueError(f"Duplicate geometry path: {norm}")
+                names[norm]=name
+        for part,profile in PROFILES.items():
+            hashes={}
+            studs=[]
+            tubes=[]
+            body=set()
+            all_points=set()
+            calls=0
+            def walk(path,pos,mat,trail,body_geometry=True,recognize=True):
+                nonlocal calls
+                calls+=1
+                if calls>20000 or len(trail)>24 or path in trail:
+                    raise ValueError(f"Geometry traversal budget/cycle: {path}")
+                raw=z.read(names[path])
+                if len(raw)>2_000_000:
+                    raise ValueError("Geometry member too large")
+                hashes[path]=sha256(raw).hexdigest()
+                lines=raw.decode("utf-8-sig",errors="replace").splitlines()
+                if not trail:
+                    assert any(f"!LDRAW_ORG Part UPDATE {profile.source_update}" in l for l in lines),part
+                for line in lines:
+                    words=line.split()
+                    if not words: continue
+                    if words[0]=="1":
+                        p=tuple(map(float,words[2:5]))
+                        r=tuple(map(float,words[5:14]))
+                        ref=" ".join(words[14:]).replace("\\","/").lower()
+                        child=next((k for k in ("p/"+ref,"parts/"+ref) if k in names),None)
+                        if child is None: raise ValueError(f"Missing dependency {ref} of {path}")
+                        world_p=transform(pos,mat,p)
+                        world_r=multiply(mat,r)
+                        is_stud=recognize and ref=="stud.dat"
+                        is_tube=recognize and ref=="stud4.dat"
+                        if is_stud:
+                            assert world_r==IDENTITY,(part,ref,world_r)
+                            studs.append(world_p)
+                        if is_tube:
+                            tubes.append((world_p,world_r))
+                        walk(child,world_p,world_r,(*trail,path),
+                             body_geometry and not is_stud and not is_tube,
+                             recognize and not is_stud and not is_tube)
+                    elif words[0] in ("3","4"):
+                        for i in range(2,len(words),3):
+                            p=transform(pos,mat,tuple(map(float,words[i:i+3])))
+                            p=tuple(round(v,6) for v in p)
+                            all_points.add(p)
+                            if body_geometry: body.add(p)
+            walk("parts/"+part,(0,0,0),IDENTITY,())
+            assert sorted(studs)==sorted(profile.top_centres),(part,studs)
+            lo=tuple(min(p[i] for p in body) for i in range(3))
+            hi=tuple(max(p[i] for p in body) for i in range(3))
+            assert lo==(-profile.x_half,0,-profile.z_half),(part,lo)
+            assert hi==(profile.x_half,profile.height,profile.z_half),(part,hi)
+            # Bottom rim outer corners and inner aperture corners: actual
+            # seating plane, 4 LDU nominal side walls. Not inferred from name.
+            for x,zhalf in ((profile.x_half,profile.z_half),
+                            (profile.x_half-4,profile.z_half-4)):
+                for xx in (-x,x):
+                    for zz in (-zhalf,zhalf):
+                        assert (xx,profile.height,zz) in body,(part,xx,zz,"rim")
+            expected_tubes=[((x,4,0),(1,0,0,0,-(profile.height-4)/4,0,0,0,1))
+                            for x in range(-profile.x_half+20,profile.x_half,20)]
+            assert sorted(tubes)==sorted(expected_tubes),(part,tubes)
+            assert min(p[1] for p in all_points)==-4,(part,"stud protrusion")
+            report[part]={"source_update":profile.source_update,
+                          "source_url":profile.source_url,"files_sha256":dict(sorted(hashes.items())),
+                          "body_min":lo,"body_max":hi,"stud_centres":sorted(studs),
+                          "underside_tubes":tubes,"stud_protrusion_ldu":4,
+                          "scope":"nominal standard stud seating; not physical clutch proof"}
+    return {"result":"pass","profile_version":PROFILE_VERSION,"parts":report}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("archive",type=Path)
+    p.add_argument("--report",type=Path,required=True)
+    a=p.parse_args()
+    evidence=check(a.archive)
+    a.report.parent.mkdir(parents=True,exist_ok=True)
+    a.report.write_text(json.dumps(evidence,indent=2,sort_keys=True)+"\n")
+    print(json.dumps(evidence,sort_keys=True))
+    print("DEV-014A official LDraw profile evidence: PASS")
+
+if __name__=="__main__":
+    main()

@@ -1,0 +1,17 @@
+# DEV-014A – Standardkopplingsprofiler
+
+Bas 0c4454e75125c17f874dfce92df076ba18d54f99, plan PR #15 mergad, CI 48587756185 PASS. Avgränsning: ren Python-modul `scripts/connection_profiles.py`, inga externa beroenden, inget modellformat, graf, exportgate, MCP eller release ändrat. Alla tre profiler avser exakt opatternade del-ID:n, inte liknande katalogbeskrivningar eller varianter.
+
+| Del | Lokal X/Z nominell halvbredd (LDU) | Y kropp/säte (LDU) | Källa |
+|---|---|---|---|
+| 3001.dat | 40 / 20 | 0 / 24 | [Official 2004-03](https://library.ldraw.org/parts/3436), [subpart](https://library.ldraw.org/parts/17513) |
+| 3003.dat | 20 / 20 | 0 / 24 | [Official 2022-05](https://library.ldraw.org/parts/3486) |
+| 3020.dat | 40 / 20 | 0 / 8 | [Official 2002-03](https://library.ldraw.org/parts/4161) |
+
+LDraw Official Parts Library, James Jessiman och LDraw Parts Tracker contributors, CC BY 4.0. Källa: https://library.ldraw.org/library/updates/complete.zip. Inga DAT-filer kopieras till distributionspaketen. Lång 2x4-axel X, inte Z. Toppstuds i Y=0, uppåtgående Y=-4, 20 LDU pitch. Undersidans nominella kompatibla standardstudcentrum ligger vid kroppens nedre sätesplan; de är inte individuella fysiska cirkulära hål. Profiler bygger på nominella geometriska standardkopplingar med studfält, undersidans rim, hålrum och tuber; inte uppmätt clutch.
+
+`verify_connection_profile_sources.py` traverserar den faktiska ZIP-filens beroenden begränsat och jämför exakta fixerade geometrifakta: top-stud-position/orientering, body-extent, sätesplan och 4 LDU rim, undersidetuber, stud-protrusion samt officiell part-update. Beräknar SHA256 för varje läst DAT i beroendeträdet; separat CI-evidensartefakt, inga förhandsfabricerade hashvärden. Källornas webbsidor granskade (3003:s underfil verifieras av CI), nätverk i lokal container kunde inte nå LDraw. Full ZIP-verifiering kvarstår. PR/manuell CI och release använder samma redan nedladdade officiella ZIP. Fixture/push-CI verifierar bara algoritmen, inte officiella geometrin. Om officiell geometri eller revision ändras: blockerande evidensfel, granska profilen i stället för att ändra förväntan automatiskt. Ej fysisk provbyggnation.
+
+`Pose` är oföränderlig, ändlig, proper ortonormal transform. Komposition använder R_parent*R_local och p_parent+R_parent*p_local. Matchning endast i fyra studs-up yaw; tolerans 1e-6 LDU och matriskomponent. `place` returnerar lokala connectorer i världssystem och nominell kroppsenvelope; ej generell kollisionskontroll. `match_pair` verifierar motstående nominella sätesplan och gemensamt standardstudgitter, bevisad match med exakta center och stud-owner. `no_standard_match` är frånvaro av just standardmatch, inte fysisk omöjlighet. Half-stud/annan okänd teknik, oprofilerad del, icke-studs-up, ger unsupported. Ingen union-find, instansexpansion eller assembly-gate i A. B får aldrig behandla okända som frikopplade enbart pga utebliven standardmatch. Tolerans bryggar inte glapp.
+
+Test: oberoende explicita koordinater för 2x4 och 90° yaw, 2x2, plate, komposition, alla fyra yaw, 1-kolumns överhäng, reversed argument, korrekt signed-Y, glapp, sidkontakt, förskjutning 10 LDU, tolerans, okänd del/orientering och felaktig pose. Inga gamla tester sänkta. Modulen deklarerad i Skill och Engine resources/required_files; faktisk isolerad smoke i alla fem runtimepaket och Engine selftest. Original GPT Byggaren 1.6.33-pin bevarad. Full CI och officiell evidence krävs innan COMPLETE; tidigare manuella Studio/live-gates kvar.

@@ -27,3 +27,5 @@ Valfritt strukturerat build_steps per delmodell med blockerande kontroll av exak
 
 ## DEV-014 – Fysisk sammanfogning (planerad)
 Modellbyggaren ska kontrollera verkliga kopplingar, inte enbart delnummer, koordinater och formell STEP-täckning. [Plan och acceptanskriterier](docs/dev-014-buildability-validation.md): evidensbundna profiler, expanderad kopplingsgraf, sekvenskontroll, blockerande export/reparation och fem runtimepaket + Engine. Inga fysiska kontroller tillagda ännu; partial är inte fysisk verifiering. Nästa DEV-014A efter planens CI/merge. Separata Studio-/livegrindar kvar.
+
+DEV-014A IN_PROGRESS: [kopplingsprofiler för tre standarddelar](docs/dev-014a-connection-profiles.md). Separat ren matchningskärna, ännu inte inkopplad i exportvalideringen. Full CI och officiell geometrievidens återstår.

@@ -27,6 +27,7 @@ def main():
             if r.returncode != expected:
                 raise RuntimeError(f'{script}: expected {expected}, got {r.returncode}: {r.stdout} {r.stderr}')
         run('validate_catalog.py', catalog)
+        run('connection_profiles.py')
         request = w/'request.json'
         run('interpret_requirements.py', 'Bygg en röd traktor, 20 studs lång och max 100 delar.', '--catalog', catalog, '--output', request)
         from jsonschema import Draft202012Validator
