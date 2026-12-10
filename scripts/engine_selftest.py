@@ -28,6 +28,14 @@ def main():
                 raise RuntimeError(f'{script}: expected {expected}, got {r.returncode}: {r.stdout} {r.stderr}')
         run('validate_catalog.py', catalog)
         run('connection_profiles.py')
+        diagnostic=w/'buildability.json'
+        run('buildability_diagnostics.py',ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json',catalog,'--report',diagnostic,*flags,expected=1)
+        d=json.loads(diagnostic.read_text())
+        if d['checks']['connectivity']!='failed' or d['statistics']['component_count']!=2 or d['statistics']['expanded_parts']!=4 or d['static_preflight']['result']!='pass':
+            raise ValueError('Buildability diagnostic failed')
+        run('buildability_diagnostics.py',ROOT/'schemas/examples/simple-table.valid.json',catalog,'--report',diagnostic,*flags)
+        if json.loads(diagnostic.read_text())['checks']['connectivity']!='passed':
+            raise ValueError('Single-part diagnostic failed')
         request = w/'request.json'
         run('interpret_requirements.py', 'Bygg en röd traktor, 20 studs lång och max 100 delar.', '--catalog', catalog, '--output', request)
         from jsonschema import Draft202012Validator
@@ -84,7 +92,7 @@ def main():
         run('validate_model.py',good,w/'missing.json','--report',report,*flags,expected=1)
         if kind == 'fixture':
             run('export_validated_model.py',good,catalog,w/'fixture-blocked.ldr',expected=1)
-    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'connection_profile_primitives':'passed','scope':'static validation, actual file export and scope-limited standard seating primitives, not GUI or physical verification'}))
+    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'connection_profile_primitives':'passed','buildability_diagnostics':'passed','scope':'static validation, actual file export and scope-limited standard seating primitives, not GUI or physical verification'}))
     return 0
 
 if __name__ == '__main__':
