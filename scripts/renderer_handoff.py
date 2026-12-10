@@ -7,6 +7,9 @@ import json
 from pathlib import Path
 import sys
 import uuid
+import tempfile
+from model_validation import load_and_validate
+from ldraw_export import export_model
 
 MAX_BYTES = 65536  # exact MCP source readback limit; not the server upload limit
 
@@ -30,6 +33,20 @@ def canonical_uuid(value):
 def prepare(path):
     data, text = original(path)
     return {'text': text, **metadata(data)}
+
+def prepare_validated(path, internal_model, catalog, *, allow_fixture=False):
+    """Revalidate current input and require exact deterministic export bytes."""
+    model, report = load_and_validate(internal_model, catalog, Path(__file__).resolve().parents[1],
+                                      allow_fixture=allow_fixture)
+    if report["result"] != "pass":
+        raise ValueError("Physical delivery gate did not pass")
+    payload = prepare(path)
+    with tempfile.TemporaryDirectory() as td:
+        expected = Path(td) / path.name
+        export_model(model, expected, path.suffix.lower()[1:])
+        if expected.read_bytes() != payload["text"].encode("utf-8"):
+            raise ValueError("Handoff is not the current validated export")
+    return payload
 
 def verify(path, receipt, source, model_id=None):
     data, _ = original(path)
@@ -61,6 +78,9 @@ def main():
     p = sub.add_parser('prepare')
     p.add_argument('model',type=Path)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--internal-model',type=Path,required=True)
+    p.add_argument('--catalog',type=Path,required=True)
+    p.add_argument('--allow-fixture',action='store_true',help='Tests only')
     v = sub.add_parser('verify')
     v.add_argument('model',type=Path)
     v.add_argument('--receipt',type=Path,required=True)
@@ -69,7 +89,7 @@ def main():
     args=parser.parse_args()
     try:
         if args.command=='prepare':
-            payload=prepare(args.model)
+            payload=prepare_validated(args.model,args.internal_model,args.catalog,allow_fixture=args.allow_fixture)
             # Exclusive create, never overwrite model, input or existing files.
             with args.output.open('x',encoding='utf-8',newline='\n') as f:
                 json.dump(payload,f,ensure_ascii=True)

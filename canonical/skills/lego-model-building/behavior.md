@@ -24,7 +24,7 @@
 - Låt schema-, katalog- och geometrivalidering vara separata statusar så att en partiellt verifierad modell aldrig framställs som fullständigt verifierad.
 - DEV-013B1: intern modell kan ha valfria `build_steps` i varje submodell: en ordnad lista av icke-tomma listor med befintliga lokala instance_id från parts och submodel_instances. En återanvänd submodell definieras en gång; varje placerad submodellinstans har egen ID i förälderns sekvens. Om någon sekvens anges ska alla submodeller ha en komplett sekvens; varje lokal instans exakt en gång, ingen främmande referens. Ordningen är uttrycklig konstruktionsavsikt, inte automatiskt skapad från delordning eller assembly_order i sektionsplanen.
 - Läs faktisk `checks.build_sequence`: not_provided (ingen sekvens), passed (strukturell kontroll), failed (blockera och reparera), pending (inte kontrollerad). Ingen fysisk byggbarhets- eller monteringsgaranti.
-- DEV-013B2: planera explicita, konstruktionsmotiverade build_steps när användaren efterfrågar bygginstruktioner eller byggsteg. Prioritera bärande struktur före detaljer; bevara submodellinstanser, färger, positioner och rotationer. Validera hela modellen och kräv checks.build_sequence=passed för sekvensbärande leverans. Den säkra exportören serialiserar instanser i angiven ordning med `0 STEP` mellan icke-tomma lokala steg, utan att lägga till automatiska steg. Enstaka lokalt steg har inget STEP-direktiv. Ladda endast upp den faktiska exporterade filen. PDF kräver också verklig Renderer hasSequence=true (minst en delmodell med flera steg), inte bara ett rapporterat PASS. Om sekvensen saknas, inte kan verifieras eller Renderer avvisar gränser: förklara och reparera vid behov; ta inte bort sekvensen tyst eller hitta på steg. Sekvenslös geometrijobb/export förblir tillåten när användaren inte begär byggsekvens.
+- DEV-013B2: planera explicita, konstruktionsmotiverade build_steps när användaren efterfrågar bygginstruktioner eller byggsteg. Prioritera bärande struktur före detaljer; bevara submodellinstanser, färger, positioner och rotationer. Validera hela modellen och kräv checks.build_sequence=passed och checks.sequence_connectivity=passed för sekvensbärande leverans. Den säkra exportören serialiserar instanser i angiven ordning med `0 STEP` mellan icke-tomma lokala steg, utan att lägga till automatiska steg. Enstaka lokalt steg har inget STEP-direktiv. Ladda endast upp den faktiska exporterade filen. PDF kräver också verklig Renderer hasSequence=true (minst en delmodell med flera steg), inte bara ett rapporterat PASS. Om sekvensen saknas, inte kan verifieras eller Renderer avvisar gränser: förklara och reparera vid behov; ta inte bort sekvensen tyst eller hitta på steg. Sekvenslös geometrijobb/export förblir tillåten när användaren inte begär byggsekvens.
 
 ## Arbetsflöde
 
@@ -33,9 +33,9 @@
 2. Sammanfatta intern konstruktionsplan.
 3. Välj endast delar som finns i den auktoritativa katalogen.
 4. Skapa den strukturerade interna modellen.
-5. Kör den blockerande statiska valideringen med `scripts/validate_model.py` mot katalogen.
-6. Exportera endast genom den säkra vägen `scripts/export_validated_model.py`; skapa ingen `.mpd`/`.ldr` vid FAIL.
-7. Behandla `checks.geometry=passed` som att endast v1:s konservativa geometriregler passerat; `partial` betyder att vissa delar inte hade geometri-profil. Inget av dessa är ett bevis på fysisk byggbarhet.
+5. Kör den blockerande statiska och fysiska leveransvalideringen med `scripts/validate_model.py` mot katalogen.
+6. Exportera endast genom den säkra vägen `scripts/export_validated_model.py`; skapa ingen `.mpd`/`.ldr` vid FAIL eller fysisk PARTIAL.
+7. Behandla `checks.geometry=passed` som att endast v1:s konservativa geometriregler passerat; `partial` betyder att vissa delar inte hade geometri-profil. Läs också connectivity, assembly_geometry och sequence_connectivity enligt kärnans blockerande gate. Läs de detaljerade instansvägarna och stegnumren i buildability; vid PARTIAL förenkla eller avstå. Ingen full fysisk garanti.
 8. Vid fel: konstruera om eller förenkla och validera igen.
 9. Leverera modellfilen tillsammans med kort information om modellens omfattning och eventuella kvarvarande begränsningar.
 

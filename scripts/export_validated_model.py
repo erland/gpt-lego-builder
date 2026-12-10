@@ -10,7 +10,7 @@ from model_validation import load_and_validate
 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
-    ap = argparse.ArgumentParser(description="Validate an internal model and export LDraw only when all static gates pass")
+    ap = argparse.ArgumentParser(description="Validate an internal model and export LDraw only when all static and physical delivery gates pass")
     ap.add_argument("model", type=Path)
     ap.add_argument("catalog", type=Path)
     ap.add_argument("output", type=Path)
@@ -18,7 +18,13 @@ def main() -> int:
     ap.add_argument("--allow-fixture", action="store_true", help="Development/tests only; never production verification")
     args = ap.parse_args()
 
-    model, report = load_and_validate(args.model, args.catalog, root, allow_fixture=args.allow_fixture)
+    if args.output.resolve() in (args.model.resolve(), args.catalog.resolve()):
+        ap.error("Output must not overwrite an input")
+    try:
+        model, report = load_and_validate(args.model, args.catalog, root, allow_fixture=args.allow_fixture)
+    except (OSError, ValueError, RecursionError) as exc:
+        print(f"Validated LDraw export: BLOCKED ({exc})")
+        return 1
     if report["result"] != "pass":
         print("Validated LDraw export: BLOCKED")
         for finding in report["findings"][:20]:

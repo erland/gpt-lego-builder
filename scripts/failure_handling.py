@@ -127,6 +127,17 @@ def resolve_failure(report: dict, catalog: dict, replacement_candidates: list[st
         })
         priority += 1
 
+    physical_codes = {c for c in codes if isinstance(c, str) and c.startswith("BV")}
+    for matched, action, reason in (
+        (physical_codes & {"BV101"}, "simplify_section", "Bygg en sammanhängande konstruktion med verifierade standardkopplingar mellan komponenterna; kontrollera instansvägar i buildability-rapporten."),
+        (physical_codes & {"BV201", "BV303"}, "change_dimensions", "Flytta eller bygg om de kolliderande instanserna och kontrollera säteshöjd och montage."),
+        (physical_codes & {"BV301", "BV302"}, "simplify_section", "Planera om byggstegen så att varje lokalt steg slutar sammanhängande; ta inte bort sekvensen för att kringgå felet."),
+        (physical_codes & {"BV091", "BV092", "BV093", "BV094", "BV095", "BV304"}, "simplify_section", "Förenkla med evidensbundna delprofiler, verifierade orienteringar och standardstudkopplingar inom arbetsbudget. Okänd koppling är inte bevisad omöjlighet."),
+    ):
+        if matched:
+            actions.append({"priority": priority, "action": action, "reason": reason, "finding_codes": sorted(matched)})
+            priority += 1
+
     # A failed model is never deliverable. The final fallback is always explicit.
     actions.append({
         "priority": priority,

@@ -13,6 +13,8 @@ import jsonschema
 from ldraw_catalog import load_catalog, validate_color_code, validate_part_reference
 from geometry_validation import validate_geometry
 from runtime_paths import resource_path
+from assembly_graph import Limits
+from buildability_diagnostics import diagnose
 
 ROT_TOL = 1e-6
 
@@ -108,7 +110,7 @@ def _validate_build_sequence(submodels: list[dict], findings: list[Finding]) -> 
     return "failed" if len(findings) != before else "passed"
 
 
-def validate_model(model: dict, schema: dict, catalog: dict, *, allow_fixture: bool = False) -> dict:
+def validate_static_model(model: dict, schema: dict, catalog: dict, *, allow_fixture: bool = False) -> dict:
     findings: list[Finding] = []
 
     validator = jsonschema.Draft202012Validator(schema)
@@ -235,8 +237,13 @@ def validate_model(model: dict, schema: dict, catalog: dict, *, allow_fixture: b
 
     geometry_status = "pending"
     if catalog_ok and structural_ok:
-        geometry_findings, geometry_status = validate_geometry(model, catalog)
-        findings.extend(Finding(**item) for item in geometry_findings)
+        pairs = sum(len(sm.get("parts", [])) * (len(sm.get("parts", [])) - 1) // 2 for sm in submodels)
+        if pairs > Limits().pair_tests:
+            findings.append(Finding("BV093", "error", "Legacy geometry work budget exceeded", "submodels"))
+            geometry_status = "partial"
+        else:
+            geometry_findings, geometry_status = validate_geometry(model, catalog)
+            findings.extend(Finding(**item) for item in geometry_findings)
 
     return _report(model, catalog, findings, schema_ok=True, catalog_ok=catalog_ok, structural_ok=structural_ok, expanded_parts=expanded_parts, geometry_status=geometry_status, sequence_status=sequence_status)
 
@@ -275,6 +282,50 @@ def _report(model: dict, catalog: dict, findings: list[Finding], *, schema_ok: b
     }
 
 
+def validate_model(model: dict, schema: dict, catalog: dict, *, allow_fixture: bool = False) -> dict:
+    """Delivery requires static preflight and scope-bounded physical PASS."""
+    try:
+        report = validate_static_model(model, schema, catalog, allow_fixture=allow_fixture)
+    except RecursionError:
+        report = _report(model, catalog, [Finding("BV093", "error", "Static graph recursion budget exceeded", "submodels")],
+                         schema_ok=False, catalog_ok=False, structural_ok=False, expanded_parts=None)
+    report["report_version"] = "1.1"
+    report["checks"].update(connectivity="not_checked", assembly_geometry="not_checked",
+                            sequence_connectivity="not_checked", stability="not_checked")
+    report["buildability"] = None
+    if report["result"] != "pass":
+        return report
+    try:
+        physical = diagnose(model, catalog, expected_parts=report["statistics"]["expanded_parts"])
+    except (ValueError, RecursionError) as exc:
+        physical = None
+        report["findings"].append(asdict(Finding("BV095", "error", "Physical validation incomplete: " + str(exc), "submodels")))
+    if physical is not None:
+        report["buildability"] = physical
+        report["checks"].update(physical["checks"])
+        for f in physical["findings"]:
+            path = f.get("path") or f.get("a")
+            if isinstance(path, list):
+                path = "/".join(map(str, path))
+            if not path and f.get("submodel") is not None:
+                path = str(f["submodel"]) + "/step/" + str(f.get("step", "?"))
+            report["findings"].append(asdict(Finding(f["code"], "error",
+                "Physical delivery blocked: " + json.dumps(f, ensure_ascii=False, sort_keys=True),
+                path or "submodels")))
+        checks = physical["checks"]
+        if (physical["result"] != "pass" or checks["connectivity"] != "passed"
+                or checks["assembly_geometry"] != "passed"
+                or checks["sequence_connectivity"] not in {"passed", "not_provided"}):
+            if not any(f["severity"] == "error" for f in report["findings"]):
+                report["findings"].append(asdict(Finding("BV095", "error", "Physical validation incomplete; verified delivery refused", "submodels")))
+        report["limitations"].extend(physical["limitations"])
+    errors = sum(f["severity"] == "error" for f in report["findings"])
+    report["statistics"].update(errors=errors, warnings=sum(f["severity"] == "warning" for f in report["findings"]),
+                                findings=len(report["findings"]))
+    report["result"] = "fail" if errors else "pass"
+    return report
+
+
 def load_json_strict(path: Path) -> dict:
     def reject_constant(value: str):
         raise ValueError(f"Non-standard/non-finite JSON number: {value}")
@@ -286,6 +337,8 @@ def load_schema(root: Path) -> dict:
 
 
 def load_and_validate(model_path: Path, catalog_path: Path, root: Path, *, allow_fixture: bool = False) -> tuple[dict, dict]:
+    if model_path.stat().st_size > 16 * 1024 * 1024:
+        raise ValueError('Model input exceeds 16 MiB')
     model = load_json_strict(model_path)
     catalog = load_catalog(catalog_path)
     return model, validate_model(model, load_schema(root), catalog, allow_fixture=allow_fixture)
