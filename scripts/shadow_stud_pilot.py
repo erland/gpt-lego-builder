@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from types import MappingProxyType
 
-from connection_profiles import PROFILES, Profile, Pose, YAWS, place, match_pair
+from connection_profiles import PROFILES, BASE_PROFILES, Profile, Pose, YAWS, place, match_pair
 from assembly_graph import PhysicalPart, analyze
 from read_shadow_connectors import standard_points
 from audit_shadow_sources import PIN, CATALOG_PIN, sha
@@ -27,7 +27,7 @@ def candidate_profiles(data):
     """Only explicit reviewed part IDs, complete nominal grids on BOTH sides."""
     if data["shadow_commit"]!=PIN or data["catalog_fingerprint"]!=CATALOG_PIN:
         raise ValueError("Unexpected F1 candidate snapshot")
-    profiles=dict(PROFILES)
+    profiles=dict(BASE_PROFILES)
     for ident,(x,z,h) in PILOT_DIMENSIONS.items():
         p=Profile(ident,x,z,h,"not separately reviewed; see actual archive header","https://library.ldraw.org/")
         raw=data["parts"][ident]
@@ -90,8 +90,8 @@ def exercise(profiles):
     verify("bridge",bridge,"pass",2,1,centres=[4,4])
     verify("bridge absent",bridge[:2],"fail",0,2,"BV101")
     verify("chassis",bridge+[("3034.dat",(0,-16,0),Y)],"pass",3,1,centres=[4,4,4])
-    assert len(PROFILES)==3 and place("3795.dat",Pose()) is None
-    assert analyze([PhysicalPart(("pilot",),"3795.dat",Pose())])["result"]=="partial"
+    assert len(BASE_PROFILES)==3 and place("3795.dat",Pose(),profiles=BASE_PROFILES) is None
+    assert analyze([PhysicalPart(("pilot",),"3795.dat",Pose())],profiles=BASE_PROFILES)["result"]=="partial"
     return count
 
 def main():
@@ -103,6 +103,7 @@ def main():
     if data["ldraw_archive_sha256"]!=sha(a.geometry):
         raise ValueError("Candidate geometry mismatch")
     profiles=candidate_profiles(data)
+    assert {k:(p.x_half,p.z_half,p.height) for k,p in profiles.items()}=={k:(p.x_half,p.z_half,p.height) for k,p in PROFILES.items()},'Shipped pilot data differs from verified source'
     # Reuse A's actual geometry traversal and generalize the rectangular tube
     # grid to both axes. Check studs, body bounds, rim, tubes and protrusion.
     evidence=check(a.geometry,{k:profiles[k] for k in PILOT_DIMENSIONS})
@@ -113,6 +114,6 @@ def main():
             "experimental_profiles":sorted(profiles),"production_profiles":sorted(PROFILES),
             "graph_cases":count,"geometry":evidence,"result":"pass"}
     a.output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
-    print(f"DEV-014F2: {len(profiles)} experimental profiles, {count} graph cases PASS; production still {len(PROFILES)}")
+    print(f"DEV-014F2: {len(profiles)} experimental profiles, {count} graph cases PASS; production data {len(PROFILES)}")
 if __name__=="__main__":
     main()

@@ -1,6 +1,6 @@
 """Exercise reused matcher offline without downloaded data."""
 from copy import deepcopy
-from connection_profiles import PROFILES,Profile,Pose,place
+from connection_profiles import PROFILES,BASE_PROFILES,Profile,Pose,place
 from shadow_stud_pilot import PILOT_DIMENSIONS,candidate_profiles,exercise
 from audit_shadow_sources import PIN,CATALOG_PIN
 
@@ -15,7 +15,7 @@ def main():
                         for pt in points)
         data["parts"][ident]={"status":"candidate","issues":[],"connectors":rows}
     profiles=candidate_profiles(data)
-    assert len(profiles)==10 and len(PROFILES)==3
+    assert len(profiles)==10 and len(BASE_PROFILES)==3 and len(PROFILES)==10
     assert exercise(profiles)==438
     for change in ("missing","partial","bad_length","wrong_source"):
         bad=deepcopy(data)
@@ -27,6 +27,7 @@ def main():
         try: candidate_profiles(bad)
         except ValueError: pass
         else: raise AssertionError(change)
-    assert place("3021.dat",Pose()) is None
+    assert place("3021.dat",Pose(),profiles=BASE_PROFILES) is None
+    assert place("3021.dat",Pose()) is not None
     print("DEV-014F2 synthetic match/collision regressions: PASS")
 if __name__=="__main__": main()

@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "profile_version": "basic-stud-seating-v2",
+  "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+  "shadow_source": "https://github.com/RolandMelkert/LDCadShadowLibrary/tree/9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+  "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "LDCad Shadow Library; Roland Melkert",
+  "changes": "Converted verified standard-stud grids into nominal rectangular body half-width, half-depth and height in LDU; only seven reviewed plates, other snap types omitted. Geometry cross-checked against official LDraw snapshot; no LDraw mesh copied.",
+  "source_files": [
+    "p/stud.dat",
+    "parts/3021.dat",
+    "parts/3022.dat",
+    "parts/3031.dat",
+    "parts/3032.dat",
+    "parts/3034.dat",
+    "parts/3035.dat",
+    "parts/3795.dat"
+  ],
+  "parts": {
+    "3021.dat": [
+      30,
+      20,
+      8
+    ],
+    "3022.dat": [
+      20,
+      20,
+      8
+    ],
+    "3031.dat": [
+      40,
+      40,
+      8
+    ],
+    "3032.dat": [
+      60,
+      40,
+      8
+    ],
+    "3034.dat": [
+      80,
+      20,
+      8
+    ],
+    "3035.dat": [
+      80,
+      40,
+      8
+    ],
+    "3795.dat": [
+      60,
+      20,
+      8
+    ]
+  }
+}

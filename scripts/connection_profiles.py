@@ -7,10 +7,14 @@ No claim of a physical impossibility when a standard match is absent.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
+from pathlib import Path
+from runtime_paths import resource_path
 from math import isfinite
 from types import MappingProxyType
 
-PROFILE_VERSION = "basic-stud-seating-v1"
+BASE_PROFILE_VERSION = "basic-stud-seating-v1"
+PROFILE_VERSION = "basic-stud-seating-v2"
 TOL = 1e-6  # LDU for coordinates, absolute component tolerance for rotation.
 PITCH = 20
 IDENTITY = (1,0,0,0,1,0,0,0,1)
@@ -91,13 +95,30 @@ class Profile:
         # Not claims of individual circular sockets or actual clutch forces.
         return tuple((x,self.height,z) for x,_,z in self.top_centres)
 
-PROFILES = MappingProxyType({
+BASE_PROFILES = MappingProxyType({
     p.part_id:p for p in (
         Profile("3001.dat",40,20,24,"2004-03","https://library.ldraw.org/parts/3436"),
         Profile("3003.dat",20,20,24,"2022-05","https://library.ldraw.org/parts/3486"),
         Profile("3020.dat",40,20,8,"2002-03","https://library.ldraw.org/parts/4161"),
     )
 })
+
+def load_pilot_profiles(root=Path(__file__).resolve().parents[1]):
+    data=json.loads(resource_path(root,"catalog/verified-stud-profiles.json").read_text(encoding="utf-8"))
+    if (data["format"]!=1 or data["profile_version"]!=PROFILE_VERSION or
+            data["license"]!="CC-BY-SA-4.0" or not data["parts"] or
+            set(data["parts"]) & set(BASE_PROFILES)):
+        raise ValueError("Invalid verified stud profile data")
+    result={}
+    for ident,dimensions in data["parts"].items():
+        if (len(dimensions)!=3 or any(type(v) is not int or v<=0 or v>160 for v in dimensions)
+                or dimensions[0]%10 or dimensions[1]%10 or dimensions[2]!=8):
+            raise ValueError("Invalid verified plate dimensions: "+ident)
+        result[ident]=Profile(ident,*dimensions,"F2 verified official LDraw snapshot",data["shadow_source"])
+    return MappingProxyType(result),data["catalog_fingerprint"]
+
+PILOT_PROFILES, SHADOW_CATALOG_FINGERPRINT = load_pilot_profiles()
+PROFILES = MappingProxyType({**BASE_PROFILES,**PILOT_PROFILES})
 
 @dataclass(frozen=True)
 class PlacedProfile:

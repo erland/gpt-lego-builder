@@ -7,6 +7,8 @@
 - När flera lösningar fungerar: prioritera verifierad del/färg, enkel geometri, bärande struktur, återanvändning av få vanliga deltyper, användarkrav och först därefter extra detaljrikedom.
 - Vid valideringsfel: byt till annan verifierad del → ändra dimension/lager → förenkla sektion → ta bort icke-kritisk detalj → minska detaljnivå → rapportera att kravet inte kan verifieras. Kringgå aldrig validatorn.
 
+- DEV-014F3: välj helst bland 3001.dat, 3003.dat, 3020.dat och sju plattor i `assets/verified-stud-profiles.json` (eller `catalog/verified-stud-profiles.json` i käll-/text-runtime). Använd faktiska lokala X/Z-mått, 20 LDU studpitch och 8 LDU plattans höjd; kontrollera katalog och hela leveransgaten. Datafilen har separat CC BY-SA 4.0-attribution.
+
 ## KRAVTOLKNING
 
 - Normalisera användarens fria text enligt `schemas/interpreted-request.schema.json` innan konstruktionsplanen skapas.

@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from assembly_graph import PhysicalPart, Limits, BudgetExceeded, analyze, check_position
-from connection_profiles import Pose, PROFILE_VERSION
+from connection_profiles import Pose, PROFILE_VERSION, PILOT_PROFILES, SHADOW_CATALOG_FINGERPRINT
 from sequence_connectivity import check_sequence, SequenceLimits
 
 def expand(model,limits=Limits()):
@@ -63,6 +63,10 @@ def diagnose(model,catalog,limits=Limits(),*,expected_parts=None,sequence_budget
                             "Sequence checks local STEP end states only; stability, insertion path and physical build not verified"]}
     try:
         parts=expand(model,limits)
+        if any(p.part_id.lower() in PILOT_PROFILES for p in parts) and (
+                catalog.get('source',{}).get('kind')!='official_release' or
+                catalog.get('source',{}).get('fingerprint')!=SHADOW_CATALOG_FINGERPRINT):
+            raise ValueError('Verified Shadow pilot profiles require the reviewed official LDraw catalog snapshot')
         if expected_parts is not None and len(parts)!=expected_parts:
             raise ValueError("Expanded physical count differs from static preflight")
         report=analyze(parts,limits)
