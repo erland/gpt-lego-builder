@@ -1,10 +1,38 @@
 #!/usr/bin/env python3
 """Synthetic geometry and orientation tests, no pyldraw3 installation."""
 import unittest
+import io
+import zipfile
+from audit_shadow_sources import CATALOG_PIN, PIN
+from dev016b_bottom_seats import source_faces
 from connection_profiles import IDENTITY, PROFILES, Pose, apply, determinant
-from dev016b_oriented_seats import FRAMES, selected, frame_inputs, male_centres, protrusions_only_studs, male_pair, male_witnesses, authored_receivers
+from dev016b_oriented_seats import FRAMES, selected, frame_inputs, male_centres, protrusions_only_studs, male_pair, male_witnesses, authored_receivers, select_targets
 
 class OrientedTests(unittest.TestCase):
+    def test_catalog_selection_not_name_allowlist(self):
+        eligible={"a.dat":{"description":"Brick 1 x 2"},"b.dat":{"description":"Wing 2 x 4"},
+                  "c.dat":{"description":"Technic Axle"},"d.dat":{"description":"Brick Pattern"}}
+        records={k:{"normalized_id":k,"normalized_class":"physical_part_candidate"} for k in eligible}
+        records["d.dat"]["normalized_id"]="a.dat"
+        candidate={"raw":{k:{"status":v} for k,v in zip(eligible,("stud_candidate","stud_candidate","other_features","variant_deferred_no_inheritance"))},
+                   "extracted":{"a.dat":{},"b.dat":{},"c.dat":{}},"catalog_fingerprint":CATALOG_PIN,"shadow_commit":PIN}
+        self.assertEqual(select_targets(eligible,records),["a.dat"])
+        self.assertEqual(select_targets(eligible,records,candidate),["a.dat","b.dat"])
+        candidate["raw"].pop("d.dat")
+        with self.assertRaises(ValueError):
+            select_targets(eligible,records,candidate)
+    def test_independent_open_stud_and_scaled_rejection(self):
+        data=io.BytesIO()
+        with zipfile.ZipFile(data,"w") as z:
+            z.writestr("parts/test.dat",
+                       "0 test\n1 16 0 0 0 0 -1 0 1 0 0 0 0 1 stud2.dat\n"
+                       "1 16 10 0 0 2 0 0 0 1 0 0 0 1 stud2.dat\n")
+            z.writestr("p/stud2.dat","0 Stud Open\n3 16 0 -4 0 6 0 0 0 0 6\n")
+        with zipfile.ZipFile(data) as z:
+            refs=[]
+            source_faces(z,{k:k for k in z.namelist()},"test.dat",stud_refs=refs)
+        self.assertEqual(len(refs),1)
+        self.assertEqual(refs[0][:2],((0,0,0),(1,0,0)))
     def test_six_proper_frames(self):
         axes=set()
         for frame in FRAMES:

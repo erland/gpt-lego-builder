@@ -1,0 +1,3945 @@
+{
+  "elapsed_seconds": 309.69,
+  "experimental_witness_ids": [
+    "10202.dat",
+    "11211.dat",
+    "11212.dat",
+    "11213.dat",
+    "11215.dat",
+    "1126.dat",
+    "11290.dat",
+    "11458.dat",
+    "11477.dat",
+    "11833.dat",
+    "12825.dat",
+    "13269.dat",
+    "13548.dat",
+    "14413.dat",
+    "14520.dat",
+    "14716.dat",
+    "14719.dat",
+    "14769.dat",
+    "15068.dat",
+    "15070.dat",
+    "15208.dat",
+    "15209.dat",
+    "15397.dat",
+    "15403.dat",
+    "15411.dat",
+    "15444.dat",
+    "15470.dat",
+    "15533.dat",
+    "15535.dat",
+    "15571.dat",
+    "15573.dat",
+    "15623.dat",
+    "15624.dat",
+    "15625.dat",
+    "15706.dat",
+    "15712.dat",
+    "1748.dat",
+    "17485.dat",
+    "18601.dat",
+    "18603c02p0o.dat",
+    "18603c02p0w.dat",
+    "18603c02p0x.dat",
+    "18603c02p0y.dat",
+    "18603c02p0z.dat",
+    "18603c02p12.dat",
+    "18603c02p13.dat",
+    "18603c02p1k.dat",
+    "18603c02p1n.dat",
+    "18603c02p1o.dat",
+    "18603c02p1p.dat",
+    "18603c02p1t.dat",
+    "18646.dat",
+    "18649.dat",
+    "18671.dat",
+    "18674.dat",
+    "1871.dat",
+    "18892.dat",
+    "18897.dat",
+    "18922.dat",
+    "18975.dat",
+    "18980.dat",
+    "20953.dat",
+    "21445.dat",
+    "22385.dat",
+    "22885.dat",
+    "22886.dat",
+    "22888.dat",
+    "22889.dat",
+    "2356.dat",
+    "2357.dat",
+    "2376.dat",
+    "23949.dat",
+    "2397.dat",
+    "2401.dat",
+    "2412a.dat",
+    "2412b.dat",
+    "2419.dat",
+    "2420.dat",
+    "2422.dat",
+    "24246.dat",
+    "24309.dat",
+    "2431.dat",
+    "2432.dat",
+    "2436a.dat",
+    "2436b.dat",
+    "2445.dat",
+    "2450.dat",
+    "2453b.dat",
+    "2456.dat",
+    "2458.dat",
+    "24599.dat",
+    "2460.dat",
+    "2462.dat",
+    "2462d01.dat",
+    "2463.dat",
+    "2465.dat",
+    "25269.dat",
+    "2540.dat",
+    "2555.dat",
+    "2577.dat",
+    "26047.dat",
+    "2612.dat",
+    "2628.dat",
+    "2629.dat",
+    "2639.dat",
+    "26597.dat",
+    "26601.dat",
+    "26603.dat",
+    "26604.dat",
+    "271.dat",
+    "27259.dat",
+    "27261.dat",
+    "27263.dat",
+    "27266.dat",
+    "27507.dat",
+    "27925.dat",
+    "27928.dat",
+    "27934.dat",
+    "28192.dat",
+    "2876.dat",
+    "2877.dat",
+    "28802.dat",
+    "28964.dat",
+    "2921.dat",
+    "30000.dat",
+    "3001.dat",
+    "30014.dat",
+    "3001b.dat",
+    "3002.dat",
+    "3003.dat",
+    "30033.dat",
+    "3004.dat",
+    "30041.dat",
+    "30042.dat",
+    "30043.dat",
+    "3005.dat",
+    "3006.dat",
+    "30062.dat",
+    "3007.dat",
+    "30072.dat",
+    "30075.dat",
+    "30076.dat",
+    "3008.dat",
+    "3009.dat",
+    "30094.dat",
+    "3010.dat",
+    "30106.dat",
+    "30136.dat",
+    "30137.dat",
+    "30144.dat",
+    "30145.dat",
+    "30157a.dat",
+    "30157b.dat",
+    "30165.dat",
+    "30180.dat",
+    "30180p01.dat",
+    "30181.dat",
+    "30182.dat",
+    "30195.dat",
+    "3020.dat",
+    "3021.dat",
+    "3022.dat",
+    "30236.dat",
+    "30237.dat",
+    "3023a.dat",
+    "3023b.dat",
+    "3024.dat",
+    "30250.dat",
+    "30256.dat",
+    "3026.dat",
+    "30263.dat",
+    "3027.dat",
+    "3028.dat",
+    "3029.dat",
+    "3030.dat",
+    "30303.dat",
+    "3031.dat",
+    "3032.dat",
+    "3033.dat",
+    "3034.dat",
+    "3035.dat",
+    "30357.dat",
+    "3036.dat",
+    "30363.dat",
+    "3037.dat",
+    "3038.dat",
+    "3039.dat",
+    "30400.dat",
+    "3040a.dat",
+    "3040b.dat",
+    "3041.dat",
+    "30414.dat",
+    "3042.dat",
+    "3043.dat",
+    "3044a.dat",
+    "3044b.dat",
+    "3044c.dat",
+    "3045.dat",
+    "3046.dat",
+    "3048b.dat",
+    "3049a.dat",
+    "3049b.dat",
+    "3049c.dat",
+    "3049d.dat",
+    "30503.dat",
+    "30504.dat",
+    "30505.dat",
+    "30520.dat",
+    "30526.dat",
+    "30535.dat",
+    "30565.dat",
+    "30586.dat",
+    "3058a.dat",
+    "3058b.dat",
+    "30592.dat",
+    "3062a.dat",
+    "3063a.dat",
+    "3063b.dat",
+    "3065.dat",
+    "3066.dat",
+    "3067a.dat",
+    "3067b.dat",
+    "3068a.dat",
+    "3068b.dat",
+    "3069a.dat",
+    "3069b.dat",
+    "3069bph.dat",
+    "3069bpi.dat",
+    "3070a.dat",
+    "3070b.dat",
+    "30925.dat",
+    "3127a.dat",
+    "3127b.dat",
+    "3134.dat",
+    "3137.dat",
+    "3172.dat",
+    "3176.dat",
+    "32028.dat",
+    "32059.dat",
+    "32083.dat",
+    "3245a.dat",
+    "3245b.dat",
+    "3245c.dat",
+    "32627.dat",
+    "3263.dat",
+    "32739.dat",
+    "32952.dat",
+    "3297.dat",
+    "3298.dat",
+    "3299.dat",
+    "3300.dat",
+    "3317.dat",
+    "33230.dat",
+    "3386.dat",
+    "33909.dat",
+    "3396.dat",
+    "3456.dat",
+    "3460.dat",
+    "3462.dat",
+    "3477.dat",
+    "34816.dat",
+    "3491.dat",
+    "35044.dat",
+    "35443.dat",
+    "35446.dat",
+    "35470.dat",
+    "35477.dat",
+    "3563.dat",
+    "35787.dat",
+    "3581.dat",
+    "3622.dat",
+    "3623.dat",
+    "3666.dat",
+    "3675.dat",
+    "3678a.dat",
+    "3678b.dat",
+    "3678bp4x.dat",
+    "36840.dat",
+    "36841.dat",
+    "3684c.dat",
+    "3709a.dat",
+    "3709c.dat",
+    "3710.dat",
+    "37452.dat",
+    "3766.dat",
+    "3794a.dat",
+    "3794b.dat",
+    "3795.dat",
+    "3832.dat",
+    "3839a.dat",
+    "3839b.dat",
+    "39266.dat",
+    "3939.dat",
+    "3941.dat",
+    "3956.dat",
+    "3958.dat",
+    "39613.dat",
+    "3963.dat",
+    "39739.dat",
+    "39789.dat",
+    "4032a.dat",
+    "4032b.dat",
+    "40687.dat",
+    "4070.dat",
+    "4085a.dat",
+    "4085b.dat",
+    "4085c.dat",
+    "4088a.dat",
+    "4088b.dat",
+    "4150.dat",
+    "4151a.dat",
+    "4151b.dat",
+    "4151c.dat",
+    "41539.dat",
+    "4161.dat",
+    "4162.dat",
+    "41682.dat",
+    "41740.dat",
+    "41749.dat",
+    "4175.dat",
+    "41750.dat",
+    "41855.dat",
+    "41862.dat",
+    "4190.dat",
+    "41948.dat",
+    "4201.dat",
+    "4202.dat",
+    "42022.dat",
+    "4204.dat",
+    "4216.dat",
+    "422.dat",
+    "4228.dat",
+    "4282.dat",
+    "4286.dat",
+    "42918.dat",
+    "4304.dat",
+    "43373.dat",
+    "43708.dat",
+    "43802.dat",
+    "44041.dat",
+    "44042.dat",
+    "44126.dat",
+    "44358.dat",
+    "4445.dat",
+    "44571.dat",
+    "44666.dat",
+    "44728.dat",
+    "4477.dat",
+    "44865.dat",
+    "4488.dat",
+    "45.dat",
+    "4509.dat",
+    "4510.dat",
+    "4515.dat",
+    "45410.dat",
+    "4598.dat",
+    "4600.dat",
+    "4607.dat",
+    "4616a.dat",
+    "4616b.dat",
+    "4623.dat",
+    "46342.dat",
+    "4730.dat",
+    "4732.dat",
+    "4744.dat",
+    "47456.dat",
+    "47457.dat",
+    "47458.dat",
+    "4747.dat",
+    "4748.dat",
+    "4750.dat",
+    "47720.dat",
+    "47905.dat",
+    "48092.dat",
+    "48288.dat",
+    "48336.dat",
+    "4857.dat",
+    "4861.dat",
+    "48995.dat",
+    "49153.dat",
+    "49311.dat",
+    "49612.dat",
+    "49618.dat",
+    "49668.dat",
+    "509.dat",
+    "5090.dat",
+    "5091.dat",
+    "5092.dat",
+    "5093.dat",
+    "50948.dat",
+    "50949.dat",
+    "5095.dat",
+    "5120.dat",
+    "5152.dat",
+    "5175.dat",
+    "52031.dat",
+    "52038.dat",
+    "52107.dat",
+    "52501.dat",
+    "53540.dat",
+    "54091.dat",
+    "54095.dat",
+    "54096.dat",
+    "54200.dat",
+    "5518.dat",
+    "5540.dat",
+    "5651.dat",
+    "5712.dat",
+    "57909.dat",
+    "58181.dat",
+    "5841.dat",
+    "58846.dat",
+    "6003.dat",
+    "60033.dat",
+    "60189.dat",
+    "60219.dat",
+    "60235.dat",
+    "60237.dat",
+    "60290.dat",
+    "6032.dat",
+    "6037.dat",
+    "6043.dat",
+    "60474.dat",
+    "60475a.dat",
+    "60476.dat",
+    "60477.dat",
+    "60478.dat",
+    "60479.dat",
+    "60481a.dat",
+    "60481b.dat",
+    "6056.dat",
+    "60583a.dat",
+    "6063.dat",
+    "6066.dat",
+    "6072.dat",
+    "6087.dat",
+    "60897.dat",
+    "6106.dat",
+    "6107.dat",
+    "6111.dat",
+    "6112.dat",
+    "61406.dat",
+    "61406p01.dat",
+    "61406p02.dat",
+    "61406p03.dat",
+    "61406p04.dat",
+    "61406p05.dat",
+    "61406p06.dat",
+    "61406p07.dat",
+    "61406p08.dat",
+    "61406p09.dat",
+    "61406p0a.dat",
+    "61406p0b.dat",
+    "61409b.dat",
+    "6143.dat",
+    "61484.dat",
+    "61487.dat",
+    "6161.dat",
+    "6162.dat",
+    "61678.dat",
+    "6177.dat",
+    "6178.dat",
+    "6179.dat",
+    "6180.dat",
+    "6192a.dat",
+    "6205.dat",
+    "6212.dat",
+    "6213.dat",
+    "6214.dat",
+    "6215.dat",
+    "6232.dat",
+    "6249.dat",
+    "63864.dat",
+    "64570.dat",
+    "64799.dat",
+    "65138.dat",
+    "65140.dat",
+    "65474.dat",
+    "65486.dat",
+    "65509.dat",
+    "65551.dat",
+    "65552.dat",
+    "65559.dat",
+    "65617.dat",
+    "65700.dat",
+    "65734.dat",
+    "6576.dat",
+    "6583.dat",
+    "6636.dat",
+    "66789.dat",
+    "66790.dat",
+    "66792.dat",
+    "6682.dat",
+    "66855.dat",
+    "66857.dat",
+    "67095.dat",
+    "67329.dat",
+    "67440.dat",
+    "67696.dat",
+    "67810.dat",
+    "68297.dat",
+    "68325.dat",
+    "68568.dat",
+    "6881a.dat",
+    "6881b.dat",
+    "6934.dat",
+    "6970.dat",
+    "69729.dat",
+    "69906.dat",
+    "69984.dat",
+    "700a.dat",
+    "700b.dat",
+    "702.dat",
+    "7037.dat",
+    "7062.dat",
+    "7068.dat",
+    "70681.dat",
+    "709.dat",
+    "711.dat",
+    "7126.dat",
+    "712a.dat",
+    "712b.dat",
+    "7133.dat",
+    "713a.dat",
+    "713b.dat",
+    "716a.dat",
+    "716b.dat",
+    "71752.dat",
+    "72132.dat",
+    "72454.dat",
+    "728.dat",
+    "73090a.dat",
+    "73090b.dat",
+    "73110.dat",
+    "73111.dat",
+    "733.dat",
+    "73562.dat",
+    "73682.dat",
+    "737.dat",
+    "73825.dat",
+    "73831.dat",
+    "73832.dat",
+    "74166.dat",
+    "74611.dat",
+    "74698.dat",
+    "7531.dat",
+    "75937.dat",
+    "76766.dat",
+    "76776.dat",
+    "76795.dat",
+    "772.dat",
+    "7729.dat",
+    "77598.dat",
+    "7769.dat",
+    "77808.dat",
+    "77842.dat",
+    "77844.dat",
+    "77850.dat",
+    "7797.dat",
+    "7808.dat",
+    "78168.dat",
+    "78256.dat",
+    "78329.dat",
+    "7863.dat",
+    "7864.dat",
+    "78886.dat",
+    "7891.dat",
+    "7904.dat",
+    "79180.dat",
+    "79387.dat",
+    "79389.dat",
+    "79393.dat",
+    "79491.dat",
+    "79756.dat",
+    "79757.dat",
+    "79850.dat",
+    "79897.dat",
+    "80015.dat",
+    "80031.dat",
+    "8008.dat",
+    "80545.dat",
+    "80796.dat",
+    "8442.dat",
+    "85080.dat",
+    "85970.dat",
+    "85984.dat",
+    "86876.dat",
+    "87079.dat",
+    "87081.dat",
+    "87087.dat",
+    "87559.dat",
+    "87580.dat",
+    "87609.dat",
+    "87620.dat",
+    "88072.dat",
+    "88293.dat",
+    "88646.dat",
+    "89523.dat",
+    "89681.dat",
+    "90201.dat",
+    "90498.dat",
+    "91049.dat",
+    "91405.dat",
+    "91988.dat",
+    "92099.dat",
+    "92107.dat",
+    "92280.dat",
+    "92438.dat",
+    "925.dat",
+    "92584.dat",
+    "92593.dat",
+    "92692.dat",
+    "92947.dat",
+    "93273.dat",
+    "93274.dat",
+    "93604.dat",
+    "93606.dat",
+    "93794.dat",
+    "95188.dat",
+    "95820.dat",
+    "962.dat",
+    "967.dat",
+    "98283.dat",
+    "98284.dat",
+    "98287.dat",
+    "98549.dat",
+    "99206.dat",
+    "99207.dat",
+    "99301.dat",
+    "99780.dat",
+    "99781.dat",
+    "u608.dat",
+    "u609.dat",
+    "u8200.dat",
+    "u8201.dat",
+    "u8202.dat",
+    "u8203.dat",
+    "u9026.dat",
+    "u9251.dat",
+    "u9251p01.dat",
+    "u9251p02.dat",
+    "u9251p03.dat"
+  ],
+  "face_count": 795,
+  "face_evidence_tiers": {
+    "authored_and_surface_only_legacy_unresolved": 134,
+    "independent_rigid_stud_primitive_and_surface": 434,
+    "independent_shadow_and_surface": 227
+  },
+  "inventory_exact_id_witness_candidates": {
+    "10270-1": 1658,
+    "10281-1": 277,
+    "10311-1": 167,
+    "21309-1": 1316,
+    "31058-1": 71,
+    "31088-1": 122,
+    "42009-1": 35,
+    "42110-1": 223,
+    "60312-1": 55,
+    "76908-1": 161
+  },
+  "male_witness_ids": [
+    "11211.dat",
+    "11212.dat",
+    "11213.dat",
+    "11215.dat",
+    "11833.dat",
+    "13548.dat",
+    "14413.dat",
+    "14520.dat",
+    "14716.dat",
+    "15070.dat",
+    "15208.dat",
+    "15397.dat",
+    "15411.dat",
+    "15444.dat",
+    "15533.dat",
+    "15623.dat",
+    "15624.dat",
+    "15625.dat",
+    "15706.dat",
+    "18601.dat",
+    "18603c02p0o.dat",
+    "18603c02p0w.dat",
+    "18603c02p0x.dat",
+    "18603c02p0y.dat",
+    "18603c02p0z.dat",
+    "18603c02p12.dat",
+    "18603c02p13.dat",
+    "18603c02p1k.dat",
+    "18603c02p1n.dat",
+    "18603c02p1o.dat",
+    "18603c02p1p.dat",
+    "18603c02p1t.dat",
+    "18646.dat",
+    "18671.dat",
+    "18892.dat",
+    "18922.dat",
+    "18980.dat",
+    "20953.dat",
+    "21445.dat",
+    "22885.dat",
+    "22886.dat",
+    "22888.dat",
+    "2356.dat",
+    "2357.dat",
+    "23949.dat",
+    "2397.dat",
+    "2401.dat",
+    "2419.dat",
+    "2420.dat",
+    "2436a.dat",
+    "2436b.dat",
+    "2445.dat",
+    "2450.dat",
+    "2453b.dat",
+    "2456.dat",
+    "2458.dat",
+    "2462.dat",
+    "2462d01.dat",
+    "2463.dat",
+    "2465.dat",
+    "2577.dat",
+    "2612.dat",
+    "2628.dat",
+    "2629.dat",
+    "2639.dat",
+    "26597.dat",
+    "26601.dat",
+    "26604.dat",
+    "271.dat",
+    "27259.dat",
+    "27261.dat",
+    "27934.dat",
+    "2877.dat",
+    "28802.dat",
+    "28964.dat",
+    "2921.dat",
+    "30000.dat",
+    "3001.dat",
+    "30014.dat",
+    "3001b.dat",
+    "3002.dat",
+    "3003.dat",
+    "3004.dat",
+    "30041.dat",
+    "30042.dat",
+    "30043.dat",
+    "3005.dat",
+    "3006.dat",
+    "30062.dat",
+    "3007.dat",
+    "30072.dat",
+    "30075.dat",
+    "30076.dat",
+    "3008.dat",
+    "3009.dat",
+    "3010.dat",
+    "30136.dat",
+    "30137.dat",
+    "30144.dat",
+    "30145.dat",
+    "30157a.dat",
+    "30157b.dat",
+    "30180.dat",
+    "30180p01.dat",
+    "30181.dat",
+    "30182.dat",
+    "30195.dat",
+    "3020.dat",
+    "3021.dat",
+    "3022.dat",
+    "30236.dat",
+    "30237.dat",
+    "3023a.dat",
+    "3023b.dat",
+    "3024.dat",
+    "30250.dat",
+    "3026.dat",
+    "30263.dat",
+    "3027.dat",
+    "3028.dat",
+    "3029.dat",
+    "3030.dat",
+    "30303.dat",
+    "3031.dat",
+    "3032.dat",
+    "3033.dat",
+    "3034.dat",
+    "3035.dat",
+    "30357.dat",
+    "3036.dat",
+    "30363.dat",
+    "3037.dat",
+    "3038.dat",
+    "3039.dat",
+    "30400.dat",
+    "3040a.dat",
+    "3040b.dat",
+    "30414.dat",
+    "3045.dat",
+    "3046.dat",
+    "30503.dat",
+    "30504.dat",
+    "30505.dat",
+    "30520.dat",
+    "30526.dat",
+    "30565.dat",
+    "3058a.dat",
+    "3058b.dat",
+    "3062a.dat",
+    "3063a.dat",
+    "3063b.dat",
+    "3065.dat",
+    "3066.dat",
+    "3067a.dat",
+    "3067b.dat",
+    "3127a.dat",
+    "3127b.dat",
+    "3134.dat",
+    "3137.dat",
+    "3172.dat",
+    "3176.dat",
+    "32028.dat",
+    "32059.dat",
+    "32083.dat",
+    "3245a.dat",
+    "3245b.dat",
+    "3245c.dat",
+    "3263.dat",
+    "32739.dat",
+    "32952.dat",
+    "3297.dat",
+    "3298.dat",
+    "3317.dat",
+    "33230.dat",
+    "3386.dat",
+    "33909.dat",
+    "3456.dat",
+    "3460.dat",
+    "34816.dat",
+    "3491.dat",
+    "35044.dat",
+    "35443.dat",
+    "35446.dat",
+    "35470.dat",
+    "35477.dat",
+    "3581.dat",
+    "3622.dat",
+    "3623.dat",
+    "3666.dat",
+    "3675.dat",
+    "3678a.dat",
+    "3678b.dat",
+    "3678bp4x.dat",
+    "36841.dat",
+    "3684c.dat",
+    "3709c.dat",
+    "3710.dat",
+    "37452.dat",
+    "3766.dat",
+    "3795.dat",
+    "3832.dat",
+    "3839a.dat",
+    "3839b.dat",
+    "39266.dat",
+    "3939.dat",
+    "3956.dat",
+    "3958.dat",
+    "3963.dat",
+    "39789.dat",
+    "40687.dat",
+    "4070.dat",
+    "4085a.dat",
+    "4085b.dat",
+    "4085c.dat",
+    "4088a.dat",
+    "4088b.dat",
+    "4151a.dat",
+    "4151b.dat",
+    "4151c.dat",
+    "41539.dat",
+    "4161.dat",
+    "41740.dat",
+    "41749.dat",
+    "4175.dat",
+    "41750.dat",
+    "41855.dat",
+    "41948.dat",
+    "4201.dat",
+    "4202.dat",
+    "42022.dat",
+    "4204.dat",
+    "4216.dat",
+    "422.dat",
+    "4282.dat",
+    "4286.dat",
+    "4304.dat",
+    "43373.dat",
+    "43708.dat",
+    "43802.dat",
+    "44041.dat",
+    "44042.dat",
+    "44126.dat",
+    "4445.dat",
+    "44571.dat",
+    "44666.dat",
+    "44728.dat",
+    "4477.dat",
+    "44865.dat",
+    "4488.dat",
+    "4509.dat",
+    "4510.dat",
+    "4600.dat",
+    "4607.dat",
+    "4616a.dat",
+    "4616b.dat",
+    "46342.dat",
+    "4730.dat",
+    "4732.dat",
+    "4744.dat",
+    "47456.dat",
+    "47457.dat",
+    "4747.dat",
+    "4748.dat",
+    "4750.dat",
+    "47905.dat",
+    "48092.dat",
+    "4857.dat",
+    "4861.dat",
+    "49311.dat",
+    "49612.dat",
+    "49618.dat",
+    "49668.dat",
+    "509.dat",
+    "50949.dat",
+    "5120.dat",
+    "5152.dat",
+    "5175.dat",
+    "52031.dat",
+    "52038.dat",
+    "52107.dat",
+    "53540.dat",
+    "5518.dat",
+    "5712.dat",
+    "58181.dat",
+    "58846.dat",
+    "6003.dat",
+    "60033.dat",
+    "60189.dat",
+    "60235.dat",
+    "60237.dat",
+    "60290.dat",
+    "6037.dat",
+    "60474.dat",
+    "60475a.dat",
+    "60476.dat",
+    "60477.dat",
+    "60479.dat",
+    "60481a.dat",
+    "60481b.dat",
+    "60583a.dat",
+    "6063.dat",
+    "6066.dat",
+    "6072.dat",
+    "6087.dat",
+    "60897.dat",
+    "6106.dat",
+    "6107.dat",
+    "6111.dat",
+    "6112.dat",
+    "61484.dat",
+    "6161.dat",
+    "6162.dat",
+    "6177.dat",
+    "6178.dat",
+    "6179.dat",
+    "6180.dat",
+    "6205.dat",
+    "6212.dat",
+    "6213.dat",
+    "6214.dat",
+    "6215.dat",
+    "6232.dat",
+    "6249.dat",
+    "64799.dat",
+    "65138.dat",
+    "65140.dat",
+    "65486.dat",
+    "65551.dat",
+    "65552.dat",
+    "65559.dat",
+    "65700.dat",
+    "65734.dat",
+    "6576.dat",
+    "66789.dat",
+    "66790.dat",
+    "66792.dat",
+    "6682.dat",
+    "66855.dat",
+    "67329.dat",
+    "67696.dat",
+    "68297.dat",
+    "68568.dat",
+    "6970.dat",
+    "69906.dat",
+    "69984.dat",
+    "700a.dat",
+    "700b.dat",
+    "702.dat",
+    "7037.dat",
+    "7062.dat",
+    "70681.dat",
+    "709.dat",
+    "711.dat",
+    "712a.dat",
+    "712b.dat",
+    "7133.dat",
+    "713a.dat",
+    "713b.dat",
+    "716a.dat",
+    "716b.dat",
+    "71752.dat",
+    "72132.dat",
+    "728.dat",
+    "73110.dat",
+    "733.dat",
+    "73562.dat",
+    "73682.dat",
+    "737.dat",
+    "73831.dat",
+    "73832.dat",
+    "74166.dat",
+    "74611.dat",
+    "7531.dat",
+    "76766.dat",
+    "76776.dat",
+    "772.dat",
+    "7729.dat",
+    "77598.dat",
+    "7769.dat",
+    "77842.dat",
+    "77844.dat",
+    "7797.dat",
+    "7808.dat",
+    "78168.dat",
+    "78256.dat",
+    "78329.dat",
+    "7863.dat",
+    "7864.dat",
+    "78886.dat",
+    "7891.dat",
+    "7904.dat",
+    "79180.dat",
+    "79387.dat",
+    "79389.dat",
+    "79491.dat",
+    "79897.dat",
+    "80015.dat",
+    "80031.dat",
+    "8008.dat",
+    "80796.dat",
+    "8442.dat",
+    "85080.dat",
+    "86876.dat",
+    "87081.dat",
+    "87087.dat",
+    "87559.dat",
+    "87609.dat",
+    "87620.dat",
+    "88293.dat",
+    "88646.dat",
+    "89523.dat",
+    "89681.dat",
+    "90201.dat",
+    "91049.dat",
+    "91405.dat",
+    "91988.dat",
+    "92438.dat",
+    "925.dat",
+    "92584.dat",
+    "92593.dat",
+    "93274.dat",
+    "95188.dat",
+    "95820.dat",
+    "98283.dat",
+    "99206.dat",
+    "99301.dat",
+    "99781.dat",
+    "u608.dat",
+    "u609.dat",
+    "u8200.dat",
+    "u8201.dat",
+    "u8202.dat",
+    "u8203.dat",
+    "u9026.dat"
+  ],
+  "primary_only_witness_ids": [
+    "11458.dat",
+    "12825.dat",
+    "13269.dat",
+    "14719.dat",
+    "15209.dat",
+    "15403.dat",
+    "15712.dat",
+    "18649.dat",
+    "18897.dat",
+    "18975.dat",
+    "2422.dat",
+    "2431.dat",
+    "2432.dat",
+    "2540.dat",
+    "2555.dat",
+    "27266.dat",
+    "30033.dat",
+    "30094.dat",
+    "30535.dat",
+    "30586.dat",
+    "30592.dat",
+    "30925.dat",
+    "3794a.dat",
+    "3794b.dat",
+    "3941.dat",
+    "4032b.dat",
+    "4162.dat",
+    "41682.dat",
+    "42918.dat",
+    "45.dat",
+    "4623.dat",
+    "47458.dat",
+    "48336.dat",
+    "5091.dat",
+    "50948.dat",
+    "5095.dat",
+    "52501.dat",
+    "54091.dat",
+    "54095.dat",
+    "54096.dat",
+    "5651.dat",
+    "57909.dat",
+    "60219.dat",
+    "6032.dat",
+    "6043.dat",
+    "60478.dat",
+    "61406.dat",
+    "61406p01.dat",
+    "61406p02.dat",
+    "61406p03.dat",
+    "61406p04.dat",
+    "61406p05.dat",
+    "61406p06.dat",
+    "61406p07.dat",
+    "61406p08.dat",
+    "61406p09.dat",
+    "61406p0a.dat",
+    "61406p0b.dat",
+    "6143.dat",
+    "61487.dat",
+    "63864.dat",
+    "65617.dat",
+    "6583.dat",
+    "67440.dat",
+    "68325.dat",
+    "73090a.dat",
+    "73111.dat",
+    "75937.dat",
+    "76795.dat",
+    "77808.dat",
+    "77850.dat",
+    "85970.dat",
+    "88072.dat",
+    "92107.dat",
+    "92280.dat",
+    "92692.dat",
+    "92947.dat",
+    "93604.dat",
+    "93606.dat",
+    "93794.dat",
+    "99207.dat",
+    "99780.dat"
+  ],
+  "production_profiles_added": 0,
+  "record_sha256": "9d6af7ab17368bc7f5eb7cbc5d87034b04781289a468cba72b8a4ee465f03330",
+  "representatives": {
+    "3022.dat": {
+      "accepted_faces": [
+        {
+          "centres": [
+            {
+              "position": [
+                -10,
+                8,
+                -10
+              ],
+              "shadow_source": "parts/3022.dat:9",
+              "shape": "R"
+            },
+            {
+              "position": [
+                -10,
+                8,
+                10
+              ],
+              "shadow_source": "parts/3022.dat:9",
+              "shape": "R"
+            },
+            {
+              "position": [
+                10,
+                8,
+                -10
+              ],
+              "shadow_source": "parts/3022.dat:9",
+              "shape": "R"
+            },
+            {
+              "position": [
+                10,
+                8,
+                10
+              ],
+              "shadow_source": "parts/3022.dat:9",
+              "shape": "R"
+            }
+          ],
+          "evidence_tier": "independent_shadow_and_surface",
+          "frame": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "planes": [
+            8
+          ],
+          "role": "receiver"
+        },
+        {
+          "centres": [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              -10,
+              0,
+              10
+            ],
+            [
+              10,
+              0,
+              -10
+            ],
+            [
+              10,
+              0,
+              10
+            ]
+          ],
+          "evidence_tier": "independent_rigid_stud_primitive_and_surface",
+          "frame": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "stud"
+        }
+      ],
+      "bounds": [
+        [
+          -20,
+          -4,
+          -20
+        ],
+        [
+          20,
+          8,
+          20
+        ]
+      ],
+      "coverage": "complete",
+      "description": "Plate  2 x  2",
+      "feature_kinds": [
+        "pin_hole",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "male_probe": {
+        "independent_studs": [
+          [
+            [
+              10,
+              0,
+              10
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              10
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          [
+            [
+              10,
+              0,
+              -10
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ]
+        ],
+        "legacy_male_rows": [
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studC",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              10,
+              0,
+              10
+            ],
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud.dat:8"
+          },
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studC",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              -10,
+              0,
+              10
+            ],
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud.dat:8"
+          },
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studC",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              10,
+              0,
+              -10
+            ],
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud.dat:8"
+          },
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studC",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              -10,
+              0,
+              -10
+            ],
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud.dat:8"
+          }
+        ],
+        "primary_male_features": [
+          {
+            "axis": [
+              0,
+              -1,
+              0
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              10,
+              0,
+              10
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          },
+          {
+            "axis": [
+              0,
+              -1,
+              0
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              -10,
+              0,
+              10
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          },
+          {
+            "axis": [
+              0,
+              -1,
+              0
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              10,
+              0,
+              -10
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          },
+          {
+            "axis": [
+              0,
+              -1,
+              0
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              -10,
+              0,
+              -10
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          }
+        ]
+      },
+      "rejections": {},
+      "shadow_issues": [],
+      "status": "experimental_oriented_witness",
+      "triangle_count": 316
+    },
+    "4070.dat": {
+      "accepted_faces": [
+        {
+          "centres": [
+            {
+              "metadata_source": "ldcad_shadow",
+              "position": [
+                0,
+                24,
+                0
+              ],
+              "shape": "S"
+            }
+          ],
+          "evidence_tier": "authored_and_surface_only_legacy_unresolved",
+          "frame": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "planes": [
+            24
+          ],
+          "role": "receiver"
+        },
+        {
+          "centres": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "evidence_tier": "independent_rigid_stud_primitive_and_surface",
+          "frame": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "stud"
+        }
+      ],
+      "bounds": [
+        [
+          -10,
+          -4,
+          -10
+        ],
+        [
+          10,
+          24,
+          10
+        ]
+      ],
+      "coverage": "complete",
+      "description": "Brick  1 x  1 with Headlight",
+      "feature_kinds": [
+        "pin_hole",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "male_probe": {
+        "independent_studs": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ]
+        ],
+        "legacy_male_rows": [
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studC",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud.dat:8"
+          }
+        ],
+        "primary_male_features": [
+          {
+            "axis": [
+              0,
+              -1,
+              0
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          },
+          {
+            "axis": [
+              0,
+              0,
+              -1
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              0,
+              10,
+              -6
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          }
+        ]
+      },
+      "rejections": {},
+      "shadow_issues": [
+        "parts/4070.dat:100: scaled/mirrored inherited connector omitted"
+      ],
+      "status": "experimental_oriented_witness",
+      "triangle_count": 276
+    },
+    "99781.dat": {
+      "accepted_faces": [
+        {
+          "centres": [
+            [
+              -10,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0
+            ]
+          ],
+          "evidence_tier": "independent_rigid_stud_primitive_and_surface",
+          "frame": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "stud"
+        }
+      ],
+      "bounds": [
+        [
+          -20,
+          -4,
+          -18
+        ],
+        [
+          20,
+          20,
+          10
+        ]
+      ],
+      "coverage": "complete",
+      "description": "Bracket  1 x  2 -  1 x  2 Down",
+      "feature_kinds": [
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "male_probe": {
+        "independent_studs": [
+          [
+            [
+              -10,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ]
+        ],
+        "legacy_male_rows": [
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studC",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              -10,
+              0,
+              0
+            ],
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud.dat:8"
+          },
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studC",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              10,
+              0,
+              0
+            ],
+            "rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud.dat:8"
+          },
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studO",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              10,
+              10,
+              -14
+            ],
+            "rotation": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud2.dat:9"
+          },
+          {
+            "caps": "one",
+            "center": false,
+            "gender": "M",
+            "group": "",
+            "id": "studO",
+            "kind": "cylinder",
+            "mirror": "cor",
+            "position": [
+              -10,
+              10,
+              -14
+            ],
+            "rotation": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "scale": "none",
+            "sections": [
+              [
+                "R",
+                6,
+                4
+              ]
+            ],
+            "slide": false,
+            "source": "p/stud2.dat:9"
+          }
+        ],
+        "primary_male_features": [
+          {
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              0,
+              4,
+              0
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                4,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          },
+          {
+            "axis": [
+              0,
+              -1,
+              0
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              -10,
+              0,
+              0
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          },
+          {
+            "axis": [
+              0,
+              -1,
+              0
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              10,
+              0,
+              0
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          },
+          {
+            "axis": [
+              0,
+              0,
+              -1
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              10,
+              10,
+              -14
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          },
+          {
+            "axis": [
+              0,
+              0,
+              -1
+            ],
+            "caps": "one",
+            "centered": false,
+            "confidence": 1,
+            "freedoms": [
+              "rotate"
+            ],
+            "group": null,
+            "kind": "stud",
+            "length": 4,
+            "occupied": false,
+            "position": [
+              -10,
+              10,
+              -14
+            ],
+            "role": "male",
+            "sections": [
+              [
+                "round",
+                6,
+                4,
+                false
+              ]
+            ],
+            "source": "ldcad_shadow"
+          }
+        ]
+      },
+      "rejections": {},
+      "shadow_issues": [
+        "parts/99781.dat:13: scaled/mirrored inherited connector omitted"
+      ],
+      "status": "experimental_oriented_witness",
+      "triangle_count": 434
+    }
+  },
+  "scope": "selected_families",
+  "selected_ids": 993,
+  "side_male_witness_ids": [
+    "3956.dat"
+  ],
+  "side_witness_ids": [
+    "3956.dat",
+    "4598.dat",
+    "6043.dat"
+  ],
+  "status_counts": {
+    "evidence_error": 3,
+    "experimental_oriented_witness": 642,
+    "incomplete_geometry_or_metadata": 58,
+    "no_conservative_witness": 290
+  },
+  "strict_independent_witness_ids": [
+    "10202.dat",
+    "11211.dat",
+    "11212.dat",
+    "11213.dat",
+    "11215.dat",
+    "1126.dat",
+    "11290.dat",
+    "11477.dat",
+    "11833.dat",
+    "13548.dat",
+    "14413.dat",
+    "14520.dat",
+    "14716.dat",
+    "14769.dat",
+    "15068.dat",
+    "15070.dat",
+    "15208.dat",
+    "15397.dat",
+    "15411.dat",
+    "15444.dat",
+    "15470.dat",
+    "15533.dat",
+    "15535.dat",
+    "15571.dat",
+    "15573.dat",
+    "15623.dat",
+    "15624.dat",
+    "15625.dat",
+    "15706.dat",
+    "1748.dat",
+    "17485.dat",
+    "18601.dat",
+    "18603c02p0o.dat",
+    "18603c02p0w.dat",
+    "18603c02p0x.dat",
+    "18603c02p0y.dat",
+    "18603c02p0z.dat",
+    "18603c02p12.dat",
+    "18603c02p13.dat",
+    "18603c02p1k.dat",
+    "18603c02p1n.dat",
+    "18603c02p1o.dat",
+    "18603c02p1p.dat",
+    "18603c02p1t.dat",
+    "18646.dat",
+    "18671.dat",
+    "18674.dat",
+    "1871.dat",
+    "18892.dat",
+    "18922.dat",
+    "18980.dat",
+    "20953.dat",
+    "21445.dat",
+    "22385.dat",
+    "22885.dat",
+    "22886.dat",
+    "22888.dat",
+    "22889.dat",
+    "2356.dat",
+    "2357.dat",
+    "2376.dat",
+    "23949.dat",
+    "2397.dat",
+    "2401.dat",
+    "2412a.dat",
+    "2412b.dat",
+    "2419.dat",
+    "2420.dat",
+    "24246.dat",
+    "24309.dat",
+    "2436a.dat",
+    "2436b.dat",
+    "2445.dat",
+    "2450.dat",
+    "2453b.dat",
+    "2456.dat",
+    "2458.dat",
+    "24599.dat",
+    "2460.dat",
+    "2462.dat",
+    "2462d01.dat",
+    "2463.dat",
+    "2465.dat",
+    "25269.dat",
+    "2577.dat",
+    "26047.dat",
+    "2612.dat",
+    "2628.dat",
+    "2629.dat",
+    "2639.dat",
+    "26597.dat",
+    "26601.dat",
+    "26603.dat",
+    "26604.dat",
+    "271.dat",
+    "27259.dat",
+    "27261.dat",
+    "27263.dat",
+    "27507.dat",
+    "27925.dat",
+    "27928.dat",
+    "27934.dat",
+    "28192.dat",
+    "2876.dat",
+    "2877.dat",
+    "28802.dat",
+    "28964.dat",
+    "2921.dat",
+    "30000.dat",
+    "3001.dat",
+    "30014.dat",
+    "3001b.dat",
+    "3002.dat",
+    "3003.dat",
+    "3004.dat",
+    "30041.dat",
+    "30042.dat",
+    "30043.dat",
+    "3005.dat",
+    "3006.dat",
+    "30062.dat",
+    "3007.dat",
+    "30072.dat",
+    "30075.dat",
+    "30076.dat",
+    "3008.dat",
+    "3009.dat",
+    "3010.dat",
+    "30106.dat",
+    "30136.dat",
+    "30137.dat",
+    "30144.dat",
+    "30145.dat",
+    "30157a.dat",
+    "30157b.dat",
+    "30165.dat",
+    "30180.dat",
+    "30180p01.dat",
+    "30181.dat",
+    "30182.dat",
+    "30195.dat",
+    "3020.dat",
+    "3021.dat",
+    "3022.dat",
+    "30236.dat",
+    "30237.dat",
+    "3023a.dat",
+    "3023b.dat",
+    "3024.dat",
+    "30250.dat",
+    "30256.dat",
+    "3026.dat",
+    "30263.dat",
+    "3027.dat",
+    "3028.dat",
+    "3029.dat",
+    "3030.dat",
+    "30303.dat",
+    "3031.dat",
+    "3032.dat",
+    "3033.dat",
+    "3034.dat",
+    "3035.dat",
+    "30357.dat",
+    "3036.dat",
+    "30363.dat",
+    "3037.dat",
+    "3038.dat",
+    "3039.dat",
+    "30400.dat",
+    "3040a.dat",
+    "3040b.dat",
+    "3041.dat",
+    "30414.dat",
+    "3042.dat",
+    "3043.dat",
+    "3044a.dat",
+    "3044b.dat",
+    "3044c.dat",
+    "3045.dat",
+    "3046.dat",
+    "3048b.dat",
+    "3049a.dat",
+    "3049b.dat",
+    "3049c.dat",
+    "3049d.dat",
+    "30503.dat",
+    "30504.dat",
+    "30505.dat",
+    "30520.dat",
+    "30526.dat",
+    "30565.dat",
+    "3058a.dat",
+    "3058b.dat",
+    "3062a.dat",
+    "3063a.dat",
+    "3063b.dat",
+    "3065.dat",
+    "3066.dat",
+    "3067a.dat",
+    "3067b.dat",
+    "3068a.dat",
+    "3068b.dat",
+    "3069a.dat",
+    "3069b.dat",
+    "3069bph.dat",
+    "3069bpi.dat",
+    "3070a.dat",
+    "3070b.dat",
+    "3127a.dat",
+    "3127b.dat",
+    "3134.dat",
+    "3137.dat",
+    "3172.dat",
+    "3176.dat",
+    "32028.dat",
+    "32059.dat",
+    "32083.dat",
+    "3245a.dat",
+    "3245b.dat",
+    "3245c.dat",
+    "32627.dat",
+    "3263.dat",
+    "32739.dat",
+    "32952.dat",
+    "3297.dat",
+    "3298.dat",
+    "3299.dat",
+    "3300.dat",
+    "3317.dat",
+    "33230.dat",
+    "3386.dat",
+    "33909.dat",
+    "3396.dat",
+    "3456.dat",
+    "3460.dat",
+    "3462.dat",
+    "3477.dat",
+    "34816.dat",
+    "3491.dat",
+    "35044.dat",
+    "35443.dat",
+    "35446.dat",
+    "35470.dat",
+    "35477.dat",
+    "3563.dat",
+    "35787.dat",
+    "3581.dat",
+    "3622.dat",
+    "3623.dat",
+    "3666.dat",
+    "3675.dat",
+    "3678a.dat",
+    "3678b.dat",
+    "3678bp4x.dat",
+    "36840.dat",
+    "36841.dat",
+    "3684c.dat",
+    "3709a.dat",
+    "3709c.dat",
+    "3710.dat",
+    "37452.dat",
+    "3766.dat",
+    "3795.dat",
+    "3832.dat",
+    "3839a.dat",
+    "3839b.dat",
+    "39266.dat",
+    "3939.dat",
+    "3956.dat",
+    "3958.dat",
+    "39613.dat",
+    "3963.dat",
+    "39739.dat",
+    "39789.dat",
+    "4032a.dat",
+    "40687.dat",
+    "4070.dat",
+    "4085a.dat",
+    "4085b.dat",
+    "4085c.dat",
+    "4088a.dat",
+    "4088b.dat",
+    "4150.dat",
+    "4151a.dat",
+    "4151b.dat",
+    "4151c.dat",
+    "41539.dat",
+    "4161.dat",
+    "41740.dat",
+    "41749.dat",
+    "4175.dat",
+    "41750.dat",
+    "41855.dat",
+    "41862.dat",
+    "4190.dat",
+    "41948.dat",
+    "4201.dat",
+    "4202.dat",
+    "42022.dat",
+    "4204.dat",
+    "4216.dat",
+    "422.dat",
+    "4228.dat",
+    "4282.dat",
+    "4286.dat",
+    "4304.dat",
+    "43373.dat",
+    "43708.dat",
+    "43802.dat",
+    "44041.dat",
+    "44042.dat",
+    "44126.dat",
+    "44358.dat",
+    "4445.dat",
+    "44571.dat",
+    "44666.dat",
+    "44728.dat",
+    "4477.dat",
+    "44865.dat",
+    "4488.dat",
+    "4509.dat",
+    "4510.dat",
+    "4515.dat",
+    "45410.dat",
+    "4598.dat",
+    "4600.dat",
+    "4607.dat",
+    "4616a.dat",
+    "4616b.dat",
+    "46342.dat",
+    "4730.dat",
+    "4732.dat",
+    "4744.dat",
+    "47456.dat",
+    "47457.dat",
+    "4747.dat",
+    "4748.dat",
+    "4750.dat",
+    "47720.dat",
+    "47905.dat",
+    "48092.dat",
+    "48288.dat",
+    "4857.dat",
+    "4861.dat",
+    "48995.dat",
+    "49153.dat",
+    "49311.dat",
+    "49612.dat",
+    "49618.dat",
+    "49668.dat",
+    "509.dat",
+    "5090.dat",
+    "5092.dat",
+    "5093.dat",
+    "50949.dat",
+    "5120.dat",
+    "5152.dat",
+    "5175.dat",
+    "52031.dat",
+    "52038.dat",
+    "52107.dat",
+    "53540.dat",
+    "54200.dat",
+    "5518.dat",
+    "5540.dat",
+    "5712.dat",
+    "58181.dat",
+    "5841.dat",
+    "58846.dat",
+    "6003.dat",
+    "60033.dat",
+    "60189.dat",
+    "60235.dat",
+    "60237.dat",
+    "60290.dat",
+    "6037.dat",
+    "60474.dat",
+    "60475a.dat",
+    "60476.dat",
+    "60477.dat",
+    "60479.dat",
+    "60481a.dat",
+    "60481b.dat",
+    "6056.dat",
+    "60583a.dat",
+    "6063.dat",
+    "6066.dat",
+    "6072.dat",
+    "6087.dat",
+    "60897.dat",
+    "6106.dat",
+    "6107.dat",
+    "6111.dat",
+    "6112.dat",
+    "61409b.dat",
+    "61484.dat",
+    "6161.dat",
+    "6162.dat",
+    "61678.dat",
+    "6177.dat",
+    "6178.dat",
+    "6179.dat",
+    "6180.dat",
+    "6192a.dat",
+    "6205.dat",
+    "6212.dat",
+    "6213.dat",
+    "6214.dat",
+    "6215.dat",
+    "6232.dat",
+    "6249.dat",
+    "64570.dat",
+    "64799.dat",
+    "65138.dat",
+    "65140.dat",
+    "65474.dat",
+    "65486.dat",
+    "65509.dat",
+    "65551.dat",
+    "65552.dat",
+    "65559.dat",
+    "65700.dat",
+    "65734.dat",
+    "6576.dat",
+    "6636.dat",
+    "66789.dat",
+    "66790.dat",
+    "66792.dat",
+    "6682.dat",
+    "66855.dat",
+    "66857.dat",
+    "67095.dat",
+    "67329.dat",
+    "67696.dat",
+    "67810.dat",
+    "68297.dat",
+    "68568.dat",
+    "6881a.dat",
+    "6881b.dat",
+    "6934.dat",
+    "6970.dat",
+    "69729.dat",
+    "69906.dat",
+    "69984.dat",
+    "700a.dat",
+    "700b.dat",
+    "702.dat",
+    "7037.dat",
+    "7062.dat",
+    "7068.dat",
+    "70681.dat",
+    "709.dat",
+    "711.dat",
+    "7126.dat",
+    "712a.dat",
+    "712b.dat",
+    "7133.dat",
+    "713a.dat",
+    "713b.dat",
+    "716a.dat",
+    "716b.dat",
+    "71752.dat",
+    "72132.dat",
+    "72454.dat",
+    "728.dat",
+    "73090b.dat",
+    "73110.dat",
+    "733.dat",
+    "73562.dat",
+    "73682.dat",
+    "737.dat",
+    "73825.dat",
+    "73831.dat",
+    "73832.dat",
+    "74166.dat",
+    "74611.dat",
+    "74698.dat",
+    "7531.dat",
+    "76766.dat",
+    "76776.dat",
+    "772.dat",
+    "7729.dat",
+    "77598.dat",
+    "7769.dat",
+    "77842.dat",
+    "77844.dat",
+    "7797.dat",
+    "7808.dat",
+    "78168.dat",
+    "78256.dat",
+    "78329.dat",
+    "7863.dat",
+    "7864.dat",
+    "78886.dat",
+    "7891.dat",
+    "7904.dat",
+    "79180.dat",
+    "79387.dat",
+    "79389.dat",
+    "79393.dat",
+    "79491.dat",
+    "79756.dat",
+    "79757.dat",
+    "79850.dat",
+    "79897.dat",
+    "80015.dat",
+    "80031.dat",
+    "8008.dat",
+    "80545.dat",
+    "80796.dat",
+    "8442.dat",
+    "85080.dat",
+    "85984.dat",
+    "86876.dat",
+    "87079.dat",
+    "87081.dat",
+    "87087.dat",
+    "87559.dat",
+    "87580.dat",
+    "87609.dat",
+    "87620.dat",
+    "88293.dat",
+    "88646.dat",
+    "89523.dat",
+    "89681.dat",
+    "90201.dat",
+    "90498.dat",
+    "91049.dat",
+    "91405.dat",
+    "91988.dat",
+    "92099.dat",
+    "92438.dat",
+    "925.dat",
+    "92584.dat",
+    "92593.dat",
+    "93273.dat",
+    "93274.dat",
+    "95188.dat",
+    "95820.dat",
+    "962.dat",
+    "967.dat",
+    "98283.dat",
+    "98284.dat",
+    "98287.dat",
+    "98549.dat",
+    "99206.dat",
+    "99301.dat",
+    "99781.dat",
+    "u608.dat",
+    "u609.dat",
+    "u8200.dat",
+    "u8201.dat",
+    "u8202.dat",
+    "u8203.dat",
+    "u9026.dat",
+    "u9251.dat",
+    "u9251p01.dat",
+    "u9251p02.dat",
+    "u9251p03.dat"
+  ],
+  "witness_count": 74616,
+  "source_commit": "db65cf236c95d821b24530e6c12e57f8c31ec632",
+  "research_run": 48858997277,
+  "ordinary_ci_run": 48858997342,
+  "research_artifact": 16562429468,
+  "probe": {
+    "elapsed_seconds": 3.17,
+    "experimental_witness_ids": [
+      "3022.dat",
+      "4070.dat",
+      "99781.dat"
+    ],
+    "face_count": 5,
+    "face_evidence_tiers": {
+      "authored_and_surface_only_legacy_unresolved": 1,
+      "independent_rigid_stud_primitive_and_surface": 3,
+      "independent_shadow_and_surface": 1
+    },
+    "inventory_exact_id_witness_candidates": {
+      "10270-1": 23,
+      "10281-1": 5,
+      "10311-1": 0,
+      "21309-1": 77,
+      "31058-1": 2,
+      "31088-1": 7,
+      "42009-1": 0,
+      "42110-1": 0,
+      "60312-1": 0,
+      "76908-1": 3
+    },
+    "male_witness_ids": [
+      "3022.dat",
+      "4070.dat",
+      "99781.dat"
+    ],
+    "primary_only_witness_ids": [],
+    "production_profiles_added": 0,
+    "record_sha256": "6c1baa0f8754ad5fcec44bab82fd20728e703fb3684f9e82bbd3c8ca4c950ad2",
+    "representatives": {
+      "3022.dat": {
+        "accepted_faces": [
+          {
+            "centres": [
+              {
+                "position": [
+                  -10,
+                  8,
+                  -10
+                ],
+                "shadow_source": "parts/3022.dat:9",
+                "shape": "R"
+              },
+              {
+                "position": [
+                  -10,
+                  8,
+                  10
+                ],
+                "shadow_source": "parts/3022.dat:9",
+                "shape": "R"
+              },
+              {
+                "position": [
+                  10,
+                  8,
+                  -10
+                ],
+                "shadow_source": "parts/3022.dat:9",
+                "shape": "R"
+              },
+              {
+                "position": [
+                  10,
+                  8,
+                  10
+                ],
+                "shadow_source": "parts/3022.dat:9",
+                "shape": "R"
+              }
+            ],
+            "evidence_tier": "independent_shadow_and_surface",
+            "frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "planes": [
+              8
+            ],
+            "role": "receiver"
+          },
+          {
+            "centres": [
+              [
+                -10,
+                0,
+                -10
+              ],
+              [
+                -10,
+                0,
+                10
+              ],
+              [
+                10,
+                0,
+                -10
+              ],
+              [
+                10,
+                0,
+                10
+              ]
+            ],
+            "evidence_tier": "independent_rigid_stud_primitive_and_surface",
+            "frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "role": "stud"
+          }
+        ],
+        "bounds": [
+          [
+            -20,
+            -4,
+            -20
+          ],
+          [
+            20,
+            8,
+            20
+          ]
+        ],
+        "coverage": "complete",
+        "description": "Plate  2 x  2",
+        "feature_kinds": [
+          "pin_hole",
+          "stud",
+          "stud_receptacle"
+        ],
+        "geometry_complete": true,
+        "male_probe": {
+          "independent_studs": [
+            [
+              [
+                10,
+                0,
+                10
+              ],
+              [
+                0,
+                -1,
+                0
+              ]
+            ],
+            [
+              [
+                -10,
+                0,
+                10
+              ],
+              [
+                0,
+                -1,
+                0
+              ]
+            ],
+            [
+              [
+                10,
+                0,
+                -10
+              ],
+              [
+                0,
+                -1,
+                0
+              ]
+            ],
+            [
+              [
+                -10,
+                0,
+                -10
+              ],
+              [
+                0,
+                -1,
+                0
+              ]
+            ]
+          ],
+          "legacy_male_rows": [
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studC",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                10,
+                0,
+                10
+              ],
+              "rotation": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud.dat:8"
+            },
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studC",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                -10,
+                0,
+                10
+              ],
+              "rotation": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud.dat:8"
+            },
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studC",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                10,
+                0,
+                -10
+              ],
+              "rotation": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud.dat:8"
+            },
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studC",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                -10,
+                0,
+                -10
+              ],
+              "rotation": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud.dat:8"
+            }
+          ],
+          "primary_male_features": [
+            {
+              "axis": [
+                0,
+                -1,
+                0
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                10,
+                0,
+                10
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            },
+            {
+              "axis": [
+                0,
+                -1,
+                0
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                -10,
+                0,
+                10
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            },
+            {
+              "axis": [
+                0,
+                -1,
+                0
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                10,
+                0,
+                -10
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            },
+            {
+              "axis": [
+                0,
+                -1,
+                0
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                -10,
+                0,
+                -10
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            }
+          ]
+        },
+        "rejections": {},
+        "shadow_issues": [],
+        "status": "experimental_oriented_witness",
+        "triangle_count": 316
+      },
+      "4070.dat": {
+        "accepted_faces": [
+          {
+            "centres": [
+              {
+                "metadata_source": "ldcad_shadow",
+                "position": [
+                  0,
+                  24,
+                  0
+                ],
+                "shape": "S"
+              }
+            ],
+            "evidence_tier": "authored_and_surface_only_legacy_unresolved",
+            "frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "planes": [
+              24
+            ],
+            "role": "receiver"
+          },
+          {
+            "centres": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "evidence_tier": "independent_rigid_stud_primitive_and_surface",
+            "frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "role": "stud"
+          }
+        ],
+        "bounds": [
+          [
+            -10,
+            -4,
+            -10
+          ],
+          [
+            10,
+            24,
+            10
+          ]
+        ],
+        "coverage": "complete",
+        "description": "Brick  1 x  1 with Headlight",
+        "feature_kinds": [
+          "pin_hole",
+          "stud",
+          "stud_receptacle"
+        ],
+        "geometry_complete": true,
+        "male_probe": {
+          "independent_studs": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ]
+            ]
+          ],
+          "legacy_male_rows": [
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studC",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud.dat:8"
+            }
+          ],
+          "primary_male_features": [
+            {
+              "axis": [
+                0,
+                -1,
+                0
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            },
+            {
+              "axis": [
+                0,
+                0,
+                -1
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                0,
+                10,
+                -6
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            }
+          ]
+        },
+        "rejections": {},
+        "shadow_issues": [
+          "parts/4070.dat:100: scaled/mirrored inherited connector omitted"
+        ],
+        "status": "experimental_oriented_witness",
+        "triangle_count": 276
+      },
+      "99781.dat": {
+        "accepted_faces": [
+          {
+            "centres": [
+              [
+                -10,
+                0,
+                0
+              ],
+              [
+                10,
+                0,
+                0
+              ]
+            ],
+            "evidence_tier": "independent_rigid_stud_primitive_and_surface",
+            "frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "role": "stud"
+          }
+        ],
+        "bounds": [
+          [
+            -20,
+            -4,
+            -18
+          ],
+          [
+            20,
+            20,
+            10
+          ]
+        ],
+        "coverage": "complete",
+        "description": "Bracket  1 x  2 -  1 x  2 Down",
+        "feature_kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "geometry_complete": true,
+        "male_probe": {
+          "independent_studs": [
+            [
+              [
+                -10,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ]
+            ],
+            [
+              [
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                0
+              ]
+            ]
+          ],
+          "legacy_male_rows": [
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studC",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                -10,
+                0,
+                0
+              ],
+              "rotation": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud.dat:8"
+            },
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studC",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                10,
+                0,
+                0
+              ],
+              "rotation": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud.dat:8"
+            },
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studO",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                10,
+                10,
+                -14
+              ],
+              "rotation": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud2.dat:9"
+            },
+            {
+              "caps": "one",
+              "center": false,
+              "gender": "M",
+              "group": "",
+              "id": "studO",
+              "kind": "cylinder",
+              "mirror": "cor",
+              "position": [
+                -10,
+                10,
+                -14
+              ],
+              "rotation": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "scale": "none",
+              "sections": [
+                [
+                  "R",
+                  6,
+                  4
+                ]
+              ],
+              "slide": false,
+              "source": "p/stud2.dat:9"
+            }
+          ],
+          "primary_male_features": [
+            {
+              "axis": [
+                0,
+                1,
+                0
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                0,
+                4,
+                0
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  4,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            },
+            {
+              "axis": [
+                0,
+                -1,
+                0
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                -10,
+                0,
+                0
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            },
+            {
+              "axis": [
+                0,
+                -1,
+                0
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                10,
+                0,
+                0
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            },
+            {
+              "axis": [
+                0,
+                0,
+                -1
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                10,
+                10,
+                -14
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            },
+            {
+              "axis": [
+                0,
+                0,
+                -1
+              ],
+              "caps": "one",
+              "centered": false,
+              "confidence": 1,
+              "freedoms": [
+                "rotate"
+              ],
+              "group": null,
+              "kind": "stud",
+              "length": 4,
+              "occupied": false,
+              "position": [
+                -10,
+                10,
+                -14
+              ],
+              "role": "male",
+              "sections": [
+                [
+                  "round",
+                  6,
+                  4,
+                  false
+                ]
+              ],
+              "source": "ldcad_shadow"
+            }
+          ]
+        },
+        "rejections": {},
+        "shadow_issues": [
+          "parts/99781.dat:13: scaled/mirrored inherited connector omitted"
+        ],
+        "status": "experimental_oriented_witness",
+        "triangle_count": 434
+      }
+    },
+    "scope": "reference_probe",
+    "selected_ids": 3,
+    "side_male_witness_ids": [],
+    "side_witness_ids": [],
+    "status_counts": {
+      "experimental_oriented_witness": 3
+    },
+    "strict_independent_witness_ids": [
+      "3022.dat",
+      "4070.dat",
+      "99781.dat"
+    ],
+    "witness_count": 128
+  },
+  "combined_experimental_exact_id_potential": {
+    "strict_ids": 560,
+    "any_ids": 642,
+    "sets": {
+      "10270-1": {
+        "strict": 1479,
+        "any": 1658,
+        "total": 2504
+      },
+      "10281-1": {
+        "strict": 256,
+        "any": 277,
+        "total": 878
+      },
+      "10311-1": {
+        "strict": 153,
+        "any": 167,
+        "total": 608
+      },
+      "21309-1": {
+        "strict": 1131,
+        "any": 1316,
+        "total": 1969
+      },
+      "31058-1": {
+        "strict": 59,
+        "any": 71,
+        "total": 174
+      },
+      "31088-1": {
+        "strict": 111,
+        "any": 122,
+        "total": 230
+      },
+      "42009-1": {
+        "strict": 19,
+        "any": 35,
+        "total": 2607
+      },
+      "42110-1": {
+        "strict": 197,
+        "any": 223,
+        "total": 2573
+      },
+      "60312-1": {
+        "strict": 45,
+        "any": 55,
+        "total": 94
+      },
+      "76908-1": {
+        "strict": 144,
+        "any": 161,
+        "total": 262
+      }
+    },
+    "strict_units": 3594,
+    "any_units": 4085
+  }
+}

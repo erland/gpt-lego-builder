@@ -65,7 +65,7 @@ def source_faces(z, names, ident, *, stud_refs=None):
                 require(all(map(isfinite,vals)),"invalid transform")
                 world_pos=transform(pos,mat,vals[:3])
                 world_mat=multiply(mat,vals[3:])
-                if stud_refs is not None and ref=="p/stud.dat":
+                if stud_refs is not None and ref in ("p/stud.dat","p/stud2.dat"):
                     try:
                         actual=Pose(world_pos,world_mat)
                     except ValueError:
