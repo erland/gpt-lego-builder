@@ -1,0 +1,101 @@
+{
+  "elapsed_seconds": 11.49,
+  "experimental_witness_ids": [
+    "36840.dat",
+    "3956.dat",
+    "4304.dat",
+    "4598.dat",
+    "5090.dat",
+    "64570.dat",
+    "73825.dat",
+    "98287.dat",
+    "99206.dat"
+  ],
+  "face_count": 10,
+  "inventory_exact_id_witness_candidates": {
+    "10270-1": 13,
+    "10281-1": 3,
+    "10311-1": 0,
+    "21309-1": 46,
+    "31058-1": 0,
+    "31088-1": 1,
+    "42009-1": 0,
+    "42110-1": 0,
+    "60312-1": 0,
+    "76908-1": 10
+  },
+  "male_witness_ids": [],
+  "production_profiles_added": 0,
+  "record_sha256": "a9267bd7083601783efea6e7392b3f8a648a354f18539d26eec0addb875b8144",
+  "representatives": {
+    "4070.dat": {
+      "accepted_faces": [],
+      "bounds": [
+        [
+          -10,
+          -4,
+          -10
+        ],
+        [
+          10,
+          24,
+          10
+        ]
+      ],
+      "coverage": "complete",
+      "description": "Brick  1 x  1 with Headlight",
+      "feature_kinds": [
+        "pin_hole",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "shadow_issues": [
+        "parts/4070.dat:100: scaled/mirrored inherited connector omitted"
+      ],
+      "status": "independent_metadata_unresolved"
+    },
+    "99781.dat": {
+      "accepted_faces": [],
+      "bounds": [
+        [
+          -20,
+          -4,
+          -18
+        ],
+        [
+          20,
+          20,
+          10
+        ]
+      ],
+      "coverage": "complete",
+      "description": "Bracket  1 x  2 -  1 x  2 Down",
+      "feature_kinds": [
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "shadow_issues": [
+        "parts/99781.dat:13: scaled/mirrored inherited connector omitted"
+      ],
+      "status": "independent_metadata_unresolved"
+    }
+  },
+  "selected_ids": 85,
+  "side_male_witness_ids": [],
+  "side_witness_ids": [
+    "4598.dat"
+  ],
+  "status_counts": {
+    "experimental_oriented_witness": 9,
+    "incomplete_geometry_or_metadata": 3,
+    "independent_metadata_unresolved": 37,
+    "no_conservative_witness": 36
+  },
+  "witness_count": 328,
+  "source_commit": "d3ae88c7f2f6afb95ff592c59e5dcc70a52cb6f6",
+  "research_run": 48856620229,
+  "ordinary_ci_run": 48856620260,
+  "research_artifact": 16560099481
+}
