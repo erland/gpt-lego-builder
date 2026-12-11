@@ -784,6 +784,12 @@ practical_connection_coverage:
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
   status: revised_plan_pending_ci
   owner_goal: broad_majority_of_real_lego_parts
+  reuse_policy:
+    gpl_3_0_accepted: true
+    pyldraw3_dependency_authorized_if_technically_best: true
+    separate_license_decision_gate: false
+    technical_selection: pending_DEV_016A
+    owner_handles_distribution_license_compliance: true
   next_step: DEV-016A
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
