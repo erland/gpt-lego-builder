@@ -72,3 +72,6 @@ DEV-015B COMPLETE offline: official CI 48733234822 och push CI 48733225795 PASS,
 
 
 DEV-015C och DEV-015 A–C COMPLETE offline: official CI 48787170969 (validate + adaptive-pdf) och push 48787162273 PASS, sju faktiska ZIP, 140/140 profil-/modellfall (672 nya CLI-anrop), 917 tidigare CLI-prov, 463 byteidentiska referensfiler. Racer 7→6, större modeller 57→8 och 61→19 expanderade steg, sex faktiska PDF:er 108 sidor (104 unika visuellt granskade), 281 bildplaceringar inom sidor. Ägare mergar PR #27 efter gröna checks; release/liveacceptans separat. Fysisk/Studio/värdföljsamhet not_run. Se [DEV-015](docs/dev-015-adaptive-build-steps.md). Ingen release, Renderer-ändring eller Modal.
+
+## DEV-016 – Praktisk kopplingsprofiltäckning (plan)
+Användarens faktiska 60312/Porsche-försök i Engine 1.4.1 blockeras av 11477/15068 och hjulfamiljen. PR #27 mergad. [DEV-016](docs/dev-016-practical-connection-coverage.md) planerar A inventering/täckningsmätning, B batchverifierade studfamiljer, C 60312-fordon och D faktisk alternativbil/distributionsacceptans. Nästa DEV-016A. Ingen produktionskod, exportgate, version, Renderer eller Modal ändras. Plan-CI och full inventeringsverifiering återstår; tidigare manuella grindar bevaras.
