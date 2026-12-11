@@ -782,7 +782,7 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: dev016a_complete_dev016b_next
+  status: dev016b_in_progress
   owner_goal: broad_majority_of_real_lego_parts
   dev016a:
     baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
@@ -837,6 +837,16 @@ practical_connection_coverage:
     separate_license_decision_gate: false
     technical_selection: pinned_pyldraw3_build_time_candidate_generator_keep_independent_runtime_gates
     owner_handles_distribution_license_compliance: true
+  dev016b:
+    baseline_main: 5a8d30c425360cac1993527216f97afee2be057c
+    implementation: b1_batch_extraction_and_strict_rectangular_family
+    verification: pending_actual_ci
+    evidence: docs/dev-016b-stud-compiler.md
+    pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
+    experimental_only: true
+    production_profiles_added: 0
+    regression_parts: ['11477', '15068']
+    remaining: broader_stud_family_oracles_and_deterministic_index_replay
   next_step: DEV-016B
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
@@ -850,7 +860,7 @@ practical_connection_coverage:
   scope: full_official_catalog
   steps:
     DEV-016A: complete
-    DEV-016B: planned
+    DEV-016B: in_progress
     DEV-016C: planned
     DEV-016D: planned
     DEV-016E: planned
