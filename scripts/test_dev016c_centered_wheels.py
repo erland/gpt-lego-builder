@@ -3,7 +3,7 @@ import io
 import unittest
 import zipfile
 from dev016c_centered_wheels import (centered_interface, CENTERED, split_pin_mesh,
-    checked_pair, witnesses, recipe)
+    checked_pair, witnesses, recipe, isometric_pin_transform, local_body_limit, centered_rim_proof)
 from connection_profiles import IDENTITY
 
 class CenteredTests(unittest.TestCase):
@@ -29,6 +29,24 @@ class CenteredTests(unittest.TestCase):
         self.assertNotEqual(pins[0]["route"],pins[1]["route"])
         self.assertFalse(rejected)
         self.assertEqual(len(hashes),3)
+    def test_mirror_isometry_not_scale(self):
+        self.assertEqual(isometric_pin_transform((0,0,0),(-1,0,0,0,1,0,0,0,1)),((0,-1,0),"mirrored_isometry"))
+        with self.assertRaises(ValueError):
+            isometric_pin_transform((0,0,0),(2,0,0,0,1,0,0,0,1))
+        with self.assertRaises(ValueError):
+            isometric_pin_transform((0,0,0),(1,0.2,0,0,1,0,0,0,1))
+    def test_local_prism_crossing_not_global_aabb(self):
+        rim=((-10,0,-10),(10,25,10))
+        behind=[((-2,-2,-2),(2,-2,-2),(0,-2,2))]
+        distant=[((40,10,-10),(50,20,-10),(40,15,10))]
+        crossing=[((-20,1,-20),(20,1,-20),(0,1,20))]
+        self.assertEqual(local_body_limit(behind+distant,rim),-2)
+        self.assertAlmostEqual(local_body_limit(behind+distant+crossing,rim),1)
+        h={"body_without_pins_bounds":((-20,-2,-20),(50,20,20)),"other_pin_bounds":[]}
+        r={"bounds_in_bore_frame":rim}
+        self.assertEqual(checked_pair(h,r,body_faces=behind+distant),"nominal_witness")
+        self.assertEqual(checked_pair(h,r,body_faces=behind+distant+crossing),"collision")
+        self.assertEqual(checked_pair(h,r,(0,-4,0),body_faces=behind+distant),"collision")
     def test_pair_checks_and_pose(self):
         h={"anchor":(22,5,0),"outward":(1,0,0),"body_without_pins_bounds":((-20,-40,-20),(20,0,20)),
            "other_pin_bounds":[((60,0,-4),(80,12,4))]}

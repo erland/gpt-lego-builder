@@ -8,7 +8,7 @@ import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
-from math import isfinite
+from math import isfinite, hypot
 from pathlib import Path
 import re
 import time
@@ -17,12 +17,12 @@ import zipfile
 from audit_shadow_sources import CATALOG_PIN, PIN, members, sha, resolve
 from dev016a_baseline import require, write_json
 from dev016a_normalize import digest
-from dev016b_bottom_seats import source_faces, EPS, same
-from connection_profiles import Pose, IDENTITY, apply, multiply, transform
+from dev016b_bottom_seats import source_faces, EPS, same, clip_polygon
+from connection_profiles import Pose, IDENTITY, apply, multiply, transform, determinant
 from dev016c_wheel_family import (axis_frame, canonical, bounds, slice_clearance,
     interface, standard_sections, PIN_SECTIONS, pair_verdict, pair_witness)
 
-FAMILY="nested-rigid-wheel-pin-symmetric-retaining-bore-v1"
+FAMILY="nested-isometric-wheel-pin-symmetric-retaining-bore-v2"
 CENTERED=[("round",4,11,False),("round",5,3,False),("round",4,11,False)]
 PIN_PATH="p/wpin2.dat"
 
@@ -44,10 +44,24 @@ def centered_interface(f):
             and not f.get("group") and f.get("caps")=="none"
             and set(f.get("freedoms",[]))=={"rotate","slide"} and standard_sections(f,CENTERED))
 
+def isometric_pin_transform(p,r):
+    """LDraw geometry may mirror a physical primitive. Accept only an
+    orthogonal isometry, not a reflected model placement. Flip a local
+    transverse axis solely for the Pose orthonormality check; use original
+    transform for all source surfaces and record parity.
+    """
+    parity=determinant(r)
+    require(abs(abs(parity)-1)<=1e-6,"nonunit pin transform")
+    proper=r if parity>0 else multiply(r,(-1,0,0,0,1,0,0,0,1))
+    Pose(p,proper)
+    axis=apply(r,(0,-1,0))
+    axis_frame(axis)
+    return axis,("proper" if parity>0 else "mirrored_isometry")
+
 def split_pin_mesh(z,names,ident):
     """Expand actual mesh once, assigning every triangle to body or to one
     exact nested rigid wpin2 occurrence. Preserve full source hashes and path.
-    Improper transforms are not admitted; their surfaces remain in body.
+    Non-isometric transforms are not admitted; their surfaces remain in body.
     """
     hashes={}
     body=[]
@@ -81,14 +95,12 @@ def split_pin_mesh(z,names,ident):
                 target=owner
                 if child==PIN_PATH and owner is None:
                     try:
-                        pose=Pose(p,r)
-                        axis=apply(pose.rotation,(0,-1,0))
-                        axis_frame(axis)
+                        axis,parity=isometric_pin_transform(p,r)
                     except ValueError:
                         rejected.append({"route":next_route,"reason":"nonrigid_or_nonorthogonal_pin"})
                     else:
                         target=len(pins)
-                        pins.append({"anchor":p,"outward":axis,"route":next_route,"faces":[]})
+                        pins.append({"anchor":p,"outward":axis,"route":next_route,"parity":parity,"faces":[]})
                 walk(child,p,r,(*trail,path),next_route,target)
             elif f[0] in ("3","4"):
                 require(len(f)==2+int(f[0])*3,"bad surface")
@@ -107,50 +119,116 @@ def split_pin_mesh(z,names,ident):
     return body,pins,rejected,dict(sorted(hashes.items()))
 
 def centered_rim_proof(faces,feature,lip):
+    """Shadow sections are nominal connection semantics, not an exact mesh
+    drawing. Verify the actual narrow bearings away from their transition
+    and the full lip interval independently. Do not equate wider groove
+    with a mismatch. Log all measured samples even on rejection.
+    """
     if not centered_interface(feature):
-        return [],"not_exact_symmetric_bore"
+        return [],[{"reason":"not_exact_symmetric_bore"}]
     center,ax=feature["position"],feature["axis"]
     axis_frame(ax)
     proofs=[]
-    reasons=[]
+    observations=[]
     for axis in (tuple(ax),neg(ax)):
         opening=add(center,mul(axis,-12.5))
         b=bounds(faces,opening,axis)
+        obs={"opening":opening,"axis":axis,"bounds":b}
+        observations.append(obs)
         if abs(b[0][1])>EPS or abs(b[1][1]-25)>EPS:
-            reasons.append("opening_not_outermost_nominal_25_ldu")
+            obs["reason"]="opening_not_outermost_nominal_25_ldu"
             continue
         local=[tuple(canonical(p,opening,axis) for p in tri) for tri in faces]
+        bearings=(0.5,5.0,9.0,16.0,20.0,24.5)
+        transitions=(10.5,14.5)
+        groove=(11.01,11.25,11.5,11.75,11.99,12.5,13.01,13.5,13.99)
         try:
-            samples={str(t):round(slice_clearance(local,t),6) for t in (0.5,5.0,10.5,11.25,11.75,12.5,13.75,14.5,24.5)}
+            samples={str(t):round(slice_clearance(local,t),6) for t in sorted(set(bearings+transitions+groove))}
         except ValueError:
-            reasons.append("missing_bore_slice")
+            obs["reason"]="missing_bore_slice"
             continue
-        if not all(3.8<samples[str(t)]<4.2 for t in (0.5,5.0,10.5,14.5,24.5)):
-            reasons.append("shaft_surface_mismatch")
+        obs["sampled_radial_clearance"]=samples
+        if not all(3.8<samples[str(t)]<4.2 for t in bearings):
+            obs["reason"]="shaft_surface_mismatch"
             continue
-        if not all(samples[str(t)]>lip+0.1 for t in (11.25,11.75,12.5,13.75)):
-            reasons.append("retaining_groove_clearance_unresolved")
+        if not all(samples[str(t)]>3.8 for t in transitions):
+            obs["reason"]="transition_obstruction"
             continue
+        if not all(samples[str(t)]>lip+0.1 for t in groove):
+            obs["reason"]="retaining_groove_clearance_unresolved"
+            continue
+        obs["reason"]="pass"
         proofs.append({"opening":opening,"insertion_axis":axis,"bounds_in_bore_frame":b,
                        "sampled_radial_clearance":samples,"bore_class":"centered_R4_11_R5_3_R4_11",
                        "allowed_dof":["rotate"],"slide":"only_selected_nominal_seat_not_arbitrary"})
-    return proofs,sorted(set(reasons))
+    return proofs,observations
+
+def pin_surface_proof(pin,lip):
+    """Actual transformed pin surfaces: axial tip and shaft/lip radii
+    cross-check the already verified F4 primitive under an isometry.
+    No assumption about reflection symmetry of the entire mesh.
+    """
+    local=[canonical(p,pin["anchor"],pin["outward"]) for tri in pin["faces"] for p in tri]
+    require(bool(local),"empty pin mesh")
+    tip=max(p[1] for p in local)
+    shaft=[hypot(p[0],p[2]) for p in local if abs(p[1]-11)<1e-5]
+    end=[hypot(p[0],p[2]) for p in local if abs(p[1]-12)<1e-5]
+    if abs(tip-12)>EPS or not shaft or not end:
+        return None
+    if not any(abs(v-4)<0.15 for v in shaft) or abs(max(end)-lip)>0.15 or abs(max(shaft)-lip)>0.15:
+        return None
+    return {"tip_axial":tip,"shaft_end_max_radius":round(max(shaft),6),"tip_max_radius":round(max(end),6)}
+
+def local_body_limit(faces,rim,offset=(0,0,0)):
+    """Clip body surfaces to the outward infinite prism swept by the full
+    rim AABB. No body surface may intrude beyond the seat in this prism.
+    Unlike global body AABB, distant chassis projections do not block
+    seating. This is a conservative surface witness, not a solid proof.
+    """
+    lo,hi=rim
+    lo=add(lo,offset)
+    hi=add(hi,offset)
+    limit=None
+    for tri in faces:
+        if any(max(p[j] for p in tri)<lo[j]-EPS or min(p[j] for p in tri)>hi[j]+EPS for j in (0,2)):
+            continue
+        poly=list(tri)
+        for normal,bound in (((1,0,0),hi[0]+EPS),((-1,0,0),-lo[0]+EPS),
+                             ((0,0,1),hi[2]+EPS),((0,0,-1),-lo[2]+EPS)):
+            poly=clip_polygon(poly,normal,bound)
+            if not poly:
+                break
+        if poly:
+            y=max(p[1] for p in poly)
+            limit=y if limit is None else max(limit,y)
+    return limit
 
 def overlaps(a,b):
     return all(min(a[1][i],b[1][i])-max(a[0][i],b[0][i])>EPS for i in range(3))
 
-def checked_pair(holder,rim,offset=(0,0,0),axis=(0,1,0),used=False):
-    """Separate pin subtrees prevent unrelated wheel pins from inflating
-    the body's global envelope. Body still must be behind the selected seat.
-    Other pin envelopes must not overlap the complete rim envelope.
+def checked_pair(holder,rim,offset=(0,0,0),axis=(0,1,0),used=False,*,body_faces=None):
+    """Require local outward clearance and separate other pin envelopes.
+    A non-mating pose is never admitted, even if it happens to be clear.
     """
+    if used:
+        return "occupied"
     r=rim["bounds_in_bore_frame"]
-    v=pair_verdict(holder["body_without_pins_bounds"],r,offset,axis,used)
-    if v!="nominal_witness":
-        return v
-    if any(overlaps(b,r) for b in holder["other_pin_bounds"]):
+    placed=(add(r[0],offset),add(r[1],offset))
+    if not same(axis,(0,1,0)):
+        return "unsupported"
+    if body_faces is None:
+        verdict=pair_verdict(holder["body_without_pins_bounds"],r,offset,axis,used)
+        if verdict!="nominal_witness":
+            return verdict
+    else:
+        limit=local_body_limit(body_faces,r,offset)
+        if limit is not None and limit>placed[0][1]+EPS:
+            return "collision"
+        if not same(offset,(0,0,0)) or r[0][1]<-EPS:
+            return "unsupported"
+    if any(overlaps(b,placed) for b in holder["other_pin_bounds"]):
         return "collision"
-    return v
+    return "nominal_witness"
 
 def relative_pose(h,r):
     hm=tuple(x for v in axis_frame(h["outward"]) for x in v)
@@ -158,17 +236,20 @@ def relative_pose(h,r):
     rot=multiply(transpose(hm),rm)
     return Pose(add(h["anchor"],neg(apply(rot,r["opening"]))),rot)
 
-def witnesses(h,r):
-    verdict=checked_pair(h,r)
+def witnesses(h,r,body_faces=None):
+    def check(offset=(0,0,0),axis=(0,1,0),used=False):
+        return checked_pair(h,r,offset,axis,used,body_faces=body_faces)
+    verdict=check()
     if verdict!="nominal_witness":
         return None
-    tests={"seated":verdict,"gap":checked_pair(h,r,(0,4,0)),
-           "offset":checked_pair(h,r,(1,0,0)),"noncollinear_axis":checked_pair(h,r,axis=(1,0,0)),
-           "penetration":checked_pair(h,r,(0,-4,0)),"occupied":checked_pair(h,r,used=True)}
+    tests={"seated":verdict,"gap":check((0,4,0)),
+           "offset":check((1,0,0)),"noncollinear_axis":check(axis=(1,0,0)),
+           "penetration":check((0,-4,0)),"occupied":check(used=True)}
     require(all(v!="nominal_witness" for k,v in tests.items() if k!="seated"),"negative case admitted")
     pose=relative_pose(h,r)
     require(same(pose.point(r["opening"]),h["anchor"]) and same(apply(pose.rotation,r["insertion_axis"]),h["outward"]),"pose mismatch")
-    return {"checks":tests,"rim_pose_relative_holder":{"position":pose.position,"rotation":pose.rotation}}
+    return {"checks":tests,"rim_pose_relative_holder":{"position":pose.position,"rotation":pose.rotation},
+            "max_body_axial_in_rim_prism":local_body_limit(body_faces,r["bounds_in_bore_frame"]) if body_faces is not None else None}
 
 def recipe(z,names,catalog,ident):
     """Read official shortcut recipe, not heuristic inferred tyre matching.
@@ -204,6 +285,7 @@ def run(catalog,archive,shadow,c1):
     require(sha(archive)==c1["f4_reference_source_evidence"]["geometry_sha256"],"geometry archive drift")
     lip=max(v["tip_max_radius"] for v in c1["f4_reference_source_evidence"]["pin_sections"].values())
     holders={}
+    holder_bodies={}
     rims={}
     records={}
     recipes={}
@@ -225,31 +307,37 @@ def run(catalog,archive,shadow,c1):
                         rec["nested_pin_count"]=len(pins)
                         rec["rejected_pin_instances"]=rejected
                         rec["matched_pin_count"]=0
+                        rec["pin_geometry_rejections"]=0
                         for i,p in enumerate(pins):
                             if not any(same(f["position"],p["anchor"]) and same(f["axis"],p["outward"]) for f in male):
                                 continue
                             rec["matched_pin_count"]+=1
-                            bb=bounds(body,p["anchor"],p["outward"])
-                            if bb[1][1]>EPS:
+                            pin_proof=pin_surface_proof(p,lip)
+                            if not pin_proof:
+                                rec["pin_geometry_rejections"]+=1
                                 continue
-                            require(bool(p["faces"]),"empty pin mesh")
+                            bb=bounds(body,p["anchor"],p["outward"])
                             others=[bounds(q["faces"],p["anchor"],p["outward"]) for j,q in enumerate(pins) if j!=i]
                             holders.setdefault(ident,[]).append({"anchor":p["anchor"],"outward":p["outward"],"route":p["route"],
+                                "parity":p["parity"],"pin_surface_proof":pin_proof,
                                 "body_without_pins_bounds":bb,"other_pin_bounds":others,"geometry_hashes":hashes})
+                            holder_bodies.setdefault(ident,[]).append([tuple(canonical(v,p["anchor"],p["outward"]) for v in tri) for tri in body])
                     if female and re.match(r"^Wheel Rim\b"," ".join(row["description"].split()),re.I):
                         faces,hashes=source_faces(gz,names,ident)
-                        reasons=[]
+                        observations=[]
                         for f in female:
-                            proofs,why=centered_rim_proof(faces,f,lip)
-                            reasons.extend(why)
+                            proofs,obs=centered_rim_proof(faces,f,lip)
+                            observations.extend(obs)
                             for proof in proofs:
                                 rims.setdefault(ident,[]).append({**proof,"geometry_hashes":hashes})
-                        rec["bore_rejections"]=sorted(set(reasons))
+                        rec["bore_observations"]=observations
+                        rec["bore_rejections"]=sorted({o["reason"] for o in observations if o["reason"]!="pass"})
                     if ident in holders or ident in rims:
                         rec["status"]="scoped_interface_evidence"
                 except (ValueError,KeyError,AssertionError,UnicodeError,RuntimeError) as exc:
                     rec.update(status="evidence_error",error_type=type(exc).__name__,detail=str(exc)[:180])
                     holders.pop(ident,None)
+                    holder_bodies.pop(ident,None)
                     rims.pop(ident,None)
         # Discover all official wheel/tyre shortcuts, not just C1 samples.
         recipe_errors={}
@@ -266,9 +354,9 @@ def run(catalog,archive,shadow,c1):
     pairs=[]
     for hi,hs in sorted(holders.items()):
         for ri,rs in sorted(rims.items()):
-            for h in hs:
+            for h,body_faces in zip(hs,holder_bodies[hi]):
                 for r in rs:
-                    w=witnesses(h,r)
+                    w=witnesses(h,r,body_faces)
                     if w:
                         pairs.append({"holder":hi,"rim":ri,"pin_anchor":h["anchor"],"pin_axis":h["outward"],
                                       "rim_opening":r["opening"],"rim_axis":r["insertion_axis"],**w})
@@ -316,5 +404,6 @@ def main():
     require({c["id"] for c in reg["official_recipe"]["components"]}=={"11208.dat","11209.dat"},"60312 shortcut components differ")
     require("11208.dat" in result["rims"],"centered 11208 source geometry not corroborated")
     require(bool(pairs),"no centered bore pair witness")
+    require(len({tuple(p["pin_anchor"]) for p in reg["chassis_rim_witnesses"]})==4,"not all four 65202/11208 chassis pin seats corroborated")
 if __name__=="__main__":
     main()

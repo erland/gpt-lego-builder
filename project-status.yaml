@@ -961,7 +961,13 @@ practical_connection_coverage:
     c1_record_sha256: 8b39cf11bace318620640822abe9f4d792c9f0eb222d878e2139195f515bfb31
     c1_evidence: docs/evidence/dev016c-c1-results.json
     c2_scope: nested_rigid_wpin2_centered_bore_and_official_tyre_recipes
-    c2_verification: pending_ci
+    c2_verification: failed_centered_bore_source_gate
+    c2_attempt_commit: 93dfd3594a4d4dcf43ce872ac70e77359139da77
+    c2_attempt_research_run: 48877947237
+    c2_attempt_ci_run: 48877947248
+    c2_attempt_evidence: docs/evidence/dev016c-c2-failed-results.json
+    c2_repair: actual_bore_transitions_isometric_nested_pins_local_prism_clearance
+    c2_repair_verification: pending_ci
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true

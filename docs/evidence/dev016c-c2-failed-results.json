@@ -1,0 +1,185 @@
+{
+  "centered_bore_ids": [],
+  "elapsed_seconds": 2.59,
+  "inventory_exact_id_candidates": {
+    "10270-1": {
+      "c1_c2_union_exact_id_witness_units": 2,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 2504
+    },
+    "10281-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 878
+    },
+    "10311-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 608
+    },
+    "21309-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 1969
+    },
+    "31058-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 174
+    },
+    "31088-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 230
+    },
+    "42009-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 2607
+    },
+    "42110-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 2573
+    },
+    "60312-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 94
+    },
+    "76908-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 262
+    }
+  },
+  "nested_holder_ids": [
+    "24055.dat",
+    "2926.dat",
+    "30242.dat",
+    "4600.dat"
+  ],
+  "official_recipe_count": 73,
+  "pair_witness_count": 0,
+  "production_profiles_added": 0,
+  "recipe_errors": {},
+  "record_sha256": "482d7b37b4ee3d4b27f78708cd5dafa83682be5d96028be00a63f832c58e177d",
+  "regression_60312": {
+    "chassis_record": {
+      "centered_bore_metadata_count": 0,
+      "male_metadata_count": 8,
+      "matched_pin_count": 2,
+      "nested_pin_count": 2,
+      "rejected_pin_instances": [
+        {
+          "reason": "nonrigid_or_nonorthogonal_pin",
+          "route": [
+            [
+              "parts/65202.dat",
+              12
+            ],
+            [
+              "parts/s/65202s01.dat",
+              55
+            ],
+            [
+              "parts/s/65202s02.dat",
+              15
+            ]
+          ]
+        },
+        {
+          "reason": "nonrigid_or_nonorthogonal_pin",
+          "route": [
+            [
+              "parts/65202.dat",
+              13
+            ],
+            [
+              "parts/s/65202s01.dat",
+              55
+            ],
+            [
+              "parts/s/65202s02.dat",
+              15
+            ]
+          ]
+        }
+      ],
+      "status": "no_conservative_witness"
+    },
+    "chassis_rim_witnesses": [],
+    "official_recipe": {
+      "components": [
+        {
+          "color": "16",
+          "id": "11208.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "rim",
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sha256": "4c7fc8e391825afc3c8695bd5e1c1127f502a102b384877ff4b0d3cbc6fcb82f"
+        },
+        {
+          "color": "256",
+          "id": "11209.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "tyre",
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sha256": "d6d526167fce71a93bd6e95cd09c0e9670442a543e86840c43d6f587e3463962"
+        }
+      ],
+      "evidence_tier": "official_two_component_recipe_only",
+      "official_shortcut": "11208c01.dat",
+      "root_sha256": "e073e51a3701ad690dd22be0efd85450b238457e1c45c49e8ab0fc904d721693",
+      "tyre_fit_independently_verified": false
+    },
+    "rim_record": {
+      "bore_rejections": [
+        "shaft_surface_mismatch"
+      ],
+      "centered_bore_metadata_count": 1,
+      "male_metadata_count": 0,
+      "status": "no_conservative_witness"
+    }
+  },
+  "selected_ids": 20,
+  "status_counts": {
+    "no_conservative_witness": 16,
+    "scoped_interface_evidence": 4
+  },
+  "witness_holder_ids": [],
+  "witness_rim_ids": [],
+  "source_commit": "93dfd3594a4d4dcf43ce872ac70e77359139da77",
+  "research_run": 48877947237,
+  "ordinary_ci_run": 48877947248,
+  "research_conclusion": "failure",
+  "failure": "centered 11208 source geometry not corroborated"
+}
