@@ -789,9 +789,18 @@ practical_connection_coverage:
     implementation: research_scripts_and_ci
     evidence: docs/dev-016a-catalog-baseline.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
-    verification: pending
-    normalized_denominator: pending
-    inventory_mapping: pending
+    verification: initial_ci_pass_complement_pending
+    initial_research_run: 48847180910
+    initial_ordinary_ci_run: 48847180991
+    raw_model_ids: 25235
+    candidate: 9698
+    partial: 9491
+    no_data: 6046
+    active_profile_ids_count: 12
+    initial_pyldraw3_samples_observed: 26
+    initial_pyldraw3_stud_oracles_agreed: 4
+    normalized_denominator: implementation_pending_ci
+    inventory_mapping: expansion_and_conservative_mapping_pending_ci
   reuse_policy:
     gpl_3_0_accepted: true
     pyldraw3_dependency_authorized_if_technically_best: true

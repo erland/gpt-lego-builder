@@ -11,6 +11,7 @@ import zipfile
 from audit_shadow_sources import CATALOG_PIN, PIN, members, sha
 from connection_profiles import PROFILES, WHEEL_PARTS, Pose, place
 from read_shadow_connectors import Reader, standard_points
+from dev016a_normalize import normalize
 
 BASKET = {
     "60312-1": ("City", "development"),
@@ -85,6 +86,7 @@ def baseline(shadow, geometry, catalog):
                 groups[entry["description_family"]]["active_profile"] += 1
     counts = Counter(v["reader_status"] for v in result.values())
     require(len(result) == len(eligible) == sum(counts.values()), "Missing classified ID")
+    normalized = normalize(geometry, catalog, result)
     return {"scope": "raw official model IDs; cylinder candidates only, not verified usability",
             "shadow_commit": PIN, "catalog_fingerprint": CATALOG_PIN,
             "shadow_archive_sha256": sha(shadow), "geometry_archive_sha256": sha(geometry),
@@ -92,7 +94,7 @@ def baseline(shadow, geometry, catalog):
             "active_profile_count": len(active), "reader_status_counts": dict(counts),
             "description_family_counts": {k: dict(v) for k,v in groups.items()},
             "excluded_nonmodel_ids": sorted(set(catalog["parts"]) - set(eligible)),
-            "normalized_physical_types": None,
+            "normalization": normalized,
             "parts": result}
 
 def read_rows(directory, name):
@@ -162,7 +164,8 @@ def main():
     report = baseline(a.shadow, a.geometry, json.loads(a.catalog.read_text()))
     a.output.mkdir(parents=True, exist_ok=True)
     write_json(a.output/"catalog-baseline.json", report)
-    summary = {k:v for k,v in report.items() if k not in {"parts","excluded_nonmodel_ids","description_family_counts"}}
+    summary = {k:v for k,v in report.items() if k not in {"parts","excluded_nonmodel_ids","description_family_counts","normalization"}}
+    summary["normalization"] = {k:v for k,v in report["normalization"].items() if k not in {"records","by_official_category"}}
     write_json(a.output/"baseline-summary.json", summary)
     print(json.dumps(summary, sort_keys=True))
     if a.inventories:

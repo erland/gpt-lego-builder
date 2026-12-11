@@ -5,8 +5,19 @@ import tempfile
 import unittest
 from pathlib import Path
 from dev016a_baseline import BASKET, summarize, inventories
+from dev016a_normalize import identity_alias, plain_name, digest, PATTERN
 
 class BaselineTests(unittest.TestCase):
+    def test_conservative_alias_and_name_policy(self):
+        target={"3001.dat":{}}
+        self.assertEqual(identity_alias("0 = Alias\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat",target),"3001.dat")
+        self.assertIsNone(identity_alias("1 16 0 0 1 1 0 0 0 1 0 0 0 1 3001.dat",target))
+        self.assertIsNone(identity_alias("1 16 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat\n3 16 0 0 0 1 0 0 0 1 0",target))
+        self.assertEqual(plain_name("Plate  4 x 2"),("plate",2,4))
+        self.assertIsNone(plain_name("Plate 2 x 4 with Clip"))
+        self.assertEqual(PATTERN.fullmatch("3001p01.dat")[1],"3001")
+        self.assertIsNone(PATTERN.fullmatch("3001c01.dat"))
+        self.assertEqual(digest({"b":1,"a":2}),digest({"a":2,"b":1}))
     def test_partial_not_candidate(self):
         self.assertEqual(summarize([], {"unknown meta"})["reader_status"], "partial")
         self.assertEqual(summarize([], set())["reader_status"], "no_data")
