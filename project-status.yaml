@@ -782,14 +782,28 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: dev016a_final_frozen_replay_pending
+  status: dev016a_complete_dev016b_next
   owner_goal: broad_majority_of_real_lego_parts
   dev016a:
     baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
     implementation: research_scripts_and_ci
     evidence: docs/dev-016a-catalog-baseline.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
-    verification: research_and_ci_pass_frozen_replay_pending
+    verification: pass_official_ci_and_frozen_replay
+    verified_commit: 22d10ec4ec4b8f4ad821b393ebf79da461688ddc
+    completed_date: '2026-12-11'
+    final_research_run: 48850455857
+    final_research_job: 150214171783
+    final_research_artifact: 16557976954
+    final_ordinary_ci_run: 48850455807
+    final_ordinary_ci_job: 150214169498
+    final_distribution_artifact: 16558796207
+    frozen_replay_hashes_and_partitions: pass
+    baseline_unit_tests: pass_5
+    reference_acceptance: pass_28_project_zip
+    adaptive_model_acceptance: pass_20_project_zip
+    automatic_ci_cli_calls: 227
+    production_profiles_added: 0
     observed_research_run: 48848868240
     observed_ordinary_ci_run: 48848868248
     normalized_groups: 17861
@@ -813,8 +827,8 @@ practical_connection_coverage:
     active_profile_ids_count: 12
     initial_pyldraw3_samples_observed: 26
     initial_pyldraw3_stud_oracles_agreed: 4
-    normalized_denominator: frozen_measurement_proxy_replay_pending
-    inventory_mapping: frozen_plain_design_baseline_replay_pending
+    normalized_denominator: frozen_measurement_proxy_verified
+    inventory_mapping: frozen_plain_design_baseline_verified
     inventory_snapshot: docs/evidence/dev016a-inventory-snapshot.json
     result_evidence: docs/evidence/dev016a-results.json
   reuse_policy:
@@ -823,7 +837,7 @@ practical_connection_coverage:
     separate_license_decision_gate: false
     technical_selection: pinned_pyldraw3_build_time_candidate_generator_keep_independent_runtime_gates
     owner_handles_distribution_license_compliance: true
-  next_step: DEV-016A
+  next_step: DEV-016B
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
     normalized_physical_types_verified_usable_percent: 80
@@ -835,7 +849,7 @@ practical_connection_coverage:
   reported_wheel_support: missing
   scope: full_official_catalog
   steps:
-    DEV-016A: in_progress
+    DEV-016A: complete
     DEV-016B: planned
     DEV-016C: planned
     DEV-016D: planned
