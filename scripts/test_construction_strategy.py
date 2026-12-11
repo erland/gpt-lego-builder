@@ -47,4 +47,20 @@ pos = [strategy.find(p) for p in required_phrases]
 if any(p < 0 for p in pos) or pos != sorted(pos):
     raise SystemExit("Canonical fallback order is missing or out of order")
 
+# DEV-015A: the canonical policy is not a new schema field.
+policy = (ROOT / "canonical/skills/lego-model-building/behavior.md").read_text(encoding="utf-8")
+for phrase in (
+    "Nybörjare (beginner): 1–2 / 3.",
+    "Standard (standard): 2–5 / 6.",
+    "Erfaren (experienced, default): 4–8 / 12.",
+    "Expert (expert): 6–12 / 20.",
+    "Explicit profil eller uttrycklig stegstorlek",
+    "Ingen ny schemaegenskap",
+    "Separera nya delar som täcker varandra",
+    "Enstaka del är alltid tillåten",
+    "hela befintliga leveransgaten",
+    "inte en automatisk optimerare",
+):
+    assert phrase in policy, phrase
+assert "build_profile" not in SCHEMA["properties"]
 print("Construction strategy tests: PASS")

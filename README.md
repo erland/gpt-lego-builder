@@ -53,3 +53,6 @@ DEV-014F3 COMPLETE offline: tio ordinarie nominella standardstudsprofiler, liten
 
 
 DEV-014F4 COMPLETE offline (avgränsad hjulpilot); förenklad F0–F4-plan slutförd tekniskt. Tio studprofiler + 4600/4624c01, exakt fyra hjulkanter i racer, 9 LDraw-instanser/13 lösa delar, sju byggsteg. Faktisk källaudit 48648029198, official CI 48648029096, push 48648018231 PASS. 28/28 referenser i sju ZIP, 917 CLI-anrop; lokal omkörning 917/917, 464 byte-identiska evidensfiler. Fysisk/Studio/rullning not_run. Nästa: fysisk provbyggnation och Studio-acceptans för racer och DEV-014E, G deferred.
+
+
+DEV-015 – [Adaptiva byggsteg](docs/dev-015-adaptive-build-steps.md): ägarbeslut om Nybörjare/Standard/Erfaren (default)/Expert. DEV-015A instruktionsstyrda profiler och pedagogiska grupperingsregler implementerade, IN_PROGRESS tills official CI och faktiska paket verifierats. DEV-015B deterministisk konservativ sammanslagning, DEV-015C faktisk modell-/PDF-acceptans planerade. Befintliga format, fysiska gates, delantal och Renderer oförändrade; tidigare fysisk/Studio-acceptans kvarstår.

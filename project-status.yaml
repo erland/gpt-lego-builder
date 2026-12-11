@@ -627,3 +627,28 @@ buildability_development:
   release_authorization: false
   renderer_changes_authorized: false
   paid_cost_authorization: false
+
+# Owner-prioritized extension; earlier migration and physical gates remain open.
+adaptive_build_steps:
+  plan: docs/dev-015-adaptive-build-steps.md
+  baseline_main: d263aff2850d018cabff9eb47802409bc44b8d1e
+  baseline_main_ci: 48649820497
+  status: in_progress
+  current_step: DEV-015A
+  next_step: DEV-015A
+  default_profile: experienced
+  profiles:
+    beginner: {normal: [1, 2], usual_max: 3}
+    standard: {normal: [2, 5], usual_max: 6}
+    experienced: {normal: [4, 8], usual_max: 12}
+    expert: {normal: [6, 12], usual_max: 20}
+  steps:
+    DEV-015A: in_progress
+    DEV-015B: pending
+    DEV-015C: pending
+  implementation: canonical_instruction_only
+  verification: pending_official_ci_and_artifact_review
+  schema_changes: false
+  release_authorization: false
+  renderer_changes_authorized: false
+  paid_cost_authorization: false

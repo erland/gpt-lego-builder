@@ -168,3 +168,8 @@ Två körningar med samma krav och samma katalogversion bör fatta samma övergr
 ## Version 1-begränsning
 
 Strategin gör modellen mer konsekvent men bevisar inte fysisk byggbarhet. Connection points, kollisioner och stabilitet får fortfarande vara `pending` tills senare valideringssteg kan kontrollera dem.
+
+
+## DEV-015A – Adaptiva byggsteg
+
+Byggprofil är en separat pedagogisk preferens, inte modellens detaljnivå. Den kanoniska LEGO-skillens DEV-015A-regler är styrande: Nybörjare 1–2/tak 3, Standard 2–5/tak 6, Erfaren 4–8/tak 12 (default), Expert 6–12/tak 20. Uttryckliga krav har företräde. Riktvärdena gäller lokala monteringsenheter, inte fysiska BOM-delar. Planen använder befintliga assumptions och interpreted_requirements.constraints; inget nytt schema. Gruppera samma monteringssida/lager eller upprepade oberoende placeringar; separera skymmande delar, otydlig ordning och åtkomstproblem. Fullständig validering före export kvarstår. Ingen automatisk gruppering eller verifierad synlighetskontroll i A. Se [DEV-015](dev-015-adaptive-build-steps.md) för fortsatt arbete.
