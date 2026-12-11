@@ -6,6 +6,7 @@ on:
       - 'scripts/test_dev016b_stud_compiler.py'
       - 'scripts/test_dev016b_bottom_seats.py'
       - 'scripts/test_dev016b_oriented_seats.py'
+      - 'scripts/test_dev016b_pyldraw_contract.py'
       - '.github/workflows/dev016b-stud-compiler.yml'
       - 'scripts/verify_connection_profile_sources.py'
       - 'scripts/read_shadow_connectors.py'
@@ -61,6 +62,7 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/pyldraw3" rev-parse FETCH_HEAD)" = "$PYLDRAW_COMMIT"
           git -C "$RUNNER_TEMP/pyldraw3" checkout --detach FETCH_HEAD
           python -m pip install "$RUNNER_TEMP/pyldraw3"
+          python -B scripts/test_dev016b_pyldraw_contract.py
           python -m pip freeze > "$RUNNER_TEMP/research/pyldraw3-environment.txt"
           # Official pinned LDraw catalogue already verified by baseline script.
           unzip -q "$RUNNER_TEMP/ldraw.zip" -d "$RUNNER_TEMP/official"
@@ -73,6 +75,7 @@ jobs:
             python -B scripts/dev016b_stud_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
           fi
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
+          python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --probe
           python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
       - uses: actions/upload-artifact@v4
         if: always()

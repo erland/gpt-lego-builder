@@ -22,9 +22,10 @@ from dev016b_bottom_seats import (EPS, same, close, source_faces, core_intrusion
 from connection_profiles import IDENTITY, PROFILES, YAWS, Pose, apply, multiply, box_at
 from read_shadow_connectors import Reader
 
-FAMILY="oriented-exterior-stud-face-witness-v2"
+FAMILY="oriented-exterior-stud-face-witness-v3"
 # target-local -> canonical face coordinates. Each proper rigid frame maps
-# the indicated Shadow +Y axis to canonical +Y, never reflects a part.
+# the indicated raw Shadow +Y axis to canonical +Y, never reflects a part.
+# pyldraw3 normalizes LDCad local -Y to its public feature-axis convention.
 FRAMES=(
     IDENTITY,
     (1,0,0,0,-1,0,0,0,-1),
@@ -47,7 +48,7 @@ def frame_inputs(frame,bounds,faces,rows,features,studs):
 
 def male_centres(bounds,rows,features,studs):
     """Match independently traversed rigid stud.dat references against
-    pyldraw3's primitive (-Y, centered) or authored (+Y, entry) convention.
+    pyldraw3's primitive (-Y, centered) or authored (-Y, entry) convention.
     Only global outermost face; actual source geometry is checked separately.
     """
     plane=bounds[0][1]+4
@@ -64,7 +65,7 @@ def male_centres(bounds,rows,features,studs):
                 continue
             primitive=(f["source"]=="primitive" and f["centered"] and same(f["axis"],(0,-1,0)))
             authored=(f["source"] in ("ldcad_shadow","ldcad_inline") and not f["centered"]
-                      and same(f["axis"],(0,1,0)) and f.get("caps")=="one")
+                      and same(f["axis"],(0,-1,0)) and f.get("caps")=="one")
             if primitive or authored:
                 accepted.add(p)
                 break
@@ -83,7 +84,7 @@ def authored_receivers(bounds,features):
                 and f["source"] in ("ldcad_shadow","ldcad_inline")
                 and f["confidence"]==1 and not f["occupied"] and not f["centered"]
                 and not f.get("group") and "slide" not in f.get("freedoms",[])
-                and f.get("caps")=="one" and same(f["axis"],(0,1,0))
+                and f.get("caps")=="one" and same(f["axis"],(0,-1,0))
                 and close(p[1],bounds[1][1]) and len(s)==1
                 and s[0][0] in ("round","square") and close(s[0][1],6)
                 and s[0][2]>=4 and not s[0][3]):
@@ -164,7 +165,7 @@ def analyze_faces(bounds,faces,rows,features,studs,legacy_issues=()):
     rejected=Counter()
     for frame in FRAMES:
         b,mesh,r,f,s=frame_inputs(frame,bounds,faces,rows,features,studs)
-        female,planes,unmatched=bottom_seats(r,f,b[1])
+        female,planes,unmatched=bottom_seats(r,[x for x in f if x["kind"]!="stud_receptacle" or same(x["axis"],(0,-1,0))],b[1])
         tier="independent_shadow_and_surface"
         if legacy_issues:
             # A complete primary report and independent source mesh may
@@ -203,7 +204,7 @@ def analyze_faces(bounds,faces,rows,features,studs,legacy_issues=()):
             rejected["male_metadata_or_primitive_mismatch"]+=1
     return accepted,dict(rejected)
 
-def run(catalog,archive,shadow_zip,parts_lst,shadow_dir,frozen):
+def run(catalog,archive,shadow_zip,parts_lst,shadow_dir,frozen,*,probe=False):
     from ldraw.parts import Parts
     from ldraw.part_geometry import clear_part_geometry_cache
     require(catalog["source"]["kind"]=="official_release" and catalog["source"]["fingerprint"]==CATALOG_PIN,"catalog drift")
@@ -214,7 +215,10 @@ def run(catalog,archive,shadow_zip,parts_lst,shadow_dir,frozen):
     targets=[k for k,v in sorted(eligible.items()) if records["records"][k]["normalized_id"]==k
              and records["records"][k]["normalized_class"]=="physical_part_candidate" and selected(v["description"])]
     # Required representative extraction, not an admission allowlist.
-    require({"4070.dat","99781.dat"}<=set(targets),"headlight/bracket representative selection missing")
+    representatives={"3022.dat","4070.dat","99781.dat"}
+    require(representatives<=set(targets),"reference selection missing")
+    if probe:
+        targets=sorted(representatives)
     parts=Parts(parts_lst)
     parts.add_connection_shadow(shadow_dir)
     output={}
@@ -253,6 +257,9 @@ def run(catalog,archive,shadow_zip,parts_lst,shadow_dir,frozen):
                 require(all(same(a,b) for a,b in zip(limits,bounds)),"independent bounds mismatch")
                 studs=[(tuple(p),tuple(q[i]-p[i] for i in range(3))) for p,q,_ in independent]
                 accepted,rejected=analyze_faces(bounds,faces,rows,fs,studs,issues)
+                if ident in representatives:
+                    row["male_probe"]={"independent_studs":studs,"primary_male_features":[f for f in fs if f["kind"]=="stud"],
+                                       "legacy_male_rows":[c for c in rows if c["gender"]=="M"]}
                 row.update(geometry_files_sha256=hashes,triangle_count=len(faces),faces=accepted,rejections=rejected,
                            status="experimental_oriented_witness" if accepted else "no_conservative_witness")
             except (ValueError,KeyError,AssertionError,UnicodeError,RuntimeError) as exc:
@@ -265,13 +272,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("catalog","geometry","shadow","parts-list","shadow-dir","snapshot","baseline-results","output"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--probe",action="store_true",help="Fast real-source reference acceptance before broad compilation")
     a=p.parse_args()
     t=time.monotonic()
     evidence=json.loads(a.baseline_results.read_text())["raw_catalog"]
     snapshot=json.loads(a.snapshot.read_text())
     require(digest(snapshot["sets"])==snapshot["snapshot_sha256"],"inventory drift")
     frozen={"geometry_archive_sha256":evidence["geometry_archive_sha256"],"normalization_mapping_sha256":snapshot["normalization_mapping_sha256"]}
-    result=run(json.loads(a.catalog.read_text()),a.geometry,a.shadow,a.parts_list,a.shadow_dir,frozen)
+    result=run(json.loads(a.catalog.read_text()),a.geometry,a.shadow,a.parts_list,a.shadow_dir,frozen,probe=a.probe)
     rows=result["records"]
     passed={k for k,v in rows.items() if v["status"]=="experimental_oriented_witness"}
     side={k for k in passed if any(f["frame"] not in FRAMES[:2] for f in rows[k]["faces"])}
@@ -280,7 +288,7 @@ def main():
     strict={k for k in passed if any(f["evidence_tier"]!="authored_and_surface_only_legacy_unresolved" for f in rows[k]["faces"])}
     primary_only=passed-strict
     tiers=Counter(f["evidence_tier"] for k in passed for f in rows[k]["faces"])
-    summary={"selected_ids":len(rows),"status_counts":dict(Counter(v["status"] for v in rows.values())),
+    summary={"scope":"reference_probe" if a.probe else "selected_families","selected_ids":len(rows),"status_counts":dict(Counter(v["status"] for v in rows.values())),
              "experimental_witness_ids":sorted(passed),"side_witness_ids":sorted(side),
              "male_witness_ids":sorted(male),"side_male_witness_ids":sorted(side_male),
              "strict_independent_witness_ids":sorted(strict),"primary_only_witness_ids":sorted(primary_only),
@@ -289,15 +297,17 @@ def main():
              "witness_count":sum(len(f["witnesses"]) for k in passed for f in rows[k]["faces"]),
              "representatives":{k:{**{key:val for key,val in rows[k].items() if key not in ("geometry_files_sha256","faces")},
                                    "accepted_faces":[{key:val for key,val in f.items() if key!="witnesses"} for f in rows[k].get("faces",[])]}
-                                for k in ("4070.dat","99781.dat")},
+                                for k in ("3022.dat","4070.dat","99781.dat")},
              "inventory_exact_id_witness_candidates":{k:sum(q for n,c,q,s in v["expanded_rows"] if not s and n.lower()+".dat" in passed) for k,v in snapshot["sets"].items()},
              "record_sha256":digest(result),"elapsed_seconds":round(time.monotonic()-t,2),"production_profiles_added":0}
     a.output.mkdir(parents=True,exist_ok=True)
-    write_json(a.output/"oriented-seat-evidence.json",result)
-    write_json(a.output/"oriented-seat-summary.json",summary)
-    print("DEV016B2B_SUMMARY "+json.dumps(summary,sort_keys=True,separators=(",",":")))
+    prefix="oriented-seat-probe" if a.probe else "oriented-seat"
+    write_json(a.output/(prefix+"-evidence.json"),result)
+    write_json(a.output/(prefix+"-summary.json"),summary)
+    print(("DEV016B_PROBE " if a.probe else "DEV016B2B_SUMMARY ")+json.dumps(summary,sort_keys=True,separators=(",",":")))
     require(all("feature_kinds" in rows[k] for k in ("4070.dat","99781.dat")),"representative extraction failed")
     require(bool(passed),"no experimental oriented witness")
+    require("3022.dat" in male,"known verified 3022 plate lacks independent male stud witness")
     require(bool(male),"no independent male stud witness")
 if __name__=="__main__":
     main()

@@ -20,11 +20,12 @@ class OrientedTests(unittest.TestCase):
         c=dict(gender="M",sections=[["R",6,4]],position=(0,0,0),caps="one",center=False,
                slide=False,group="",rotation=IDENTITY)
         f=dict(kind="stud",role="male",source="ldcad_shadow",confidence=1,occupied=False,centered=False,
-               position=(0,0,0),axis=(0,1,0),caps="one",sections=[("round",6,4,False)])
+               position=(0,0,0),axis=(0,-1,0),caps="one",sections=[("round",6,4,False)])
         self.assertEqual(male_centres(bounds,[c],[f],[((0,0,0),(0,-1,0))]),([(0,0,0)],[]))
         self.assertEqual(male_centres(bounds,[c],[f],[]),([],[]))
-        f["axis"]=(0,-1,0)
+        f["axis"]=(0,1,0)
         self.assertEqual(male_centres(bounds,[c],[f],[((0,0,0),(0,-1,0))]),([],[(0,0,0)]))
+        f["axis"]=(0,-1,0)
         f["source"]="primitive"
         f["centered"]=True
         self.assertEqual(male_centres(bounds,[],[f],[((0,0,0),(0,-1,0))]),([(0,0,0)],[]))
@@ -33,10 +34,10 @@ class OrientedTests(unittest.TestCase):
     def test_authored_receiver_not_primitive_or_reverse(self):
         b=((-10,-4,-10),(10,8,10))
         f=dict(kind="stud_receptacle",role="female",source="ldcad_shadow",confidence=1,occupied=False,
-               centered=False,position=(0,8,0),axis=(0,1,0),caps="one",sections=[("round",6,4,False)])
+               centered=False,position=(0,8,0),axis=(0,-1,0),caps="one",sections=[("round",6,4,False)])
         self.assertEqual(len(authored_receivers(b,[f])),1)
         self.assertEqual(authored_receivers(b,[dict(f,source="primitive")]),[])
-        self.assertEqual(authored_receivers(b,[dict(f,axis=(0,-1,0))]),[])
+        self.assertEqual(authored_receivers(b,[dict(f,axis=(0,1,0))]),[])
         self.assertEqual(authored_receivers(b,[dict(f,freedoms=["slide"])]),[])
         self.assertEqual(authored_receivers(b,[dict(f,position=(0,4,0))]),[])
     def test_protrusion_clipping(self):

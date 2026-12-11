@@ -877,7 +877,17 @@ practical_connection_coverage:
     b2b_male_ids: 0
     b2b_evidence: docs/evidence/dev016b-b2b-results.json
     b2c_scope: independent_rigid_stud_primitive_and_explicit_receiver_evidence_tiers
-    b2c_verification: pending_ci
+    b2c_verification: failed_male_witness_gate
+    b2c_commit: fbfa05d4ad76aeb22f3df92549f553cdd478e022
+    b2c_research_run: 48857492378
+    b2c_ci_run: 48857492414
+    b2c_selected_ids: 993
+    b2c_experimental_witness_ids: 226
+    b2c_witness_count: 22156
+    b2c_male_ids: 0
+    b2c_evidence: docs/evidence/dev016b-b2c-failed-results.json
+    b2c_repair: correct_pyldraw3_normalized_negative_y_and_require_real_reference_probe
+    b2c_repair_verification: pending_ci
     evidence: docs/dev-016b-stud-compiler.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
