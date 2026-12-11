@@ -71,6 +71,23 @@ assert '01acd40503845fdde98a3c7422885d73a9422054/renderer/core.py' in parser_ste
 assert 'bd5e3b7f1cb2753f5a60aef4441968e4a254ee65' in parser_step['run']
 assert parser_step['run'].index('git hash-object') < parser_step['run'].index('test_renderer_step_compatibility.py')
 assert ci_steps.index(parser_step) < next(i for i,x in enumerate(ci_steps) if x.get('uses','').startswith('actions/upload-artifact@'))
+# Parse the actual research shell scripts before expensive source downloads.
+# Actions substitutions are evaluated by the runner, so replace them with a
+# harmless scalar for bash syntax checking. No workflow commands are executed.
+import re
+import subprocess
+study=yaml.load((root/'.github/workflows/dev016b-stud-compiler.yml').read_text(),Loader=yaml.BaseLoader)
+study_runs=[step['run'] for step in study['jobs']['research']['steps'] if 'run' in step]
+for run in study_runs:
+    shell=re.sub(r'\$\{\{.*?\}\}', 'true', run, flags=re.DOTALL)
+    check_syntax=subprocess.run(['bash','-n'],input=shell,text=True,capture_output=True)
+    assert check_syntax.returncode==0, check_syntax.stderr
+compile_step, = [run for run in study_runs if 'scripts/dev016b_oriented_seats.py' in run]
+probe_lines=[line for line in compile_step.splitlines() if '--probe' in line]
+assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
+assert compile_step.index(probe_lines[0]) < compile_step.index('scripts/dev016b_stud_compiler.py')
+assert compile_step.index('scripts/dev016b_stud_compiler.py') < compile_step.index('--mode baseline') < compile_step.index('--catalog-candidates') < compile_step.index('--mode aggregate')
+assert sum('python -B scripts/dev016b_oriented_seats.py ' in line for line in compile_step.splitlines())==3, 'One probe, one full sweep, one focused fallback; no unconditional duplicate'
 print('Workflow contracts: PASS')
 
 # Regression tests for advisory Studio verification and release identity.

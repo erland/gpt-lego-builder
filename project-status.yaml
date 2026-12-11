@@ -900,7 +900,12 @@ practical_connection_coverage:
     b2c_repair_record_sha256: 9d6af7ab17368bc7f5eb7cbc5d87034b04781289a468cba72b8a4ee465f03330
     b2c_repair_evidence: docs/evidence/dev016b-b2c-results.json
     b2d_scope: open_standard_studs_and_catalog_candidate_driven_sweep
-    b2d_verification: pending_ci
+    b2d_verification: failed_workflow_shell_syntax
+    b2d_attempt_commit: 6c90007423a8769bf5c521e8d8482117c81e5bd4
+    b2d_attempt_research_run: 48862009430
+    b2d_attempt_ci_run: 48862009448
+    b2d_repair: restore_standalone_probe_and_validate_workflow_bash_syntax
+    b2d_repair_verification: pending_ci
     evidence: docs/dev-016b-stud-compiler.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
