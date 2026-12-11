@@ -645,9 +645,9 @@ adaptive_build_steps:
   steps:
     DEV-015A: complete
     DEV-015B: complete
-    DEV-015C: pending
+    DEV-015C: in_progress
   implementation: canonical_instruction_and_bounded_grouping_helper
-  verification: pass_DEV_015B_official_ci_and_independent_artifact_review
+  verification: pending_DEV_015C_official_ci_packages_and_visual_pdf_review
   a_evidence:
     verified_head: ff523a83bc584f393beac60c00a5c25d1999f408
     official_ci: 48731310246

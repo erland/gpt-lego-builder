@@ -69,3 +69,6 @@ DEV-015 – [Adaptiva byggsteg](docs/dev-015-adaptive-build-steps.md): ägarbesl
 
 
 DEV-015B COMPLETE offline: official CI 48733234822 och push CI 48733225795 PASS, sju faktiska ZIP med identisk helper, 28/28 tidigare referenser per paket (917 CLI-anrop), 49/49 oberoende racer-CLI-prov med identisk modell/export/handoff (7→6 steg), separat profilprov 7→4/3/2/2 steg, säker export PASS. Nästa DEV-015C efter merge PR #26 och gröna checks. Se [DEV-015](docs/dev-015-adaptive-build-steps.md). DEV-015C kvarstår; ingen release, Renderer-ändring eller Modal.
+
+
+DEV-015C IN_PROGRESS: reproducerbar acceptans för racer, stapling och två större modeller (57/59 delar) i samtliga sju faktiska ZIP, samt separat offline PDF-jobb med pinnad Renderer. Lokalt pilotprov 57→8 respektive 61→19 expanderade steg. Full official CI, paket-/PDF-granskning återstår. Se [DEV-015](docs/dev-015-adaptive-build-steps.md). Ingen release, Renderer-ändring eller Modal.
