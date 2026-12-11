@@ -782,7 +782,7 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: dev016b_in_progress
+  status: dev016b_complete_dev016c_next
   owner_goal: broad_majority_of_real_lego_parts
   dev016a:
     baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
@@ -839,8 +839,8 @@ practical_connection_coverage:
     owner_handles_distribution_license_compliance: true
   dev016b:
     baseline_main: 5a8d30c425360cac1993527216f97afee2be057c
-    implementation: b1_b2a_b2b_b2c_verified_full_candidate_sweep_in_progress
-    verification: b2c_repair_pass_full_candidate_sweep_pending
+    implementation: experimental_catalog_stud_family_compiler_complete
+    verification: pass_official_ci_full_candidate_sweep_b1_b2a_replay
     b1_commit: ed3a178d79f440ce02880d74f8cdbbca0281ce12
     b1_research_run: 48852631236
     b1_ci_run: 48852631320
@@ -900,19 +900,53 @@ practical_connection_coverage:
     b2c_repair_record_sha256: 9d6af7ab17368bc7f5eb7cbc5d87034b04781289a468cba72b8a4ee465f03330
     b2c_repair_evidence: docs/evidence/dev016b-b2c-results.json
     b2d_scope: open_standard_studs_and_catalog_candidate_driven_sweep
-    b2d_verification: failed_workflow_shell_syntax
+    b2d_verification: ci_pass_full_candidate_sweep
     b2d_attempt_commit: 6c90007423a8769bf5c521e8d8482117c81e5bd4
     b2d_attempt_research_run: 48862009430
     b2d_attempt_ci_run: 48862009448
     b2d_repair: restore_standalone_probe_and_validate_workflow_bash_syntax
-    b2d_repair_verification: pending_ci
+    b2d_repair_verification: ci_pass
+    verified_commit: c91accb26b5e7e1a51428dbb1297f41cde4f6c79
+    completed_date: '2026-12-11'
+    final_research_run: 48862591784
+    final_research_job: 150257225040
+    final_research_artifact: 16566103677
+    final_ordinary_ci_run: 48862591802
+    final_ordinary_ci_job: 150257225927
+    final_distribution_artifact: 16564545513
+    b1_index_replay: pass_identical
+    b2a_record_replay: pass_identical
+    reference_probe_full_record_repeat: pass_identical
+    full_oriented_sweep_repeat: not_run
+    full_oriented_record_sha256: d29791a0325a67ce29aae3c3779952cd4aaf694e1f73ba1830ef6cc441c555e8
+    full_oriented_selected_ids: 4570
+    full_oriented_experimental_ids: 2706
+    full_oriented_independent_ids: 2336
+    full_oriented_weaker_only_ids: 370
+    full_oriented_male_ids: 1953
+    full_oriented_side_male_ids: 143
+    full_oriented_side_ids: 169
+    full_oriented_faces: 3416
+    full_oriented_witnesses: 438872
+    full_oriented_evidence_errors: 9
+    full_oriented_incomplete_ids: 59
+    full_oriented_no_conservative_witness_ids: 1796
+    strict_experimental_physical_root_percent: 25.4189
+    inventory_strict_exact_id_candidate_units: 4402
+    inventory_any_exact_id_candidate_units: 4906
+    inventory_nonspare_units: 11899
+    inventory_strict_exact_id_candidate_percent: 36.9947
+    final_evidence: docs/evidence/dev016b-final-results.json
+    automatic_research_scope: focused_families
+    full_catalog_research_scope: manual
+    closure_scope: offline_experimental_stud_compiler_not_runtime_approval
     evidence: docs/dev-016b-stud-compiler.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
     production_profiles_added: 0
     regression_parts: ['11477', '15068']
-    remaining: actual_full_candidate_sweep_replay_gap_review_and_final_acceptance
-  next_step: DEV-016B
+    remaining: mechanical_families_DEV016C_then_scoped_runtime_integration_and_gap_closure_DEV016D_E
+  next_step: DEV-016C
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
     normalized_physical_types_verified_usable_percent: 80
@@ -925,7 +959,7 @@ practical_connection_coverage:
   scope: full_official_catalog
   steps:
     DEV-016A: complete
-    DEV-016B: in_progress
+    DEV-016B: complete
     DEV-016C: planned
     DEV-016D: planned
     DEV-016E: planned

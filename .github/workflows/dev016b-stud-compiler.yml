@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       full_catalog:
-        description: 'Also repeat the complete B1 catalog extraction'
+        description: 'Repeat full B1 extraction and catalog-driven oriented sweep'
         type: boolean
         default: true
 concurrency:
@@ -73,8 +73,8 @@ jobs:
           fi
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
           python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --probe
-          # Explicit final acceptance on this PR; restore focused automatic mode after review.
-          if [ "${{ github.event_name == 'pull_request' || inputs.full_catalog }}" = "true" ]; then
+          # Full catalog acceptance is manual; ordinary PRs retain focused family verification.
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_catalog }}" = "true" ]; then
             python -B scripts/dev016b_stud_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
             python -B scripts/dev016b_verify_replay.py --mode baseline --research "$RUNNER_TEMP/research"
             python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --catalog-candidates "$RUNNER_TEMP/research/stud-compiler.json"

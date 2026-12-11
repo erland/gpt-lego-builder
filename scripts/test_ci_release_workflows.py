@@ -85,6 +85,7 @@ for run in study_runs:
 compile_step, = [run for run in study_runs if 'scripts/dev016b_oriented_seats.py' in run]
 probe_lines=[line for line in compile_step.splitlines() if '--probe' in line]
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
+assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'
 assert compile_step.index(probe_lines[0]) < compile_step.index('scripts/dev016b_stud_compiler.py')
 assert compile_step.index('scripts/dev016b_stud_compiler.py') < compile_step.index('--mode baseline') < compile_step.index('--catalog-candidates') < compile_step.index('--mode aggregate')
 assert sum('python -B scripts/dev016b_oriented_seats.py ' in line for line in compile_step.splitlines())==3, 'One probe, one full sweep, one focused fallback; no unconditional duplicate'
