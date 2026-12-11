@@ -839,14 +839,27 @@ practical_connection_coverage:
     owner_handles_distribution_license_compliance: true
   dev016b:
     baseline_main: 5a8d30c425360cac1993527216f97afee2be057c
-    implementation: b1_batch_extraction_and_strict_rectangular_family
-    verification: pending_actual_ci
+    implementation: b1_verified_b2a_bottom_seat_evidence_in_progress
+    verification: b1_ci_pass_b2a_pending
+    b1_commit: ed3a178d79f440ce02880d74f8cdbbca0281ce12
+    b1_research_run: 48852631236
+    b1_ci_run: 48852631320
+    b1_research_artifact: 16560181160
+    b1_extracted_roots: 9190
+    b1_experimental_rectangular_ids: 20
+    b1_new_experimental_ids: 12
+    b1_graph_oracles: 140
+    b1_elapsed_seconds: 546.37
+    b1_index_sha256: f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63
+    b1_evidence: docs/evidence/dev016b-b1-results.json
+    b2a_scope: bottommost_upright_tile_and_curved_slope_receiver_evidence
+    b2a_verification: pending_ci
     evidence: docs/dev-016b-stud-compiler.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
     production_profiles_added: 0
     regression_parts: ['11477', '15068']
-    remaining: broader_stud_family_oracles_and_deterministic_index_replay
+    remaining: b2a_actual_witness_results_broader_families_and_full_catalog_replay
   next_step: DEV-016B
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

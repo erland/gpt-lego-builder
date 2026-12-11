@@ -1,0 +1,169 @@
+{
+  "elapsed_seconds": 546.37,
+  "experimental_verified_rectangular_ids": [
+    "11212.dat",
+    "2445.dat",
+    "3020.dat",
+    "3021.dat",
+    "3022.dat",
+    "3027.dat",
+    "3028.dat",
+    "3029.dat",
+    "3030.dat",
+    "3031.dat",
+    "3032.dat",
+    "3033.dat",
+    "3034.dat",
+    "3035.dat",
+    "3036.dat",
+    "3456.dat",
+    "3795.dat",
+    "3832.dat",
+    "41539.dat",
+    "4282.dat"
+  ],
+  "extracted_roots": 9190,
+  "graph_oracles": 140,
+  "index_bytes": 1421,
+  "index_sha256": "f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63",
+  "inventory_exact_id_candidate_only": {
+    "10270-1": {
+      "exact_id_experimental_verified_candidate": 82,
+      "exact_id_stud_candidate": 2094,
+      "total": 2504
+    },
+    "10281-1": {
+      "exact_id_experimental_verified_candidate": 20,
+      "exact_id_stud_candidate": 664,
+      "total": 878
+    },
+    "10311-1": {
+      "exact_id_experimental_verified_candidate": 34,
+      "exact_id_stud_candidate": 320,
+      "total": 608
+    },
+    "21309-1": {
+      "exact_id_experimental_verified_candidate": 187,
+      "exact_id_stud_candidate": 1737,
+      "total": 1969
+    },
+    "31058-1": {
+      "exact_id_experimental_verified_candidate": 9,
+      "exact_id_stud_candidate": 128,
+      "total": 174
+    },
+    "31088-1": {
+      "exact_id_experimental_verified_candidate": 16,
+      "exact_id_stud_candidate": 199,
+      "total": 230
+    },
+    "42009-1": {
+      "exact_id_experimental_verified_candidate": 2,
+      "exact_id_stud_candidate": 79,
+      "total": 2607
+    },
+    "42110-1": {
+      "exact_id_experimental_verified_candidate": 21,
+      "exact_id_stud_candidate": 311,
+      "total": 2573
+    },
+    "60312-1": {
+      "exact_id_experimental_verified_candidate": 4,
+      "exact_id_stud_candidate": 76,
+      "total": 94
+    },
+    "76908-1": {
+      "exact_id_experimental_verified_candidate": 9,
+      "exact_id_stud_candidate": 224,
+      "total": 262
+    }
+  },
+  "new_experimental_ids": [
+    "11212.dat",
+    "2445.dat",
+    "3027.dat",
+    "3028.dat",
+    "3029.dat",
+    "3030.dat",
+    "3033.dat",
+    "3036.dat",
+    "3456.dat",
+    "3832.dat",
+    "41539.dat",
+    "4282.dat"
+  ],
+  "peak_rss_kib": 1740496,
+  "production_profiles_added": 0,
+  "raw_ids": 25235,
+  "rectangle_rejections": {
+    "independent_geometry_or_graph_rejected": 4,
+    "independent_shadow_grid_mismatch": 9,
+    "missing_authored_stud_metadata": 21,
+    "not_plain_rectangular_geometry": 4446
+  },
+  "regressions": {
+    "11477.dat": {
+      "bounds": [
+        [
+          -10,
+          -16.000061,
+          -20
+        ],
+        [
+          10,
+          0,
+          20
+        ]
+      ],
+      "coverage": "complete",
+      "diagnostic_count": 0,
+      "feature_kinds": [
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "invalid_records": 0,
+      "rectangular_rejection": "not_plain_rectangular_geometry",
+      "unsupported_records": 0
+    },
+    "15068.dat": {
+      "bounds": [
+        [
+          -20,
+          -16.000061,
+          -20
+        ],
+        [
+          20,
+          0,
+          20
+        ]
+      ],
+      "coverage": "complete",
+      "diagnostic_count": 0,
+      "feature_kinds": [
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "invalid_records": 0,
+      "rectangular_rejection": "not_plain_rectangular_geometry",
+      "unsupported_records": 0
+    }
+  },
+  "status_counts": {
+    "no_features": 20,
+    "other_features": 2303,
+    "partial_metadata_or_geometry": 2367,
+    "separate_decorative_sticker": 2986,
+    "separate_flexible_configuration_or_section": 452,
+    "separate_shortcut_assembly": 5230,
+    "separate_third_party": 129,
+    "stud_candidate": 4480,
+    "variant_deferred_no_inheritance": 7248,
+    "verified_rectangular_experimental": 20
+  },
+  "source_commit": "ed3a178d79f440ce02880d74f8cdbbca0281ce12",
+  "research_run": 48852631236,
+  "ordinary_ci_run": 48852631320,
+  "research_artifact": 16560181160
+}
