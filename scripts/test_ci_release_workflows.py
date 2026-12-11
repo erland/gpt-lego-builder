@@ -89,6 +89,18 @@ assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in comp
 assert compile_step.index(probe_lines[0]) < compile_step.index('scripts/dev016b_stud_compiler.py')
 assert compile_step.index('scripts/dev016b_stud_compiler.py') < compile_step.index('--mode baseline') < compile_step.index('--catalog-candidates') < compile_step.index('--mode aggregate')
 assert sum('python -B scripts/dev016b_oriented_seats.py ' in line for line in compile_step.splitlines())==3, 'One probe, one full sweep, one focused fallback; no unconditional duplicate'
+# Mechanical study shell syntax, scoped PR trigger and independent test ordering.
+mechanical=yaml.load((root/'.github/workflows/dev016c-mechanical-compiler.yml').read_text(),Loader=yaml.BaseLoader)
+assert set(mechanical['on'])=={'pull_request','workflow_dispatch'}
+assert 'scripts/dev016c_*.py' in mechanical['on']['pull_request']['paths']
+mechanical_runs=[step['run'] for step in mechanical['jobs']['research']['steps'] if 'run' in step]
+for run in mechanical_runs:
+    check_syntax=subprocess.run(['bash','-n'],input=re.sub(r'\$\{\{.*?\}\}', 'true', run, flags=re.DOTALL),text=True,capture_output=True)
+    assert check_syntax.returncode==0, check_syntax.stderr
+mechanical_commands='\n'.join(mechanical_runs)
+assert mechanical_commands.index('test_dev016c_wheel_family.py') < mechanical_commands.index('scripts/dev016c_wheel_family.py')
+assert mechanical_commands.count('python -B scripts/dev016c_wheel_family.py --catalog')==1
+assert 'dev016b_oriented_seats.py --catalog' not in mechanical_commands
 print('Workflow contracts: PASS')
 
 # Regression tests for advisory Studio verification and release identity.

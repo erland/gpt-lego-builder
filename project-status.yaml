@@ -782,7 +782,7 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: dev016b_complete_dev016c_next
+  status: dev016c_in_progress
   owner_goal: broad_majority_of_real_lego_parts
   dev016a:
     baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
@@ -946,6 +946,17 @@ practical_connection_coverage:
     production_profiles_added: 0
     regression_parts: ['11477', '15068']
     remaining: mechanical_families_DEV016C_then_scoped_runtime_integration_and_gap_closure_DEV016D_E
+  dev016c:
+    baseline_main: 6e2a5ddfbd49ad832604f557eb421b742d282280
+    implementation: c1_wheel_pin_family_and_mechanical_census
+    verification: pending_actual_ci
+    evidence: docs/dev-016c-mechanical-families.md
+    pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
+    experimental_only: true
+    production_profiles_added: 0
+    scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
+    regression_set_60312: ['11208', '11209', '65202']
+    remaining: actual_c1_results_centered_wheel_bores_tyre_fit_technic_axle_clip_hinge_and_catalog_replay
   next_step: DEV-016C
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
@@ -960,7 +971,7 @@ practical_connection_coverage:
   steps:
     DEV-016A: complete
     DEV-016B: complete
-    DEV-016C: planned
+    DEV-016C: in_progress
     DEV-016D: planned
     DEV-016E: planned
   export_gate_changed: false
