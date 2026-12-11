@@ -36,7 +36,9 @@ for filename in ('dev016a-baseline.yml','shadow-study.yml'):
         assert set(research['on'])=={'workflow_dispatch'}
     else:
         assert set(research['on'])=={'pull_request','workflow_dispatch'}
-        assert all(not p.startswith('docs/') for p in research['on']['pull_request']['paths'])
+        evidence_path='docs/evidence/dev016a-inventory-snapshot.json'
+        assert evidence_path in research['on']['pull_request']['paths']
+        assert all(not p.startswith('docs/') or p==evidence_path for p in research['on']['pull_request']['paths'])
     assert research['concurrency']['cancel-in-progress']=='true'
     assert 'github.event.pull_request.number || github.ref' in research['concurrency']['group']
 for workflow in (ci, r):
