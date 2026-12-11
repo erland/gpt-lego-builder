@@ -644,10 +644,10 @@ adaptive_build_steps:
     expert: {normal: [6, 12], usual_max: 20}
   steps:
     DEV-015A: complete
-    DEV-015B: pending
+    DEV-015B: in_progress
     DEV-015C: pending
-  implementation: canonical_instruction_only
-  verification: pass_official_ci_and_independent_artifact_review
+  implementation: canonical_instruction_and_bounded_grouping_helper
+  verification: pending_DEV_015B_official_ci_and_artifact_review
   a_evidence:
     verified_head: ff523a83bc584f393beac60c00a5c25d1999f408
     official_ci: 48731310246

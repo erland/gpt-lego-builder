@@ -156,6 +156,24 @@ def main():
             test('build_sequence_invalid',json.loads(report.read_text())['checks']['build_sequence']=='failed')
             run('export_validated_model.py',seq_path,catalog,seq_output,'--allow-fixture',expected=1)
             test('build_sequence_no_overwrite',seq_output.read_bytes()==seq_bytes)
+            # DEV-015B: actual installed helper + secure grouped export.
+            from copy import deepcopy
+            group_model=json.loads(good.read_text())
+            sm=group_model["submodels"][0]
+            for iid,x in (("left",-20),("right",20)):
+                part=deepcopy(sm["parts"][0])
+                part.update(instance_id=iid,ldraw_part="3003.dat")
+                part["placement"]["position"].update(x=x,y=-24,z=0)
+                sm["parts"].append(part)
+            sm["build_steps"]=[["p001"],["left"],["right"]]
+            source=workspace/"group-source.json"
+            source.write_text(json.dumps(group_model))
+            grouped=workspace/"grouped.json"
+            run("group_build_steps.py",source,catalog,"--output",grouped,"--allow-fixture")
+            test("adaptive_grouped_steps",json.loads(grouped.read_text())["submodels"][0]["build_steps"]==[["p001"],["left","right"]])
+            group_export=workspace/"grouped.ldr"
+            run("export_validated_model.py",grouped,catalog,group_export,"--format","ldr","--allow-fixture")
+            test("adaptive_grouped_export",group_export.read_bytes().count(b"\n0 STEP\n")==1)
             # Test actual packaged helper on the actual validated export.
             handoff=workspace/'handoff.json'
             run('renderer_handoff.py','prepare',out,'--output',handoff,'--internal-model',positive_path,'--catalog',catalog,'--allow-fixture')

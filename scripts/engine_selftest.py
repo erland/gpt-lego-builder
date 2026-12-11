@@ -127,6 +127,24 @@ def main():
         run('export_validated_model.py',sequence,catalog,stepped,'--format','mpd',*flags,expected=1)
         if stepped.read_bytes() != original:
             raise ValueError('Invalid sequence overwrote valid output')
+        # DEV-015B actual helper in the installed runtime, then secure export.
+        from copy import deepcopy
+        group_model=json.loads(good.read_text())
+        sm=group_model["submodels"][0]
+        for iid,x in (("left",-20),("right",20)):
+            part=deepcopy(sm["parts"][0])
+            part.update(instance_id=iid,ldraw_part="3003.dat")
+            part["placement"]["position"].update(x=x,y=-24,z=0)
+            sm["parts"].append(part)
+        sm["build_steps"]=[["p001"],["left"],["right"]]
+        group_source=w/"group-source.json"
+        group_source.write_text(json.dumps(group_model))
+        grouped=w/"grouped.json"
+        run("group_build_steps.py",group_source,catalog,"--output",grouped,*flags)
+        assert json.loads(grouped.read_text())["submodels"][0]["build_steps"]==[["p001"],["left","right"]]
+        group_export=w/"grouped.ldr"
+        run("export_validated_model.py",grouped,catalog,group_export,"--format","ldr",*flags)
+        assert group_export.read_bytes().count(b"\n0 STEP\n")==1
         for model in [ROOT/'tests/catalog/unknown-part.invalid.json',ROOT/'tests/geometry/overlap.invalid.json']:
             out = w/'blocked.ldr'
             run('export_validated_model.py',model,catalog,out,*flags,expected=1)
@@ -135,7 +153,7 @@ def main():
         run('validate_model.py',good,w/'missing.json','--report',report,*flags,expected=1)
         if kind == 'fixture':
             run('export_validated_model.py',good,catalog,w/'fixture-blocked.ldr',expected=1)
-    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'connection_profile_primitives':'passed','buildability_diagnostics':'passed','sequence_connectivity':'passed','scope':'static validation, actual file export and scope-limited standard seating primitives, not GUI or physical verification'}))
+    print(json.dumps({'result':'pass','catalog_kind':kind,'fingerprint':data['source']['fingerprint'],'connection_profile_primitives':'passed','buildability_diagnostics':'passed','sequence_connectivity':'passed','adaptive_grouping':'passed','scope':'static validation, actual file export and scope-limited standard seating primitives, not GUI or physical verification'}))
     return 0
 
 if __name__ == '__main__':
