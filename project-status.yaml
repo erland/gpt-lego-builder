@@ -778,3 +778,36 @@ adaptive_build_steps:
   release_authorization: false
   renderer_changes_authorized: false
   paid_cost_authorization: false
+
+practical_connection_coverage:
+  plan: docs/dev-016-practical-connection-coverage.md
+  baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
+  status: revised_plan_pending_ci
+  owner_goal: broad_majority_of_real_lego_parts
+  reuse_policy:
+    gpl_3_0_accepted: true
+    pyldraw3_dependency_authorized_if_technically_best: true
+    separate_license_decision_gate: false
+    technical_selection: pending_DEV_016A
+    owner_handles_distribution_license_compliance: true
+  next_step: DEV-016A
+  coverage_targets_proposed:
+    official_catalog_classified_percent: 100
+    normalized_physical_types_verified_usable_percent: 80
+    representative_inventory_instances_verified_usable_percent: 95
+    baseline_and_feasibility: pending
+  regression_set: '60312-1'
+  reported_engine_version: '1.4.1'
+  reported_missing_profiles: ['11477', '15068']
+  reported_wheel_support: missing
+  scope: full_official_catalog
+  steps:
+    DEV-016A: planned
+    DEV-016B: planned
+    DEV-016C: planned
+    DEV-016D: planned
+    DEV-016E: planned
+  export_gate_changed: false
+  manual_physical_studio_acceptance: not_run
+  release_authorization: false
+  renderer_changes: false
