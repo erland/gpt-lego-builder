@@ -782,8 +782,16 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: revised_plan_pending_ci
+  status: dev016a_implementation_pending_evidence
   owner_goal: broad_majority_of_real_lego_parts
+  dev016a:
+    baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
+    implementation: research_scripts_and_ci
+    evidence: docs/dev-016a-catalog-baseline.md
+    pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
+    verification: pending
+    normalized_denominator: pending
+    inventory_mapping: pending
   reuse_policy:
     gpl_3_0_accepted: true
     pyldraw3_dependency_authorized_if_technically_best: true
@@ -802,7 +810,7 @@ practical_connection_coverage:
   reported_wheel_support: missing
   scope: full_official_catalog
   steps:
-    DEV-016A: planned
+    DEV-016A: in_progress
     DEV-016B: planned
     DEV-016C: planned
     DEV-016D: planned
