@@ -35,6 +35,7 @@ jobs:
       - name: Compiler unit tests
         run: |
           python -B scripts/test_dev016c_wheel_family.py
+          python -B scripts/test_dev016c_centered_wheels.py
           python -B scripts/test_wheel_kit.py
       - name: Fetch and verify source archives
         run: |
@@ -63,6 +64,7 @@ jobs:
             python -c 'import json,sys; print("\n".join(k+" "+v["description"] for k,v in json.load(open(sys.argv[1]))["parts"].items()))' "$RUNNER_TEMP/catalog.json" > "$ROOT/parts.lst"
           fi
           python -B scripts/dev016c_wheel_family.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
+          python -B scripts/dev016c_centered_wheels.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

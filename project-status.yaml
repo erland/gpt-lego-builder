@@ -948,15 +948,27 @@ practical_connection_coverage:
     remaining: mechanical_families_DEV016C_then_scoped_runtime_integration_and_gap_closure_DEV016D_E
   dev016c:
     baseline_main: 6e2a5ddfbd49ad832604f557eb421b742d282280
-    implementation: c1_wheel_pin_family_and_mechanical_census
-    verification: pending_actual_ci
+    implementation: c1_verified_c2_nested_centered_wheels_in_progress
+    verification: c1_ci_pass_c2_pending
+    c1_commit: 9fea9637f0d890fc2ff62e8deb410e4ea3f43891
+    c1_research_run: 48875725328
+    c1_ci_run: 48875725018
+    c1_research_artifact: 16569637292
+    c1_roots_scanned: 9190
+    c1_selected_ids: 1044
+    c1_mechanical_candidates: 647
+    c1_pair_witness_count: 15
+    c1_record_sha256: 8b39cf11bace318620640822abe9f4d792c9f0eb222d878e2139195f515bfb31
+    c1_evidence: docs/evidence/dev016c-c1-results.json
+    c2_scope: nested_rigid_wpin2_centered_bore_and_official_tyre_recipes
+    c2_verification: pending_ci
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
     production_profiles_added: 0
     scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
     regression_set_60312: ['11208', '11209', '65202']
-    remaining: actual_c1_results_centered_wheel_bores_tyre_fit_technic_axle_clip_hinge_and_catalog_replay
+    remaining: actual_c2_results_independent_tyre_fit_technic_axle_clip_hinge_and_catalog_replay
   next_step: DEV-016C
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

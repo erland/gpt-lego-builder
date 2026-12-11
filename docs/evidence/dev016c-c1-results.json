@@ -1,0 +1,2668 @@
+{
+  "direct_pin_roots": [
+    "24055.dat",
+    "2926.dat",
+    "30242.dat",
+    "30277.dat",
+    "4600.dat"
+  ],
+  "elapsed_seconds": 64.85,
+  "inventory_exact_id_candidates": {
+    "10270-1": {
+      "axle_candidate": 33,
+      "axle_hole_candidate": 34,
+      "bar_candidate": 100,
+      "clip_candidate": 51,
+      "hinge_candidate": 46,
+      "pin_candidate": 160,
+      "pin_hole_candidate": 1223,
+      "scoped_wheel_pair_exact_id": 2,
+      "total": 2504
+    },
+    "10281-1": {
+      "axle_candidate": 14,
+      "axle_hole_candidate": 22,
+      "bar_candidate": 39,
+      "clip_candidate": 26,
+      "pin_candidate": 75,
+      "pin_hole_candidate": 370,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 878,
+      "tyre_bead_candidate": 4
+    },
+    "10311-1": {
+      "axle_candidate": 135,
+      "axle_hole_candidate": 115,
+      "bar_candidate": 34,
+      "clip_candidate": 20,
+      "hinge_candidate": 2,
+      "pin_candidate": 188,
+      "pin_hole_candidate": 251,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 608
+    },
+    "21309-1": {
+      "axle_candidate": 84,
+      "axle_hole_candidate": 95,
+      "bar_candidate": 112,
+      "clip_candidate": 53,
+      "hinge_candidate": 37,
+      "pin_candidate": 307,
+      "pin_hole_candidate": 783,
+      "rim_seat_candidate": 6,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 1969
+    },
+    "31058-1": {
+      "axle_candidate": 13,
+      "axle_hole_candidate": 12,
+      "bar_candidate": 16,
+      "clip_candidate": 19,
+      "hinge_candidate": 4,
+      "pin_candidate": 17,
+      "pin_hole_candidate": 54,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 174
+    },
+    "31088-1": {
+      "axle_hole_candidate": 7,
+      "bar_candidate": 12,
+      "clip_candidate": 13,
+      "hinge_candidate": 5,
+      "pin_candidate": 14,
+      "pin_hole_candidate": 66,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 230
+    },
+    "42009-1": {
+      "axle_candidate": 1061,
+      "axle_hole_candidate": 790,
+      "pin_candidate": 1191,
+      "pin_hole_candidate": 1815,
+      "rim_seat_candidate": 18,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 2607,
+      "tyre_bead_candidate": 15
+    },
+    "42110-1": {
+      "axle_candidate": 1125,
+      "axle_hole_candidate": 802,
+      "bar_candidate": 9,
+      "hinge_candidate": 4,
+      "pin_candidate": 797,
+      "pin_hole_candidate": 1533,
+      "rim_seat_candidate": 5,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 2573,
+      "tyre_bead_candidate": 5
+    },
+    "60312-1": {
+      "bar_candidate": 3,
+      "clip_candidate": 2,
+      "pin_candidate": 12,
+      "pin_hole_candidate": 23,
+      "rim_seat_candidate": 4,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 94,
+      "tyre_bead_candidate": 4
+    },
+    "76908-1": {
+      "axle_candidate": 10,
+      "axle_hole_candidate": 6,
+      "bar_candidate": 10,
+      "clip_candidate": 10,
+      "hinge_candidate": 10,
+      "pin_candidate": 9,
+      "pin_hole_candidate": 64,
+      "scoped_wheel_pair_exact_id": 0,
+      "total": 262
+    }
+  },
+  "mechanical_kind_candidate_counts": {
+    "axle": 170,
+    "axle_hole": 174,
+    "bar": 50,
+    "clip": 27,
+    "hinge": 29,
+    "pin": 129,
+    "pin_hole": 401,
+    "rim_seat": 57,
+    "tyre_bead": 9
+  },
+  "pair_witness_count": 15,
+  "production_profiles_added": 0,
+  "record_sha256": "8b39cf11bace318620640822abe9f4d792c9f0eb222d878e2139195f515bfb31",
+  "representatives": {
+    "11208.dat": {
+      "coverage": "complete",
+      "description": "Wheel Rim 10 x 14 with Fake Bolts and  6 Spokes",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "pin_hole",
+        "rim_seat"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "rim_seat",
+          "length": 25,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "source": "shortcut"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 25,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              5,
+              3,
+              false
+            ],
+            [
+              "round",
+              4,
+              11,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "11208c01.dat": {
+      "coverage": "complete",
+      "description": "Wheel Rim 10 x 14 with Fake Bolts and  6 Spokes with Tyre 10/ 32 x 14",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "pin_hole",
+        "rim_seat",
+        "tyre_bead"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "rim_seat",
+          "length": 25,
+          "occupied": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "source": "shortcut"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 25,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              5,
+              3,
+              false
+            ],
+            [
+              "round",
+              4,
+              11,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "tyre_bead",
+          "length": 25,
+          "occupied": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "female",
+          "source": "shortcut"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "11209.dat": {
+      "coverage": "partial",
+      "description": "Tyre 10/ 32 x 14",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "tyre_bead"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "tyre_bead",
+          "length": 25,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "female",
+          "source": "shortcut"
+        }
+      ],
+      "status": "partial_metadata_or_geometry"
+    },
+    "2780.dat": {
+      "coverage": "complete",
+      "description": "Technic Pin with Friction and Slots",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "pin",
+        "pin_hole"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            -10,
+            0,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              7.801,
+              20,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              8,
+              2,
+              false
+            ],
+            [
+              "round",
+              6,
+              16,
+              false
+            ],
+            [
+              "round",
+              6.25,
+              2,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            10,
+            0,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              7.801,
+              20,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              8,
+              2,
+              false
+            ],
+            [
+              "round",
+              6,
+              16,
+              false
+            ],
+            [
+              "round",
+              6.25,
+              2,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 40,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              6.25,
+              2,
+              true
+            ],
+            [
+              "round",
+              6,
+              16,
+              false
+            ],
+            [
+              "round",
+              8,
+              4,
+              false
+            ],
+            [
+              "round",
+              6,
+              16,
+              false
+            ],
+            [
+              "round",
+              6.25,
+              2,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 40,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              40,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "30374.dat": {
+      "coverage": "complete",
+      "description": "Bar  4L Lightsaber Blade",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "bar"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "bar",
+          "length": 80,
+          "occupied": false,
+          "position": [
+            0,
+            40,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              80,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "30383.dat": {
+      "coverage": "complete",
+      "description": "Hinge Plate  1 x  2 Locking with Single Finger On Top",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "hinge",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            10,
+            -5.175,
+            0
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            12,
+            -5.175,
+            -5.5
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            8,
+            -5.175,
+            -5.5
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            8,
+            -5.175,
+            5.5
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            12,
+            -5.175,
+            5.5
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": "lckHng",
+          "kind": "hinge",
+          "length": 8,
+          "occupied": false,
+          "position": [
+            10,
+            -6,
+            0
+          ],
+          "role": "neutral",
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "30386.dat": {
+      "coverage": "complete",
+      "description": "Hinge Brick  1 x  2 Locking Double, Two Finger End with  9 Teeth",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "hinge",
+        "pin_hole",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            27.675,
+            10,
+            0
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            27.675,
+            5.9,
+            3.50025
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            27.675,
+            14.1,
+            3.50025
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            27.675,
+            5.9,
+            -3.50025
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            27.675,
+            14.1,
+            -3.50025
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": "lckHng",
+          "kind": "hinge",
+          "length": 8,
+          "occupied": false,
+          "position": [
+            30,
+            10,
+            0
+          ],
+          "role": "neutral",
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            -10,
+            24,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "square",
+              6,
+              20,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            10,
+            24,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "square",
+              6,
+              20,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "centered": true,
+          "confidence": 0.75,
+          "freedoms": [
+            "discrete_rotate"
+          ],
+          "group": "click_hinge",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            -31,
+            10,
+            0
+          ],
+          "role": "neutral",
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            -10,
+            24,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "square",
+              6,
+              20,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            10,
+            24,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "square",
+              6,
+              20,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": "lckHng",
+          "kind": "hinge",
+          "length": 17,
+          "occupied": false,
+          "position": [
+            -30,
+            10,
+            0
+          ],
+          "role": "neutral",
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "32000.dat": {
+      "coverage": "complete",
+      "description": "Technic Brick  1 x  2 with Holes",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "pin_hole",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            -10,
+            10,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              8,
+              2,
+              false
+            ],
+            [
+              "round",
+              6,
+              16,
+              false
+            ],
+            [
+              "round",
+              8,
+              2,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 20,
+          "occupied": false,
+          "position": [
+            10,
+            10,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              8,
+              2,
+              false
+            ],
+            [
+              "round",
+              6,
+              16,
+              false
+            ],
+            [
+              "round",
+              8,
+              2,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "3641.dat": {
+      "coverage": "complete",
+      "description": "Tyre  6/ 50 x  8 Offset Tread",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "generic",
+        "tyre_bead"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "tyre_bead",
+          "length": 16,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "female",
+          "source": "shortcut"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "3673.dat": {
+      "coverage": "complete",
+      "description": "Technic Pin",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "pin",
+        "pin_hole"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 40,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              6.25,
+              2,
+              true
+            ],
+            [
+              "round",
+              6,
+              16,
+              false
+            ],
+            [
+              "round",
+              8,
+              4,
+              false
+            ],
+            [
+              "round",
+              6,
+              16,
+              false
+            ],
+            [
+              "round",
+              6.25,
+              2,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 40,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              40,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "3705.dat": {
+      "coverage": "complete",
+      "description": "Technic Axle  4",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "axle"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "axle",
+          "length": 80,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "axle",
+              6,
+              80,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "4085c.dat": {
+      "coverage": "complete",
+      "description": "Plate  1 x  1 with Clip Vertical (Thick U-Clip)",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "clip",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.8,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "clip",
+          "length": 8,
+          "occupied": false,
+          "position": [
+            0,
+            4,
+            -17
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              8,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "clip",
+          "length": 8,
+          "occupied": false,
+          "position": [
+            0,
+            4,
+            -20
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              8,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "clip",
+          "length": 8,
+          "occupied": false,
+          "position": [
+            0,
+            4,
+            -20
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              8,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "4600.dat": {
+      "coverage": "complete",
+      "description": "Plate  2 x  2 with 2 Wheel Pins",
+      "direct_pin_count": 2,
+      "feature_kinds": [
+        "pin",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            27,
+            5,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.992126,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            27,
+            4.604272,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.596398,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            28,
+            5,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.20067,
+              12,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            22,
+            5,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            22,
+            5,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            -27,
+            5,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.992126,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            -27,
+            4.604272,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.596398,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            -28,
+            5,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.20067,
+              12,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            -22,
+            5,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            -22,
+            5,
+            0
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "4624.dat": {
+      "coverage": "complete",
+      "description": "Wheel Rim  6.4 x  8",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "generic",
+        "pin_hole",
+        "rim_seat"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "rim_seat",
+          "length": 16,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "source": "shortcut"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            8
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              10,
+              false
+            ],
+            [
+              "round",
+              5,
+              2,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "4624c01.dat": {
+      "coverage": "complete",
+      "description": "Wheel Rim  6.4 x  8 with Tyre  6/ 50 x  8 Offset Tread",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "generic",
+        "pin_hole",
+        "rim_seat",
+        "tyre_bead"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "rim_seat",
+          "length": 16,
+          "occupied": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "male",
+          "source": "shortcut"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin_hole",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            0,
+            0,
+            8
+          ],
+          "role": "female",
+          "sections": [
+            [
+              "round",
+              4,
+              10,
+              false
+            ],
+            [
+              "round",
+              5,
+              2,
+              false
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "tyre_bead",
+          "length": 16,
+          "occupied": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "female",
+          "source": "shortcut"
+        }
+      ],
+      "status": "mechanical_candidate"
+    },
+    "65202.dat": {
+      "coverage": "complete",
+      "description": "Car Base  6 x 10 x with 2 x 4 Recessed Centre",
+      "direct_pin_count": 0,
+      "feature_kinds": [
+        "pin",
+        "stud",
+        "stud_receptacle"
+      ],
+      "geometry_complete": true,
+      "mechanical_features": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            -47,
+            5,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.992126,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            -47,
+            4.604272,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.596398,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            -48,
+            5,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.20067,
+              12,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            -42,
+            5,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            -42,
+            5,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            47,
+            5,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.992126,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            47,
+            4.604272,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.596398,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            48,
+            5,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.20067,
+              12,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            42,
+            5,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            42,
+            5,
+            80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            47,
+            5,
+            -80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.992126,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            47,
+            4.604272,
+            -80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.596398,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            48,
+            5,
+            -80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.20067,
+              12,
+              false
+            ]
+          ],
+          "source": "primitive"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            42,
+            5,
+            -80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "one",
+          "centered": false,
+          "confidence": 1,
+          "freedoms": [
+            "rotate"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 12,
+          "occupied": false,
+          "position": [
+            42,
+            5,
+            -80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4,
+              11,
+              false
+            ],
+            [
+              "round",
+              4.25,
+              1,
+              true
+            ]
+          ],
+          "source": "ldcad_shadow"
+        },
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "caps": "none",
+          "centered": true,
+          "confidence": 0.9,
+          "freedoms": [
+            "rotate",
+            "slide"
+          ],
+          "group": null,
+          "kind": "pin",
+          "length": 14,
+          "occupied": false,
+          "position": [
+            -47,
+            5,
+            -80
+          ],
+          "role": "male",
+          "sections": [
+            [
+              "round",
+              4.992126,
+              14,
+              false
+            ]
+          ],
+          "source": "primitive"
+        }
+      ],
+      "status": "mechanical_candidate"
+    }
+  },
+  "roots_scanned": 9190,
+  "selected_ids": 1044,
+  "status_counts": {
+    "mechanical_candidate": 647,
+    "no_mechanical_features": 178,
+    "partial_metadata_or_geometry": 219
+  },
+  "witness_holder_ids": [
+    "24055.dat",
+    "2926.dat",
+    "4600.dat"
+  ],
+  "witness_rim_ids": [
+    "30027a.dat",
+    "4624.dat",
+    "4624c01.dat"
+  ],
+  "source_commit": "9fea9637f0d890fc2ff62e8deb410e4ea3f43891",
+  "research_run": 48875725328,
+  "ordinary_ci_run": 48875725018,
+  "research_artifact": 16569637292,
+  "representative_features_log_limited": true
+}
