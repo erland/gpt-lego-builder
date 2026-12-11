@@ -825,8 +825,15 @@ ci_optimization:
   status: implemented_pending_ci
   ordinary_ci: pull_request_main_push_manual_reusable
   cancel_superseded_runs: true
-  automatic_adaptive_model_acceptance: retained
+  automatic_adaptive_model_acceptance: project_scope_all_cases
+  automatic_reference_acceptance: project_scope_all_cases
+  all_archive_integrity_and_platform_checks: retained
+  full_acceptance: manual_and_release_all_seven_targets
   pdf_acceptance: manual_only_reuses_same_run_model_evidence
-  research: relevant_source_paths_or_manual
-  release_workflow_changed: false
+  research: dev016a_relevant_source_paths_or_manual
+  legacy_shadow_study: manual_only_unit_tests_retained
+  release_workflow_changed: true
+  release_full_acceptance_required_before_publication: true
+  full_manual_execution: not_run
+  release_execution: not_run
   manual_pdf_execution: not_run

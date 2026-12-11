@@ -1,22 +1,6 @@
 # Research evidence only. No production runtime dependency or release asset.
 name: DEV-014F shadow study
 on:
-  pull_request:
-    paths:
-      - 'scripts/audit_shadow_sources.py'
-      - 'scripts/read_shadow_connectors.py'
-      - 'scripts/test_shadow_connector_reader.py'
-      - 'scripts/shadow_stud_pilot.py'
-      - 'scripts/verify_wheel_kit_sources.py'
-      - 'scripts/test_wheel_kit.py'
-      - 'catalog/verified-stud-profiles.json'
-      - 'catalog/SHADOW-LICENSE.txt'
-      - 'catalog/SHADOW-NOTICE.md'
-      - 'scripts/test_shadow_stud_pilot.py'
-      - 'scripts/connection_profiles.py'
-      - 'scripts/assembly_graph.py'
-      - 'scripts/verify_connection_profile_sources.py'
-      - '.github/workflows/shadow-study.yml'
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}

@@ -174,6 +174,7 @@ def worker(runtime,flat,refs,out):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--version")
+    ap.add_argument("--scope",choices=("project","all"),default="all",help="CLI case matrix; all seven archives still checked")
     ap.add_argument("--output",type=Path,required=True)
     ap.add_argument("--worker",type=Path)
     ap.add_argument("--refs",type=Path)
@@ -202,9 +203,10 @@ def main():
             print(p.stdout.strip(),flush=True)
             return target,load(dest/target/"results.json")
         with ThreadPoolExecutor(max_workers=4) as pool:
-            result=dict(pool.map(execute,LAYOUTS))
+            targets=LAYOUTS if args.scope=='all' else ('project',)
+            result=dict(pool.map(execute,targets))
         assert all(r==result["project"] for r in result.values())
-        save(dest/"summary.json",dict(result="pass",version=args.version,targets=list(result),
+        save(dest/"summary.json",dict(result="pass",version=args.version,acceptance_scope=args.scope,archive_integrity_targets=list(runtimes),targets=list(result),
             total_cli_calls=sum(r["cli_calls"] for r in result.values()),**result["project"]))
     print("DEV-015C actual packaged model acceptance: PASS")
 if __name__=="__main__": main()

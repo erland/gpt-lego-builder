@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      full_acceptance:
+        type: boolean
+        default: false
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -12,6 +16,7 @@ permissions:
   contents: read
 env:
   PYTHONDONTWRITEBYTECODE: '1'
+  ACCEPTANCE_SCOPE: ${{ inputs.full_acceptance && 'all' || 'project' }}
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -28,7 +33,7 @@ jobs:
           python scripts/build_ldraw_catalog.py /tmp/ldraw-complete.zip catalog/catalog.json --release latest --kind official_release --canonical-url https://library.ldraw.org/library/updates/complete.zip
           python scripts/validate_catalog.py catalog/catalog.json
           python scripts/verify_connection_profile_sources.py /tmp/ldraw-complete.zip --report /tmp/connection-profile-evidence.json
-      - run: python scripts/check_migration_build.py --version 1.1.0-ci.${{ github.run_number }}
+      - run: python scripts/check_migration_build.py --version 1.1.0-ci.${{ github.run_number }} --acceptance-scope "$ACCEPTANCE_SCOPE"
       - name: Verify STEP export against pinned Renderer parser
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: |
@@ -54,7 +59,7 @@ jobs:
           if-no-files-found: error
       - name: DEV-015C actual adaptive model acceptance
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        run: python -B scripts/test_adaptive_step_acceptance.py --version 1.1.0-ci.${{ github.run_number }} --output build/adaptive-acceptance
+        run: python -B scripts/test_adaptive_step_acceptance.py --version 1.1.0-ci.${{ github.run_number }} --scope "$ACCEPTANCE_SCOPE" --output build/adaptive-acceptance
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         with:

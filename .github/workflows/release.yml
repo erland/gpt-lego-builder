@@ -48,7 +48,11 @@ jobs:
       - name: Run all build and regression gates
         env:
           VERSION: ${{ steps.version.outputs.value }}
-        run: python scripts/check_migration_build.py --version "$VERSION"
+        run: python scripts/check_migration_build.py --version "$VERSION" --acceptance-scope all
+      - name: Full adaptive model acceptance before publication
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: python -B scripts/test_adaptive_step_acceptance.py --version "$VERSION" --scope all --output build/adaptive-acceptance
       - name: Verify production Engine before publication
         env:
           VERSION: ${{ steps.version.outputs.value }}
