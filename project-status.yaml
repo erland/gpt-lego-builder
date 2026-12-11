@@ -633,9 +633,10 @@ adaptive_build_steps:
   plan: docs/dev-015-adaptive-build-steps.md
   baseline_main: d263aff2850d018cabff9eb47802409bc44b8d1e
   baseline_main_ci: 48649820497
-  status: in_progress
+  status: complete
   current_step: DEV-015C
-  next_step: DEV-015C
+  next_step: null
+  next_action: owner_merge_then_separate_release_or_live_acceptance_decision
   default_profile: experienced
   profiles:
     beginner: {normal: [1, 2], usual_max: 3}
@@ -645,9 +646,9 @@ adaptive_build_steps:
   steps:
     DEV-015A: complete
     DEV-015B: complete
-    DEV-015C: pending
+    DEV-015C: complete
   implementation: canonical_instruction_and_bounded_grouping_helper
-  verification: pass_DEV_015B_official_ci_and_independent_artifact_review
+  verification: pass_DEV_015C_official_ci_packages_and_visual_pdf_review
   a_evidence:
     verified_head: ff523a83bc584f393beac60c00a5c25d1999f408
     official_ci: 48731310246
@@ -717,6 +718,62 @@ adaptive_build_steps:
     renderer_new_pdf_acceptance: not_run_DEV_015C
     larger_model_and_manual_host_acceptance: not_run_DEV_015C
     physical_studio_acceptance: not_run
+  c_evidence:
+    verified_head: cbaefe5a2fffa603f48a1ef9d80ba115dc629bd0
+    baseline_main: e6b7ec10b628f9424cd5ff0cf80a2f624fc595a9
+    official_ci: 48787170969
+    validation_job: 149990424545
+    pdf_job: 149991312626
+    push_ci: 48787162273
+    build_version: 1.1.0-ci.298
+    distributions_artifact_id: 16524031616
+    distributions_artifact_sha256: 4e016fb36c106b54945beaaf595492b941c447eb455b572c5842657dba56b5cb
+    reference_evidence_artifact_id: 16524196398
+    reference_evidence_sha256: 23165658dd7e5ae40c67a78122b3a7d26ac218a5e150133cd76c1bc877c2b939
+    reference_summary_sha256: 469335baca7f1fb28b47922b497ddc920e28371e2e2a692033e97665f1db6285
+    model_evidence_artifact_id: 16524258167
+    model_evidence_artifact_sha256: 39a7b8f5530f90f8c6bb81f1cebbc6e2a7c09460109c656551b6461b2ae6f511
+    model_summary_sha256: 535db5380a427287fd179842323dde40e918457d5d602f2f1ced8e1bcddd48b4
+    pdf_evidence_artifact_id: 16524715841
+    pdf_evidence_artifact_sha256: 976c1959541c1de2158abaf8cc227921a67af62490c90c04942199ceb1c67617
+    pdf_summary_sha256: 11e8b0bd3b876fa8bf96ef4c69db69db0b925ce2e2a4ce88e919b0c247b91cd0
+    renderer_commit: b75f99e5a8bbf4690c573063dabc6aabe0dd5d37
+    engine_zip_sha256: 942ffac8d91260b6455fe2b679bd09feea186e9dd5c592181161c5b18c7db0cc
+    actual_zip_count: 7
+    engine_required_resources: 33
+    runtime_instruction_projections: 7
+    helper_sha256: a916cdfed341418feb7d6a87efd11ebb6bd7c362571571ddca1fa8ee2c97fd58
+    policy_sha256: 7ffb3e6eb0ab1a80788642010bbb5a013f98ee1d94d6bb29af93ab20fe11f0cd
+    project_git_blobs_checked: 2
+    official_reference_cli_calls: 917
+    prior_reference_files_byte_identical: 463
+    actual_adaptive_cli_calls: 672
+    actual_model_profile_cases: 140
+    independent_output_geometry_export_handoff_hash_checks: pass_140
+    independent_zip_crc_hash_manifest_checks: pass
+    official_engine_preflight_and_negative_tests: pass
+    negative_and_budget_checks: pass
+    experienced_expanded_steps:
+      racer: [7, 6]
+      layered_building: [57, 8]
+      twin_towers: [61, 19]
+      tower: [3, 3]
+    experienced_pdf_pages:
+      racer: [6, 6]
+      layered_building: [50, 10]
+      twin_towers: [25, 11]
+    actual_pdf_count: 6
+    actual_pdf_pages: 108
+    visually_reviewed_unique_pages: 104
+    pixel_identical_duplicate_pages: 4
+    checked_pdf_image_placements: 281
+    images_outside_page: 0
+    actual_visual_review: pass
+    attached_older_blue_racer_pdf_pages_reviewed: 6
+    attached_older_blue_racer_pdf_sha256: 0e5490d11c1f8b0dd9256bfc7a4109341cb637f2223f97caad38b71e198bec1f
+    actual_host_policy_adherence: not_run
+    manual_studio_physical_acceptance: not_run
+    continuation_panel_stress_case: not_exercised_by_these_fixtures
   schema_changes: false
   release_authorization: false
   renderer_changes_authorized: false
