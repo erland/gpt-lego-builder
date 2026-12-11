@@ -819,3 +819,14 @@ practical_connection_coverage:
   manual_physical_studio_acceptance: not_run
   release_authorization: false
   renderer_changes: false
+
+ci_optimization:
+  pr: 29
+  status: implemented_pending_ci
+  ordinary_ci: pull_request_main_push_manual_reusable
+  cancel_superseded_runs: true
+  automatic_adaptive_model_acceptance: retained
+  pdf_acceptance: manual_only_reuses_same_run_model_evidence
+  research: relevant_source_paths_or_manual
+  release_workflow_changed: false
+  manual_pdf_execution: not_run

@@ -5,8 +5,19 @@ on:
       - 'scripts/dev016a_*.py'
       - 'scripts/test_dev016a_baseline.py'
       - '.github/workflows/dev016a-baseline.yml'
-      - 'docs/dev-016a-catalog-baseline.md'
+      - 'scripts/audit_shadow_sources.py'
+      - 'scripts/read_shadow_connectors.py'
+      - 'scripts/test_shadow_connector_reader.py'
+      - 'scripts/connection_profiles.py'
+      - 'scripts/runtime_paths.py'
+      - 'scripts/ldraw_catalog.py'
+      - 'scripts/build_ldraw_catalog.py'
+      - 'catalog/verified-stud-profiles.json'
+      - 'catalog/source.yaml'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

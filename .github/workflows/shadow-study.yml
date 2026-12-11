@@ -17,8 +17,10 @@ on:
       - 'scripts/assembly_graph.py'
       - 'scripts/verify_connection_profile_sources.py'
       - '.github/workflows/shadow-study.yml'
-      - 'docs/dev-014f-shadow-study.md'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
