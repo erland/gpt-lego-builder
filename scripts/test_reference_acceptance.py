@@ -180,6 +180,7 @@ def worker(runtime,refs,output,flat):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version')
+    parser.add_argument('--scope',choices=('project','all'),default='all',help='CLI case matrix; archive and byte parity checks always cover all seven targets')
     parser.add_argument('--dist',type=Path,default=ROOT/'dist')
     parser.add_argument('--report-dir',type=Path,default=ROOT/'build/reference-acceptance')
     parser.add_argument('--worker',action='store_true')
@@ -246,7 +247,8 @@ def main():
             print(f'{target}: {p.stdout.strip()}',flush=True)
             return target,load(dest/'results.json')
         with ThreadPoolExecutor(max_workers=4) as pool:
-            result=dict(pool.map(execute,LAYOUTS))
+            targets=LAYOUTS if args.scope=='all' else ('project',)
+            result=dict(pool.map(execute,targets))
         baseline=result['project']
         for target,actual in result.items():
             require(actual==baseline,f'{target}: reference result/byte hash parity')
@@ -254,7 +256,7 @@ def main():
                  'version':args.version,'catalog_kind':baseline['catalog_kind'],'catalog_fingerprint':baseline['catalog_fingerprint'],
                  'catalog_sha256':catalog_hash,'archives':archive_hashes,'module_hashes':module_hashes,'profile_assets_sha256':profile_assets,
                  'reference_sha256':{p.name:digest(p.read_bytes()) for p in sorted(refs.iterdir())},
-                 'targets':list(result),'cases_per_target':baseline['passed_cases'],
+                 'acceptance_scope':args.scope,'archive_parity_targets':list(runtimes),'targets':list(result),'cases_per_target':baseline['passed_cases'],
                  'total_cli_entrypoint_calls':sum(v['cli_entrypoint_calls'] for v in result.values()),
                  'cases':baseline['cases'],'manual_physical_build':'not_run','manual_studio':'not_run'}
         save(evidence/'summary.json',summary)

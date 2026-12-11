@@ -2,8 +2,45 @@ from pathlib import Path
 import yaml
 root=Path(__file__).resolve().parents[1]
 ci=yaml.load((root/'.github/workflows/ci.yml').read_text(),Loader=yaml.BaseLoader); r=yaml.load((root/'.github/workflows/release.yml').read_text(),Loader=yaml.BaseLoader)
-assert set(ci['on'])=={'push','pull_request','workflow_dispatch'} and set(r['on'])=={'release','workflow_dispatch'}
+assert set(ci['on'])=={'push','pull_request','workflow_dispatch','workflow_call'} and set(r['on'])=={'release','workflow_dispatch'}
 assert r['on']['release']['types']==['published']
+# PRs run once; only main gets post-merge push CI. PDF generation is manual.
+assert ci['on']['push']['branches']==['main']
+assert set(ci['jobs'])=={'validate'}
+pdf=yaml.load((root/'.github/workflows/pdf-acceptance.yml').read_text(),Loader=yaml.BaseLoader)
+assert set(pdf['on'])=={'workflow_dispatch'}
+assert pdf['jobs']['model-evidence']['uses']=='./.github/workflows/ci.yml'
+assert pdf['jobs']['adaptive-pdf']['needs']=='model-evidence'
+assert 'if' not in pdf['jobs']['adaptive-pdf']
+pdf_steps=pdf['jobs']['adaptive-pdf']['steps']
+assert any(x.get('uses','').startswith('actions/download-artifact@') and x.get('with',{}).get('name')=='dev-015c-model-evidence' for x in pdf_steps)
+pdf_commands='\n'.join(x.get('run','') for x in pdf_steps)
+for marker in ('deploy/build-renderer.sh','renderer.cli pdf','instructions.pdf','b75f99e5a8bbf4690c573063dabc6aabe0dd5d37','source_sha256'):
+    assert marker in pdf_commands
+for workflow in (ci,):
+    assert workflow['concurrency']['cancel-in-progress']=='true'
+    assert 'github.event.pull_request.number || github.ref' in workflow['concurrency']['group']
+full=yaml.load((root/'.github/workflows/full-acceptance.yml').read_text(),Loader=yaml.BaseLoader)
+assert set(full['on'])=={'workflow_dispatch'}
+assert full['jobs']['acceptance']['uses']=='./.github/workflows/ci.yml'
+assert full['jobs']['acceptance']['with']['full_acceptance']=='true'
+assert ci['on']['workflow_call']['inputs']['full_acceptance']=={'type':'boolean','default':'false'}
+assert ci['env']['ACCEPTANCE_SCOPE']=="${{ inputs.full_acceptance && 'all' || 'project' }}"
+assert 'with' not in pdf['jobs']['model-evidence'], 'PDF uses project-scope model evidence'
+for filename in ('dev016a-baseline.yml','shadow-study.yml'):
+    research_path=root/'.github/workflows'/filename
+    # DEV-016A research workflow exists in this project; both studies remain
+    # scoped to relevant files, not documentation-only changes.
+    research=yaml.load(research_path.read_text(),Loader=yaml.BaseLoader)
+    if filename=='shadow-study.yml':
+        assert set(research['on'])=={'workflow_dispatch'}
+    else:
+        assert set(research['on'])=={'pull_request','workflow_dispatch'}
+        evidence_path='docs/evidence/dev016a-inventory-snapshot.json'
+        assert evidence_path in research['on']['pull_request']['paths']
+        assert all(not p.startswith('docs/') or p==evidence_path for p in research['on']['pull_request']['paths'])
+    assert research['concurrency']['cancel-in-progress']=='true'
+    assert 'github.event.pull_request.number || github.ref' in research['concurrency']['group']
 for workflow in (ci, r):
     assert workflow['env']['PYTHONDONTWRITEBYTECODE']=='1', 'Disable Python bytecode before any source imports'
 for job in (ci['jobs']['validate'],r['jobs']['build']):
@@ -19,6 +56,15 @@ assert commands.index('check_migration_build.py') < commands.index('--require-of
 ci_steps=ci['jobs']['validate']['steps']
 ci_commands='\n'.join(x.get('run','') for x in ci_steps)
 assert ci_commands.index('--kind official_release') < ci_commands.index('check_migration_build.py')
+assert 'test_adaptive_step_acceptance.py' in ci_commands
+assert '--acceptance-scope "$ACCEPTANCE_SCOPE"' in ci_commands and '--scope "$ACCEPTANCE_SCOPE"' in ci_commands
+assert 'test_migrated_runtime_packages.py' in (root/'scripts/check_migration_build.py').read_text()
+assert 'test_engine_package.py' in (root/'scripts/check_migration_build.py').read_text()
+assert 'test_engine_handoff.py' in (root/'scripts/check_migration_build.py').read_text()
+assert '--acceptance-scope all' in commands and 'test_adaptive_step_acceptance.py --version "$VERSION" --scope all' in commands
+assert commands.index('test_adaptive_step_acceptance.py')<commands.index('gh release upload')
+assert 'deploy/build-renderer.sh' not in ci_commands and 'renderer.cli pdf' not in ci_commands
+assert any(x.get('uses','').startswith('actions/upload-artifact@') and x.get('with',{}).get('name')=='dev-015c-model-evidence' for x in ci_steps)
 parser_step, = [x for x in ci_steps if x.get('name') == 'Verify STEP export against pinned Renderer parser']
 assert parser_step['if'] == "github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'"
 assert '01acd40503845fdde98a3c7422885d73a9422054/renderer/core.py' in parser_step['run']

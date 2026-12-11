@@ -782,27 +782,74 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: revised_plan_pending_ci
+  status: dev016a_complete_dev016b_next
   owner_goal: broad_majority_of_real_lego_parts
+  dev016a:
+    baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
+    implementation: research_scripts_and_ci
+    evidence: docs/dev-016a-catalog-baseline.md
+    pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
+    verification: pass_official_ci_and_frozen_replay
+    verified_commit: 22d10ec4ec4b8f4ad821b393ebf79da461688ddc
+    completed_date: '2026-12-11'
+    final_research_run: 48850455857
+    final_research_job: 150214171783
+    final_research_artifact: 16557976954
+    final_ordinary_ci_run: 48850455807
+    final_ordinary_ci_job: 150214169498
+    final_distribution_artifact: 16558796207
+    frozen_replay_hashes_and_partitions: pass
+    baseline_unit_tests: pass_5
+    reference_acceptance: pass_28_project_zip
+    adaptive_model_acceptance: pass_20_project_zip
+    automatic_ci_cli_calls: 227
+    production_profiles_added: 0
+    observed_research_run: 48848868240
+    observed_ordinary_ci_run: 48848868248
+    normalized_groups: 17861
+    normalized_physical_type_candidates: 9190
+    active_normalized_physical_groups: 11
+    normalization_mapping_sha256: 5e066366f4d800d6ecd4bd0b55dac06e1707da7100c3bd9485a44cb9c625a64c
+    inventory_snapshot_sha256: 18ea0b968b82cd45f3ea1c96f5eae6bb418bebba1bb240d0f9cfe5eb5d5aef60
+    inventory_nonspare_units: 11899
+    inventory_verified_plain_design_units: 370
+    inventory_verified_plain_design_percent: 3.1095
+    inventory_exact_id_mapped_units: 11751
+    inventory_unmapped_exact_id_units: 148
+    pyldraw3_mechanical_contact_false_positives_observed: true
+    pyldraw3_repeat_identical: true
+    initial_research_run: 48847180910
+    initial_ordinary_ci_run: 48847180991
+    raw_model_ids: 25235
+    candidate: 9698
+    partial: 9491
+    no_data: 6046
+    active_profile_ids_count: 12
+    initial_pyldraw3_samples_observed: 26
+    initial_pyldraw3_stud_oracles_agreed: 4
+    normalized_denominator: frozen_measurement_proxy_verified
+    inventory_mapping: frozen_plain_design_baseline_verified
+    inventory_snapshot: docs/evidence/dev016a-inventory-snapshot.json
+    result_evidence: docs/evidence/dev016a-results.json
   reuse_policy:
     gpl_3_0_accepted: true
     pyldraw3_dependency_authorized_if_technically_best: true
     separate_license_decision_gate: false
-    technical_selection: pending_DEV_016A
+    technical_selection: pinned_pyldraw3_build_time_candidate_generator_keep_independent_runtime_gates
     owner_handles_distribution_license_compliance: true
-  next_step: DEV-016A
+  next_step: DEV-016B
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
     normalized_physical_types_verified_usable_percent: 80
     representative_inventory_instances_verified_usable_percent: 95
-    baseline_and_feasibility: pending
+    baseline_and_feasibility: measured_proxy_targets_unchanged_feasibility_not_yet_proven
   regression_set: '60312-1'
   reported_engine_version: '1.4.1'
   reported_missing_profiles: ['11477', '15068']
   reported_wheel_support: missing
   scope: full_official_catalog
   steps:
-    DEV-016A: planned
+    DEV-016A: complete
     DEV-016B: planned
     DEV-016C: planned
     DEV-016D: planned
@@ -811,3 +858,21 @@ practical_connection_coverage:
   manual_physical_studio_acceptance: not_run
   release_authorization: false
   renderer_changes: false
+
+ci_optimization:
+  pr: 29
+  status: automatic_ci_verified_manual_workflows_not_run
+  ordinary_ci: pull_request_main_push_manual_reusable
+  cancel_superseded_runs: true
+  automatic_adaptive_model_acceptance: project_scope_all_cases
+  automatic_reference_acceptance: project_scope_all_cases
+  all_archive_integrity_and_platform_checks: retained
+  full_acceptance: manual_and_release_all_seven_targets
+  pdf_acceptance: manual_only_reuses_same_run_model_evidence
+  research: dev016a_relevant_source_paths_or_manual
+  legacy_shadow_study: manual_only_unit_tests_retained
+  release_workflow_changed: true
+  release_full_acceptance_required_before_publication: true
+  full_manual_execution: not_run
+  release_execution: not_run
+  manual_pdf_execution: not_run

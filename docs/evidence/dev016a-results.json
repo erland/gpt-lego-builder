@@ -1,0 +1,883 @@
+{
+  "source_run": 48848868240,
+  "source_commit": "00c645ebc7944f0e360dc2de7bc67b790527d992",
+  "raw_catalog": {
+    "active_profile_count": 12,
+    "active_profile_ids": [
+      "3001.dat",
+      "3003.dat",
+      "3020.dat",
+      "3021.dat",
+      "3022.dat",
+      "3031.dat",
+      "3032.dat",
+      "3034.dat",
+      "3035.dat",
+      "3795.dat",
+      "4600.dat",
+      "4624c01.dat"
+    ],
+    "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
+    "geometry_archive_sha256": "5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241",
+    "normalization": {
+      "active_normalized_physical_groups": 11,
+      "limitations": "Measurement groups only; conservative unresolved variants retained. Shortcuts, flexible configurations, third-party IDs and stickers reported separately. Pattern IDs grouped by documented LDraw convention and existing base, not geometry/clutch equivalence. No alias inherits production approval.",
+      "mapping_sha256": "5e066366f4d800d6ecd4bd0b55dac06e1707da7100c3bd9485a44cb9c625a64c",
+      "normalization_reasons": {
+        "declared_identity_alias": 508,
+        "documented_pattern_base": 6866,
+        "separate_id": 17330,
+        "unresolved_alias_or_colour": 506,
+        "unresolved_pattern_base": 25
+      },
+      "normalized_classes": {
+        "decorative_sticker": 2875,
+        "flexible_configuration_or_section": 451,
+        "physical_part_candidate": 9190,
+        "shortcut_assembly": 5216,
+        "third_party": 129
+      },
+      "normalized_groups": 17861,
+      "normalized_physical_type_candidates": 9190,
+      "policy": "dev016a-physical-type-measurement-v1",
+      "raw_ids": 25235
+    },
+    "raw_model_ids": 25235,
+    "reader_status_counts": {
+      "candidate": 9698,
+      "no_data": 6046,
+      "partial": 9491
+    },
+    "scope": "raw official model IDs; cylinder candidates only, not verified usability",
+    "shadow_archive_sha256": "f79c6861871ca3b204177c40aafc8bc591190eaff4f1660a9fd4b247f4f6979d",
+    "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35"
+  },
+  "pyldraw3": {
+    "agreement_cases": 4,
+    "installed_version": "1.8.0",
+    "mechanical_cases": {
+      "brick_collision": {
+        "confirmed_contacts": 0,
+        "diagnostics": 0,
+        "existing_edges": 0,
+        "existing_findings": [
+          "BV101",
+          "BV201"
+        ],
+        "existing_graph_result": "fail",
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "wheel_duplicate_collision": {
+        "confirmed_contacts": 10,
+        "diagnostics": 0,
+        "existing_edges": 2,
+        "existing_findings": [
+          "BV201"
+        ],
+        "existing_graph_result": "fail",
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "wheel_gap": {
+        "confirmed_contacts": 0,
+        "diagnostics": 0,
+        "existing_edges": 0,
+        "existing_findings": [
+          "BV101"
+        ],
+        "existing_graph_result": "fail",
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "wheel_offset": {
+        "confirmed_contacts": 0,
+        "diagnostics": 0,
+        "existing_edges": 0,
+        "existing_findings": [
+          "BV101",
+          "BV201"
+        ],
+        "existing_graph_result": "fail",
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "wheel_penetration": {
+        "confirmed_contacts": 4,
+        "diagnostics": 0,
+        "existing_edges": 0,
+        "existing_findings": [
+          "BV101",
+          "BV201"
+        ],
+        "existing_graph_result": "fail",
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "wheel_seated": {
+        "confirmed_contacts": 4,
+        "diagnostics": 0,
+        "existing_edges": 1,
+        "existing_findings": [],
+        "existing_graph_result": "pass",
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "wheel_wrong_way": {
+        "confirmed_contacts": 4,
+        "diagnostics": 0,
+        "existing_edges": 0,
+        "existing_findings": [
+          "BV101",
+          "BV201"
+        ],
+        "existing_graph_result": "fail",
+        "inspection_complete": true,
+        "potential_contacts": 0
+      }
+    },
+    "observed_samples": 26,
+    "pair_cases": {
+      "far_apart": {
+        "agrees": true,
+        "confirmed_contacts": 0,
+        "diagnostics": 0,
+        "expected_confirmed_contact": false,
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "overlapping_same_position": {
+        "agrees": true,
+        "confirmed_contacts": 0,
+        "diagnostics": 0,
+        "expected_confirmed_contact": false,
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "stud_gap": {
+        "agrees": true,
+        "confirmed_contacts": 0,
+        "diagnostics": 0,
+        "expected_confirmed_contact": false,
+        "inspection_complete": true,
+        "potential_contacts": 0
+      },
+      "stud_seated": {
+        "agrees": true,
+        "confirmed_contacts": 4,
+        "diagnostics": 0,
+        "expected_confirmed_contact": true,
+        "inspection_complete": true,
+        "potential_contacts": 0
+      }
+    },
+    "pyldraw3_commit": "b68587999163fa24d92a82cbcc9430ae004201f6",
+    "pyldraw3_installed_bytes": 2182823,
+    "repeat_identical": true,
+    "samples": {
+      "2780": {
+        "diagnostics": 0,
+        "features": 6,
+        "invalid_records": 0,
+        "kinds": {
+          "pin": 5,
+          "pin_hole": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 3,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 4,
+          "primitive": 2
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3001": {
+        "diagnostics": 0,
+        "features": 27,
+        "invalid_records": 0,
+        "kinds": {
+          "pin_hole": 8,
+          "stud": 8,
+          "stud_receptacle": 11
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 16,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 16,
+          "primitive": 11
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3003": {
+        "diagnostics": 0,
+        "features": 23,
+        "invalid_records": 0,
+        "kinds": {
+          "pin_hole": 14,
+          "stud": 4,
+          "stud_receptacle": 5
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 13,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 18,
+          "primitive": 5
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3005": {
+        "diagnostics": 0,
+        "features": 2,
+        "invalid_records": 0,
+        "kinds": {
+          "pin_hole": 1,
+          "stud": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 2,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 2
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3020": {
+        "diagnostics": 0,
+        "features": 16,
+        "invalid_records": 0,
+        "kinds": {
+          "stud": 8,
+          "stud_receptacle": 8
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 16,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 16
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3024": {
+        "diagnostics": 0,
+        "features": 3,
+        "invalid_records": 0,
+        "kinds": {
+          "stud": 1,
+          "stud_receptacle": 2
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 3,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 3
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3641": {
+        "diagnostics": 0,
+        "features": 2,
+        "invalid_records": 0,
+        "kinds": {
+          "generic": 1,
+          "tyre_bead": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 0,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 1,
+          "shortcut": 1
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3673": {
+        "diagnostics": 0,
+        "features": 2,
+        "invalid_records": 0,
+        "kinds": {
+          "pin": 1,
+          "pin_hole": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 2,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 2
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3705": {
+        "diagnostics": 0,
+        "features": 1,
+        "invalid_records": 0,
+        "kinds": {
+          "axle": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 1,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 1
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "4070": {
+        "diagnostics": 0,
+        "features": 4,
+        "invalid_records": 0,
+        "kinds": {
+          "pin_hole": 1,
+          "stud": 2,
+          "stud_receptacle": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 3,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 4
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "4600": {
+        "diagnostics": 0,
+        "features": 18,
+        "invalid_records": 0,
+        "kinds": {
+          "pin": 10,
+          "stud": 4,
+          "stud_receptacle": 4
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 10,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 12,
+          "primitive": 6
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "4624": {
+        "diagnostics": 0,
+        "features": 3,
+        "invalid_records": 0,
+        "kinds": {
+          "generic": 1,
+          "pin_hole": 1,
+          "rim_seat": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 1,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 2,
+          "shortcut": 1
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "11208": {
+        "diagnostics": 0,
+        "features": 2,
+        "invalid_records": 0,
+        "kinds": {
+          "pin_hole": 1,
+          "rim_seat": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 1,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 1,
+          "shortcut": 1
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "11209": {
+        "diagnostics": 0,
+        "features": 1,
+        "invalid_records": 0,
+        "kinds": {
+          "tyre_bead": 1
+        },
+        "metadata_coverage": "partial",
+        "old_cylinder_candidates": 0,
+        "old_reader_status": "no_data",
+        "sources": {
+          "shortcut": 1
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "11477": {
+        "diagnostics": 0,
+        "features": 2,
+        "invalid_records": 0,
+        "kinds": {
+          "stud_receptacle": 2
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 2,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 2
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "15068": {
+        "diagnostics": 0,
+        "features": 5,
+        "invalid_records": 0,
+        "kinds": {
+          "stud": 1,
+          "stud_receptacle": 4
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 5,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 5
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "30374": {
+        "diagnostics": 0,
+        "features": 1,
+        "invalid_records": 0,
+        "kinds": {
+          "bar": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 1,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 1
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "30383": {
+        "diagnostics": 0,
+        "features": 10,
+        "invalid_records": 0,
+        "kinds": {
+          "hinge": 6,
+          "stud": 2,
+          "stud_receptacle": 2
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 3,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 5,
+          "primitive": 5
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "30386": {
+        "diagnostics": 0,
+        "features": 17,
+        "invalid_records": 0,
+        "kinds": {
+          "hinge": 8,
+          "pin_hole": 4,
+          "stud": 3,
+          "stud_receptacle": 2
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 6,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 9,
+          "primitive": 8
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "32000": {
+        "diagnostics": 0,
+        "features": 8,
+        "invalid_records": 0,
+        "kinds": {
+          "pin_hole": 2,
+          "stud": 2,
+          "stud_receptacle": 4
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 8,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 8
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "65202": {
+        "diagnostics": 0,
+        "features": 82,
+        "invalid_records": 0,
+        "kinds": {
+          "pin": 20,
+          "stud": 54,
+          "stud_receptacle": 8
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 50,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 62,
+          "primitive": 20
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "99781": {
+        "diagnostics": 0,
+        "features": 9,
+        "invalid_records": 0,
+        "kinds": {
+          "stud": 5,
+          "stud_receptacle": 4
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 8,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 9
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "11208c01": {
+        "diagnostics": 0,
+        "features": 3,
+        "invalid_records": 0,
+        "kinds": {
+          "pin_hole": 1,
+          "rim_seat": 1,
+          "tyre_bead": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 1,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 1,
+          "shortcut": 2
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "3069b": {
+        "diagnostics": 0,
+        "features": 2,
+        "invalid_records": 0,
+        "kinds": {
+          "stud_receptacle": 2
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 2,
+        "old_reader_status": "candidate",
+        "sources": {
+          "ldcad_shadow": 2
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "4085c": {
+        "diagnostics": 0,
+        "features": 5,
+        "invalid_records": 0,
+        "kinds": {
+          "clip": 3,
+          "stud": 1,
+          "stud_receptacle": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 2,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 4,
+          "primitive": 1
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      },
+      "4624c01": {
+        "diagnostics": 0,
+        "features": 5,
+        "invalid_records": 0,
+        "kinds": {
+          "generic": 2,
+          "pin_hole": 1,
+          "rim_seat": 1,
+          "tyre_bead": 1
+        },
+        "metadata_coverage": "complete",
+        "old_cylinder_candidates": 1,
+        "old_reader_status": "partial",
+        "sources": {
+          "ldcad_shadow": 3,
+          "shortcut": 2
+        },
+        "status": "observed",
+        "unsupported_records": 0
+      }
+    },
+    "scope": "sample comparison, not approval of library or production profiles",
+    "total_pair_cases": 4
+  },
+  "inventory": {
+    "source": "Data: Rebrickable (https://rebrickable.com/downloads/), LDraw official library",
+    "snapshot_sha256": "18ea0b968b82cd45f3ea1c96f5eae6bb418bebba1bb240d0f9cfe5eb5d5aef60",
+    "verified_mapping_sha256": "ebdc28aff58d37f0ab46b3a0667124ed3dc2ee77582787f7b3a202726803ea19",
+    "total_counts": {
+      "exact_id_active_candidate_units": 370,
+      "exact_id_candidate_units": 5966,
+      "exact_id_no_data_units": 39,
+      "exact_id_partial_units": 5746,
+      "not_yet_verified_units": 11529,
+      "reported_nonspare_units": 11899,
+      "spare_units": 244,
+      "unmapped_exact_id_units": 148,
+      "unresolved_container_units": 0,
+      "verified_plain_design_units": 370,
+      "exact_id_mapped_units": 11751
+    },
+    "sets": {
+      "10270-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 80,
+          "exact_id_candidate_units": 1305,
+          "exact_id_no_data_units": 7,
+          "exact_id_partial_units": 1133,
+          "not_yet_verified_units": 2424,
+          "reported_nonspare_units": 2504,
+          "spare_units": 86,
+          "unmapped_exact_id_units": 59,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 80,
+          "exact_id_mapped_units": 2445
+        },
+        "inventory_id": 106902,
+        "inventory_version": 2,
+        "source_set_reported_num_parts": 2504,
+        "split": "development",
+        "theme": "Modular Buildings",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 3.1949
+      },
+      "10281-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 8,
+          "exact_id_candidate_units": 498,
+          "exact_id_no_data_units": 4,
+          "exact_id_partial_units": 372,
+          "not_yet_verified_units": 870,
+          "reported_nonspare_units": 878,
+          "spare_units": 10,
+          "unmapped_exact_id_units": 4,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 8,
+          "exact_id_mapped_units": 874
+        },
+        "inventory_id": 116721,
+        "inventory_version": 2,
+        "source_set_reported_num_parts": 878,
+        "split": "holdout",
+        "theme": "Botanicals",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 0.9112
+      },
+      "10311-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 34,
+          "exact_id_candidate_units": 353,
+          "exact_id_no_data_units": 12,
+          "exact_id_partial_units": 239,
+          "not_yet_verified_units": 574,
+          "reported_nonspare_units": 608,
+          "spare_units": 12,
+          "unmapped_exact_id_units": 4,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 34,
+          "exact_id_mapped_units": 604
+        },
+        "inventory_id": 133716,
+        "inventory_version": 1,
+        "source_set_reported_num_parts": 608,
+        "split": "holdout",
+        "theme": "Botanicals",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 5.5921
+      },
+      "21309-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 186,
+          "exact_id_candidate_units": 1291,
+          "exact_id_partial_units": 642,
+          "not_yet_verified_units": 1783,
+          "reported_nonspare_units": 1969,
+          "spare_units": 27,
+          "unmapped_exact_id_units": 36,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 186,
+          "exact_id_mapped_units": 1933
+        },
+        "inventory_id": 188873,
+        "inventory_version": 2,
+        "source_set_reported_num_parts": 1969,
+        "split": "holdout",
+        "theme": "Ideas / Space",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 9.4464
+      },
+      "31058-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 13,
+          "exact_id_candidate_units": 75,
+          "exact_id_partial_units": 99,
+          "not_yet_verified_units": 161,
+          "reported_nonspare_units": 174,
+          "spare_units": 9,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 13,
+          "exact_id_mapped_units": 174
+        },
+        "inventory_id": 325997,
+        "inventory_version": 3,
+        "source_set_reported_num_parts": 174,
+        "split": "development",
+        "theme": "Creator",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 7.4713
+      },
+      "31088-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 17,
+          "exact_id_candidate_units": 110,
+          "exact_id_partial_units": 118,
+          "not_yet_verified_units": 213,
+          "reported_nonspare_units": 230,
+          "spare_units": 8,
+          "unmapped_exact_id_units": 2,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 17,
+          "exact_id_mapped_units": 228
+        },
+        "inventory_id": 206741,
+        "inventory_version": 2,
+        "source_set_reported_num_parts": 230,
+        "split": "holdout",
+        "theme": "Creator",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 7.3913
+      },
+      "42009-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 2,
+          "exact_id_candidate_units": 1013,
+          "exact_id_no_data_units": 5,
+          "exact_id_partial_units": 1582,
+          "not_yet_verified_units": 2605,
+          "reported_nonspare_units": 2607,
+          "spare_units": 41,
+          "unmapped_exact_id_units": 7,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 2,
+          "exact_id_mapped_units": 2600
+        },
+        "inventory_id": 5994,
+        "inventory_version": 1,
+        "source_set_reported_num_parts": 2607,
+        "split": "holdout",
+        "theme": "Technic",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 0.0767
+      },
+      "42110-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 17,
+          "exact_id_candidate_units": 1130,
+          "exact_id_no_data_units": 7,
+          "exact_id_partial_units": 1414,
+          "not_yet_verified_units": 2556,
+          "reported_nonspare_units": 2573,
+          "spare_units": 28,
+          "unmapped_exact_id_units": 22,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 17,
+          "exact_id_mapped_units": 2551
+        },
+        "inventory_id": 68395,
+        "inventory_version": 2,
+        "source_set_reported_num_parts": 2573,
+        "split": "development",
+        "theme": "Technic",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 0.6607
+      },
+      "60312-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 4,
+          "exact_id_candidate_units": 47,
+          "exact_id_no_data_units": 4,
+          "exact_id_partial_units": 38,
+          "not_yet_verified_units": 90,
+          "reported_nonspare_units": 94,
+          "spare_units": 9,
+          "unmapped_exact_id_units": 5,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 4,
+          "exact_id_mapped_units": 89
+        },
+        "inventory_id": 118923,
+        "inventory_version": 1,
+        "source_set_reported_num_parts": 94,
+        "split": "development",
+        "theme": "City",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 4.2553
+      },
+      "76908-1": {
+        "counts": {
+          "exact_id_active_candidate_units": 9,
+          "exact_id_candidate_units": 144,
+          "exact_id_partial_units": 109,
+          "not_yet_verified_units": 253,
+          "reported_nonspare_units": 262,
+          "spare_units": 14,
+          "unmapped_exact_id_units": 9,
+          "unresolved_container_units": 0,
+          "verified_plain_design_units": 9,
+          "exact_id_mapped_units": 253
+        },
+        "inventory_id": 125197,
+        "inventory_version": 1,
+        "source_set_reported_num_parts": 262,
+        "split": "development",
+        "theme": "Speed Champions",
+        "unresolved_containers": {},
+        "verified_plain_design_unit_percent": 3.4351
+      }
+    },
+    "verified_plain_design_unit_percent": 3.1095,
+    "correction": "original aggregate exact_id_candidate_units double-counted mapped units + candidate category; corrected partition from independent total and unmapped count; verified totals unchanged"
+  }
+}

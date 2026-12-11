@@ -1,0 +1,71 @@
+name: PDF Acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model-evidence:
+    uses: ./.github/workflows/ci.yml
+  adaptive-pdf:
+    needs: model-evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: erland/mcp-lego-renderer
+          ref: b75f99e5a8bbf4690c573063dabc6aabe0dd5d37
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev-015c-model-evidence
+          path: acceptance
+      - name: Build exact offline production Renderer
+        run: |
+          test "$(git rev-parse HEAD)" = b75f99e5a8bbf4690c573063dabc6aabe0dd5d37
+          bash deploy/build-renderer.sh
+      - name: Actual baseline and Experienced PDFs
+        run: |
+          mkdir -p pdf-evidence
+          cp worker/output/provenance.json pdf-evidence/
+          git rev-parse HEAD > pdf-evidence/renderer-commit.txt
+          for case in racer layered-building twin-towers; do
+            ext=ldr
+            if [[ "$case" == twin-towers ]]; then ext=mpd; fi
+            for profile in baseline experienced; do
+              stem="$case-$profile"
+              docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+                --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777 --user "$(id -u):$(id -g)" \
+                -e HOME=/tmp -v "$PWD/acceptance/project:/in:ro" -v "$PWD/pdf-evidence:/out" \
+                --entrypoint python3 lego-worker:dev004 -m renderer.cli pdf --input "/in/$stem.$ext" --output "/out/$stem"
+            done
+          done
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          root=Path('pdf-evidence')
+          summary=json.loads(Path('acceptance/summary.json').read_text())
+          results={}
+          for case in ('racer','layered-building','twin-towers'):
+              baseline=None
+              for profile in ('baseline','experienced'):
+                  out=root/(case+'-'+profile)
+                  m=json.loads((out/'manifest.json').read_text())
+                  meta=json.loads((out/'model.json').read_text())
+                  expected=summary['cases'][case][profile]
+                  assert m['source_sha256']==expected['source_sha256']
+                  assert meta['parts']==expected['parts'] and meta['events']==expected['expanded_steps']
+                  bom={str(x['color'])+':'+x['part']:x['quantity'] for x in meta['bom']}
+                  assert bom==expected['bom']
+                  pdf=next(x for x in m['artifacts'] if x['file']=='instructions.pdf')
+                  assert hashlib.sha256((out/'instructions.pdf').read_bytes()).hexdigest()==pdf['sha256']
+                  results[out.name]={'parts':meta['parts'],'events':meta['events'],'pages':pdf['pages'],'pdf_sha256':pdf['sha256'],'source_sha256':m['source_sha256'],'render_count':m['render_count']}
+          (root/'summary.json').write_text(json.dumps(results,indent=2,sort_keys=True)+'\n')
+          print(json.dumps(results,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev-015c-pdf-evidence
+          path: pdf-evidence/
+          if-no-files-found: warn

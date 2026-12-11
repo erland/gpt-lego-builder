@@ -1,0 +1,80 @@
+name: DEV-016A catalog baseline
+on:
+  pull_request:
+    paths:
+      - 'scripts/dev016a_*.py'
+      - 'scripts/test_dev016a_baseline.py'
+      - 'docs/evidence/dev016a-inventory-snapshot.json'
+      - '.github/workflows/dev016a-baseline.yml'
+      - 'scripts/audit_shadow_sources.py'
+      - 'scripts/read_shadow_connectors.py'
+      - 'scripts/test_shadow_connector_reader.py'
+      - 'scripts/connection_profiles.py'
+      - 'scripts/runtime_paths.py'
+      - 'scripts/ldraw_catalog.py'
+      - 'scripts/build_ldraw_catalog.py'
+      - 'catalog/verified-stud-profiles.json'
+      - 'catalog/source.yaml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SHADOW_COMMIT: 9b1131fb1991f8c0bfc072325e4e12f6271aba35
+      SHADOW_TREE: b498373d9258a0a723e5ac549171b09208da5bb2
+      PYLDRAW_COMMIT: b68587999163fa24d92a82cbcc9430ae004201f6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Baseline unit tests
+        run: |
+          python -B scripts/test_dev016a_baseline.py
+          python -B scripts/test_shadow_connector_reader.py
+      - name: Fetch and verify source archives
+        run: |
+          git init "$RUNNER_TEMP/shadow"
+          git -C "$RUNNER_TEMP/shadow" fetch --no-tags --depth=1 https://github.com/RolandMelkert/LDCadShadowLibrary.git "$SHADOW_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/shadow" rev-parse FETCH_HEAD)" = "$SHADOW_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/shadow" rev-parse 'FETCH_HEAD^{tree}')" = "$SHADOW_TREE"
+          git -C "$RUNNER_TEMP/shadow" archive --format=zip --prefix=shadow/ --output="$RUNNER_TEMP/shadow.zip" FETCH_HEAD
+          curl --fail --location --retry 3 https://library.ldraw.org/library/updates/complete.zip --output "$RUNNER_TEMP/ldraw.zip"
+          python -B scripts/build_ldraw_catalog.py "$RUNNER_TEMP/ldraw.zip" "$RUNNER_TEMP/catalog.json" --release latest --kind official_release
+          mkdir -p "$RUNNER_TEMP/research"
+      - name: Classify every official model ID
+        run: |
+          python -B scripts/dev016a_baseline.py --shadow "$RUNNER_TEMP/shadow.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/research"
+      - name: Fetch and evaluate pinned pyldraw3
+        run: |
+          git init "$RUNNER_TEMP/pyldraw3"
+          git -C "$RUNNER_TEMP/pyldraw3" fetch --no-tags --depth=1 https://github.com/hbmartin/pyldraw3.git "$PYLDRAW_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/pyldraw3" rev-parse FETCH_HEAD)" = "$PYLDRAW_COMMIT"
+          git -C "$RUNNER_TEMP/pyldraw3" checkout --detach FETCH_HEAD
+          python -m pip install "$RUNNER_TEMP/pyldraw3"
+          python -m pip freeze > "$RUNNER_TEMP/research/pyldraw3-environment.txt"
+          # Official pinned LDraw catalogue already verified by baseline script.
+          unzip -q "$RUNNER_TEMP/ldraw.zip" -d "$RUNNER_TEMP/official"
+          unzip -q "$RUNNER_TEMP/shadow.zip" -d "$RUNNER_TEMP/shadow-data"
+          ROOT="$RUNNER_TEMP/official/ldraw"
+          if ! test -f "$ROOT/parts.lst"; then
+            python -c 'import json,sys; print("\n".join(k+" "+v["description"] for k,v in json.load(open(sys.argv[1]))["parts"].items()))' "$RUNNER_TEMP/catalog.json" > "$ROOT/parts.lst"
+          fi
+          python -B scripts/dev016a_compare_pyldraw3.py --parts-list "$ROOT/parts.lst" --shadow "$RUNNER_TEMP/shadow-data/shadow" --baseline "$RUNNER_TEMP/research/catalog-baseline.json" --output "$RUNNER_TEMP/research/pyldraw3-comparison.json"
+      - name: Verify frozen inventory snapshot and denominator
+        run: |
+          python -B scripts/dev016a_verify_frozen.py --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline "$RUNNER_TEMP/research/catalog-baseline.json" --catalog "$RUNNER_TEMP/catalog.json" --output "$RUNNER_TEMP/research/frozen-inventory-verification.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev-016a-catalog-research
+          path: ${{ runner.temp }}/research/
+          if-no-files-found: warn
