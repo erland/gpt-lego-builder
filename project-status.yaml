@@ -627,3 +627,56 @@ buildability_development:
   release_authorization: false
   renderer_changes_authorized: false
   paid_cost_authorization: false
+
+# Owner-prioritized extension; earlier migration and physical gates remain open.
+adaptive_build_steps:
+  plan: docs/dev-015-adaptive-build-steps.md
+  baseline_main: d263aff2850d018cabff9eb47802409bc44b8d1e
+  baseline_main_ci: 48649820497
+  status: in_progress
+  current_step: DEV-015B
+  next_step: DEV-015B
+  default_profile: experienced
+  profiles:
+    beginner: {normal: [1, 2], usual_max: 3}
+    standard: {normal: [2, 5], usual_max: 6}
+    experienced: {normal: [4, 8], usual_max: 12}
+    expert: {normal: [6, 12], usual_max: 20}
+  steps:
+    DEV-015A: complete
+    DEV-015B: pending
+    DEV-015C: pending
+  implementation: canonical_instruction_only
+  verification: pass_official_ci_and_independent_artifact_review
+  a_evidence:
+    verified_head: ff523a83bc584f393beac60c00a5c25d1999f408
+    official_ci: 48731310246
+    official_job: 149801054055
+    push_ci: 48731304309
+    build_version: 1.1.0-ci.286
+    distributions_artifact_id: 16494677948
+    distributions_artifact_sha256: 3511487bd7a968ba0ab9b0fe0493902104cfbcfb5b13d4a9318f3681bec19278
+    reference_evidence_artifact_id: 16494413556
+    reference_evidence_sha256: f8c754b5968c4743be9ffa2316d8a9fb24cb5710584b83407b28a1ca1d86e093
+    reference_summary_sha256: 5e7dea055922fbee3b4f3971bb94d775cb046b41a77383f651377f5183b33729
+    policy_sha256: 5204f0ecb33278c7655f1f60756ae042cf62ce908d06264be8c8ddee5e2e3e52
+    engine_zip_sha256: 092c4ea3af7426c3104342c614de195abc8022806853b139b18627ba9fcb8e54
+    actual_zip_count: 7
+    runtime_policy_projections: 7
+    engine_required_resources: 32
+    reference_cases_per_target: 28
+    official_cli_calls: 917
+    prior_reference_files_byte_identical: 463
+    official_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    independent_zip_crc_hash_manifest_checks: pass
+    independent_project_git_blob_checks: pass
+    independent_policy_and_engine_resource_parity: pass
+    independent_construction_strategy_and_engine_pin: pass
+    official_engine_preflight_and_negative_tests: pass
+    local_engine_preflight: timed_out_not_a_pass
+    actual_host_policy_adherence: not_run
+    manual_studio_physical_acceptance: not_run
+  schema_changes: false
+  release_authorization: false
+  renderer_changes_authorized: false
+  paid_cost_authorization: false

@@ -54,6 +54,17 @@ def main():
                 m = json.loads(z.read('MANIFEST.json'))
                 test('manifest_integrity', m['version']==a.version and set(names)=={'MANIFEST.json',*(f['path'] for f in m['files'])} and all(digest(z.read(f['path']))==f['sha256'] and len(z.read(f['path']))==f['size'] for f in m['files']))
                 test('no_dev_cache_or_mcp', not any(any(p in {'__pycache__','.git','tests','evals'} for p in Path(n).parts) or Path(n).name in {'.gitignore','mcp.json'} or n.endswith('.pyc') for n in names))
+                # DEV-015A: actual instructions, not a reference document.
+                instruction_path = {
+                    'chat': 'assistant/instructions.md',
+                    'claude-project': 'project/instructions.md',
+                    'claude-skills': 'skills/lego-model-building/SKILL.md',
+                    'opencode': '.opencode/skills/lego-model-building/SKILL.md',
+                    'plugin': 'skills/lego-model-building/SKILL.md',
+                }[target]
+                behavior = (root/'canonical/skills/lego-model-building/behavior.md').read_text(encoding='utf-8')
+                policy = behavior.split('- DEV-015A – Adaptiva byggsteg:',1)[1].split('## Arbetsflöde',1)[0].rstrip()
+                test('adaptive_build_policy_parity', ('- DEV-015A – Adaptiva byggsteg:'+policy) in z.read(instruction_path).decode('utf-8'))
                 z.extractall(package)
             r = package/layout
             test('declared_resource_hashes', all((r/(f'{cat}/{Path(ref).name}' if flat else ref)).is_file() and digest((r/(f'{cat}/{Path(ref).name}' if flat else ref)).read_bytes())==digest((root/ref).read_bytes()) for cat in ('references','assets','scripts') for ref in skill[cat]))
