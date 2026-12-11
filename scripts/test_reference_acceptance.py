@@ -31,7 +31,7 @@ LAYOUTS={
 }
 MODULES=('validate_model.py','model_validation.py','export_validated_model.py',
          'failure_handling.py','renderer_handoff.py','ldraw_export.py',
-         'buildability_diagnostics.py','assembly_graph.py','sequence_connectivity.py',
+         'buildability_diagnostics.py','assembly_graph.py','sequence_connectivity.py','group_build_steps.py',
          'connection_profiles.py','geometry_validation.py','ldraw_catalog.py','runtime_paths.py')
 def digest(data): return hashlib.sha256(data).hexdigest()
 def load(path): return json.loads(path.read_text(encoding='utf-8'))

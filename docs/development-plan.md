@@ -587,3 +587,6 @@ DEV-014F4 COMPLETE offline (avgränsad hjulpilot); förenklad F0–F4-plan slutf
 
 
 DEV-015 – [Adaptiva byggsteg](docs/dev-015-adaptive-build-steps.md): ägarbeslut om Nybörjare/Standard/Erfaren (default)/Expert. DEV-015A COMPLETE offline: official CI 48731310246 och push CI 48731304309 PASS, sju faktiska ZIP verifierade, fem runtimepaket med exakt profilpolicy, 28/28 referenser per mål (917 CLI-anrop), 463 tidigare evidensfiler byteidentiska. Nästa DEV-015B efter merge PR #25 och gröna checks. DEV-015B deterministisk konservativ sammanslagning, DEV-015C faktisk modell-/PDF-acceptans planerade. Befintliga format, fysiska gates, delantal och Renderer oförändrade; tidigare fysisk/Studio-acceptans kvarstår.
+
+
+DEV-015B COMPLETE offline: official CI 48733234822 och push CI 48733225795 PASS, sju faktiska ZIP med identisk helper, 28/28 tidigare referenser per paket (917 CLI-anrop), 49/49 oberoende racer-CLI-prov med identisk modell/export/handoff (7→6 steg), separat profilprov 7→4/3/2/2 steg, säker export PASS. Nästa DEV-015C efter merge PR #26 och gröna checks. Se [DEV-015](docs/dev-015-adaptive-build-steps.md). DEV-015C kvarstår; ingen release, Renderer-ändring eller Modal.

@@ -634,8 +634,8 @@ adaptive_build_steps:
   baseline_main: d263aff2850d018cabff9eb47802409bc44b8d1e
   baseline_main_ci: 48649820497
   status: in_progress
-  current_step: DEV-015B
-  next_step: DEV-015B
+  current_step: DEV-015C
+  next_step: DEV-015C
   default_profile: experienced
   profiles:
     beginner: {normal: [1, 2], usual_max: 3}
@@ -644,10 +644,10 @@ adaptive_build_steps:
     expert: {normal: [6, 12], usual_max: 20}
   steps:
     DEV-015A: complete
-    DEV-015B: pending
+    DEV-015B: complete
     DEV-015C: pending
-  implementation: canonical_instruction_only
-  verification: pass_official_ci_and_independent_artifact_review
+  implementation: canonical_instruction_and_bounded_grouping_helper
+  verification: pass_DEV_015B_official_ci_and_independent_artifact_review
   a_evidence:
     verified_head: ff523a83bc584f393beac60c00a5c25d1999f408
     official_ci: 48731310246
@@ -676,6 +676,47 @@ adaptive_build_steps:
     local_engine_preflight: timed_out_not_a_pass
     actual_host_policy_adherence: not_run
     manual_studio_physical_acceptance: not_run
+  b_evidence:
+    verified_head: cfd7158f0db1e83b21809f3206e75869d0911358
+    baseline_main: 670e54924cfbf052e20c9cd017f358fdb6b44e68
+    official_ci: 48733234822
+    official_job: 149807330983
+    push_ci: 48733225795
+    build_version: 1.1.0-ci.292
+    distributions_artifact_id: 16494843331
+    distributions_artifact_sha256: 909d50b3a1835763f3f95a71e44f8c9fb6d9e848dfb35d2219879fe0477c827a
+    reference_evidence_artifact_id: 16495543686
+    reference_evidence_sha256: a0f4c775413db9536e2db1ab4ac706b2af3a806912f15f462e325fd44fb05a12
+    reference_summary_sha256: 6c91b2e554c706eda8c4fd219cc4f329144c90bbab0e6ada8c172a94cc2889f8
+    engine_zip_sha256: adf6133eab61239b692555eea9d81307c19fef4ceafcdf6e5a5c13801747f5af
+    helper_sha256: a916cdfed341418feb7d6a87efd11ebb6bd7c362571571ddca1fa8ee2c97fd58
+    policy_sha256: 7ffb3e6eb0ab1a80788642010bbb5a013f98ee1d94d6bb29af93ab20fe11f0cd
+    independent_evidence_sha256: 17ae9fa5231507850998af8aebdea0db5211e27ac961dc175850aec53f00a603
+    actual_zip_count: 7
+    engine_required_resources: 33
+    runtime_instruction_projections: 7
+    project_git_blobs_checked: 6
+    reference_cases_per_target: 28
+    official_reference_cli_calls: 917
+    prior_reference_files_byte_identical: 463
+    official_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    independent_zip_crc_hash_manifest_checks: pass
+    independent_source_grouping_regressions: pass
+    independent_racer_cli_calls_all_packages: 49
+    independent_racer_model_sha256: a15ed1088a13f828d6a8a99e9182743ca02e75a07bd5b88d0c6863bd31449502
+    independent_racer_export_sha256: 637e29c2ec68e2bc7be04f99e23891773f32ac4157af7dfae50c45c6acedf023
+    racer_before_steps: 7
+    racer_after_steps: 6
+    racer_ldraw_instances: 9
+    racer_handoff_bytes_match: true
+    wide_fixture_parts: 7
+    wide_fixture_before_steps: 7
+    wide_fixture_after_steps: {beginner: 4, standard: 3, experienced: 2, expert: 2}
+    wide_fixture_secure_exports: pass_4
+    official_engine_preflight_and_negative_tests: pass
+    renderer_new_pdf_acceptance: not_run_DEV_015C
+    larger_model_and_manual_host_acceptance: not_run_DEV_015C
+    physical_studio_acceptance: not_run
   schema_changes: false
   release_authorization: false
   renderer_changes_authorized: false
