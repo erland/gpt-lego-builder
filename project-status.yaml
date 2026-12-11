@@ -778,3 +778,23 @@ adaptive_build_steps:
   release_authorization: false
   renderer_changes_authorized: false
   paid_cost_authorization: false
+
+practical_connection_coverage:
+  plan: docs/dev-016-practical-connection-coverage.md
+  baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
+  status: planned_pending_ci
+  next_step: DEV-016A
+  test_set: '60312-1'
+  reported_engine_version: '1.4.1'
+  reported_missing_profiles: ['11477', '15068']
+  reported_wheel_support: missing
+  inventory_verification: pending
+  steps:
+    DEV-016A: planned
+    DEV-016B: planned
+    DEV-016C: planned
+    DEV-016D: planned
+  export_gate_changed: false
+  manual_physical_studio_acceptance: not_run
+  release_authorization: false
+  renderer_changes: false
