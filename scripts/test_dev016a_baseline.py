@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from dev016a_baseline import BASKET, summarize, inventories
 from dev016a_normalize import identity_alias, plain_name, digest, PATTERN
+from dev016a_expand_inventory import expand
 
 class BaselineTests(unittest.TestCase):
     def test_conservative_alias_and_name_policy(self):
@@ -28,6 +29,28 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(summarize([feature],set())["reader_status"],"candidate")
         self.assertEqual(summarize([feature],{"unsupported"})["reader_status"],"partial")
         self.assertEqual(summarize([feature],set())["standard_male_centres"],1)
+    def test_expanded_inventory_partition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            def put(name,value):
+                with gzip.open(directory/(name+".csv.gz"),"wt") as f:
+                    f.write(value)
+            ids={k:i+1 for i,k in enumerate(BASKET)}
+            put("inventories","id,version,set_num\n"+"".join(f"{i},1,{k}\n" for k,i in ids.items())+"999,1,fig-1\n")
+            put("inventory_parts","inventory_id,part_num,color_id,quantity,is_spare\n"+"".join(f"{i},3001,4,2,f\n{i},unknown,4,3,f\n{i},3001,4,1,t\n" for i in ids.values())+"999,3001,4,1,f\n")
+            put("inventory_minifigs","inventory_id,fig_num,quantity\n"+"".join(f"{i},fig-1,2\n" for i in ids.values()))
+            put("inventory_sets","inventory_id,set_num,quantity\n")
+            put("parts","part_num,name\n3001,Brick 2 x 4\nunknown,Unknown\n")
+            put("sets","set_num,num_parts\n"+"".join(f"{k},7\n" for k in ids))
+            report=expand(directory,{"active_profile_ids":["3001.dat"],"parts":{"3001.dat":{"reader_status":"candidate"}}},{"parts":{"3001.dat":{"description":"Brick 2 x 4"}}})
+            for row in report["sets"].values():
+                c=row["counts"]
+                self.assertEqual(c["reported_nonspare_units"],7)
+                self.assertEqual(c["exact_id_mapped_units"],4)
+                self.assertEqual(c["exact_id_candidate_units"],4)
+                self.assertEqual(c["unmapped_exact_id_units"],3)
+                self.assertEqual(c["verified_plain_design_units"],4)
+                self.assertEqual(c["spare_units"],1)
     def test_inventory_preserves_unmapped_and_spares(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory=Path(tmp)

@@ -93,7 +93,7 @@ def expand(directory, baseline, catalog):
             ident=number.lower()+".dat"
             counts["reported_nonspare_units"]+=qty
             if ident in records:
-                counts["exact_id_candidate_units"]+=qty
+                counts["exact_id_mapped_units"]+=qty
                 counts["exact_id_"+records[ident]["reader_status"]+"_units"]+=qty
                 counts["exact_id_active_candidate_units"]+=qty*int(ident in active)
             else:
@@ -102,6 +102,8 @@ def expand(directory, baseline, catalog):
                 counts["verified_plain_design_units"]+=qty
             else:
                 counts["not_yet_verified_units"]+=qty
+        require(counts["exact_id_mapped_units"] == sum(counts["exact_id_"+kind+"_units"] for kind in ("candidate","partial","no_data")), "Mapped status partition mismatch")
+        require(counts["reported_nonspare_units"] == counts["exact_id_mapped_units"] + counts["unmapped_exact_id_units"], "Inventory denominator mismatch")
         counts["spare_units"]=sum(q for n,c,q,s in expanded_rows if s)
         counts["unresolved_container_units"]=sum(unresolved.values())
         denominator=counts["reported_nonspare_units"]+counts["unresolved_container_units"]
