@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Tests of conservative audit classifications and source inventory denominators."""
+import gzip
+import tempfile
+import unittest
+from pathlib import Path
+from dev016a_baseline import BASKET, summarize, inventories
+
+class BaselineTests(unittest.TestCase):
+    def test_partial_not_candidate(self):
+        self.assertEqual(summarize([], {"unknown meta"})["reader_status"], "partial")
+        self.assertEqual(summarize([], set())["reader_status"], "no_data")
+    def test_candidate_not_verification(self):
+        feature={"gender":"M","sections":[["R",6,4]],"caps":"one","center":False,
+                 "slide":False,"group":"","rotation":[1,0,0,0,1,0,0,0,1],
+                 "position":[0,0,0]}
+        self.assertEqual(summarize([feature],set())["reader_status"],"candidate")
+        self.assertEqual(summarize([feature],{"unsupported"})["reader_status"],"partial")
+        self.assertEqual(summarize([feature],set())["standard_male_centres"],1)
+    def test_inventory_preserves_unmapped_and_spares(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            def put(name,value):
+                with gzip.open(directory/(name+".csv.gz"),"wt") as f:
+                    f.write(value)
+            ids={k:i+1 for i,k in enumerate(BASKET)}
+            put("inventories","id,version,set_num\n"+"".join(f"{i},1,{k}\n" for k,i in ids.items()))
+            put("inventory_parts","inventory_id,part_num,color_id,quantity,is_spare\n"+
+                "".join(f"{i},3001,4,2,f\n{i},unknown,4,3,f\n{i},3001,4,1,t\n" for i in ids.values()))
+            put("inventory_minifigs","inventory_id,fig_num,quantity\n"+"".join(f"{i},fig-1,1\n" for i in ids.values()))
+            put("inventory_sets","inventory_id,set_num,quantity\n")
+            value=inventories(directory,{"parts":{"3001.dat":{"production_profile":True}}})
+            for row in value["sets"].values():
+                self.assertEqual(row["reported_nonspare_part_units"],5)
+                self.assertEqual(row["reported_spare_part_units"],1)
+                self.assertEqual(row["exact_id_active_profile_candidate_units"],2)
+                self.assertEqual(row["separate_minifig_units"],1)
+                self.assertIsNone(row["verified_usable_units"])
+
+if __name__=="__main__":
+    unittest.main()
