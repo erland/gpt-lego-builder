@@ -22,7 +22,7 @@ from dev016b_bottom_seats import (EPS, same, close, source_faces, core_intrusion
 from connection_profiles import IDENTITY, PROFILES, YAWS, Pose, apply, multiply, box_at
 from read_shadow_connectors import Reader
 
-FAMILY="oriented-exterior-stud-face-witness-v1"
+FAMILY="oriented-exterior-stud-face-witness-v2"
 # target-local -> canonical face coordinates. Each proper rigid frame maps
 # the indicated Shadow +Y axis to canonical +Y, never reflects a part.
 FRAMES=(
@@ -33,7 +33,7 @@ FRAMES=(
     (1,0,0,0,0,1,0,-1,0),
     (1,0,0,0,0,-1,0,1,0),
 )
-SELECT=re.compile(r"^(?:Bracket\b|(?:Brick|Plate|Tile)\s+(?:Round|Modified)\b)|\b(?:Headlight|Studs? on (?:\d+ )?(?:Side|Sides|Front|Back))\b",re.I)
+SELECT=re.compile(r"^(?:Bracket|Brick|Plate|Tile|Slope Brick)\b",re.I)
 
 def selected(description):
     return bool(SELECT.search(" ".join(description.split())))
@@ -46,32 +46,50 @@ def frame_inputs(frame,bounds,faces,rows,features,studs):
             [(apply(frame,p),apply(frame,up)) for p,up in studs])
 
 def male_centres(bounds,rows,features,studs):
-    """Match exact standard R6/4 male Shadow seats against authored feature
-    and independently detected stud.dat primitive with outward normal -Y.
-    Only the global protruding outermost face is considered.
+    """Match independently traversed rigid stud.dat references against
+    pyldraw3's primitive (-Y, centered) or authored (+Y, entry) convention.
+    Only global outermost face; actual source geometry is checked separately.
     """
     plane=bounds[0][1]+4
-    raw=set()
-    for c in rows:
-        s=c["sections"]
-        p=tuple(c["position"])
-        if (c["gender"]=="M" and len(s)==1 and s[0]==["R",6,4]
-                and c["caps"]=="one" and not(c["center"] or c["slide"] or c["group"])
-                and tuple(c["rotation"][i] for i in (1,4,7))==(0,1,0) and close(p[1],plane)):
-            raw.add(p)
+    raw={tuple(p) for p,up in studs if same(up,(0,-1,0)) and close(p[1],plane)}
     accepted=set()
     for p in raw:
-        primitive=any(same(p,q) and same(up,(0,-1,0)) for q,up in studs)
-        authored=any(f["kind"]=="stud" and f["role"]=="male"
-                     and f["source"] in ("ldcad_shadow","ldcad_inline")
-                     and f["confidence"]==1 and not f["occupied"] and not f["centered"]
-                     and same(p,f["position"]) and same(f["axis"],(0,1,0))
-                     and len(f.get("sections",[]))==1 and f["sections"][0][0]=="round"
-                     and close(f["sections"][0][1],6) and close(f["sections"][0][2],4)
-                     and not f["sections"][0][3] for f in features)
-        if primitive and authored:
-            accepted.add(p)
+        for f in features:
+            if not (f["kind"]=="stud" and f["role"]=="male"
+                    and f["confidence"]==1 and not f["occupied"]
+                    and not f.get("group") and "slide" not in f.get("freedoms",[])
+                    and same(p,f["position"]) and len(f.get("sections",[]))==1
+                    and f["sections"][0][0]=="round" and close(f["sections"][0][1],6)
+                    and close(f["sections"][0][2],4) and not f["sections"][0][3]):
+                continue
+            primitive=(f["source"]=="primitive" and f["centered"] and same(f["axis"],(0,-1,0)))
+            authored=(f["source"] in ("ldcad_shadow","ldcad_inline") and not f["centered"]
+                      and same(f["axis"],(0,1,0)) and f.get("caps")=="one")
+            if primitive or authored:
+                accepted.add(p)
+                break
     return sorted(accepted),sorted(raw-accepted)
+
+def authored_receivers(bounds,features):
+    """Complete pyldraw3 authored metadata, independently corroborated by
+    actual source surfaces later. NOT a second-parser match or whole-part
+    approval. Retain distinction when legacy reader cannot resolve a part.
+    """
+    out={}
+    for f in features:
+        s=f.get("sections",[])
+        p=tuple(f["position"])
+        if (f["kind"]=="stud_receptacle" and f["role"]=="female"
+                and f["source"] in ("ldcad_shadow","ldcad_inline")
+                and f["confidence"]==1 and not f["occupied"] and not f["centered"]
+                and not f.get("group") and "slide" not in f.get("freedoms",[])
+                and f.get("caps")=="one" and same(f["axis"],(0,1,0))
+                and close(p[1],bounds[1][1]) and len(s)==1
+                and s[0][0] in ("round","square") and close(s[0][1],6)
+                and s[0][2]>=4 and not s[0][3]):
+            out[p]={"position":p,"shape":"R" if s[0][0]=="round" else "S",
+                    "metadata_source":f["source"]}
+    return [out[k] for k in sorted(out)]
 
 def protrusions_only_studs(faces,centres,plane):
     """Clip ALL target surfaces protruding beyond seat plane. Every clipped
@@ -141,12 +159,21 @@ def male_witnesses(bounds,centres):
                        "reference_rotation_in_face_frame":yaw,"contacts":count,"checks":checks})
     return result
 
-def analyze_faces(bounds,faces,rows,features,studs):
+def analyze_faces(bounds,faces,rows,features,studs,legacy_issues=()):
     accepted=[]
     rejected=Counter()
     for frame in FRAMES:
         b,mesh,r,f,s=frame_inputs(frame,bounds,faces,rows,features,studs)
         female,planes,unmatched=bottom_seats(r,f,b[1])
+        tier="independent_shadow_and_surface"
+        if legacy_issues:
+            # A complete primary report and independent source mesh may
+            # produce a scoped hypothesis, not verified second-parser data.
+            # Do not silently suppress contradictions from a complete legacy read.
+            female=authored_receivers(b,f)
+            planes=sorted({x["position"][1] for x in female})
+            unmatched=[]
+            tier="authored_and_surface_only_legacy_unresolved"
         if female and not unmatched:
             if any(core_intrusion(mesh,v["position"]) for v in female):
                 rejected["female_core_surface_intrusion"]+=1
@@ -156,7 +183,7 @@ def analyze_faces(bounds,faces,rows,features,studs):
                 except (ValueError,AssertionError):
                     ws=[]
                 if ws:
-                    accepted.append({"frame":frame,"role":"receiver","centres":female,"planes":planes,
+                    accepted.append({"frame":frame,"role":"receiver","evidence_tier":tier,"centres":female,"planes":planes,
                                      "witnesses":ws})
                 else:
                     rejected["female_no_conservative_witness"]+=1
@@ -169,7 +196,7 @@ def analyze_faces(bounds,faces,rows,features,studs):
             else:
                 ws=male_witnesses(b,male)
                 if ws:
-                    accepted.append({"frame":frame,"role":"stud","centres":male,"witnesses":ws})
+                    accepted.append({"frame":frame,"role":"stud","evidence_tier":"independent_rigid_stud_primitive_and_surface","centres":male,"witnesses":ws})
                 else:
                     rejected["male_no_conservative_witness"]+=1
         elif unmatched_m:
@@ -214,16 +241,18 @@ def run(catalog,archive,shadow_zip,parts_lst,shadow_dir,frozen):
                 reader.work=0
                 rows,issues=reader.read("parts/"+ident)
                 row["shadow_issues"]=sorted(issues)
-                if issues:
-                    row["status"]="independent_metadata_unresolved"
-                    continue
-                faces,hashes=source_faces(gz,names,ident)
+                # The old research reader is not the primary parser. Its
+                # unresolved state remains explicit on each receiver tier.
+                # Independent male evidence comes from actual rigid stud.dat
+                # references, not from skipped legacy records.
+                independent=[]
+                faces,hashes=source_faces(gz,names,ident,stud_refs=independent)
                 points=[p for tri in faces for p in tri]
                 limits=(tuple(min(p[j] for p in points) for j in range(3)),
                         tuple(max(p[j] for p in points) for j in range(3)))
                 require(all(same(a,b) for a,b in zip(limits,bounds)),"independent bounds mismatch")
-                studs=[(xyz(s.position),xyz(s.up)) for s in g.studs if s.name=="stud" and not s.is_receptacle and not s.is_placeholder]
-                accepted,rejected=analyze_faces(bounds,faces,rows,fs,studs)
+                studs=[(tuple(p),tuple(q[i]-p[i] for i in range(3))) for p,q,_ in independent]
+                accepted,rejected=analyze_faces(bounds,faces,rows,fs,studs,issues)
                 row.update(geometry_files_sha256=hashes,triangle_count=len(faces),faces=accepted,rejections=rejected,
                            status="experimental_oriented_witness" if accepted else "no_conservative_witness")
             except (ValueError,KeyError,AssertionError,UnicodeError,RuntimeError) as exc:
@@ -248,9 +277,14 @@ def main():
     side={k for k in passed if any(f["frame"] not in FRAMES[:2] for f in rows[k]["faces"])}
     male={k for k in passed if any(f["role"]=="stud" for f in rows[k]["faces"])}
     side_male={k for k in passed if any(f["role"]=="stud" and f["frame"] not in FRAMES[:2] for f in rows[k]["faces"])}
+    strict={k for k in passed if any(f["evidence_tier"]!="authored_and_surface_only_legacy_unresolved" for f in rows[k]["faces"])}
+    primary_only=passed-strict
+    tiers=Counter(f["evidence_tier"] for k in passed for f in rows[k]["faces"])
     summary={"selected_ids":len(rows),"status_counts":dict(Counter(v["status"] for v in rows.values())),
              "experimental_witness_ids":sorted(passed),"side_witness_ids":sorted(side),
              "male_witness_ids":sorted(male),"side_male_witness_ids":sorted(side_male),
+             "strict_independent_witness_ids":sorted(strict),"primary_only_witness_ids":sorted(primary_only),
+             "face_evidence_tiers":dict(tiers),
              "face_count":sum(len(rows[k]["faces"]) for k in passed),
              "witness_count":sum(len(f["witnesses"]) for k in passed for f in rows[k]["faces"]),
              "representatives":{k:{**{key:val for key,val in rows[k].items() if key not in ("geometry_files_sha256","faces")},
@@ -264,5 +298,6 @@ def main():
     print("DEV016B2B_SUMMARY "+json.dumps(summary,sort_keys=True,separators=(",",":")))
     require(all("feature_kinds" in rows[k] for k in ("4070.dat","99781.dat")),"representative extraction failed")
     require(bool(passed),"no experimental oriented witness")
+    require(bool(male),"no independent male stud witness")
 if __name__=="__main__":
     main()

@@ -34,7 +34,7 @@ def close(a,b):
 def same(a,b):
     return all(close(x,y) for x,y in zip(a,b))
 
-def source_faces(z, names, ident):
+def source_faces(z, names, ident, *, stud_refs=None):
     """Expand actual type-3/4 source surfaces, preserve dependency hashes.
     Winding is irrelevant to surface intersection; missing/unsupported files
     reject evidence. No external files or copied mesh in output.
@@ -63,7 +63,16 @@ def source_faces(z, names, ident):
                 require(ref is not None,"missing geometry dependency "+child)
                 vals=tuple(map(float,f[2:14]))
                 require(all(map(isfinite,vals)),"invalid transform")
-                walk(ref,transform(pos,mat,vals[:3]),multiply(mat,vals[3:]),(*trail,path))
+                world_pos=transform(pos,mat,vals[:3])
+                world_mat=multiply(mat,vals[3:])
+                if stud_refs is not None and ref=="p/stud.dat":
+                    try:
+                        actual=Pose(world_pos,world_mat)
+                    except ValueError:
+                        pass  # scaled/mirrored primitive not independently admitted
+                    else:
+                        stud_refs.append((actual.position,actual.point((0,-1,0)),world_mat))
+                walk(ref,world_pos,world_mat,(*trail,path))
             elif f[0] in ("3","4"):
                 require(len(f)==2+int(f[0])*3,"bad surface")
                 vals=tuple(map(float,f[2:]))
