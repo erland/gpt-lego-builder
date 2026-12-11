@@ -5,6 +5,7 @@ on:
       - 'scripts/dev016b_*.py'
       - 'scripts/test_dev016b_stud_compiler.py'
       - 'scripts/test_dev016b_bottom_seats.py'
+      - 'scripts/test_dev016b_oriented_seats.py'
       - '.github/workflows/dev016b-stud-compiler.yml'
       - 'scripts/verify_connection_profile_sources.py'
       - 'scripts/read_shadow_connectors.py'
@@ -42,6 +43,7 @@ jobs:
         run: |
           python -B scripts/test_dev016b_stud_compiler.py
           python -B scripts/test_dev016b_bottom_seats.py
+          python -B scripts/test_dev016b_oriented_seats.py
       - name: Fetch and verify source archives
         run: |
           git init "$RUNNER_TEMP/shadow"
@@ -71,6 +73,7 @@ jobs:
             python -B scripts/dev016b_stud_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
           fi
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
+          python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

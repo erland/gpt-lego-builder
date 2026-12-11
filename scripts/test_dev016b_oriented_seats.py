@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Synthetic geometry and orientation tests, no pyldraw3 installation."""
+import unittest
+from connection_profiles import IDENTITY, PROFILES, Pose, apply, determinant
+from dev016b_oriented_seats import FRAMES, selected, frame_inputs, male_centres, protrusions_only_studs, male_pair, male_witnesses
+
+class OrientedTests(unittest.TestCase):
+    def test_six_proper_frames(self):
+        axes=set()
+        for frame in FRAMES:
+            Pose(rotation=frame)
+            self.assertEqual(determinant(frame),1)
+            axes.add(tuple(frame[i] for i in (3,4,5)))
+        self.assertEqual(axes,{(0,1,0),(0,-1,0),(1,0,0),(-1,0,0),(0,0,1),(0,0,-1)})
+        for name in ("Brick 1 x 1 with Studs on 1 Side","Bracket 1 x 2 - 2 x 2","Brick Round 2 x 2","Brick 1 x 1 Headlight"):
+            self.assertTrue(selected(name))
+        self.assertFalse(selected("Technic Axle 4"))
+    def test_male_primitive_and_metadata(self):
+        bounds=((-10,-4,-10),(10,8,10))
+        c=dict(gender="M",sections=[["R",6,4]],position=(0,0,0),caps="one",center=False,
+               slide=False,group="",rotation=IDENTITY)
+        f=dict(kind="stud",role="male",source="ldcad_shadow",confidence=1,occupied=False,centered=False,
+               position=(0,0,0),axis=(0,1,0),sections=[("round",6,4,False)])
+        self.assertEqual(male_centres(bounds,[c],[f],[((0,0,0),(0,-1,0))]),([(0,0,0)],[]))
+        self.assertEqual(male_centres(bounds,[c],[f],[]),([],[(0,0,0)]))
+        f["axis"]=(0,-1,0)
+        self.assertEqual(male_centres(bounds,[c],[f],[((0,0,0),(0,-1,0))]),([],[(0,0,0)]))
+    def test_protrusion_clipping(self):
+        good=[((-4,-4,0),(4,-4,0),(0,0,4)),((-10,0,-10),(10,0,-10),(0,8,0))]
+        self.assertTrue(protrusions_only_studs(good,[(0,0,0)],0))
+        self.assertFalse(protrusions_only_studs(good+[((-8,-2,0),(8,-2,0),(0,0,4))],[(0,0,0)],0))
+        self.assertFalse(protrusions_only_studs(good,[(0,0,0),(20,0,0)],0))
+    def test_male_pair_and_witnesses(self):
+        b=((-10,-4,-10),(10,8,10)); c=[(0,0,0)]
+        p=PROFILES["3022.dat"]
+        self.assertEqual(male_pair(b,c,p,(10,-8,10)),("nominal_witness",1))
+        self.assertEqual(male_pair(b,c,p,(10,-6,10)),("collision",0))
+        self.assertEqual(male_pair(b,c,p,(10,-16,10)),("unsupported",0))
+        self.assertEqual(male_pair(b,c,p,(0,-8,10)),("unsupported",0))
+        self.assertTrue(male_witnesses(b,c))
+if __name__=="__main__":
+    unittest.main()

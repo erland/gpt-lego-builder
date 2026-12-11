@@ -1,0 +1,160 @@
+{
+  "elapsed_seconds": 7.92,
+  "experimental_witness_ids": [
+    "11477.dat",
+    "15068.dat",
+    "15625.dat",
+    "24309.dat",
+    "26603.dat",
+    "3068b.dat",
+    "3069b.dat",
+    "3070b.dat",
+    "48288.dat",
+    "61678.dat",
+    "6636.dat",
+    "6934.dat",
+    "69729.dat",
+    "87079.dat"
+  ],
+  "inventory_exact_id_witness_candidates": {
+    "10270-1": 204,
+    "10281-1": 80,
+    "10311-1": 6,
+    "21309-1": 373,
+    "31058-1": 8,
+    "31088-1": 14,
+    "42009-1": 6,
+    "42110-1": 55,
+    "60312-1": 11,
+    "76908-1": 33
+  },
+  "production_profiles_added": 0,
+  "record_sha256": "7dc89896760c6a518a33c1c9897ec1a88314112f950ec0251fd8d91641125e4d",
+  "regressions": {
+    "11477.dat": {
+      "bottom_seat_candidates": [
+        {
+          "position": [
+            0,
+            0,
+            -10
+          ],
+          "shadow_source": "parts/s/11477s01.dat:8",
+          "shape": "R"
+        }
+      ],
+      "bounds": [
+        [
+          -10,
+          -16.000061,
+          -20
+        ],
+        [
+          10,
+          0,
+          20
+        ]
+      ],
+      "clear_core_seats": [
+        {
+          "position": [
+            0,
+            0,
+            -10
+          ],
+          "shadow_source": "parts/s/11477s01.dat:8",
+          "shape": "R"
+        }
+      ],
+      "coverage": "complete",
+      "description": "Slope Brick Curved  2 x  1",
+      "geometry_complete": true,
+      "intruding_core_seats": [],
+      "shadow_issues": [],
+      "shadow_seating_planes": [
+        -8,
+        0
+      ],
+      "status": "experimental_bottom_witness",
+      "triangle_count": 152,
+      "unmatched_bottom_seats": []
+    },
+    "15068.dat": {
+      "bottom_seat_candidates": [
+        {
+          "position": [
+            -10,
+            0,
+            -10
+          ],
+          "shadow_source": "parts/s/15068s01.dat:8",
+          "shape": "S"
+        },
+        {
+          "position": [
+            10,
+            0,
+            -10
+          ],
+          "shadow_source": "parts/s/15068s01.dat:8",
+          "shape": "S"
+        }
+      ],
+      "bounds": [
+        [
+          -20,
+          -16.000061,
+          -20
+        ],
+        [
+          20,
+          0,
+          20
+        ]
+      ],
+      "clear_core_seats": [
+        {
+          "position": [
+            -10,
+            0,
+            -10
+          ],
+          "shadow_source": "parts/s/15068s01.dat:8",
+          "shape": "S"
+        },
+        {
+          "position": [
+            10,
+            0,
+            -10
+          ],
+          "shadow_source": "parts/s/15068s01.dat:8",
+          "shape": "S"
+        }
+      ],
+      "coverage": "complete",
+      "description": "Slope Brick Curved  2 x  2 x  0.667",
+      "geometry_complete": true,
+      "intruding_core_seats": [],
+      "shadow_issues": [],
+      "shadow_seating_planes": [
+        -8,
+        0
+      ],
+      "status": "experimental_bottom_witness",
+      "triangle_count": 286,
+      "unmatched_bottom_seats": []
+    }
+  },
+  "selected_ids": 32,
+  "status_counts": {
+    "experimental_bottom_witness": 14,
+    "incomplete_geometry_or_metadata": 2,
+    "independent_metadata_unresolved": 16
+  },
+  "witness_count": 952,
+  "source_commit": "97ead6943b37915c34867cb1f0f548b85bd481b5",
+  "research_run": 48855724750,
+  "ordinary_ci_run": 48855724908,
+  "research_artifact": 16559429214
+}

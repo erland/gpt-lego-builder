@@ -839,8 +839,8 @@ practical_connection_coverage:
     owner_handles_distribution_license_compliance: true
   dev016b:
     baseline_main: 5a8d30c425360cac1993527216f97afee2be057c
-    implementation: b1_verified_b2a_bottom_seat_evidence_in_progress
-    verification: b1_ci_pass_b2a_pending
+    implementation: b1_b2a_verified_b2b_oriented_face_evidence_in_progress
+    verification: b1_b2a_ci_pass_b2b_pending
     b1_commit: ed3a178d79f440ce02880d74f8cdbbca0281ce12
     b1_research_run: 48852631236
     b1_ci_run: 48852631320
@@ -853,13 +853,25 @@ practical_connection_coverage:
     b1_index_sha256: f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63
     b1_evidence: docs/evidence/dev016b-b1-results.json
     b2a_scope: bottommost_upright_tile_and_curved_slope_receiver_evidence
-    b2a_verification: pending_ci
+    b2a_verification: ci_pass
+    b2a_commit: 97ead6943b37915c34867cb1f0f548b85bd481b5
+    b2a_research_run: 48855724750
+    b2a_ci_run: 48855724908
+    b2a_research_artifact: 16559429214
+    b2a_selected_ids: 32
+    b2a_experimental_witness_ids: 14
+    b2a_witness_count: 952
+    b2a_elapsed_seconds: 7.92
+    b2a_evidence: docs/evidence/dev016b-b2a-results.json
+    b2a_regression_bottom_witnesses: ['11477', '15068']
+    b2b_scope: oriented_exterior_faces_male_and_female_snot_round_bracket
+    b2b_verification: pending_ci
     evidence: docs/dev-016b-stud-compiler.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
     production_profiles_added: 0
     regression_parts: ['11477', '15068']
-    remaining: b2a_actual_witness_results_broader_families_and_full_catalog_replay
+    remaining: b2b_actual_results_scope_gap_review_and_full_catalog_replay
   next_step: DEV-016B
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
