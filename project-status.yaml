@@ -980,7 +980,14 @@ practical_connection_coverage:
     c2_record_sha256: 40bda3d67e696139a3e6da4180d7af8d95e1772a0dd740c07db2f97107e9d492
     c2_evidence: docs/evidence/dev016c-c2-results.json
     c3a_scope: exact_2l_technic_round_pin_1l_counterbored_hole
-    c3a_verification: pending_ci
+    c3a_verification: failed_friction_reference_nominal_gate
+    c3a_attempt_commit: d725f00baa08a6f5b36fcb7eb4c9dafcc3a64e6b
+    c3a_attempt_research_run: 48933240247
+    c3a_attempt_ci_run: 48933240240
+    c3a_attempt_evidence: docs/evidence/dev016c-c3a-failed-results.json
+    c3a_attempt_strict_pair_count: 68
+    c3a_repair: separate_source_corrobated_elastic_fit_candidates_from_strict_nominal_witnesses
+    c3a_repair_verification: pending_ci
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true

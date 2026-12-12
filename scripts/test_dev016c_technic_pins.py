@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import unittest
-from dev016c_technic_pins import authored, PIN_PROFILE, HOLE_PROFILE, polygon_radial, radial_bands, verdict, witness
+from dev016c_technic_pins import authored, PIN_PROFILE, HOLE_PROFILE, polygon_radial, radial_bands, verdict, witness, friction_source, friction_candidate, friction_verdict, friction_pair
 
 class TechnicTests(unittest.TestCase):
     def test_exact_profile_and_semantics(self):
@@ -29,5 +29,27 @@ class TechnicTests(unittest.TestCase):
         self.assertEqual(verdict(p,h,(0,1,0)),"unsupported")
         self.assertEqual(verdict(p,dict(h,bands={**h["bands"],"shaft":{"min_radius":5.7}})),"interference")
         self.assertEqual(verdict(p,dict(h,bands={**h["bands"],"lip":{"min_radius":6.49}})),"interference")
+    def test_friction_lineage_not_arbitrary_overmeasure(self):
+        raw=b"0 test\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 confric5.dat\n1 16 0 0 0 1 0 0 0 -1 0 0 0 -1 confric5.dat\n"
+        hashes={"p/confric5.dat":"test_hash"}
+        center,axis=(0,0,0),(0,1,0)
+        obs={"reason":"pin_surface_profile_mismatch","bounds":((-8,-20,-8),(8,20,8)),
+             "bands":{k:{"max_radius":r} for k,r in (("collar",8),("shaft",6.251),("lip",6.5))}}
+        self.assertEqual(len(friction_source(raw,hashes,center,axis)),2)
+        p=friction_candidate(obs,raw,hashes,center,axis)
+        self.assertIsNotNone(p)
+        self.assertIsNone(friction_candidate(obs,raw.replace(b"confric5",b"unknown"),hashes,center,axis))
+        self.assertIsNone(friction_candidate(obs,raw+b"3 16 0 0 0 1 0 0 0 1 0\n",hashes,center,axis))
+        self.assertIsNone(friction_candidate(obs,raw.replace(b"1 0 0 0 -1",b"2 0 0 0 -1"),hashes,center,axis))
+        self.assertIsNone(friction_candidate(obs,raw.replace(b"0 -1 0 0 0 -1",b"0 1 0 0 0 1"),hashes,center,axis))
+        self.assertIsNone(friction_candidate(dict(obs,bands={**obs["bands"],"shaft":{"max_radius":6.5}}),raw,hashes,center,axis))
+        h={"opening":(0,0,-10),"insertion_axis":(0,0,1),"bands":{k:{"min_radius":r} for k,r in (("collar",7.85),("shaft",5.89),("lip",7.85))}}
+        self.assertEqual(verdict(p,h),"interference")
+        self.assertEqual(friction_verdict(p,h),"elastic_fit_unverified")
+        self.assertEqual(friction_pair(p,h)["strict_verdict"],"interference")
+        self.assertEqual(friction_verdict(p,h,occupied=True),"occupied")
+        self.assertEqual(friction_verdict(p,h,(1,0,0)),"unsupported")
+        self.assertIsNone(friction_pair(p,dict(h,bands={**h["bands"],"lip":{"min_radius":6.49}})))
+        self.assertIsNone(friction_pair(dict(p,evidence_tier="unknown"),h))
 if __name__=="__main__":
     unittest.main()
