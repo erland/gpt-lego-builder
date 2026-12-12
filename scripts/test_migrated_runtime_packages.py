@@ -164,6 +164,33 @@ def main():
                     path.write_text(json.dumps(m)); output.unlink()
                     run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
                     test('d1b2a_'+ident+'_recess_collision_block',not output.exists())
+            # D2A: query and actual exports from the generated index, not
+            # merely byte parity of the resource or injected research profiles.
+            active=json.loads(run('connection_profiles.py','--list').stdout)['parts']
+            test('d2a_active_exact_ids',len(active)==706 and len({p['part_id'] for p in active})==706)
+            test('d2a_generated_index_count',sum(p['evidence']=='D2A generated and replayed index'
+                for p in active if p.get('kind')=='standard_stud_bottom_receiver_only')==678)
+            if json.loads(catalog.read_text())['source']['kind']=='official_release':
+                for ident,x,y,z in (('3070b.dat',10,-8,10),('3069b.dat',0,-8,10),('11153.dat',10,-24,20)):
+                    m=json.loads(good.read_text())
+                    p=m['submodels'][0]['parts'][0];p['ldraw_part']='3022.dat'
+                    q=json.loads(json.dumps(p));q.update(instance_id='p002',ldraw_part=ident)
+                    q['placement']['position'].update(x=x,y=y,z=z)
+                    m['submodels'][0]['parts'].append(q);m['submodels'][0]['build_steps']=[['p001'],['p002']]
+                    path=workspace/('generated-'+ident+'.json');path.write_text(json.dumps(m))
+                    output=workspace/('generated-'+ident+'.ldr')
+                    run('validate_model.py',path,catalog,'--report',report)
+                    d=json.loads(report.read_text())
+                    test('d2a_'+ident+'_sequence',d['checks']['sequence_connectivity']=='passed' and
+                        len(d['buildability']['edges'])==1)
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr')
+                    test('d2a_'+ident+'_export',ident in output.read_text() and output.read_text().count('0 STEP')==1)
+                    output.unlink()
+                    for name,offset in (('gap',-64),('penetration',2)):
+                        q['placement']['position']['y']=y+offset
+                        path.write_text(json.dumps(m))
+                        run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
+                        test('d2a_'+ident+'_'+name+'_blocked',not output.exists())
             out=workspace/'model.mpd'
             run('validate_model.py',mpd,catalog,'--allow-fixture','--report',report,expected=1)
             test('disconnected_delivery_block',json.loads(report.read_text())['checks']['connectivity']=='failed')

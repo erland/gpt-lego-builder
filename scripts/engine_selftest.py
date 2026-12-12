@@ -26,6 +26,7 @@ def main():
             r = subprocess.run([sys.executable, '-B', str(ROOT/'scripts'/script), *map(str,args)], cwd=w, env=env, capture_output=True, text=True, timeout=120)
             if r.returncode != expected:
                 raise RuntimeError(f'{script}: expected {expected}, got {r.returncode}: {r.stdout} {r.stderr}')
+            return r
         run('validate_catalog.py', catalog)
         run('connection_profiles.py')
         diagnostic=w/'buildability.json'
@@ -103,6 +104,33 @@ def main():
                 q['placement']['position']['z']=-10; path.write_text(json.dumps(m)); out.unlink()
                 run('export_validated_model.py',path,catalog,out,'--format','ldr',expected=1)
                 if out.exists(): raise ValueError('D1B2A recess collision export created')
+        active=json.loads(run('connection_profiles.py','--list').stdout)['parts']
+        if len(active)!=706 or len({p['part_id'] for p in active})!=706:
+            raise ValueError('D2A active index parity failed')
+        if sum(p.get('evidence')=='D2A generated and replayed index' for p in active)!=678:
+            raise ValueError('D2A generated receiver count mismatch')
+        if kind=='official_release':
+            for ident,x,y,z in (('3070b.dat',10,-8,10),('3069b.dat',0,-8,10),('11153.dat',10,-24,20)):
+                m=json.loads(good.read_text())
+                p=m['submodels'][0]['parts'][0];p['ldraw_part']='3022.dat'
+                q=json.loads(json.dumps(p));q.update(instance_id='p002',ldraw_part=ident)
+                q['placement']['position'].update(x=x,y=y,z=z)
+                m['submodels'][0]['parts'].append(q);m['submodels'][0]['build_steps']=[['p001'],['p002']]
+                path=w/('generated-'+ident+'.json');path.write_text(json.dumps(m))
+                output=w/('generated-'+ident+'.ldr')
+                run('validate_model.py',path,catalog,'--report',report)
+                d=json.loads(report.read_text())
+                if d['checks']['sequence_connectivity']!='passed' or len(d['buildability']['edges'])!=1:
+                    raise ValueError('D2A generated receiver sequence failed '+ident)
+                run('export_validated_model.py',path,catalog,output,'--format','ldr')
+                if ident not in output.read_text() or output.read_text().count('0 STEP')!=1:
+                    raise ValueError('D2A generated receiver STEP export failed '+ident)
+                output.unlink()
+                for offset in (-64,2):
+                    q['placement']['position']['y']=y+offset
+                    path.write_text(json.dumps(m))
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
+                    if output.exists(): raise ValueError('D2A invalid generated receiver exported '+ident)
         legacy = ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json'
         blocked = w/'disconnected.mpd'
         run('validate_model.py',legacy,catalog,'--report',report,*flags,expected=1)
