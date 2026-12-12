@@ -66,20 +66,34 @@ def verify(directory,focused):
                   "focused_replayed_ids":len(current),"focused_index_profiles":len(current_index["profiles"]),
                   "production_profiles_added":0}
 
+def verify_checked_in(focused):
+    """No Actions artifact dependency. Compare the regenerated source subset
+    with the exact checked-in index. A manual full run also checks records.
+    """
+    root=Path(__file__).resolve().parents[1]
+    full=read(root/"catalog/verified-stud-profiles.json")["generated_receiver_index"]
+    require(digest(full)==INDEX_SHA,"checked-in index drift")
+    records=read(focused/"d2a-receiver-evidence.json")
+    current=read(focused/"d2a-generated-receiver-index.json")
+    expected={k:v for k,v in full["profiles"].items() if k in records}
+    require(current["profiles"]==expected,"regenerated source subset differs from active index")
+    for k in full.keys()-{"profiles"}:
+        require(current[k]==full[k],"source header drift "+k)
+    summary=read(focused/"d2a-receiver-summary.json")
+    if summary["scope"]=="full_physical_roots_and_exact_physical_inventory_ids":
+        require(digest(current)==INDEX_SHA and digest(records)==RECORD_SHA,
+                "full regenerated index/record drift; review before changing activation")
+    return {"index_sha256":INDEX_SHA,"regenerated_ids":len(records),
+            "regenerated_active_profiles":len(expected),"full":len(records)==9196}
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verified",type=Path,required=True)
+    parser.add_argument("--verified",type=Path,help="Optional archived full evidence directory for historical replay")
     parser.add_argument("--focused",type=Path,required=True)
-    parser.add_argument("--emit-transfer",action="store_true")
     args=parser.parse_args()
-    index,report=verify(args.verified,args.focused)
+    if args.verified:
+        _,report=verify(args.verified,args.focused)
+    else:
+        report=verify_checked_in(args.focused)
     print("DEV016D2A_ACCEPTANCE "+json.dumps(report,sort_keys=True))
-    if args.emit_transfer:
-        raw=json.dumps(index,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)
-        require(raw.isascii() and len(raw)==171675,"unexpected canonical transfer length")
-        # Transfer exact bytes, never round-trip the numbers through JS.
-        chunks=[raw[i:i+3500] for i in range(0,len(raw),3500)]
-        print("DEV016D2A_TRANSFER_META "+json.dumps({"bytes":len(raw),"chunks":len(chunks),"sha256":INDEX_SHA},sort_keys=True))
-        for i,chunk in enumerate(chunks):
-            print("DEV016D2A_TRANSFER_CHUNK "+str(i).zfill(3)+" "+chunk)
 if __name__=="__main__": main()

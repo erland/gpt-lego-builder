@@ -26,6 +26,8 @@ FORMAT="generated-upright-stud-receiver-v1"
 ROOT=Path(__file__).resolve().parents[1]
 REFERENCES=("3022.dat","3023b.dat")
 REGRESSION={"11477.dat","15068.dat"}
+# Historical D2A generation baseline, intentionally excludes the generated
+# runtime extension so regeneration reproduces the same exact index.
 ACTIVE=set(PROFILES)|set(RECEIVER_PROFILES)|set(WHEEL_PARTS)
 
 def full_targets(normal,snapshot):

@@ -40,7 +40,6 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
-  actions: read  # Temporary read-only transfer of the verified D2A artifact.
 jobs:
   research:
     runs-on: ubuntu-latest
@@ -98,6 +97,7 @@ jobs:
             receiver_scope+=(--full)
           fi
           python -B scripts/dev016d_receiver_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research" "${receiver_scope[@]}"
+          python -B scripts/dev016d_receiver_acceptance.py --focused "$RUNNER_TEMP/research"
           if [ "${{ github.event_name == 'workflow_dispatch' }}" = "true" ]; then
             python -B scripts/dev016d_catalog_contract.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
             python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --probe
@@ -111,18 +111,6 @@ jobs:
               python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
             fi
           fi
-      # Temporary one-time transfer; no repository write permission or new full sweep.
-      - name: Fetch verified D2A full-catalog evidence
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 32
-        uses: actions/download-artifact@v4
-        with:
-          name: dev-016b-stud-compiler-evidence
-          path: ${{ runner.temp }}/d2a-verified
-          run-id: 48949189480
-          github-token: ${{ github.token }}
-      - name: Validate full index and replay archived witnesses
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 32
-        run: python -B scripts/dev016d_receiver_acceptance.py --verified "$RUNNER_TEMP/d2a-verified" --focused "$RUNNER_TEMP/research" --emit-transfer
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,7 +1,7 @@
 """DEV-014A: conservative nominal standard-stud seating, not a physics engine.
 
 Independent of the model schema, catalogue descriptions, renderer and runtime.
-Only explicit, reviewed unpatterned part IDs and studs-up orthogonal yaw.
+Exact evidence-bound part IDs, including generated scoped receivers, and studs-up orthogonal yaw.
 No claim of a physical impossibility when a standard match is absent.
 """
 from __future__ import annotations
@@ -15,7 +15,8 @@ from math import isfinite
 from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
-PROFILE_VERSION = "standard-stud-wheel-multilevel-v6"
+PROFILE_VERSION = "standard-stud-wheel-generated-receivers-v7"
+GENERATED_RECEIVER_SHA256 = "378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4"
 MULTILEVEL_PROFILE_SHA256 = "b2e318e6e83a0bf39851fa67ecdabbe6008d84b6761437fb97897c18e7c137e9"
 BOTTOM_RECEIVER_SHA256 = "46ae896fda77fbbbce49b871260d1c7bc12c553496687a36e561cfd22afef801"
 B2A_RECORD_SHA256 = "7dc89896760c6a518a33c1c9897ec1a88314112f950ec0251fd8d91641125e4d"
@@ -247,6 +248,48 @@ HOLDER_PROFILE = Profile(HOLDER,*WHEEL_KIT["holder_body_half_x_z_height"],
                          "F4 official LDraw snapshot","https://library.ldraw.org/parts/9108")
 WHEEL_PARTS = frozenset((HOLDER,WHEEL))
 
+def load_generated_receivers(root=Path(__file__).resolve().parents[1]):
+    """Activate the exact independently replayed D2A index, not arbitrary
+    candidates. The historical candidate-only label remains in the payload
+    as provenance; approval is this digest-bound, scope-limited loader.
+    """
+    data=json.loads(resource_path(root,"catalog/verified-stud-profiles.json").read_text(encoding="utf-8"))
+    index=data["generated_receiver_index"]
+    actual=sha256(json.dumps(index,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+    if (actual!=GENERATED_RECEIVER_SHA256 or data["generated_receiver_index_sha256"]!=actual
+            or index["format"]!="generated-upright-stud-receiver-v1"
+            or index["scope"]!="candidate_only_scoped_upright_receiver"
+            or index["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT
+            or index["shadow_commit"]!=data["shadow_commit"]
+            or index["geometry_archive_sha256"]!="5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241"
+            or index["normalization_mapping_sha256"]!="5e066366f4d800d6ecd4bd0b55dac06e1707da7100c3bd9485a44cb9c625a64c"
+            or index["pyldraw3_commit"]!="b68587999163fa24d92a82cbcc9430ae004201f6"):
+        raise ValueError("Generated receiver index/source digest mismatch")
+    rows=index["profiles"]
+    if len(rows)!=678 or set(rows)&(set(PROFILES)|set(RECEIVER_PROFILES)|WHEEL_PARTS):
+        raise ValueError("Generated receiver index partition mismatch")
+    result={}
+    for ident,row in sorted(rows.items()):
+        if (not ident.endswith(".dat") or ident!=ident.lower() or "/" in ident or "\\" in ident
+                or set(row)!={"seats","boxes"}):
+            raise ValueError("Invalid generated receiver ID")
+        seats=tuple(sorted(finite_tuple(p,3) for p in row["seats"]))
+        boxes=tuple((finite_tuple(lo,3),finite_tuple(hi,3)) for lo,hi in row["boxes"])
+        if (not 1<=len(seats)<=256 or len(set(seats))!=len(seats)
+                or not 1<=len(boxes)<=16
+                or any(not -320<=lo[i]<hi[i]<=320 for lo,hi in boxes for i in range(3))
+                or any(not near(a[1][1],b[0][1]) for a,b in zip(boxes,boxes[1:]))
+                or any(not any(near(p[1],hi[1]) and p[1]-4>=lo[1]-TOL
+                              and all(lo[i]-TOL<=p[i]-6 and p[i]+6<=hi[i]+TOL for i in (0,2))
+                              for lo,hi in boxes) for p in seats)):
+            raise ValueError("Invalid generated receiver shape: "+ident)
+        result[ident]=LevelReceiver(seats,boxes)
+    return MappingProxyType(result)
+
+GENERATED_RECEIVERS=load_generated_receivers()
+SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(GENERATED_RECEIVERS)
+ACTIVE_PART_IDS=frozenset(PROFILES)|frozenset(RECEIVER_PROFILES)|WHEEL_PARTS|frozenset(GENERATED_RECEIVERS)
+
 def box_at(pose,low,high):
     corners=[pose.point((x,y,z)) for x in (low[0],high[0])
              for y in (low[1],high[1]) for z in (low[2],high[2])]
@@ -296,6 +339,8 @@ def place(part_id,pose,*,profiles=PROFILES,research_receivers=None):
     # Explicit offline compiler test injection only. Production validation
     # never supplies research_receivers; a candidate is not an active profile.
     level=research_receivers.get(ident) if research_receivers is not None else None
+    if level is None and profiles is PROFILES:
+        level=GENERATED_RECEIVERS.get(ident)
     if level is not None or (profiles is PROFILES and ident in RECEIVER_PROFILES):
         if level is None:
             p=RECEIVER_PROFILES[ident]
@@ -415,17 +460,20 @@ def part_support(ident):
                 "evidence":"D1B2A independently checked support plate" if ident in SUPPORT_PLATES else
                            "B1 digest-bound rectangle" if ident in RECTANGULAR_EXTENSION else "legacy reviewed rectangle",
                 **({"canonical_part_id":REVIEWED_IDENTITY_ALIASES[ident]} if ident in REVIEWED_IDENTITY_ALIASES else {})}
-    if ident in RECEIVER_PROFILES:
-        p=RECEIVER_PROFILES[ident]
-        level=MULTILEVEL_RECEIVERS.get(ident)
-        seats=level.seats if level else p.seats
-        boxes=level.boxes if level else (p.bounds,)
+    if ident in RECEIVER_PROFILES or ident in GENERATED_RECEIVERS:
+        level=GENERATED_RECEIVERS.get(ident) or MULTILEVEL_RECEIVERS.get(ident)
+        if level is None:
+            p=RECEIVER_PROFILES[ident]
+            level=LevelReceiver(p.seats,(p.bounds,))
+        seats=level.seats
+        boxes=level.boxes
         return {"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_bottom_receiver_only",
                 "body_bounds_ldu":[[min(b[0][i] for b in boxes) for i in range(3)],
                                    [max(b[1][i] for b in boxes) for i in range(3)]],
                 "body_boxes_ldu":boxes,"bottom_seats_ldu":seats,
                 "seating_planes_ldu":sorted({v[1] for v in seats}),"orientations":"upright cardinal yaw only",
-                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"limitations":"no top/side attachment; conservative horizontal slab envelopes"}
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"limitations":"no top/side attachment; conservative horizontal slab envelopes",
+                "evidence":"D2A generated and replayed index" if ident in GENERATED_RECEIVERS else "D1B reviewed receiver"}
     if ident in WHEEL_PARTS:
         return {"part_id":ident,"status":"supported_in_scope","kind":"fixed_wheel_kit",
                 "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"orientations":"fixed reviewed poses only"}
@@ -439,9 +487,10 @@ if __name__=="__main__":
     group.add_argument("--list",action="store_true",help="List all active exact-ID profiles")
     args=parser.parse_args()
     if args.part or args.list:
-        ids=sorted(set(PROFILES)|WHEEL_PARTS|set(RECEIVER_PROFILES)) if args.list else args.part
+        ids=sorted(ACTIVE_PART_IDS) if args.list else args.part
         print(json.dumps({"profile_version":PROFILE_VERSION,"parts":[part_support(k) for k in ids]},sort_keys=True))
     else:
         smoke_check()
         assert len(RECTANGULAR_EXTENSION)==12 and len(SUPPORT_PLATES)==2 and len(PROFILES)==24
+        assert len(GENERATED_RECEIVERS)==678 and len(ACTIVE_PART_IDS)==706
         print("Connection profile primitive smoke: PASS (scope-limited standard seating)")
