@@ -1,18 +1,5 @@
 name: DEV-016C mechanical compiler
 on:
-  pull_request:
-    paths:
-      - 'scripts/dev016c_*.py'
-      - 'scripts/test_dev016c_*.py'
-      - 'scripts/verify_wheel_kit_sources.py'
-      - '.github/workflows/dev016c-mechanical-compiler.yml'
-      - 'scripts/dev016b_bottom_seats.py'
-      - 'scripts/dev016b_stud_compiler.py'
-      - 'scripts/dev016a_normalize.py'
-      - 'scripts/audit_shadow_sources.py'
-      - 'scripts/read_shadow_connectors.py'
-      - 'catalog/source.yaml'
-      - 'docs/evidence/dev016a-inventory-snapshot.json'
   workflow_dispatch:
     inputs:
       full_catalog:
