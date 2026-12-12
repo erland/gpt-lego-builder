@@ -1,0 +1,662 @@
+{
+  "centered_bore_ids": [
+    "11208.dat",
+    "11208c01.dat"
+  ],
+  "elapsed_seconds": 4.45,
+  "inventory_exact_id_candidates": {
+    "10270-1": {
+      "c1_c2_union_exact_id_witness_units": 2,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 2504
+    },
+    "10281-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 878
+    },
+    "10311-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 608
+    },
+    "21309-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 1969
+    },
+    "31058-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 174
+    },
+    "31088-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 230
+    },
+    "42009-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 2607
+    },
+    "42110-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 2573
+    },
+    "60312-1": {
+      "c1_c2_union_exact_id_witness_units": 5,
+      "c2_incremental_exact_id_witness_units": 5,
+      "total": 94
+    },
+    "76908-1": {
+      "c1_c2_union_exact_id_witness_units": 0,
+      "c2_incremental_exact_id_witness_units": 0,
+      "total": 262
+    }
+  },
+  "nested_holder_ids": [
+    "18892.dat",
+    "24055.dat",
+    "2926.dat",
+    "30242.dat",
+    "4600.dat",
+    "65202.dat"
+  ],
+  "official_recipe_count": 73,
+  "pair_witness_count": 64,
+  "production_profiles_added": 0,
+  "recipe_errors": {},
+  "record_sha256": "40bda3d67e696139a3e6da4180d7af8d95e1772a0dd740c07db2f97107e9d492",
+  "regression_60312": {
+    "chassis_record": {
+      "centered_bore_metadata_count": 0,
+      "male_metadata_count": 8,
+      "matched_pin_count": 4,
+      "nested_pin_count": 4,
+      "pin_geometry_rejections": 0,
+      "rejected_pin_instances": [],
+      "status": "scoped_interface_evidence"
+    },
+    "chassis_rim_witnesses": [
+      {
+        "checks": {
+          "gap": "unsupported",
+          "noncollinear_axis": "unsupported",
+          "occupied": "occupied",
+          "offset": "unsupported",
+          "penetration": "collision",
+          "seated": "nominal_witness"
+        },
+        "holder": "65202.dat",
+        "max_body_axial_in_rim_prism": -2,
+        "pin_anchor": [
+          -42,
+          5,
+          80
+        ],
+        "pin_axis": [
+          -1,
+          0,
+          0
+        ],
+        "rim": "11208.dat",
+        "rim_axis": [
+          0,
+          0,
+          1
+        ],
+        "rim_opening": [
+          0,
+          0,
+          -12.5
+        ],
+        "rim_pose_relative_holder": {
+          "position": [
+            -54.5,
+            5,
+            80
+          ],
+          "rotation": [
+            0,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "checks": {
+          "gap": "unsupported",
+          "noncollinear_axis": "unsupported",
+          "occupied": "occupied",
+          "offset": "unsupported",
+          "penetration": "collision",
+          "seated": "nominal_witness"
+        },
+        "holder": "65202.dat",
+        "max_body_axial_in_rim_prism": -2,
+        "pin_anchor": [
+          -42,
+          5,
+          80
+        ],
+        "pin_axis": [
+          -1,
+          0,
+          0
+        ],
+        "rim": "11208.dat",
+        "rim_axis": [
+          0,
+          0,
+          -1
+        ],
+        "rim_opening": [
+          0,
+          0,
+          12.5
+        ],
+        "rim_pose_relative_holder": {
+          "position": [
+            -54.5,
+            5,
+            80
+          ],
+          "rotation": [
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "checks": {
+          "gap": "unsupported",
+          "noncollinear_axis": "unsupported",
+          "occupied": "occupied",
+          "offset": "unsupported",
+          "penetration": "collision",
+          "seated": "nominal_witness"
+        },
+        "holder": "65202.dat",
+        "max_body_axial_in_rim_prism": -2,
+        "pin_anchor": [
+          42,
+          5,
+          80
+        ],
+        "pin_axis": [
+          1,
+          0,
+          0
+        ],
+        "rim": "11208.dat",
+        "rim_axis": [
+          0,
+          0,
+          1
+        ],
+        "rim_opening": [
+          0,
+          0,
+          -12.5
+        ],
+        "rim_pose_relative_holder": {
+          "position": [
+            54.5,
+            5,
+            80
+          ],
+          "rotation": [
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "checks": {
+          "gap": "unsupported",
+          "noncollinear_axis": "unsupported",
+          "occupied": "occupied",
+          "offset": "unsupported",
+          "penetration": "collision",
+          "seated": "nominal_witness"
+        },
+        "holder": "65202.dat",
+        "max_body_axial_in_rim_prism": -2,
+        "pin_anchor": [
+          42,
+          5,
+          80
+        ],
+        "pin_axis": [
+          1,
+          0,
+          0
+        ],
+        "rim": "11208.dat",
+        "rim_axis": [
+          0,
+          0,
+          -1
+        ],
+        "rim_opening": [
+          0,
+          0,
+          12.5
+        ],
+        "rim_pose_relative_holder": {
+          "position": [
+            54.5,
+            5,
+            80
+          ],
+          "rotation": [
+            0,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "checks": {
+          "gap": "unsupported",
+          "noncollinear_axis": "unsupported",
+          "occupied": "occupied",
+          "offset": "unsupported",
+          "penetration": "collision",
+          "seated": "nominal_witness"
+        },
+        "holder": "65202.dat",
+        "max_body_axial_in_rim_prism": -2,
+        "pin_anchor": [
+          42,
+          5,
+          -80
+        ],
+        "pin_axis": [
+          1,
+          0,
+          0
+        ],
+        "rim": "11208.dat",
+        "rim_axis": [
+          0,
+          0,
+          1
+        ],
+        "rim_opening": [
+          0,
+          0,
+          -12.5
+        ],
+        "rim_pose_relative_holder": {
+          "position": [
+            54.5,
+            5,
+            -80
+          ],
+          "rotation": [
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "checks": {
+          "gap": "unsupported",
+          "noncollinear_axis": "unsupported",
+          "occupied": "occupied",
+          "offset": "unsupported",
+          "penetration": "collision",
+          "seated": "nominal_witness"
+        },
+        "holder": "65202.dat",
+        "max_body_axial_in_rim_prism": -2,
+        "pin_anchor": [
+          42,
+          5,
+          -80
+        ],
+        "pin_axis": [
+          1,
+          0,
+          0
+        ],
+        "rim": "11208.dat",
+        "rim_axis": [
+          0,
+          0,
+          -1
+        ],
+        "rim_opening": [
+          0,
+          0,
+          12.5
+        ],
+        "rim_pose_relative_holder": {
+          "position": [
+            54.5,
+            5,
+            -80
+          ],
+          "rotation": [
+            0,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "checks": {
+          "gap": "unsupported",
+          "noncollinear_axis": "unsupported",
+          "occupied": "occupied",
+          "offset": "unsupported",
+          "penetration": "collision",
+          "seated": "nominal_witness"
+        },
+        "holder": "65202.dat",
+        "max_body_axial_in_rim_prism": -2,
+        "pin_anchor": [
+          -42,
+          5,
+          -80
+        ],
+        "pin_axis": [
+          -1,
+          0,
+          0
+        ],
+        "rim": "11208.dat",
+        "rim_axis": [
+          0,
+          0,
+          1
+        ],
+        "rim_opening": [
+          0,
+          0,
+          -12.5
+        ],
+        "rim_pose_relative_holder": {
+          "position": [
+            -54.5,
+            5,
+            -80
+          ],
+          "rotation": [
+            0,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "checks": {
+          "gap": "unsupported",
+          "noncollinear_axis": "unsupported",
+          "occupied": "occupied",
+          "offset": "unsupported",
+          "penetration": "collision",
+          "seated": "nominal_witness"
+        },
+        "holder": "65202.dat",
+        "max_body_axial_in_rim_prism": -2,
+        "pin_anchor": [
+          -42,
+          5,
+          -80
+        ],
+        "pin_axis": [
+          -1,
+          0,
+          0
+        ],
+        "rim": "11208.dat",
+        "rim_axis": [
+          0,
+          0,
+          -1
+        ],
+        "rim_opening": [
+          0,
+          0,
+          12.5
+        ],
+        "rim_pose_relative_holder": {
+          "position": [
+            -54.5,
+            5,
+            -80
+          ],
+          "rotation": [
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "official_recipe": {
+      "components": [
+        {
+          "color": "16",
+          "id": "11208.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "rim",
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sha256": "4c7fc8e391825afc3c8695bd5e1c1127f502a102b384877ff4b0d3cbc6fcb82f"
+        },
+        {
+          "color": "256",
+          "id": "11209.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "role": "tyre",
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "sha256": "d6d526167fce71a93bd6e95cd09c0e9670442a543e86840c43d6f587e3463962"
+        }
+      ],
+      "evidence_tier": "official_two_component_recipe_only",
+      "official_shortcut": "11208c01.dat",
+      "root_sha256": "e073e51a3701ad690dd22be0efd85450b238457e1c45c49e8ab0fc904d721693",
+      "tyre_fit_independently_verified": false
+    },
+    "rim_record": {
+      "bore_observations": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "bounds": [
+            [
+              -18.2,
+              0,
+              -18.2
+            ],
+            [
+              18.2,
+              25,
+              18.2
+            ]
+          ],
+          "opening": [
+            0,
+            0,
+            -12.5
+          ],
+          "reason": "pass",
+          "sampled_radial_clearance": {
+            "0.5": 3.898532,
+            "10.5": 5.554244,
+            "11.01": 5.554244,
+            "11.25": 5.554244,
+            "11.5": 5.554244,
+            "11.75": 5.554244,
+            "11.99": 5.554244,
+            "12.5": 5.554244,
+            "13.01": 5.554244,
+            "13.5": 5.554244,
+            "13.99": 5.554244,
+            "14.5": 5.554244,
+            "16.0": 3.917325,
+            "20.0": 3.901375,
+            "24.5": 3.898532,
+            "5.0": 3.901375,
+            "9.0": 3.917325
+          }
+        },
+        {
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "bounds": [
+            [
+              -18.2,
+              0,
+              -18.2
+            ],
+            [
+              18.2,
+              25,
+              18.2
+            ]
+          ],
+          "opening": [
+            0,
+            0,
+            12.5
+          ],
+          "reason": "pass",
+          "sampled_radial_clearance": {
+            "0.5": 3.898532,
+            "10.5": 5.554244,
+            "11.01": 5.554244,
+            "11.25": 5.554244,
+            "11.5": 5.554244,
+            "11.75": 5.554244,
+            "11.99": 5.554244,
+            "12.5": 5.554244,
+            "13.01": 5.554244,
+            "13.5": 5.554244,
+            "13.99": 5.554244,
+            "14.5": 5.554244,
+            "16.0": 3.917325,
+            "20.0": 3.901375,
+            "24.5": 3.898532,
+            "5.0": 3.901375,
+            "9.0": 3.917325
+          }
+        }
+      ],
+      "bore_rejections": [],
+      "centered_bore_metadata_count": 1,
+      "male_metadata_count": 0,
+      "status": "scoped_interface_evidence"
+    }
+  },
+  "selected_ids": 20,
+  "status_counts": {
+    "no_conservative_witness": 12,
+    "scoped_interface_evidence": 8
+  },
+  "witness_holder_ids": [
+    "18892.dat",
+    "24055.dat",
+    "2926.dat",
+    "30242.dat",
+    "4600.dat",
+    "65202.dat"
+  ],
+  "witness_rim_ids": [
+    "11208.dat",
+    "11208c01.dat"
+  ],
+  "source_commit": "c641a2ba85f525b1f390749a766d60939a0f9b9a",
+  "research_run": 48881475119,
+  "ordinary_ci_run": 48881475134,
+  "research_artifact": 16570189869
+}

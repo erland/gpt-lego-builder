@@ -948,8 +948,8 @@ practical_connection_coverage:
     remaining: mechanical_families_DEV016C_then_scoped_runtime_integration_and_gap_closure_DEV016D_E
   dev016c:
     baseline_main: 6e2a5ddfbd49ad832604f557eb421b742d282280
-    implementation: c1_verified_c2_nested_centered_wheels_in_progress
-    verification: c1_ci_pass_c2_pending
+    implementation: c1_c2_verified_c3a_technic_round_pins_in_progress
+    verification: c1_c2_ci_pass_c3a_pending
     c1_commit: 9fea9637f0d890fc2ff62e8deb410e4ea3f43891
     c1_research_run: 48875725328
     c1_ci_run: 48875725018
@@ -967,14 +967,27 @@ practical_connection_coverage:
     c2_attempt_ci_run: 48877947248
     c2_attempt_evidence: docs/evidence/dev016c-c2-failed-results.json
     c2_repair: actual_bore_transitions_isometric_nested_pins_local_prism_clearance
-    c2_repair_verification: pending_ci
+    c2_repair_verification: ci_pass
+    c2_verified_commit: c641a2ba85f525b1f390749a766d60939a0f9b9a
+    c2_research_run: 48881475119
+    c2_ci_run: 48881475134
+    c2_research_artifact: 16570189869
+    c2_pair_witness_count: 64
+    c2_holder_ids: 6
+    c2_rim_ids: 2
+    c2_60312_anchor_count: 4
+    c2_official_recipe_count: 73
+    c2_record_sha256: 40bda3d67e696139a3e6da4180d7af8d95e1772a0dd740c07db2f97107e9d492
+    c2_evidence: docs/evidence/dev016c-c2-results.json
+    c3a_scope: exact_2l_technic_round_pin_1l_counterbored_hole
+    c3a_verification: pending_ci
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
     production_profiles_added: 0
     scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
     regression_set_60312: ['11208', '11209', '65202']
-    remaining: actual_c2_results_independent_tyre_fit_technic_axle_clip_hinge_and_catalog_replay
+    remaining: actual_c3a_results_cross_axles_clips_hinges_independent_tyre_fit_catalog_replay
   next_step: DEV-016C
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
