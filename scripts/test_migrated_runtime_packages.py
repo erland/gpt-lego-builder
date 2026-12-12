@@ -96,6 +96,28 @@ def main():
             test('fixture_validation_pass',json.loads(report.read_text())['result']=='pass')
             ldr=workspace/'model.ldr'; run('export_validated_model.py',good,catalog,ldr,'--format','ldr','--allow-fixture')
             test('ldr_export',ldr.exists() and '3001.dat' in ldr.read_text())
+            # D1A: new profile query and actual positive and blocked delivery.
+            query=json.loads(run('connection_profiles.py','--part','11212.dat','11477.dat').stdout)
+            test('d1a_scoped_query',query['parts'][0]['status']=='supported_in_scope' and query['parts'][1]['status']=='unsupported')
+            if json.loads(catalog.read_text())['source']['kind']=='official_release':
+                d1=json.loads(good.read_text())
+                p=d1['submodels'][0]['parts'][0]
+                p['ldraw_part']='11212.dat'
+                q=json.loads(json.dumps(p))
+                q['instance_id']='p002'; q['placement']['position']['y']=-8
+                d1['submodels'][0]['parts'].append(q)
+                d1['submodels'][0]['build_steps']=[['p001'],['p002']]
+                d1path=workspace/'d1a.json'; d1path.write_text(json.dumps(d1))
+                d1out=workspace/'d1a.ldr'
+                run('validate_model.py',d1path,catalog,'--report',report)
+                test('d1a_sequence_pass',json.loads(report.read_text())['checks']['sequence_connectivity']=='passed')
+                run('export_validated_model.py',d1path,catalog,d1out,'--format','ldr')
+                test('d1a_actual_export',d1out.read_text().count('11212.dat')==2)
+                q['placement']['position']['y']=-16
+                d1path.write_text(json.dumps(d1))
+                d1out.unlink()
+                run('export_validated_model.py',d1path,catalog,d1out,'--format','ldr',expected=1)
+                test('d1a_disconnected_no_export',not d1out.exists())
             out=workspace/'model.mpd'
             run('validate_model.py',mpd,catalog,'--allow-fixture','--report',report,expected=1)
             test('disconnected_delivery_block',json.loads(report.read_text())['checks']['connectivity']=='failed')

@@ -782,7 +782,7 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: dev016c_complete_dev016d_next
+  status: dev016d_in_progress
   owner_goal: broad_majority_of_real_lego_parts
   dev016a:
     baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
@@ -1096,6 +1096,21 @@ practical_connection_coverage:
     scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
     regression_set_60312: ['11208', '11209', '65202']
     remaining: dev016d_gap_closure_and_production_integration_dev016e_broad_acceptance
+  dev016d:
+    baseline_main: 6553db64d24469bb6a11f4ad8d731fbdaa00da61
+    implementation: d1a_digest_bound_rectangular_runtime_profiles_in_progress
+    verification: pending_actual_ci
+    d1a_scope: activate_only_12_new_b1_rectangles_existing_validator
+    d1a_b1_index_sha256: f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63
+    d1a_previous_rectangular_profiles: 10
+    d1a_expected_rectangular_profiles: 22
+    d1a_expected_active_exact_ids_including_fixed_wheel_kit: 24
+    d1a_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    d1a_geometry_archive_sha256: 5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241
+    d1a_evidence: docs/dev-016d-production-integration.md
+    production_gate_policy_changed: false
+    release_authorization: false
+    remaining: actual_d1a_ci_geometry_and_package_acceptance_then_general_scoped_stud_body_and_mechanical_integration
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
@@ -1111,7 +1126,7 @@ practical_connection_coverage:
     DEV-016A: complete
     DEV-016B: complete
     DEV-016C: complete
-    DEV-016D: planned
+    DEV-016D: in_progress
     DEV-016E: planned
   export_gate_changed: false
   manual_physical_studio_acceptance: not_run

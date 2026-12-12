@@ -47,6 +47,22 @@ def main():
         run('validate_model.py',good,catalog,'--report',report,*flags)
         if json.loads(report.read_text())['result'] != 'pass':
             raise ValueError('Model validation failed')
+        if kind=='official_release':
+            d1=json.loads(good.read_text())
+            p=d1['submodels'][0]['parts'][0]; p['ldraw_part']='11212.dat'
+            q=json.loads(json.dumps(p)); q['instance_id']='p002'; q['placement']['position']['y']=-8
+            d1['submodels'][0]['parts'].append(q)
+            d1['submodels'][0]['build_steps']=[['p001'],['p002']]
+            path=w/'d1a.json'; path.write_text(json.dumps(d1)); out=w/'d1a.ldr'
+            run('validate_model.py',path,catalog,'--report',report)
+            if json.loads(report.read_text())['checks']['sequence_connectivity']!='passed':
+                raise ValueError('D1A sequence validation failed')
+            run('export_validated_model.py',path,catalog,out,'--format','ldr')
+            if out.read_text().count('11212.dat')!=2: raise ValueError('D1A export mismatch')
+            q['placement']['position']['y']=-16
+            path.write_text(json.dumps(d1)); out.unlink()
+            run('export_validated_model.py',path,catalog,out,'--format','ldr',expected=1)
+            if out.exists(): raise ValueError('D1A disconnected export created')
         legacy = ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json'
         blocked = w/'disconnected.mpd'
         run('validate_model.py',legacy,catalog,'--report',report,*flags,expected=1)
