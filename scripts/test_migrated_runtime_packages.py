@@ -138,6 +138,32 @@ def main():
                     path.write_text(json.dumps(m)); output.unlink()
                     run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
                     test('d1b1_'+ident+'_gap_block',not output.exists())
+            # D1B2A: actual three-part assembly, two distinct slope seat levels.
+            if json.loads(catalog.read_text())['source']['kind']=='official_release':
+                for ident,x,spacer in (('11477.dat',-10,'3023.dat'),('15068.dat',0,'3023b.dat')):
+                    m=json.loads(good.read_text())
+                    p=m['submodels'][0]['parts'][0]; p['ldraw_part']='3022.dat'
+                    q=json.loads(json.dumps(p)); q.update(instance_id='p002',ldraw_part=spacer)
+                    q['placement']['position'].update(x=0,y=-8,z=10)
+                    s=json.loads(json.dumps(p)); s.update(instance_id='p003',ldraw_part=ident)
+                    s['placement']['position'].update(x=x,y=0,z=0)
+                    m['submodels'][0]['parts'].extend((q,s))
+                    m['submodels'][0]['build_steps']=[['p001'],['p002'],['p003']]
+                    path=workspace/('multilevel-'+ident+'.json'); path.write_text(json.dumps(m))
+                    output=workspace/('multilevel-'+ident+'.ldr')
+                    run('validate_model.py',path,catalog,'--report',report)
+                    d=json.loads(report.read_text())
+                    test('d1b2a_'+ident+'_sequence',d['checks']['sequence_connectivity']=='passed')
+                    test('d1b2a_'+ident+'_two_levels',len(d['buildability']['edges'])==3 and
+                        {p[1] for edge in d['buildability']['edges'] if any(a[-1]=='p003' for a in (edge['a'],edge['b']))
+                         for p in edge['centres_ldu']}=={0,-8})
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr')
+                    test('d1b2a_'+ident+'_export',all(k in output.read_text() for k in ('3022.dat',spacer,ident)) and
+                         output.read_text().count('0 STEP')==2)
+                    q['placement']['position']['z']=-10
+                    path.write_text(json.dumps(m)); output.unlink()
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
+                    test('d1b2a_'+ident+'_recess_collision_block',not output.exists())
             out=workspace/'model.mpd'
             run('validate_model.py',mpd,catalog,'--allow-fixture','--report',report,expected=1)
             test('disconnected_delivery_block',json.loads(report.read_text())['checks']['connectivity']=='failed')

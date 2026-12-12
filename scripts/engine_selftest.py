@@ -79,6 +79,30 @@ def main():
                 q['placement']['position']['y']=-8; path.write_text(json.dumps(m)); out.unlink()
                 run('export_validated_model.py',path,catalog,out,'--format','ldr',expected=1)
                 if out.exists(): raise ValueError('D1B1 gap export created')
+        if kind=='official_release':
+            for ident,x,spacer in (('11477.dat',-10,'3023.dat'),('15068.dat',0,'3023b.dat')):
+                m=json.loads(good.read_text())
+                p=m['submodels'][0]['parts'][0]; p['ldraw_part']='3022.dat'
+                q=json.loads(json.dumps(p)); q.update(instance_id='p002',ldraw_part=spacer)
+                q['placement']['position'].update(x=0,y=-8,z=10)
+                s=json.loads(json.dumps(p)); s.update(instance_id='p003',ldraw_part=ident)
+                s['placement']['position'].update(x=x,y=0,z=0)
+                m['submodels'][0]['parts'].extend((q,s))
+                m['submodels'][0]['build_steps']=[['p001'],['p002'],['p003']]
+                path=w/('multilevel-'+ident+'.json'); path.write_text(json.dumps(m))
+                out=w/('multilevel-'+ident+'.ldr')
+                run('validate_model.py',path,catalog,'--report',report)
+                d=json.loads(report.read_text())
+                if (d['checks']['sequence_connectivity']!='passed' or len(d['buildability']['edges'])!=3 or
+                    {p[1] for edge in d['buildability']['edges'] if any(a[-1]=='p003' for a in (edge['a'],edge['b']))
+                     for p in edge['centres_ldu']}!={0,-8}):
+                    raise ValueError('D1B2A two-level sequence/edge validation failed')
+                run('export_validated_model.py',path,catalog,out,'--format','ldr')
+                if not all(k in out.read_text() for k in ('3022.dat',spacer,ident)) or out.read_text().count('0 STEP')!=2:
+                    raise ValueError('D1B2A three-part STEP export mismatch')
+                q['placement']['position']['z']=-10; path.write_text(json.dumps(m)); out.unlink()
+                run('export_validated_model.py',path,catalog,out,'--format','ldr',expected=1)
+                if out.exists(): raise ValueError('D1B2A recess collision export created')
         legacy = ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json'
         blocked = w/'disconnected.mpd'
         run('validate_model.py',legacy,catalog,'--report',report,*flags,expected=1)

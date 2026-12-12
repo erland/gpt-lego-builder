@@ -134,6 +134,16 @@ def main():
     a.report.write_text(json.dumps(evidence,indent=2,sort_keys=True)+"\n")
     print("DEV016D1A_SOURCE_PASS "+json.dumps({"new_profiles":len(extension["parts"]),"index_sha256":B1_INDEX_SHA256,
                                              "geometry_archive_sha256":frozen},sort_keys=True))
+    from dev016d_multilevel_seats import verify_geometry
+    from connection_profiles import SUPPORT_PLATES,MULTILEVEL_PROFILE_SHA256
+    plate_evidence=check(a.archive,SUPPORT_PLATES)
+    level_evidence=verify_geometry(a.archive)
+    evidence["dev016d1b2a"]={"result":"pass","profile_sha256":MULTILEVEL_PROFILE_SHA256,
+                           "support_plates":plate_evidence["parts"],"multilevel":level_evidence}
+    a.report.write_text(json.dumps(evidence,indent=2,sort_keys=True)+"\n")
+    print("DEV016D1B2A_SOURCE_PASS "+json.dumps({"profile_sha256":MULTILEVEL_PROFILE_SHA256,
+        "plates":sorted(SUPPORT_PLATES),"receivers":{k:{"planes":v["planes"],"triangle_count":v["triangle_count"]}
+          for k,v in level_evidence["receivers"].items()}},sort_keys=True))
 
 if __name__=="__main__":
     main()
