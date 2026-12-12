@@ -6,14 +6,14 @@ import argparse,json
 from collections import Counter
 from pathlib import Path
 from assembly_graph import PhysicalPart,analyze
-from connection_profiles import compile_supplier,Pose,apply,multiply
+from connection_profiles import compile_supplier,Pose,apply,multiply,near
 from dev016a_normalize import digest
 
 def node(name,ident,pos=(0,0,0),rot=(1,0,0,0,1,0,0,0,1)):
     return PhysicalPart((name,),ident,Pose(pos,rot))
 
-def replay(index,records):
-    profiles=index["profiles"]
+def replay(index,records,*,shared=None):
+    profiles=index["profiles"] if shared is None else {k:index["profiles"][k] for k in shared}
     accepted={}
     rejected={}
     counts=Counter()
@@ -26,7 +26,7 @@ def replay(index,records):
         except ValueError as exc:
             rejected[ident]=str(exc)
             continue
-        injection={ident:candidate}
+        injection={ident:candidate} if shared is None else shared
         s=node("supplier",ident)
         def run(*others):
             return analyze((s,*others),research_suppliers=injection)
@@ -39,13 +39,20 @@ def replay(index,records):
                 # If both parts have the same ID, the shared profile applies
                 # to both, so occupancy is checked on the actual same geometry.
                 result=run(r)
-                if result["result"]!="pass":
+                inv=tuple(f["frame"][j*3+i] for i in range(3) for j in range(3))
+                expected=sorted(apply(inv,p) for p in w["centres"])
+                edge=result["edges"][0] if len(result["edges"])==1 else {}
+                actual=sorted(map(tuple,edge.get("centres_ldu",[])))
+                if (result["result"]!="pass" or edge.get("stud_owner")!=["supplier"]
+                    or len(actual)!=len(expected) or not all(all(near(x,y) for x,y in zip(p,q)) for p,q in zip(actual,expected))):
                     counts["rejected_positive"]+=1
                     failed=True
                     continue
                 out=apply(r.pose.rotation,(0,-1,0))
                 shifted=lambda name,d: node(name,r.part_id,tuple(x+d*y for x,y in zip(r.pose.position,out)),r.pose.rotation)
-                if (run(shifted("gap",8))["result"]=="pass" or
+                wrong_rotation=multiply(inv,multiply((1,0,0,0,-1,0,0,0,-1),w["rotation_in_face_frame"]))
+                wrong=node("wrong",r.part_id,r.pose.position,wrong_rotation)
+                if (run(wrong)["result"]=="pass" or run(shifted("gap",8))["result"]=="pass" or
                     run(shifted("penetration",-2))["checks"]["assembly_geometry"]!="failed" or
                     run(r,node("duplicate",r.part_id,r.pose.position,r.pose.rotation))["checks"]["assembly_geometry"]!="failed"):
                     counts["rejected_negative"]+=1
@@ -92,7 +99,7 @@ def main():
     assert "3022.dat" in report["accepted"], report["rejected"].get("3022.dat")
     # 99781 is the real two-face regression: do not claim a positive
     # until all of its archived witnesses and common occupancy are tested.
-    assert "99781.dat" in report["accepted"] or "99781.dat" in report["rejected"]
+    assert "99781.dat" in report["accepted"]
     assert report["checks"].get("verified_pairs",0)>0
 
 if __name__=="__main__":

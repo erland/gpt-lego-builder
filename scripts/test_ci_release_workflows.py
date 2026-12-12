@@ -97,7 +97,7 @@ assert "supplier_scope+=(--full)" in compile_step
 assert 'docs/evidence/dev016d-d2b1-full-results.json' in compile_step
 assert 'Full supplier evidence drift' in compile_step
 assert compile_step.count('scripts/dev016d_stud_supplier_compiler.py --catalog')==1
-assert compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog') < compile_step.index('scripts/dev016d_oriented_graph_replay.py --research')
+assert compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog') < compile_step.index('scripts/dev016d_prepare_supplier_activation.py --research')
 assert compile_step.index('scripts/dev016d_receiver_acceptance.py --focused') < compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
 # BaseLoader deliberately preserves YAML scalar values as strings (also
 # used to avoid YAML 1.1 coercion of the workflow's 'on' key).
@@ -105,7 +105,10 @@ for name in ('full_catalog','full_suppliers','full_receivers'):
     entry=study['on']['workflow_dispatch']['inputs'][name]
     assert entry['type']=='boolean' and entry['default']=='false', 'Full source studies must be opt-in: '+name
 assert compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_receiver_acceptance.py --focused')
-assert 'actions' not in study['permissions'], 'No temporary artifact-transfer permission after check-in'
+assert study['permissions']=={'contents':'read','actions':'read'}, 'Temporary read-only pinned artifact replay'
+archive_step,=[step for step in study['jobs']['research']['steps'] if step.get('name','').startswith('Replay pinned full supplier artifact')]
+assert archive_step['if']=="github.event_name == 'pull_request' && github.event.pull_request.number == 32"
+assert '16614286012/zip' in archive_step['run'] and 'dev016d_prepare_supplier_activation.py' in archive_step['run']
 assert not any('actions/download-artifact' in step.get('uses','') for job in study['jobs'].values() for step in job['steps'])
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')

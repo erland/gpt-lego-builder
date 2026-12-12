@@ -10,6 +10,7 @@ on:
       - 'scripts/dev016d_stud_supplier_compiler.py'
       - 'scripts/test_dev016d_stud_supplier_compiler.py'
       - 'scripts/dev016d_oriented_graph_replay.py'
+      - 'scripts/dev016d_prepare_supplier_activation.py'
       - 'scripts/test_dev016d_oriented_graph.py'
       - 'scripts/dev016d_receiver_acceptance.py'
       - 'scripts/test_dev016d_receiver_compiler.py'
@@ -48,6 +49,7 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+  actions: read # Temporary archived D2B2 acceptance; remove after review.
 jobs:
   research:
     runs-on: ubuntu-latest
@@ -114,7 +116,7 @@ jobs:
             supplier_scope+=(--full)
           fi
           python -B scripts/dev016d_stud_supplier_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research" "${supplier_scope[@]}"
-          python -B scripts/dev016d_oriented_graph_replay.py --research "$RUNNER_TEMP/research"
+          python -B scripts/dev016d_prepare_supplier_activation.py --research "$RUNNER_TEMP/research"
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_suppliers }}" = "true" ]; then
             python -c 'import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))["summary"]; assert all(a[k]==b[k] for k in ("index_sha256","record_sha256","focused_replay")), "Full supplier evidence drift; review before changing pins"' "$RUNNER_TEMP/research/d2b1-supplier-summary.json" docs/evidence/dev016d-d2b1-full-results.json
           fi
@@ -127,6 +129,21 @@ jobs:
             python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --catalog-candidates "$RUNNER_TEMP/research/stud-compiler.json"
             python -B scripts/dev016b_verify_replay.py --mode aggregate --research "$RUNNER_TEMP/research"
           fi
+      - name: Replay pinned full supplier artifact (one-time PR 32 acceptance)
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 32
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ARCHIVE="$RUNNER_TEMP/d2b1-archive.zip"
+          REPLAY="$RUNNER_TEMP/d2b1-archived-replay"
+          mkdir -p "$REPLAY"
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16614286012/zip" --output "$ARCHIVE"
+          unzip -q "$ARCHIVE" d2b1-supplier-index.json d2b1-supplier-evidence.json -d "$REPLAY"
+          python -B scripts/dev016d_prepare_supplier_activation.py --research "$REPLAY"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["prepared_ids"]==1869 and r["new_ids"]==1563 and r["upgrades"]==306 and r["prior_receiver_planes"]==710 and r["prior_multilevel_cases"]==16 and r["combined_checks"]["verified_pairs"]==7764 and r["combined_checks"]["multiface_witnesses"]==62 and r["prepared_index_sha256"]=="c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557", r' "$REPLAY/d2b2-prepared-supplier-summary.json"
+          mkdir -p "$RUNNER_TEMP/research/archived-supplier-replay"
+          cp "$REPLAY"/d2b2-prepared-supplier-*.json "$RUNNER_TEMP/research/archived-supplier-replay/"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

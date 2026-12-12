@@ -1213,7 +1213,20 @@ practical_connection_coverage:
     d2b1_full_catalog_trigger: restored_explicit_manual_only_ci_pass
     d2b1_final_ci_run: 48972793416
     d2b1_final_source_run: 48972793453
-    d2b2_status: implementation_candidate_replay_ci_pending
+    d2b2_status: full_individual_replay_pass_shared_activation_preparation_pending_ci
+    d2b2_initial_ci_run: 48978447629
+    d2b2_initial_source_run: 48978447637
+    d2b2_initial_focused_artifact: 16618044733
+    d2b2_full_input_artifact: 16614286012
+    d2b2_full_individual_pass_ids: 1870
+    d2b2_full_individual_verified_pairs: 7768
+    d2b2_full_individual_multiface_cases: 62
+    d2b2_prepared_expected_ids: 1869
+    d2b2_prepared_expected_new_ids: 1563
+    d2b2_prepared_expected_upgrades: 306
+    d2b2_prepared_expected_index_sha256: c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557
+    d2b2_prepared_exclusions: [4600.dat, 3956.dat]
+    d2b2_archive_replay_ci: pending_one_time_read_only
     d2b2_scope: shared_graph_oriented_body_and_occupancy_offline_only
     d2b1_full_verified_commit: 38d6bf50e9598a2380fd58652f292728249faa31
     d2b1_full_ci_run: 48963184741
