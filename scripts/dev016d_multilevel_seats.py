@@ -155,7 +155,7 @@ def plate_metadata(reader,gz,names,parts):
         authored={tuple(f["position"]) for f in fs if f["kind"]=="stud" and f["role"]=="male"
                   and f["source"] in ("ldcad_shadow","ldcad_inline") and f["confidence"]==1 and not f["occupied"]
                   and not f["centered"] and f["caps"]=="one" and not f["group"] and "slide" not in f["freedoms"]
-                  and same(f["axis"],(0,-1,0)) and f.get("sections")==[["round",6,4,False]]}
+                  and same(f["axis"],(0,-1,0)) and f.get("sections")==[("round",6,4,False)]}
         require(authored==set(p.top_centres),"primary authored male grid mismatch "+k)
         out[k]={"coverage":str(g.connection_metadata.coverage),"ignored_internal_pin_records":ignored,
                 "top":p.top_centres,"seats":sorted(found)}
@@ -185,13 +185,16 @@ def run(research,archive,shadow,parts_list,shadow_dir):
                 seats=tuple(sorted(found))
                 faces,hashes=source_faces(gz,names,k)
                 require(all(not core_intrusion(faces,p) for p in seats),"one or more seat cores obstructed")
-                boxes=derive_boxes(faces,seats)
-                entry.update(status="candidate_all_levels",seats=seats,boxes=boxes,geometry_hashes=hashes)
                 if k in MULTILEVEL_RECEIVERS:
                     p=MULTILEVEL_RECEIVERS[k]
                     require(seats==p.seats,"active multi-level seat data mismatch")
                     require(verify_cover(faces,p.boxes),"active slab envelope not conservative")
-                    entry["status"]="active_source_corroborated"
+                    # The reviewed, possibly wider cover is authoritative;
+                    # a tighter candidate cover is not a prerequisite.
+                    entry.update(status="active_source_corroborated",seats=seats,boxes=p.boxes,geometry_hashes=hashes)
+                else:
+                    boxes=derive_boxes(faces,seats)
+                    entry.update(status="candidate_all_levels",seats=seats,boxes=boxes,geometry_hashes=hashes)
             except (ValueError,AssertionError,KeyError,UnicodeError,RuntimeError) as exc:
                 entry.update(status="unresolved",detail=str(exc)[:240])
         metadata=plate_metadata(reader,gz,names,parts)

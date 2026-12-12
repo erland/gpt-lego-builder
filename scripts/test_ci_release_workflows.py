@@ -84,6 +84,7 @@ for run in study_runs:
     assert check_syntax.returncode==0, check_syntax.stderr
 compile_step, = [run for run in study_runs if 'scripts/dev016b_oriented_seats.py' in run]
 probe_lines=[line for line in compile_step.splitlines() if '--probe' in line]
+assert compile_step.index('scripts/dev016b_bottom_seats.py --catalog') < compile_step.index('scripts/dev016d_multilevel_seats.py --research')
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'
 assert compile_step.index(probe_lines[0]) < compile_step.index('scripts/dev016b_stud_compiler.py')
