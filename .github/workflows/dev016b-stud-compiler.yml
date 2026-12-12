@@ -9,6 +9,8 @@ on:
       - 'scripts/dev016d_receiver_compiler.py'
       - 'scripts/dev016d_stud_supplier_compiler.py'
       - 'scripts/test_dev016d_stud_supplier_compiler.py'
+      - 'scripts/dev016d_oriented_graph_replay.py'
+      - 'scripts/test_dev016d_oriented_graph.py'
       - 'scripts/dev016d_receiver_acceptance.py'
       - 'scripts/test_dev016d_receiver_compiler.py'
       - 'scripts/test_dev016d_catalog_contract.py'
@@ -69,6 +71,7 @@ jobs:
           python -B scripts/test_dev016d_catalog_contract.py
           python -B scripts/test_dev016d_receiver_compiler.py
           python -B scripts/test_dev016d_stud_supplier_compiler.py
+          python -B scripts/test_dev016d_oriented_graph.py
       - name: Fetch and verify source archives
         run: |
           git init "$RUNNER_TEMP/shadow"
@@ -111,6 +114,7 @@ jobs:
             supplier_scope+=(--full)
           fi
           python -B scripts/dev016d_stud_supplier_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research" "${supplier_scope[@]}"
+          python -B scripts/dev016d_oriented_graph_replay.py --research "$RUNNER_TEMP/research"
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_suppliers }}" = "true" ]; then
             python -c 'import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))["summary"]; assert all(a[k]==b[k] for k in ("index_sha256","record_sha256","focused_replay")), "Full supplier evidence drift; review before changing pins"' "$RUNNER_TEMP/research/d2b1-supplier-summary.json" docs/evidence/dev016d-d2b1-full-results.json
           fi

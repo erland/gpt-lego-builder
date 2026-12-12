@@ -1210,7 +1210,11 @@ practical_connection_coverage:
     d2b1_failed_ordinary_ci_run: 48953566595
     d2b1_ci_failure_cause: workflow_contract_compared_yaml_baseloader_string_with_boolean
     d2b1_full_catalog: pass_candidate_only
-    d2b1_full_catalog_trigger: restored_explicit_manual_only_ci_pending
+    d2b1_full_catalog_trigger: restored_explicit_manual_only_ci_pass
+    d2b1_final_ci_run: 48972793416
+    d2b1_final_source_run: 48972793453
+    d2b2_status: implementation_candidate_replay_ci_pending
+    d2b2_scope: shared_graph_oriented_body_and_occupancy_offline_only
     d2b1_full_verified_commit: 38d6bf50e9598a2380fd58652f292728249faa31
     d2b1_full_ci_run: 48963184741
     d2b1_full_research_run: 48963184729
@@ -1233,6 +1237,7 @@ practical_connection_coverage:
     d2b1_full_index_compact_bytes: 691965
     d2b1_full_artifact_independent_check: pass_all_index_profiles_and_pair_check_records
     d2b1_next: common_multiface_body_occupancy_and_runtime_acceptance
+    d2b2_production_activation: none
     d2a_full_research_trigger: manual_only_after_verified_full_sweep
     d2a_index_transfer: exact_171675_byte_index_checked_in_temporary_permission_removed
     d2a_replay_commit: 9e8bccc8c4ec7ce9067a3562d5c729f6adb9a10e

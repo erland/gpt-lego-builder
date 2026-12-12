@@ -97,6 +97,7 @@ assert "supplier_scope+=(--full)" in compile_step
 assert 'docs/evidence/dev016d-d2b1-full-results.json' in compile_step
 assert 'Full supplier evidence drift' in compile_step
 assert compile_step.count('scripts/dev016d_stud_supplier_compiler.py --catalog')==1
+assert compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog') < compile_step.index('scripts/dev016d_oriented_graph_replay.py --research')
 assert compile_step.index('scripts/dev016d_receiver_acceptance.py --focused') < compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
 # BaseLoader deliberately preserves YAML scalar values as strings (also
 # used to avoid YAML 1.1 coercion of the workflow's 'on' key).

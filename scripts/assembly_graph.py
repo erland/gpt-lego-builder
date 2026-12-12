@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from collections import defaultdict
 from itertools import product
 from math import floor
-from connection_profiles import Pose, TOL, PROFILE_VERSION, PROFILES, place, match_pair, stud_box
+from connection_profiles import Pose, TOL, PROFILE_VERSION, PROFILES, place, match_pair, stud_box, stud_seated, boxes_overlap
 
 @dataclass(frozen=True)
 class Limits:
@@ -29,7 +29,7 @@ def check_position(pose,limits):
     if any(abs(v)>limits.coordinate for v in pose.position):
         raise BudgetExceeded("coordinate")
 
-def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None):
+def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,research_suppliers=None):
     """Pure graph over expanded parts; only verified upright profiles."""
     if len(parts)>limits.parts:
         raise BudgetExceeded("parts")
@@ -38,7 +38,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None):
         raise ValueError("Empty assembly or duplicate physical path")
     for p in nodes:
         check_position(p.pose,limits)
-    profiles=[place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers) for p in nodes]
+    profiles=[place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers,research_suppliers=research_suppliers) for p in nodes]
     unknown=[i for i,p in enumerate(profiles) if p is None]
     parent=list(range(len(nodes)))
     def find(i):
@@ -56,8 +56,9 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None):
         return tuple(min(hi[k],other_hi[k])-max(lo[k],other_lo[k]) for k in range(3))
     def cells(p):
         low,high=solid(p)
-        low=tuple(min([low[k],*(pin.low[k] for pin in p.pins)])-TOL for k in range(3))
-        high=tuple(max([high[k],*(pin.high[k] for pin in p.pins)])+TOL for k in range(3))
+        protrusions=p.pins+(p.oriented_studs or ())
+        low=tuple(min([low[k],*(pin.low[k] for pin in protrusions)])-TOL for k in range(3))
+        high=tuple(max([high[k],*(pin.high[k] for pin in protrusions)])+TOL for k in range(3))
         return product(*(range(floor(a/80),floor(b/80)+1) for a,b in zip(low,high)))
     def path(i): return list(nodes[i].path)
     edges=[]; collisions=[]; uncertain=[]
@@ -88,6 +89,23 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None):
             else:
                 overlaps=[depths(ab,bb) for ab in a.body_envelopes for bb in b.body_envelopes]
             hits=[d for d in overlaps if all(v>TOL for v in d)]
+            # The oriented representation shares the same broad phase, body
+            # collision, budgets and component graph. Only the exact matched
+            # stud may enter one verified receiver slab; every other stud
+            # and every stud/stud overlap remains a collision.
+            if a.oriented_studs is not None and b.oriented_studs is not None:
+                for owner,supplier,receiver in ((0,b,a),(1,a,b)):
+                    for stud in supplier.oriented_studs:
+                        box=(stud.low,stud.high)
+                        touched=[r for r in receiver.body_envelopes if boxes_overlap(box,r)]
+                        exempt=(match.status=="matched" and match.stud_owner==owner
+                                and stud.anchor in match.centres and stud_seated(stud,receiver,touched))
+                        if not exempt:
+                            hits.extend(depths(box,r) for r in touched)
+                for sa in a.oriented_studs:
+                    for sb in b.oriented_studs:
+                        if boxes_overlap((sa.low,sa.high),(sb.low,sb.high)):
+                            hits.append(depths((sa.low,sa.high),(sb.low,sb.high)))
             # A receiver retains its entire source body, including every
             # unverified protrusion. Check each standard stud individually;
             # only the exact independently verified seat may admit that stud.
@@ -148,7 +166,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None):
         "checks":{"connectivity":connectivity,"assembly_geometry":geometry,
                   "sequence_connectivity":"not_checked","stability":"not_checked"},
         "profile_version":PROFILE_VERSION,
-        "scope":"upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
+        "scope":"offline oriented stud/body/occupancy evaluation; no mechanical scope or production approval" if research_suppliers is not None else "upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
         "nodes":[{"path":path(i),"part_id":p.part_id,"position_ldu":list(p.pose.position),
                   "rotation":list(p.pose.rotation),"profile_supported":profiles[i] is not None}
                  for i,p in enumerate(nodes)],

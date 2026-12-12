@@ -315,6 +315,8 @@ class PlacedProfile:
     wheel_pose: Pose|None=None
     receiver_only: bool=False
     body_boxes: tuple[tuple[Vec,Vec],...]=()
+    oriented_studs: tuple[Pin,...]|None=None
+    seat_axis: Vec=(0,-1,0)
 
     @property
     def body_envelopes(self):
@@ -330,8 +332,10 @@ def overlap_depths(a,b):
 def boxes_overlap(a,b):
     return all(v>TOL for v in overlap_depths(a,b))
 
-def place(part_id,pose,*,profiles=PROFILES,research_receivers=None):
+def place(part_id,pose,*,profiles=PROFILES,research_receivers=None,research_suppliers=None):
     ident=part_id.lower()
+    if research_suppliers is not None:
+        return place_oriented(ident,pose,research_suppliers,profiles,research_receivers)
     yaw=pose.yaw()
     if yaw is None:
         return None
@@ -376,6 +380,131 @@ def place(part_id,pose,*,profiles=PROFILES,research_receivers=None):
                          tuple(min(p[i] for p in corners) for i in range(3)),
                          tuple(max(p[i] for p in corners) for i in range(3)),tuple(pins))
 
+def cardinal(rotation):
+    """Snap proper rigid axis-aligned rotations, never reflections."""
+    r=tuple(round(x) for x in rotation)
+    if any(not near(a,b) for a,b in zip(r,rotation)):
+        return None
+    try:
+        return Pose(rotation=r).rotation
+    except ValueError:
+        return None
+
+def intersection(a,b):
+    lo=tuple(max(a[0][i],b[0][i]) for i in range(3))
+    hi=tuple(min(a[1][i],b[1][i]) for i in range(3))
+    return (lo,hi) if all(hi[i]-lo[i]>TOL for i in range(3)) else None
+
+@dataclass(frozen=True)
+class OrientedProfile:
+    boxes: tuple[tuple[Vec,Vec],...]
+    studs: tuple[Pin,...]
+    seats: tuple[Vec,...]
+
+def compile_supplier(ident,faces):
+    """Offline only: combine independently source-proven D2B1 face cuts.
+    All removed source surfaces are covered by their individual stud boxes.
+    Intersection is safe only with that evidence, not arbitrary model data.
+    Preserve existing receiver slabs and known legacy top interfaces.
+    """
+    if not 1<=len(faces)<=6 or ident in WHEEL_PARTS:
+        raise ValueError("Unsupported supplier scope")
+    bounds=None
+    studs=[]
+    axes=set()
+    for face in faces:
+        frame=cardinal(finite_tuple(face["frame"],9))
+        if frame is None:
+            raise ValueError("Invalid face frame")
+        inv=tuple(frame[j*3+i] for i in range(3) for j in range(3))
+        local=Pose(rotation=inv)
+        axis=apply(inv,(0,-1,0))
+        if axis in axes:
+            raise ValueError("Repeated face direction")
+        axes.add(axis)
+        lo,hi=(finite_tuple(v,3) for v in face["body"])
+        if not all(-320<=lo[i]<hi[i]<=320 for i in range(3)):
+            raise ValueError("Supplier bounds")
+        box=box_at(local,lo,hi)
+        bounds=box if bounds is None else intersection(bounds,box)
+        if bounds is None:
+            raise ValueError("Empty common body")
+        centres=tuple(finite_tuple(p,3) for p in face["studs"])
+        if not 1<=len(centres)<=256 or len(set(centres))!=len(centres):
+            raise ValueError("Stud budget or duplicate")
+        for p in centres:
+            if not near(p[1],lo[1]) or not all(lo[i]-TOL<=p[i]-6 and p[i]+6<=hi[i]+TOL for i in (0,2)):
+                raise ValueError("Stud outside face")
+            low,high=box_at(local,*stud_box(p))
+            studs.append(Pin(local.point(p),axis,low,high))
+    prior=place(ident,Pose())
+    boxes=(bounds,)
+    seats=()
+    if prior is not None:
+        if prior.pins or prior.wheel_pose is not None:
+            raise ValueError("Mechanical composition unsupported")
+        seats=prior.underside
+        if prior.receiver_only:
+            boxes=tuple(hit for box in prior.body_envelopes if (hit:=intersection(bounds,box)) is not None)
+        elif any(not any(s.outward==(0,-1,0) and all(near(x,y) for x,y in zip(s.anchor,p)) for s in studs) for p in prior.top):
+            raise ValueError("Existing supplier interface not preserved")
+    if not boxes or any(boxes_overlap((s.low,s.high),b) for s in studs for b in boxes):
+        raise ValueError("Unresolved common body/stud partition")
+    if any(boxes_overlap((s.low,s.high),(t.low,t.high)) for i,s in enumerate(studs) for t in studs[:i]):
+        raise ValueError("Overlapping stud envelopes")
+    return OrientedProfile(boxes,tuple(studs),seats)
+
+def place_oriented(ident,pose,suppliers,profiles,research_receivers):
+    """Use a common oriented body and seat representation in the existing graph.
+    Experimental injection only; default callers and production IDs unchanged.
+    """
+    rotation=cardinal(pose.rotation)
+    if rotation is None or ident in WHEEL_PARTS:
+        return None
+    actual=Pose(pose.position,rotation)
+    candidate=suppliers.get(ident)
+    if candidate is None:
+        base=place(ident,Pose(),profiles=profiles,research_receivers=research_receivers)
+        if base is None or base.pins or base.wheel_pose is not None:
+            return None
+        candidate=OrientedProfile(base.body_envelopes,
+            tuple(Pin(p,(0,-1,0),*stud_box(p)) for p in base.top),base.underside)
+    if not isinstance(candidate,OrientedProfile):
+        raise ValueError("Expected compiled offline supplier")
+    boxes=tuple(box_at(actual,*b) for b in candidate.boxes)
+    studs=tuple(Pin(actual.point(s.anchor),apply(rotation,s.outward),*box_at(actual,s.low,s.high)) for s in candidate.studs)
+    lo=tuple(min(b[0][i] for b in boxes) for i in range(3))
+    hi=tuple(max(b[1][i] for b in boxes) for i in range(3))
+    return PlacedProfile(None,(),tuple(map(actual.point,candidate.seats)),lo,hi,
+        body_boxes=boxes,oriented_studs=studs,seat_axis=apply(rotation,(0,-1,0)))
+
+def stud_seated(stud,receiver,touched):
+    """Only its own exact seat, aligned axis and one ending slab admit a stud."""
+    if len(touched)!=1 or stud.outward!=receiver.seat_axis:
+        return False
+    if not any(all(near(x,y) for x,y in zip(stud.anchor,p)) for p in receiver.underside):
+        return False
+    lo,hi=touched[0]
+    axis=next(i for i,v in enumerate(stud.outward) if v)
+    rim=hi[axis] if stud.outward[axis]<0 else lo[axis]
+    return near(rim,stud.anchor[axis]) and all(lo[i]-TOL<=stud.low[i] and stud.high[i]<=hi[i]+TOL for i in range(3))
+
+def match_oriented(a,b):
+    """One exact interface owner per graph edge; ambiguous cases fail closed."""
+    contacts=[]
+    for owner,supplier,receiver in ((0,a,b),(1,b,a)):
+        matched=[]
+        for stud in supplier.oriented_studs:
+            touched=[box for box in receiver.body_envelopes if boxes_overlap((stud.low,stud.high),box)]
+            if touched and stud_seated(stud,receiver,touched):
+                matched.append(stud.anchor)
+        if matched:
+            contacts.append((owner,tuple(sorted(matched))))
+    if len(contacts)==1:
+        owner,centres=contacts[0]
+        return Match("matched",centres,owner)
+    return Match("unsupported" if contacts else "no_standard_match")
+
 @dataclass(frozen=True)
 class Match:
     status: str
@@ -395,6 +524,8 @@ def match_pair(a,b):
     """
     if a is None or b is None:
         return Match("unsupported")
+    if a.oriented_studs is not None or b.oriented_studs is not None:
+        return match_oriented(a,b) if a.oriented_studs is not None and b.oriented_studs is not None else Match("unsupported")
     if a.receiver_only or b.receiver_only:
         for owner,lower,upper in ((0,a,b),(1,b,a)):
             if not upper.receiver_only or lower.profile is None or lower.pins or not lower.top:
