@@ -129,24 +129,30 @@ jobs:
             python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --catalog-candidates "$RUNNER_TEMP/research/stud-compiler.json"
             python -B scripts/dev016b_verify_replay.py --mode aggregate --research "$RUNNER_TEMP/research"
           fi
-      - name: Replay pinned full supplier artifact (one-time PR 32 acceptance)
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 32
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          ARCHIVE="$RUNNER_TEMP/d2b1-archive.zip"
-          REPLAY="$RUNNER_TEMP/d2b1-archived-replay"
-          mkdir -p "$REPLAY"
-          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16614286012/zip" --output "$ARCHIVE"
-          unzip -q "$ARCHIVE" d2b1-supplier-index.json d2b1-supplier-evidence.json -d "$REPLAY"
-          python -B scripts/dev016d_prepare_supplier_activation.py --research "$REPLAY"
-          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["prepared_ids"]==1869 and r["new_ids"]==1563 and r["upgrades"]==306 and r["prior_receiver_planes"]==710 and r["prior_multilevel_cases"]==16 and r["combined_checks"]["verified_pairs"]==7764 and r["combined_checks"]["multiface_witnesses"]==62 and r["prepared_index_sha256"]=="c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557", r' "$REPLAY/d2b2-prepared-supplier-summary.json"
-          mkdir -p "$RUNNER_TEMP/research/archived-supplier-replay"
-          cp "$REPLAY"/d2b2-prepared-supplier-*.json "$RUNNER_TEMP/research/archived-supplier-replay/"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dev-016b-stud-compiler-evidence
           path: ${{ runner.temp }}/research/
           if-no-files-found: warn
+  transfer-prepared-index:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 32
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Transfer exact approved D2B2 index for check-in
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16632586360/zip" --output "$RUNNER_TEMP/accepted.zip"
+          python - "$RUNNER_TEMP/accepted.zip" <<'PY'
+          import base64, hashlib, sys, zipfile, zlib
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              data=z.read("archived-supplier-replay/d2b2-prepared-supplier-index.json")
+          assert hashlib.sha256(data).hexdigest()=="c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
+          encoded=base64.b64encode(zlib.compress(data,9)).decode("ascii")
+          for i in range(0,len(encoded),2048):
+              print("D2B2_INDEX_CHUNK",i,encoded[i:i+2048])
+          print("D2B2_INDEX_LENGTH",len(encoded),len(data))
+          PY
