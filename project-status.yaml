@@ -998,7 +998,14 @@ practical_connection_coverage:
     c3a_record_sha256: 654175ff01cc6e9fb35ba530377bb884c1e9ac85938ff58dd22b160c38afb0b1
     c3a_evidence: docs/evidence/dev016c-c3a-results.json
     c3b_scope: pure_axial_scaled_axle_primitive_and_exterior_cross_through_hole
-    c3b_verification: pending_ci
+    c3b_verification: failed_legacy_axle_source_assumption
+    c3b_attempt_commit: 721744d5abdaa0da18544cfb74711af55953c754
+    c3b_attempt_research_run: 48934771226
+    c3b_attempt_ci_run: 48934771269
+    c3b_attempt_evidence: docs/evidence/dev016c-c3b-failed-results.json
+    c3b_attempt_hole_interface_ids: 12
+    c3b_repair: recognize_official_2025_09_beveled_axle_construction_and_straight_engagement
+    c3b_repair_verification: pending_ci
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
