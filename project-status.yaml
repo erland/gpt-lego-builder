@@ -1098,8 +1098,8 @@ practical_connection_coverage:
     remaining: dev016d_gap_closure_and_production_integration_dev016e_broad_acceptance
   dev016d:
     baseline_main: 6553db64d24469bb6a11f4ad8d731fbdaa00da61
-    implementation: d1a_d1b1_d1b2a_verified_d1r_catalog_architecture_spike_in_progress
-    verification: d1a_d1b1_d1b2a_all_four_ci_pass_d1r_pending
+    implementation: d1r_architecture_decision_verified_d2a_whole_catalog_receiver_compiler_in_progress
+    verification: d1r_ci_pass_d2a_pending
     d1a_verified_commit: fe7aff11c9ee8c0f0f7a7a0332047562232343b3
     d1a_ci_run: 48943307171
     d1a_distribution_artifact: 16603159647
@@ -1139,14 +1139,27 @@ practical_connection_coverage:
     d1b2a_active_exact_ids: 28
     d1b2a_normalized_physical_types_proxy: 27
     d1r_scope: generic_typed_candidate_projection_vs_direct_pyldraw3_reuse
-    d1r_status: prototype_pending_ci
-    d1r_architecture_decision: pending_actual_comparison
+    d1r_status: complete_sample_comparison
+    d1r_architecture_decision: offline_generated_compact_scoped_runtime_index_with_independent_graph
+    d1r_verified_commit: 13cd88c26b9a32e62ac0e5c21e633898be795c9e
+    d1r_ci_run: 48947981073
+    d1r_research_run: 48947981089
+    d1r_research_artifact: 16605282524
+    d1r_evidence: docs/evidence/dev016d-d1r-results.json
+    d1r_sample_ids: 122
+    d1r_complete_metadata_and_geometry: 92
+    d1r_candidate_index_sha256: de1cd9baed8e813772e288568324e158572b745e7250edf02e5238aec3fc1e19
+    d1r_direct_negative_models_with_confirmed_contacts: 2
+    d2a_scope: generated_all_physical_roots_and_exact_physical_inventory_ids_upright_receiver_all_levels
+    d2a_verification: pending_ci
+    d2a_candidate_activation: none
+    d2a_full_research_trigger: one_time_pr_then_manual
     d1r_no_new_runtime_profiles: true
     manual_per_part_profiles_policy: exceptional_reviewed_only
     catalog_family_activation_policy: whole_catalog_generated_scoped_evidence
     historical_source_studies: manual_only_A_C_and_B_oriented_replay
     active_source_checks: ordinary_ci_and_path_scoped_B
-    ci_trigger_verification: pending_final_head
+    ci_trigger_verification: pass_d1r_head_two_pr_runs_no_push_runs
     d1a_scope: activate_only_12_new_b1_rectangles_existing_validator
     d1a_b1_index_sha256: f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63
     d1a_previous_rectangular_profiles: 10
@@ -1157,7 +1170,7 @@ practical_connection_coverage:
     d1a_evidence: docs/dev-016d-production-integration.md
     production_gate_policy_changed: false
     release_authorization: false
-    remaining: actual_d1r_benchmark_and_architecture_decision_then_catalog_wide_stud_integration_mechanical_integration_geometry_variants_weighted_gaps
+    remaining: actual_d2a_full_catalog_generated_index_review_and_activation_then_general_stud_male_oriented_mechanical_integration
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
