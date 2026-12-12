@@ -9,7 +9,9 @@ on:
       - 'scripts/dev016b_bottom_seats.py'
       - 'scripts/dev016b_stud_compiler.py'
       - 'scripts/dev016a_normalize.py'
-      - 'scripts/connection_profiles.py'
+      - 'scripts/audit_shadow_sources.py'
+      - 'scripts/read_shadow_connectors.py'
+      - 'catalog/source.yaml'
       - 'docs/evidence/dev016a-inventory-snapshot.json'
   workflow_dispatch:
     inputs:

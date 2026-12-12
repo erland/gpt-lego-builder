@@ -39,6 +39,7 @@ for filename in ('dev016a-baseline.yml','shadow-study.yml'):
         evidence_path='docs/evidence/dev016a-inventory-snapshot.json'
         assert evidence_path in research['on']['pull_request']['paths']
         assert all(not p.startswith('docs/') or p==evidence_path for p in research['on']['pull_request']['paths'])
+        assert not {'scripts/connection_profiles.py','scripts/runtime_paths.py','catalog/verified-stud-profiles.json'} & set(research['on']['pull_request']['paths']), 'Historical A not triggered by runtime profile changes'
     assert research['concurrency']['cancel-in-progress']=='true'
     assert 'github.event.pull_request.number || github.ref' in research['concurrency']['group']
 for workflow in (ci, r):
@@ -85,6 +86,9 @@ for run in study_runs:
 compile_step, = [run for run in study_runs if 'scripts/dev016b_oriented_seats.py' in run]
 probe_lines=[line for line in compile_step.splitlines() if '--probe' in line]
 assert compile_step.index('scripts/dev016b_bottom_seats.py --catalog') < compile_step.index('scripts/dev016d_multilevel_seats.py --research')
+assert "github.event_name == 'workflow_dispatch' }}" in compile_step, 'Historical oriented replay manual'
+assert compile_step.index('scripts/dev016d_multilevel_seats.py --research') < compile_step.index('scripts/dev016d_catalog_contract.py --catalog') < compile_step.index(probe_lines[0])
+assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'
 assert compile_step.index(probe_lines[0]) < compile_step.index('scripts/dev016b_stud_compiler.py')
@@ -94,6 +98,7 @@ assert sum('python -B scripts/dev016b_oriented_seats.py ' in line for line in co
 mechanical=yaml.load((root/'.github/workflows/dev016c-mechanical-compiler.yml').read_text(),Loader=yaml.BaseLoader)
 assert set(mechanical['on'])=={'pull_request','workflow_dispatch'}
 assert 'scripts/dev016c_*.py' in mechanical['on']['pull_request']['paths']
+assert not {'scripts/connection_profiles.py','scripts/assembly_graph.py','catalog/verified-stud-profiles.json'} & set(mechanical['on']['pull_request']['paths']), 'Historical C not triggered by runtime changes'
 mechanical_runs=[step['run'] for step in mechanical['jobs']['research']['steps'] if 'run' in step]
 for run in mechanical_runs:
     check_syntax=subprocess.run(['bash','-n'],input=re.sub(r'\$\{\{.*?\}\}', 'true', run, flags=re.DOTALL),text=True,capture_output=True)

@@ -5,6 +5,8 @@ on:
       - 'scripts/dev016b_*.py'
       - 'scripts/dev016d_bottom_receivers.py'
       - 'scripts/dev016d_multilevel_seats.py'
+      - 'scripts/dev016d_catalog_contract.py'
+      - 'scripts/test_dev016d_catalog_contract.py'
       - 'scripts/test_dev016d_multilevel_seats.py'
       - 'catalog/verified-stud-profiles.json'
       - 'scripts/test_dev016b_stud_compiler.py'
@@ -17,6 +19,8 @@ on:
       - 'scripts/connection_profiles.py'
       - 'scripts/assembly_graph.py'
       - 'scripts/dev016a_normalize.py'
+      - 'scripts/audit_shadow_sources.py'
+      - 'catalog/source.yaml'
       - 'docs/evidence/dev016a-inventory-snapshot.json'
   workflow_dispatch:
     inputs:
@@ -49,6 +53,7 @@ jobs:
           python -B scripts/test_dev016b_stud_compiler.py
           python -B scripts/test_dev016b_bottom_seats.py
           python -B scripts/test_dev016b_oriented_seats.py
+          python -B scripts/test_dev016d_catalog_contract.py
       - name: Fetch and verify source archives
         run: |
           git init "$RUNNER_TEMP/shadow"
@@ -78,15 +83,18 @@ jobs:
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
           python -B scripts/dev016d_bottom_receivers.py --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_multilevel_seats.py --research "$RUNNER_TEMP/research" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow"
-          python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --probe
-          # Full catalog acceptance is manual; ordinary PRs retain focused family verification.
-          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_catalog }}" = "true" ]; then
-            python -B scripts/dev016b_stud_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
-            python -B scripts/dev016b_verify_replay.py --mode baseline --research "$RUNNER_TEMP/research"
-            python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --catalog-candidates "$RUNNER_TEMP/research/stud-compiler.json"
-            python -B scripts/dev016b_verify_replay.py --mode aggregate --research "$RUNNER_TEMP/research"
-          else
-            python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
+          python -B scripts/dev016d_catalog_contract.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
+          if [ "${{ github.event_name == 'workflow_dispatch' }}" = "true" ]; then
+            python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --probe
+            # Full historical B replay is manual. No historical oriented scan on runtime PRs.
+            if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_catalog }}" = "true" ]; then
+              python -B scripts/dev016b_stud_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
+              python -B scripts/dev016b_verify_replay.py --mode baseline --research "$RUNNER_TEMP/research"
+              python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --catalog-candidates "$RUNNER_TEMP/research/stud-compiler.json"
+              python -B scripts/dev016b_verify_replay.py --mode aggregate --research "$RUNNER_TEMP/research"
+            else
+              python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
+            fi
           fi
       - uses: actions/upload-artifact@v4
         if: always()

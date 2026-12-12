@@ -9,11 +9,8 @@ on:
       - 'scripts/audit_shadow_sources.py'
       - 'scripts/read_shadow_connectors.py'
       - 'scripts/test_shadow_connector_reader.py'
-      - 'scripts/connection_profiles.py'
-      - 'scripts/runtime_paths.py'
       - 'scripts/ldraw_catalog.py'
       - 'scripts/build_ldraw_catalog.py'
-      - 'catalog/verified-stud-profiles.json'
       - 'catalog/source.yaml'
   workflow_dispatch:
 concurrency:
