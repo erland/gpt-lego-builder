@@ -82,7 +82,7 @@ for run in study_runs:
 compile_step, = [run for run in study_runs if 'scripts/dev016b_oriented_seats.py' in run]
 probe_lines=[line for line in compile_step.splitlines() if '--probe' in line]
 assert compile_step.index('scripts/dev016b_bottom_seats.py --catalog') < compile_step.index('scripts/dev016d_multilevel_seats.py --research')
-assert "github.event_name == 'workflow_dispatch' }}" in compile_step, 'Historical oriented replay manual'
+assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Historical oriented replay explicitly opt-in'
 assert compile_step.index('scripts/dev016d_multilevel_seats.py --research') < compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_catalog_contract.py --catalog') < compile_step.index(probe_lines[0])
 assert compile_step.count('scripts/dev016d_receiver_compiler.py --catalog')==1
 assert 'receiver_scope+=(--full)' in compile_step
@@ -91,6 +91,8 @@ assert 'github.event_name == \'pull_request\' || inputs.full_receivers' not in c
 assert 'scripts/dev016d_receiver_compiler.py' in study['on']['pull_request']['paths']
 assert 'scripts/dev016d_stud_supplier_compiler.py' in study['on']['pull_request']['paths']
 assert "github.event_name == 'workflow_dispatch' && inputs.full_suppliers" in compile_step
+assert "github.event_name == 'pull_request' && github.event.pull_request.number == 32" in compile_step, 'One-time D2B1 full acceptance restricted to this PR'
+assert "supplier_scope+=(--full)" in compile_step
 assert compile_step.count('scripts/dev016d_stud_supplier_compiler.py --catalog')==1
 assert compile_step.index('scripts/dev016d_receiver_acceptance.py --focused') < compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
 # BaseLoader deliberately preserves YAML scalar values as strings (also
@@ -106,7 +108,7 @@ assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'
 assert compile_step.index(probe_lines[0]) < compile_step.index('scripts/dev016b_stud_compiler.py')
 assert compile_step.index('scripts/dev016b_stud_compiler.py') < compile_step.index('--mode baseline') < compile_step.index('--catalog-candidates') < compile_step.index('--mode aggregate')
-assert sum('python -B scripts/dev016b_oriented_seats.py ' in line for line in compile_step.splitlines())==3, 'One probe, one full sweep, one focused fallback; no unconditional duplicate'
+assert sum('python -B scripts/dev016b_oriented_seats.py ' in line for line in compile_step.splitlines())==2, 'One probe and one full historical sweep, no unrelated manual fallback'
 # Mechanical study shell syntax, manual trigger and independent test ordering.
 mechanical=yaml.load((root/'.github/workflows/dev016c-mechanical-compiler.yml').read_text(),Loader=yaml.BaseLoader)
 assert set(mechanical['on'])=={'workflow_dispatch'}, 'Historical mechanical study is manual after acceptance'

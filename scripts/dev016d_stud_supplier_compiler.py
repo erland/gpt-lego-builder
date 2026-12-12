@@ -172,7 +172,8 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,full=False):
     require(norm["mapping_sha256"]==snapshot["normalization_mapping_sha256"],"normalization drift")
     targets,roots=full_targets(norm["records"],snapshot)
     require(len(roots)==9190,"physical root denominator drift")
-    ids=sorted(targets if full else set(select_sample(norm["records"],snapshot,eligible))&targets)
+    focused_ids=set(select_sample(norm["records"],snapshot,eligible))&targets
+    ids=sorted(targets if full else focused_ids)
     require(REGRESSION<=set(ids),"reference IDs missing")
     with zipfile.ZipFile(shadow) as z: require(z.comment.decode("ascii")==PIN,"Shadow drift")
     parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir)
@@ -193,7 +194,18 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,full=False):
            "geometry_archive_sha256":GEOMETRY_SHA,"shadow_commit":PIN,"pyldraw3_commit":PYLDRAW_PIN,
            "normalization_mapping_sha256":norm["mapping_sha256"],
            "profiles":{k:[{x:y for x,y in f.items() if x!="witnesses"} for f in records[k]["faces"]] for k in sorted(approved)}}
-    report={"scope":"full_physical_roots_and_exact_physical_inventory_ids" if full else "stratified_sample",
+    # Reuse the full extraction, not a second focused compiler run.
+    # Historical focused results passed twice on the same pinned source and
+    # active receiver index. Full generation must preserve that exact subset.
+    focused_records={k:records[k] for k in sorted(focused_ids)}
+    focused_index={**index,"profiles":{k:v for k,v in index["profiles"].items() if k in focused_ids}}
+    replay={"selected_ids":len(focused_records),"index_sha256":digest(focused_index),
+            "record_sha256":digest(focused_records)}
+    require(replay=={"selected_ids":122,
+                     "index_sha256":"a36d617bc892cdb4acf4b502728f88f7684120c06f388c402e34022eda5c871f",
+                     "record_sha256":"1436ae2f2bb2eef23c39e44f91b8afb240d15d7ba9e2636e313f50c03e49dd9e"},
+            "D2B1 historical focused subset drift; review before changing evidence")
+    report={"focused_replay":replay,"scope":"full_physical_roots_and_exact_physical_inventory_ids" if full else "stratified_sample",
             "root_count":len(roots),"selected_ids":len(ids),"selected_roots":len(set(ids)&roots),
             "status_counts":dict(Counter(r["status"] for r in records.values())),
             "supplier_witness_ids":len(approved),"side_supplier_witness_ids":len(side),
