@@ -948,8 +948,8 @@ practical_connection_coverage:
     remaining: mechanical_families_DEV016C_then_scoped_runtime_integration_and_gap_closure_DEV016D_E
   dev016c:
     baseline_main: 6e2a5ddfbd49ad832604f557eb421b742d282280
-    implementation: c1_c2_verified_c3a_technic_round_pins_in_progress
-    verification: c1_c2_ci_pass_c3a_pending
+    implementation: c1_c2_c3a_verified_c3b_cross_axles_in_progress
+    verification: c1_c2_c3a_ci_pass_c3b_pending
     c1_commit: 9fea9637f0d890fc2ff62e8deb410e4ea3f43891
     c1_research_run: 48875725328
     c1_ci_run: 48875725018
@@ -987,14 +987,25 @@ practical_connection_coverage:
     c3a_attempt_evidence: docs/evidence/dev016c-c3a-failed-results.json
     c3a_attempt_strict_pair_count: 68
     c3a_repair: separate_source_corrobated_elastic_fit_candidates_from_strict_nominal_witnesses
-    c3a_repair_verification: pending_ci
+    c3a_repair_verification: ci_pass
+    c3a_verified_commit: 3da740f24bcbc6817a57ffa53e7dda0629985d2a
+    c3a_research_run: 48933931279
+    c3a_ci_run: 48933931271
+    c3a_research_artifact: 16598613554
+    c3a_nominal_pair_count: 68
+    c3a_elastic_unverified_pair_count: 68
+    c3a_elastic_unverified_inventory_units: 809
+    c3a_record_sha256: 654175ff01cc6e9fb35ba530377bb884c1e9ac85938ff58dd22b160c38afb0b1
+    c3a_evidence: docs/evidence/dev016c-c3a-results.json
+    c3b_scope: pure_axial_scaled_axle_primitive_and_exterior_cross_through_hole
+    c3b_verification: pending_ci
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
     production_profiles_added: 0
     scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
     regression_set_60312: ['11208', '11209', '65202']
-    remaining: actual_c3a_results_cross_axles_clips_hinges_independent_tyre_fit_catalog_replay
+    remaining: actual_c3b_results_clips_hinges_independent_tyre_fit_elastic_fit_gap_catalog_replay
   next_step: DEV-016C
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
