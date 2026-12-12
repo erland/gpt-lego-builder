@@ -29,7 +29,7 @@ def check_position(pose,limits):
     if any(abs(v)>limits.coordinate for v in pose.position):
         raise BudgetExceeded("coordinate")
 
-def analyze(parts,limits=Limits(),*,profiles=PROFILES):
+def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None):
     """Pure graph over expanded parts; only verified upright profiles."""
     if len(parts)>limits.parts:
         raise BudgetExceeded("parts")
@@ -38,7 +38,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
         raise ValueError("Empty assembly or duplicate physical path")
     for p in nodes:
         check_position(p.pose,limits)
-    profiles=[place(p.part_id,p.pose,profiles=profiles) for p in nodes]
+    profiles=[place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers) for p in nodes]
     unknown=[i for i,p in enumerate(profiles) if p is None]
     parent=list(range(len(nodes)))
     def find(i):

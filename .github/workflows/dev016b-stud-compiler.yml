@@ -6,6 +6,8 @@ on:
       - 'scripts/dev016d_bottom_receivers.py'
       - 'scripts/dev016d_multilevel_seats.py'
       - 'scripts/dev016d_catalog_contract.py'
+      - 'scripts/dev016d_receiver_compiler.py'
+      - 'scripts/test_dev016d_receiver_compiler.py'
       - 'scripts/test_dev016d_catalog_contract.py'
       - 'scripts/test_dev016d_multilevel_seats.py'
       - 'catalog/verified-stud-profiles.json'
@@ -26,6 +28,10 @@ on:
     inputs:
       full_catalog:
         description: 'Repeat full B1 extraction and catalog-driven oriented sweep'
+        type: boolean
+        default: false
+      full_receivers:
+        description: 'Regenerate all physical-root D2 receiver evidence'
         type: boolean
         default: true
 concurrency:
@@ -54,6 +60,7 @@ jobs:
           python -B scripts/test_dev016b_bottom_seats.py
           python -B scripts/test_dev016b_oriented_seats.py
           python -B scripts/test_dev016d_catalog_contract.py
+          python -B scripts/test_dev016d_receiver_compiler.py
       - name: Fetch and verify source archives
         run: |
           git init "$RUNNER_TEMP/shadow"
@@ -83,8 +90,15 @@ jobs:
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
           python -B scripts/dev016d_bottom_receivers.py --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_multilevel_seats.py --research "$RUNNER_TEMP/research" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow"
-          python -B scripts/dev016d_catalog_contract.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
+          # One-time full D2 compiler acceptance on this PR. After actual
+          # results are reviewed, restore full regeneration to manual only.
+          receiver_scope=()
+          if [ "${{ github.event_name == 'pull_request' || inputs.full_receivers }}" = "true" ]; then
+            receiver_scope+=(--full)
+          fi
+          python -B scripts/dev016d_receiver_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research" "${receiver_scope[@]}"
           if [ "${{ github.event_name == 'workflow_dispatch' }}" = "true" ]; then
+            python -B scripts/dev016d_catalog_contract.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
             python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --probe
             # Full historical B replay is manual. No historical oriented scan on runtime PRs.
             if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_catalog }}" = "true" ]; then

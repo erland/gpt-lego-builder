@@ -287,20 +287,23 @@ def overlap_depths(a,b):
 def boxes_overlap(a,b):
     return all(v>TOL for v in overlap_depths(a,b))
 
-def place(part_id,pose,*,profiles=PROFILES):
+def place(part_id,pose,*,profiles=PROFILES,research_receivers=None):
     ident=part_id.lower()
     yaw=pose.yaw()
     if yaw is None:
         return None
     actual=Pose(pose.position,yaw)
-    if profiles is PROFILES and ident in RECEIVER_PROFILES:
-        p=RECEIVER_PROFILES[ident]
-        level=MULTILEVEL_RECEIVERS.get(ident)
-        boxes=tuple(box_at(actual,*b) for b in (level.boxes if level else (p.bounds,)))
+    # Explicit offline compiler test injection only. Production validation
+    # never supplies research_receivers; a candidate is not an active profile.
+    level=research_receivers.get(ident) if research_receivers is not None else None
+    if level is not None or (profiles is PROFILES and ident in RECEIVER_PROFILES):
+        if level is None:
+            p=RECEIVER_PROFILES[ident]
+            level=MULTILEVEL_RECEIVERS.get(ident) or LevelReceiver(p.seats,(p.bounds,))
+        boxes=tuple(box_at(actual,*b) for b in level.boxes)
         lo=tuple(min(b[0][i] for b in boxes) for i in range(3))
         hi=tuple(max(b[1][i] for b in boxes) for i in range(3))
-        seats=level.seats if level else p.seats
-        return PlacedProfile(None,(),tuple(sorted(map(actual.point,seats))),lo,hi,receiver_only=True,body_boxes=boxes)
+        return PlacedProfile(None,(),tuple(sorted(map(actual.point,level.seats))),lo,hi,receiver_only=True,body_boxes=boxes)
     # Wheel support exists only in the default, evidence-bound profile set.
     if profiles is PROFILES and ident==WHEEL:
         lo,hi=box_at(actual,WHEEL_KIT["wheel_min"],WHEEL_KIT["wheel_max"])

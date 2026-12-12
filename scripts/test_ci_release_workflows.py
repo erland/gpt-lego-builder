@@ -83,7 +83,10 @@ compile_step, = [run for run in study_runs if 'scripts/dev016b_oriented_seats.py
 probe_lines=[line for line in compile_step.splitlines() if '--probe' in line]
 assert compile_step.index('scripts/dev016b_bottom_seats.py --catalog') < compile_step.index('scripts/dev016d_multilevel_seats.py --research')
 assert "github.event_name == 'workflow_dispatch' }}" in compile_step, 'Historical oriented replay manual'
-assert compile_step.index('scripts/dev016d_multilevel_seats.py --research') < compile_step.index('scripts/dev016d_catalog_contract.py --catalog') < compile_step.index(probe_lines[0])
+assert compile_step.index('scripts/dev016d_multilevel_seats.py --research') < compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_catalog_contract.py --catalog') < compile_step.index(probe_lines[0])
+assert compile_step.count('scripts/dev016d_receiver_compiler.py --catalog')==1
+assert 'receiver_scope+=(--full)' in compile_step
+assert 'scripts/dev016d_receiver_compiler.py' in study['on']['pull_request']['paths']
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'
