@@ -15,7 +15,7 @@ def main():
                         for pt in points)
         data["parts"][ident]={"status":"candidate","issues":[],"connectors":rows}
     profiles=candidate_profiles(data)
-    assert len(profiles)==10 and len(BASE_PROFILES)==3 and len(LEGACY_PROFILES)==10 and len(PROFILES)==22
+    assert len(profiles)==10 and len(BASE_PROFILES)==3 and len(LEGACY_PROFILES)==10 and len(PROFILES)==24
     assert exercise(profiles)==438
     for change in ("missing","partial","bad_length","wrong_source"):
         bad=deepcopy(data)

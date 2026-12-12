@@ -17,7 +17,7 @@ class BottomReceivers(unittest.TestCase):
             p=place(kind,Pose())
             self.assertTrue(p.receiver_only)
             self.assertFalse(p.top)
-            self.assertEqual(len(p.underside),n)
+            self.assertEqual(len(p.underside),2*n)
             for yaw in YAWS:
                 # Rotate both positions and bodies around the lower origin.
                 # Lower 2x2 rectangle is yaw-symmetric.
@@ -28,7 +28,9 @@ class BottomReceivers(unittest.TestCase):
             for pos,rot in (((x,-8,20),YAWS[0]),((x,2,20),YAWS[0]),
                             ((x+10,0,20),YAWS[0]),((x,0,20),(1,0,0,0,-1,0,0,0,-1))):
                 self.assertNotEqual(self.graph(kind,pos,rot)["result"],"pass")
-            self.assertNotEqual(self.graph(kind,(0,0,0))["result"],"pass")
+            # The other row of studs may now lie harmlessly in the recess.
+            self.assertEqual(self.graph(kind,(x,0,0))["result"],"pass")
+            self.assertNotEqual(self.graph(kind,(x+10,0,0))["result"],"pass")
             self.assertEqual(part_support(kind)["kind"],"standard_stud_bottom_receiver_only")
             # No inferred male interface or receiver/receiver connection.
             self.assertNotEqual(match_pair(p,place("3003.dat",Pose((0,-40,0)))).status,"matched")

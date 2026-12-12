@@ -18,7 +18,7 @@ EXPECTED={"11212.dat":(30,30,8),"2445.dat":(120,20,8),"3027.dat":(160,60,8),
 class Rectangles(unittest.TestCase):
     def test_exact_data_and_tamper(self):
         self.assertEqual({k:(p.x_half,p.z_half,p.height) for k,p in RECTANGULAR_EXTENSION.items()},EXPECTED)
-        self.assertEqual(len(PROFILES),22)
+        self.assertEqual(len(PROFILES),24)
         self.assertEqual(len(LEGACY_PROFILES),10)
         self.assertEqual(part_support("11212.dat")["body_half_x_z_height_ldu"],[30,30,8])
         for k in ("65202.dat","11208.dat","2780.dat","11212p01.dat","11477p01.dat"):

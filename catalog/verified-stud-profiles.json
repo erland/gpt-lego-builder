@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "profile_version": "standard-stud-wheel-receiver-v5",
+  "profile_version": "standard-stud-wheel-multilevel-v6",
   "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
   "shadow_source": "https://github.com/RolandMelkert/LDCadShadowLibrary/tree/9b1131fb1991f8c0bfc072325e4e12f6271aba35",
   "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
   "license": "CC-BY-SA-4.0",
   "attribution": "LDCad Shadow Library; Roland Melkert, Philippe Hurbain, Kevin",
-  "changes": "Converted verified standard-stud grids into nominal rectangular body half-width, half-depth and height in LDU; only seven reviewed plates, other snap types omitted. Geometry cross-checked against official LDraw snapshot; no LDraw mesh copied. F4 adds only the reviewed 4600 integrated twin-pin holder and official 4624c01 rim+tyre assembly; fixed pin/socket placement and conservative envelopes from LDraw; no generalized wheel semantics. DEV-016D1A activates only the 12 additional rectangular plates from the exact digest-bound B1 index, using existing nominal upright body, stud and sequence rules. The original index is retained unchanged for provenance. DEV-016D1B1 adds scope-limited upright bottom receivers from archived B2A, with entire mesh AABB retained (including unverified top studs); no top or side connection inferred.",
+  "changes": "Converted verified standard-stud grids into nominal rectangular body half-width, half-depth and height in LDU; only seven reviewed plates, other snap types omitted. Geometry cross-checked against official LDraw snapshot; no LDraw mesh copied. F4 adds only the reviewed 4600 integrated twin-pin holder and official 4624c01 rim+tyre assembly; fixed pin/socket placement and conservative envelopes from LDraw; no generalized wheel semantics. DEV-016D1A activates only the 12 additional rectangular plates from the exact digest-bound B1 index, using existing nominal upright body, stud and sequence rules. The original index is retained unchanged for provenance. DEV-016D1B1 adds scope-limited upright bottom receivers from archived B2A, with entire mesh AABB retained (including unverified top studs); no top or side connection inferred. DEV-016D1B2A extends the two receivers to independently checked multiple underside seating planes and conservative piecewise body envelopes; explicit 3023b and its identity moved-to 3023 alias. No other candidate or alias inference.",
   "source_files": [
     "p/stud.dat",
     "parts/3021.dat",
@@ -36,7 +36,11 @@
     "parts/11477.dat",
     "parts/s/11477s01.dat",
     "parts/15068.dat",
-    "parts/s/15068s01.dat"
+    "parts/s/15068s01.dat",
+    "parts/3023.dat",
+    "parts/3023b.dat",
+    "parts/s/3023bs01.dat",
+    "p/stug-1x2.dat"
   ],
   "parts": {
     "3021.dat": [
@@ -277,5 +281,115 @@
     }
   },
   "bottom_receiver_sha256": "46ae896fda77fbbbce49b871260d1c7bc12c553496687a36e561cfd22afef801",
-  "bottom_receiver_b2a_record_sha256": "7dc89896760c6a518a33c1c9897ec1a88314112f950ec0251fd8d91641125e4d"
+  "bottom_receiver_b2a_record_sha256": "7dc89896760c6a518a33c1c9897ec1a88314112f950ec0251fd8d91641125e4d",
+  "multilevel_profiles": {
+    "plate_profiles": {
+      "3023.dat": [
+        20,
+        10,
+        8
+      ],
+      "3023b.dat": [
+        20,
+        10,
+        8
+      ]
+    },
+    "identity_aliases": {
+      "3023.dat": "3023b.dat"
+    },
+    "receivers": {
+      "11477.dat": {
+        "seats": [
+          [
+            0,
+            -8,
+            10
+          ],
+          [
+            0,
+            0,
+            -10
+          ]
+        ],
+        "boxes": [
+          [
+            [
+              -10,
+              -16.001,
+              -20
+            ],
+            [
+              10,
+              -8,
+              20
+            ]
+          ],
+          [
+            [
+              -10,
+              -8,
+              -20
+            ],
+            [
+              10,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "15068.dat": {
+        "seats": [
+          [
+            -10,
+            -8,
+            10
+          ],
+          [
+            -10,
+            0,
+            -10
+          ],
+          [
+            10,
+            -8,
+            10
+          ],
+          [
+            10,
+            0,
+            -10
+          ]
+        ],
+        "boxes": [
+          [
+            [
+              -20,
+              -16.001,
+              -20
+            ],
+            [
+              20,
+              -8,
+              20
+            ]
+          ],
+          [
+            [
+              -20,
+              -8,
+              -20
+            ],
+            [
+              20,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "multilevel_profile_sha256": "b2e318e6e83a0bf39851fa67ecdabbe6008d84b6761437fb97897c18e7c137e9"
 }

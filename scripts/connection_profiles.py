@@ -15,7 +15,8 @@ from math import isfinite
 from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
-PROFILE_VERSION = "standard-stud-wheel-receiver-v5"
+PROFILE_VERSION = "standard-stud-wheel-multilevel-v6"
+MULTILEVEL_PROFILE_SHA256 = "b2e318e6e83a0bf39851fa67ecdabbe6008d84b6761437fb97897c18e7c137e9"
 BOTTOM_RECEIVER_SHA256 = "46ae896fda77fbbbce49b871260d1c7bc12c553496687a36e561cfd22afef801"
 B2A_RECORD_SHA256 = "7dc89896760c6a518a33c1c9897ec1a88314112f950ec0251fd8d91641125e4d"
 B1_INDEX_SHA256 = "f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63"
@@ -187,7 +188,59 @@ def load_bottom_receivers(root=Path(__file__).resolve().parents[1]):
     return MappingProxyType(result)
 
 RECEIVER_PROFILES=load_bottom_receivers()
-SOURCE_BOUND_PARTS = frozenset(PILOT_PROFILES)|frozenset(RECTANGULAR_EXTENSION)|frozenset(RECEIVER_PROFILES)
+@dataclass(frozen=True)
+class LevelReceiver:
+    seats: tuple[Vec,...]
+    boxes: tuple[tuple[Vec,Vec],...]
+
+def load_level_profiles(root=Path(__file__).resolve().parents[1]):
+    """Reviewed compact source projection. No generic alias inheritance,
+    arbitrary clearance claim, or activation of candidate-only records.
+    """
+    data=json.loads(resource_path(root,"catalog/verified-stud-profiles.json").read_text(encoding="utf-8"))
+    index=data["multilevel_profiles"]
+    actual=sha256(json.dumps(index,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+    if (actual!=MULTILEVEL_PROFILE_SHA256 or data["multilevel_profile_sha256"]!=actual
+            or data["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT):
+        raise ValueError("Multilevel receiver/profile source digest mismatch")
+    plates={}
+    for ident,dims in index["plate_profiles"].items():
+        if (ident in LEGACY_PROFILES or ident in RECTANGULAR_EXTENSION or ident in RECEIVER_PROFILES
+                or len(dims)!=3 or any(type(v) is not int or v<=0 or v>160 for v in dims)
+                or dims[0]%10 or dims[1]%10 or dims[2]!=8):
+            raise ValueError("Invalid reviewed support plate "+ident)
+        plates[ident]=Profile(ident,*dims,"D1B2A verified official support plate",data["shadow_source"])
+    aliases=index["identity_aliases"]
+    for alias,target in aliases.items():
+        if (alias==target or alias not in plates or target not in plates or target in aliases
+                or tuple(index["plate_profiles"][alias])!=tuple(index["plate_profiles"][target])):
+            raise ValueError("Invalid reviewed identity alias")
+    receivers={}
+    for ident,row in index["receivers"].items():
+        if ident not in RECEIVER_PROFILES or set(row)!={"seats","boxes"}:
+            raise ValueError("Unexpected multilevel receiver ID")
+        old=RECEIVER_PROFILES[ident]
+        seats=tuple(sorted(finite_tuple(p,3) for p in row["seats"]))
+        boxes=tuple((finite_tuple(lo,3),finite_tuple(hi,3)) for lo,hi in row["boxes"])
+        if (not set(old.seats)<=set(seats) or len(seats)!=len(set(seats)) or len(seats)>256
+                or len({p[1] for p in seats})<2 or not 1<=len(boxes)<=16
+                or any(not -320<=lo[i]<hi[i]<=320 for lo,hi in boxes for i in range(3))):
+            raise ValueError("Invalid multilevel receiver seats/boxes")
+        # Boxes are contiguous horizontal slabs. Never infer a recess from
+        # metadata alone; the independent source checker proves the cover.
+        if (any(not near(a[1][1],b[0][1]) for a,b in zip(boxes,boxes[1:]))
+                or any(min(b[0][i] for b in boxes)>old.bounds[0][i]+TOL or
+                       max(b[1][i] for b in boxes)<old.bounds[1][i]-TOL for i in range(3))
+                or any(not any(near(p[1],hi[1]) and p[1]-4>=lo[1]-TOL
+                              and all(lo[i]-TOL<=p[i]-6 and p[i]+6<=hi[i]+TOL for i in (0,2))
+                              for lo,hi in boxes) for p in seats)):
+            raise ValueError("Multilevel receiver partition/seat mismatch")
+        receivers[ident]=LevelReceiver(seats,boxes)
+    return MappingProxyType(plates),MappingProxyType(receivers),MappingProxyType(aliases)
+
+SUPPORT_PLATES,MULTILEVEL_RECEIVERS,REVIEWED_IDENTITY_ALIASES=load_level_profiles()
+PROFILES=MappingProxyType({**PROFILES,**SUPPORT_PLATES})
+SOURCE_BOUND_PARTS = frozenset(PILOT_PROFILES)|frozenset(RECTANGULAR_EXTENSION)|frozenset(RECEIVER_PROFILES)|frozenset(SUPPORT_PLATES)
 HOLDER = WHEEL_KIT["holder"]
 WHEEL = WHEEL_KIT["wheel"]
 HOLDER_PROFILE = Profile(HOLDER,*WHEEL_KIT["holder_body_half_x_z_height"],
@@ -218,6 +271,21 @@ class PlacedProfile:
     pins: tuple[Pin,...]=()
     wheel_pose: Pose|None=None
     receiver_only: bool=False
+    body_boxes: tuple[tuple[Vec,Vec],...]=()
+
+    @property
+    def body_envelopes(self):
+        return self.body_boxes or ((self.body_min,self.body_max),)
+
+def stud_box(p):
+    x,y,z=p
+    return ((x-6,y-4,z-6),(x+6,y,z+6))
+
+def overlap_depths(a,b):
+    return tuple(min(a[1][i],b[1][i])-max(a[0][i],b[0][i]) for i in range(3))
+
+def boxes_overlap(a,b):
+    return all(v>TOL for v in overlap_depths(a,b))
 
 def place(part_id,pose,*,profiles=PROFILES):
     ident=part_id.lower()
@@ -227,8 +295,12 @@ def place(part_id,pose,*,profiles=PROFILES):
     actual=Pose(pose.position,yaw)
     if profiles is PROFILES and ident in RECEIVER_PROFILES:
         p=RECEIVER_PROFILES[ident]
-        lo,hi=box_at(actual,*p.bounds)
-        return PlacedProfile(None,(),tuple(sorted(map(actual.point,p.seats))),lo,hi,receiver_only=True)
+        level=MULTILEVEL_RECEIVERS.get(ident)
+        boxes=tuple(box_at(actual,*b) for b in (level.boxes if level else (p.bounds,)))
+        lo=tuple(min(b[0][i] for b in boxes) for i in range(3))
+        hi=tuple(max(b[1][i] for b in boxes) for i in range(3))
+        seats=level.seats if level else p.seats
+        return PlacedProfile(None,(),tuple(sorted(map(actual.point,seats))),lo,hi,receiver_only=True,body_boxes=boxes)
     # Wheel support exists only in the default, evidence-bound profile set.
     if profiles is PROFILES and ident==WHEEL:
         lo,hi=box_at(actual,WHEEL_KIT["wheel_min"],WHEEL_KIT["wheel_max"])
@@ -279,13 +351,12 @@ def match_pair(a,b):
         for owner,lower,upper in ((0,a,b),(1,b,a)):
             if not upper.receiver_only or lower.profile is None or lower.pins or not lower.top:
                 continue
-            if not near(lower.body_min[1],upper.body_max[1]):
+            # Match the actual seat height, not the global underside.
+            # Studs in the empty recess are not collisions or connections.
+            if not any(near(lower.body_min[1],p[1]) for p in upper.underside):
                 continue
-            # Every potentially overlapping stud must have an exact proven
-            # seat. Conservative square footprint: no unverified protrusion
-            # may enter the receiver's full envelope.
-            overlapping=[p for p in lower.top if all(p[i]+6>upper.body_min[i]+TOL and
-                          p[i]-6<upper.body_max[i]-TOL for i in (0,2))]
+            overlapping=[p for p in lower.top if any(boxes_overlap(stud_box(p),box)
+                                                      for box in upper.body_envelopes)]
             if not overlapping: continue
             if any(not any(all(near(x,y) for x,y in zip(p,q)) for q in upper.underside)
                    for p in overlapping):
@@ -338,12 +409,20 @@ def part_support(ident):
         return {"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_seating",
                 "body_half_x_z_height_ldu":[p.x_half,p.z_half,p.height],
                 "orientations":"upright cardinal yaw only","catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT if ident in SOURCE_BOUND_PARTS else None,
-                "evidence":"B1 digest-bound rectangle" if ident in RECTANGULAR_EXTENSION else "legacy reviewed rectangle"}
+                "evidence":"D1B2A independently checked support plate" if ident in SUPPORT_PLATES else
+                           "B1 digest-bound rectangle" if ident in RECTANGULAR_EXTENSION else "legacy reviewed rectangle",
+                **({"canonical_part_id":REVIEWED_IDENTITY_ALIASES[ident]} if ident in REVIEWED_IDENTITY_ALIASES else {})}
     if ident in RECEIVER_PROFILES:
         p=RECEIVER_PROFILES[ident]
+        level=MULTILEVEL_RECEIVERS.get(ident)
+        seats=level.seats if level else p.seats
+        boxes=level.boxes if level else (p.bounds,)
         return {"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_bottom_receiver_only",
-                "body_bounds_ldu":p.bounds,"bottom_seats_ldu":p.seats,"orientations":"upright cardinal yaw only",
-                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"limitations":"no top/side attachment; full body envelope"}
+                "body_bounds_ldu":[[min(b[0][i] for b in boxes) for i in range(3)],
+                                   [max(b[1][i] for b in boxes) for i in range(3)]],
+                "body_boxes_ldu":boxes,"bottom_seats_ldu":seats,
+                "seating_planes_ldu":sorted({v[1] for v in seats}),"orientations":"upright cardinal yaw only",
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"limitations":"no top/side attachment; conservative horizontal slab envelopes"}
     if ident in WHEEL_PARTS:
         return {"part_id":ident,"status":"supported_in_scope","kind":"fixed_wheel_kit",
                 "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"orientations":"fixed reviewed poses only"}
@@ -361,5 +440,5 @@ if __name__=="__main__":
         print(json.dumps({"profile_version":PROFILE_VERSION,"parts":[part_support(k) for k in ids]},sort_keys=True))
     else:
         smoke_check()
-        assert len(RECTANGULAR_EXTENSION)==12 and len(PROFILES)==22
+        assert len(RECTANGULAR_EXTENSION)==12 and len(SUPPORT_PLATES)==2 and len(PROFILES)==24
         print("Connection profile primitive smoke: PASS (scope-limited standard seating)")
