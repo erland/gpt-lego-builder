@@ -1098,8 +1098,8 @@ practical_connection_coverage:
     remaining: dev016d_gap_closure_and_production_integration_dev016e_broad_acceptance
   dev016d:
     baseline_main: 6553db64d24469bb6a11f4ad8d731fbdaa00da61
-    implementation: d2a_generated_index_activated_in_development_branch_runtime_acceptance_pending
-    verification: d2a_full_catalog_and_714_archived_plane_replay_pass_runtime_ci_pending
+    implementation: d2a_runtime_mass_activation_verified_d2b1_oriented_supplier_compiler_in_progress
+    verification: d2a_all_runtime_and_source_ci_pass_d2b1_pending
     d1a_verified_commit: fe7aff11c9ee8c0f0f7a7a0332047562232343b3
     d1a_ci_run: 48943307171
     d1a_distribution_artifact: 16603159647
@@ -1171,10 +1171,25 @@ practical_connection_coverage:
     d2a_new_scoped_inventory_units: 1682
     d2a_active_or_generated_inventory_units: 2555
     d2a_inventory_total: 11899
-    d2a_candidate_activation: digest_bound_678_profiles_in_development_branch_pending_ci
+    d2a_candidate_activation: digest_bound_678_profiles_in_development_branch_verified
     d2a_expected_active_exact_ids: 706
     d2a_runtime_profile_version: standard-stud-wheel-generated-receivers-v7
-    d2a_runtime_acceptance: pending_actual_ci
+    d2a_runtime_acceptance: pass_all_generated_planes_default_graph_five_runtime_zip_engine
+    d2a_runtime_verified_commit: 0d890469e321b07941b0cfbe0c0a4971b337c322
+    d2a_runtime_ci_run: 48952727840
+    d2a_runtime_ci_job: 150563505868
+    d2a_runtime_distribution_artifact: 16607543278
+    d2a_runtime_geometry_artifact: 16607403541
+    d2a_runtime_source_run: 48952727838
+    d2a_runtime_source_job: 150563505873
+    d2a_runtime_source_artifact: 16608030081
+    d2a_active_exact_ids: 706
+    d2a_runtime_plane_witnesses: 710
+    d2b1_scope: catalogue_wide_single_oriented_exterior_stud_supplier_faces
+    d2b1_activation: none_candidate_only
+    d2b1_verification: pending_focused_actual_source_ci
+    d2b1_full_catalog_trigger: explicit_manual_only
+    d2b1_next: full_catalog_then_common_multiface_body_occupancy_and_runtime_acceptance
     d2a_full_research_trigger: manual_only_after_verified_full_sweep
     d2a_index_transfer: exact_171675_byte_index_checked_in_temporary_permission_removed
     d2a_replay_commit: 9e8bccc8c4ec7ce9067a3562d5c729f6adb9a10e
@@ -1202,7 +1217,7 @@ practical_connection_coverage:
     d1a_evidence: docs/dev-016d-production-integration.md
     production_gate_policy_changed: false
     release_authorization: false
-    remaining: actual_runtime_acceptance_all_generated_profiles_five_packages_and_engine_then_general_stud_male_oriented_mechanical_integration
+    remaining: actual_d2b1_sample_and_full_catalog_then_general_multiface_stud_runtime_and_mechanical_integration
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

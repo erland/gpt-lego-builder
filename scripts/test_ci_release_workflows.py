@@ -89,6 +89,12 @@ assert 'receiver_scope+=(--full)' in compile_step
 assert "github.event_name == 'workflow_dispatch' && inputs.full_receivers" in compile_step, 'Full D2A regeneration manual after successful catalog acceptance'
 assert 'github.event_name == \'pull_request\' || inputs.full_receivers' not in compile_step
 assert 'scripts/dev016d_receiver_compiler.py' in study['on']['pull_request']['paths']
+assert 'scripts/dev016d_stud_supplier_compiler.py' in study['on']['pull_request']['paths']
+assert "github.event_name == 'workflow_dispatch' && inputs.full_suppliers" in compile_step
+assert compile_step.count('scripts/dev016d_stud_supplier_compiler.py --catalog')==1
+assert compile_step.index('scripts/dev016d_receiver_acceptance.py --focused') < compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
+assert study['on']['workflow_dispatch']['inputs']['full_suppliers']['default'] is False
+assert study['on']['workflow_dispatch']['inputs']['full_receivers']['default'] is False
 assert compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_receiver_acceptance.py --focused')
 assert 'actions' not in study['permissions'], 'No temporary artifact-transfer permission after check-in'
 assert not any('actions/download-artifact' in step.get('uses','') for job in study['jobs'].values() for step in job['steps'])

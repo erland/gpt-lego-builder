@@ -7,6 +7,8 @@ on:
       - 'scripts/dev016d_multilevel_seats.py'
       - 'scripts/dev016d_catalog_contract.py'
       - 'scripts/dev016d_receiver_compiler.py'
+      - 'scripts/dev016d_stud_supplier_compiler.py'
+      - 'scripts/test_dev016d_stud_supplier_compiler.py'
       - 'scripts/dev016d_receiver_acceptance.py'
       - 'scripts/test_dev016d_receiver_compiler.py'
       - 'scripts/test_dev016d_catalog_contract.py'
@@ -34,7 +36,11 @@ on:
       full_receivers:
         description: 'Regenerate all physical-root D2 receiver evidence'
         type: boolean
-        default: true
+        default: false
+      full_suppliers:
+        description: 'Generate all physical-root D2B oriented stud supplier evidence'
+        type: boolean
+        default: false
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -62,6 +68,7 @@ jobs:
           python -B scripts/test_dev016b_oriented_seats.py
           python -B scripts/test_dev016d_catalog_contract.py
           python -B scripts/test_dev016d_receiver_compiler.py
+          python -B scripts/test_dev016d_stud_supplier_compiler.py
       - name: Fetch and verify source archives
         run: |
           git init "$RUNNER_TEMP/shadow"
@@ -98,6 +105,11 @@ jobs:
           fi
           python -B scripts/dev016d_receiver_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research" "${receiver_scope[@]}"
           python -B scripts/dev016d_receiver_acceptance.py --focused "$RUNNER_TEMP/research"
+          supplier_scope=()
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_suppliers }}" = "true" ]; then
+            supplier_scope+=(--full)
+          fi
+          python -B scripts/dev016d_stud_supplier_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research" "${supplier_scope[@]}"
           if [ "${{ github.event_name == 'workflow_dispatch' }}" = "true" ]; then
             python -B scripts/dev016d_catalog_contract.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
             python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --probe
