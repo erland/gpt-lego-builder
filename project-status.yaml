@@ -1099,7 +1099,7 @@ practical_connection_coverage:
   dev016d:
     baseline_main: 6553db64d24469bb6a11f4ad8d731fbdaa00da61
     implementation: d2a_runtime_mass_activation_verified_d2b1_oriented_supplier_compiler_in_progress
-    verification: d2a_all_runtime_and_source_ci_pass_d2b1_pending
+    verification: d2a_all_runtime_and_source_ci_pass_d2b1_focused_source_pass_ci_contract_repair_pending
     d1a_verified_commit: fe7aff11c9ee8c0f0f7a7a0332047562232343b3
     d1a_ci_run: 48943307171
     d1a_distribution_artifact: 16603159647
@@ -1187,7 +1187,23 @@ practical_connection_coverage:
     d2a_runtime_plane_witnesses: 710
     d2b1_scope: catalogue_wide_single_oriented_exterior_stud_supplier_faces
     d2b1_activation: none_candidate_only
-    d2b1_verification: pending_focused_actual_source_ci
+    d2b1_verification: focused_source_pass_ci_contract_repair_pending
+    d2b1_focused_source_verified_commit: 59fbcb6fc8fbf777a5b2744af20ea6c16f744bf3
+    d2b1_focused_source_run: 48953566614
+    d2b1_focused_source_job: 150566206537
+    d2b1_focused_source_artifact: 16607881516
+    d2b1_focused_evidence: docs/evidence/dev016d-d2b1-focused-results.json
+    d2b1_focused_selected_ids: 122
+    d2b1_focused_supplier_witness_ids: 26
+    d2b1_focused_new_ids: 19
+    d2b1_focused_existing_upgrades: 7
+    d2b1_focused_pair_witnesses: 108
+    d2b1_focused_generated_receiver_pairs: 81
+    d2b1_focused_index_sha256: a36d617bc892cdb4acf4b502728f88f7684120c06f388c402e34022eda5c871f
+    d2b1_focused_record_sha256: 1436ae2f2bb2eef23c39e44f91b8afb240d15d7ba9e2636e313f50c03e49dd9e
+    d2b1_failed_ordinary_ci_run: 48953566595
+    d2b1_ci_failure_cause: workflow_contract_compared_yaml_baseloader_string_with_boolean
+    d2b1_full_catalog: not_run
     d2b1_full_catalog_trigger: explicit_manual_only
     d2b1_next: full_catalog_then_common_multiface_body_occupancy_and_runtime_acceptance
     d2a_full_research_trigger: manual_only_after_verified_full_sweep
