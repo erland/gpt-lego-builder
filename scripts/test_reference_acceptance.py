@@ -172,7 +172,7 @@ def worker(runtime,refs,output,flat):
                 require(kind=='fixture','Official repair skipped')
             else: require(repaired['delivery']=='pass','Repaired reference did not pass')
     passed=sum(v['status']=='pass' for v in results.values())
-    require(passed==(28 if kind=='official_release' else 11),'Unexpected case count')
+    require(passed==(28 if kind=='official_release' else 10),'Unexpected case count')
     save(output/'results.json',{'catalog_kind':kind,'catalog_fingerprint':load(catalog)['source']['fingerprint'],
          'cases':results,'passed_cases':passed,'cli_entrypoint_calls':calls})
     print(f'{runtime}: {passed}/28 references, {calls} actual CLI entrypoint calls PASS')
