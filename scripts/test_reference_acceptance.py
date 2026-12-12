@@ -112,7 +112,7 @@ def worker(runtime,refs,output,flat):
         run('validate_model.py',model,catalog,'--report',report,*flags,expected=exitcode)
         r=load(report); physical=r['buildability']
         require(r['report_version']=='1.1' and r['result']==expected['delivery'],f'{cid}: delivery')
-        require(physical['profile_version']=='standard-stud-wheel-pilot-v3',f'{cid}: active profile version')
+        require(physical['profile_version']=='standard-stud-wheel-rectangular-v4',f'{cid}: active profile version')
         require(r['checks']['catalog']=='passed' and r['checks']['schema']=='passed',f'{cid}: static preflight')
         require(physical['result']==expected['physical'],f'{cid}: physical result {physical["result"]}')
         require(r['statistics']['expanded_parts']==expected['parts'],f'{cid}: expanded count')

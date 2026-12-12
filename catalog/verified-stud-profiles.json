@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "profile_version": "standard-stud-wheel-pilot-v3",
+  "profile_version": "standard-stud-wheel-rectangular-v4",
   "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
   "shadow_source": "https://github.com/RolandMelkert/LDCadShadowLibrary/tree/9b1131fb1991f8c0bfc072325e4e12f6271aba35",
   "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
   "license": "CC-BY-SA-4.0",
   "attribution": "LDCad Shadow Library; Roland Melkert, Philippe Hurbain, Kevin",
-  "changes": "Converted verified standard-stud grids into nominal rectangular body half-width, half-depth and height in LDU; only seven reviewed plates, other snap types omitted. Geometry cross-checked against official LDraw snapshot; no LDraw mesh copied. F4 adds only the reviewed 4600 integrated twin-pin holder and official 4624c01 rim+tyre assembly; fixed pin/socket placement and conservative envelopes from LDraw; no generalized wheel semantics.",
+  "changes": "Converted verified standard-stud grids into nominal rectangular body half-width, half-depth and height in LDU; only seven reviewed plates, other snap types omitted. Geometry cross-checked against official LDraw snapshot; no LDraw mesh copied. F4 adds only the reviewed 4600 integrated twin-pin holder and official 4624c01 rim+tyre assembly; fixed pin/socket placement and conservative envelopes from LDraw; no generalized wheel semantics. DEV-016D1A activates only the 12 additional rectangular plates from the exact digest-bound B1 index, using existing nominal upright body, stud and sequence rules. The original index is retained unchanged for provenance.",
   "source_files": [
     "p/stud.dat",
     "parts/3021.dat",
@@ -20,7 +20,19 @@
     "p/wpin2.dat",
     "p/wpin.dat",
     "parts/4624.dat",
-    "parts/3641.dat"
+    "parts/3641.dat",
+    "parts/11212.dat",
+    "parts/2445.dat",
+    "parts/3027.dat",
+    "parts/3028.dat",
+    "parts/3029.dat",
+    "parts/3030.dat",
+    "parts/3033.dat",
+    "parts/3036.dat",
+    "parts/3456.dat",
+    "parts/3832.dat",
+    "parts/41539.dat",
+    "parts/4282.dat"
   ],
   "parts": {
     "3021.dat": [
@@ -99,5 +111,116 @@
       20,
       8
     ]
-  }
+  },
+  "b1_index": {
+    "format": 1,
+    "scope": "experimental only",
+    "family": "nominal-rectangular-standard-stud-v1",
+    "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
+    "pyldraw3_commit": "b68587999163fa24d92a82cbcc9430ae004201f6",
+    "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+    "profiles": {
+      "11212.dat": [
+        30,
+        30,
+        8
+      ],
+      "2445.dat": [
+        120,
+        20,
+        8
+      ],
+      "3020.dat": [
+        40,
+        20,
+        8
+      ],
+      "3021.dat": [
+        30,
+        20,
+        8
+      ],
+      "3022.dat": [
+        20,
+        20,
+        8
+      ],
+      "3027.dat": [
+        160,
+        60,
+        8
+      ],
+      "3028.dat": [
+        120,
+        60,
+        8
+      ],
+      "3029.dat": [
+        120,
+        40,
+        8
+      ],
+      "3030.dat": [
+        100,
+        40,
+        8
+      ],
+      "3031.dat": [
+        40,
+        40,
+        8
+      ],
+      "3032.dat": [
+        60,
+        40,
+        8
+      ],
+      "3033.dat": [
+        100,
+        60,
+        8
+      ],
+      "3034.dat": [
+        80,
+        20,
+        8
+      ],
+      "3035.dat": [
+        80,
+        40,
+        8
+      ],
+      "3036.dat": [
+        80,
+        60,
+        8
+      ],
+      "3456.dat": [
+        140,
+        60,
+        8
+      ],
+      "3795.dat": [
+        60,
+        20,
+        8
+      ],
+      "3832.dat": [
+        100,
+        20,
+        8
+      ],
+      "41539.dat": [
+        80,
+        80,
+        8
+      ],
+      "4282.dat": [
+        160,
+        20,
+        8
+      ]
+    }
+  },
+  "b1_index_sha256": "f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63"
 }

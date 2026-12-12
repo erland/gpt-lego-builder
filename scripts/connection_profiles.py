@@ -7,6 +7,7 @@ No claim of a physical impossibility when a standard match is absent.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from hashlib import sha256
 import json
 from pathlib import Path
 from runtime_paths import resource_path
@@ -14,7 +15,8 @@ from math import isfinite
 from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
-PROFILE_VERSION = "standard-stud-wheel-pilot-v3"
+PROFILE_VERSION = "standard-stud-wheel-rectangular-v4"
+B1_INDEX_SHA256 = "f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63"
 TOL = 1e-6  # LDU for coordinates, absolute component tolerance for rotation.
 PITCH = 20
 IDENTITY = (1,0,0,0,1,0,0,0,1)
@@ -118,7 +120,41 @@ def load_pilot_profiles(root=Path(__file__).resolve().parents[1]):
     return MappingProxyType(result),data["catalog_fingerprint"],data["wheel_kit"]
 
 PILOT_PROFILES, SHADOW_CATALOG_FINGERPRINT, WHEEL_KIT = load_pilot_profiles()
-PROFILES = MappingProxyType({**BASE_PROFILES,**PILOT_PROFILES})
+LEGACY_PROFILES = MappingProxyType({**BASE_PROFILES,**PILOT_PROFILES})
+
+def load_rectangular_extension(root=Path(__file__).resolve().parents[1]):
+    """Activate only the digest-bound B1 rectangle index that passed the
+    independent source and graph checks. No generic candidate promotion.
+    """
+    data=json.loads(resource_path(root,"catalog/verified-stud-profiles.json").read_text(encoding="utf-8"))
+    index=data["b1_index"]
+    actual=sha256(json.dumps(index,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+    if (actual!=B1_INDEX_SHA256 or data["b1_index_sha256"]!=B1_INDEX_SHA256 or
+            index["format"]!=1 or index["scope"]!="experimental only" or
+            index["family"]!="nominal-rectangular-standard-stud-v1" or
+            index["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT or index["shadow_commit"]!=data["shadow_commit"]):
+        raise ValueError("DEV-016D1A rectangular profile evidence digest/source mismatch")
+    profiles=index["profiles"]
+    if len(profiles)!=20 or set(profiles)&set(LEGACY_PROFILES)!=set(PILOT_PROFILES)|{"3020.dat"}:
+        raise ValueError("Unexpected B1 profile partition")
+    result={}
+    for ident,dimensions in profiles.items():
+        if (not ident.endswith(".dat") or not ident[:-4].isdigit() or len(dimensions)!=3 or
+            any(type(v) is not int or v<=0 or v>160 for v in dimensions) or
+            dimensions[0]%10 or dimensions[1]%10 or dimensions[2]!=8):
+            raise ValueError("Invalid B1 rectangular dimensions: "+ident)
+        if ident in LEGACY_PROFILES:
+            p=LEGACY_PROFILES[ident]
+            if tuple(dimensions)!=(p.x_half,p.z_half,p.height):
+                raise ValueError("B1 overlaps legacy profile with different dimensions: "+ident)
+            continue
+        result[ident]=Profile(ident,*dimensions,"DEV-016B1 digest-bound official LDraw snapshot",data["shadow_source"])
+    if len(result)!=12: raise ValueError("Unexpected B1 extension count")
+    return MappingProxyType(result)
+
+RECTANGULAR_EXTENSION = load_rectangular_extension()
+PROFILES = MappingProxyType({**LEGACY_PROFILES,**RECTANGULAR_EXTENSION})
+SOURCE_BOUND_PARTS = frozenset(PILOT_PROFILES)|frozenset(RECTANGULAR_EXTENSION)
 HOLDER = WHEEL_KIT["holder"]
 WHEEL = WHEEL_KIT["wheel"]
 HOLDER_PROFILE = Profile(HOLDER,*WHEEL_KIT["holder_body_half_x_z_height"],
@@ -239,6 +275,31 @@ def smoke_check():
     assert match_pair(a,place("3003.dat",Pose((10,-24,0)))).status=="unsupported"
     assert match_pair(a,place("unknown.dat",Pose())).status=="unsupported"
 
+def part_support(ident):
+    """Deterministic construction aid, not model approval."""
+    ident=ident.lower()
+    p=PROFILES.get(ident)
+    if p is not None:
+        return {"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_seating",
+                "body_half_x_z_height_ldu":[p.x_half,p.z_half,p.height],
+                "orientations":"upright cardinal yaw only","catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT if ident in SOURCE_BOUND_PARTS else None,
+                "evidence":"B1 digest-bound rectangle" if ident in RECTANGULAR_EXTENSION else "legacy reviewed rectangle"}
+    if ident in WHEEL_PARTS:
+        return {"part_id":ident,"status":"supported_in_scope","kind":"fixed_wheel_kit",
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"orientations":"fixed reviewed poses only"}
+    return {"part_id":ident,"status":"unsupported","reason":"No active exact-ID connection/body profile; experimental evidence is not runtime support"}
+
 if __name__=="__main__":
-    smoke_check()
-    print("Connection profile primitive smoke: PASS (scope-limited standard seating)")
+    import argparse
+    parser=argparse.ArgumentParser(description="Inspect active scoped connection profiles; no construction or delivery approval.")
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument("--part",nargs="+",help="Exact LDraw part IDs, including .dat")
+    group.add_argument("--list",action="store_true",help="List all active exact-ID profiles")
+    args=parser.parse_args()
+    if args.part or args.list:
+        ids=sorted(set(PROFILES)|WHEEL_PARTS) if args.list else args.part
+        print(json.dumps({"profile_version":PROFILE_VERSION,"parts":[part_support(k) for k in ids]},sort_keys=True))
+    else:
+        smoke_check()
+        assert len(RECTANGULAR_EXTENSION)==12 and len(PROFILES)==22
+        print("Connection profile primitive smoke: PASS (scope-limited standard seating)")
