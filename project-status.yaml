@@ -782,7 +782,7 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: dev016c_in_progress
+  status: dev016c_complete_dev016d_next
   owner_goal: broad_majority_of_real_lego_parts
   dev016a:
     baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
@@ -948,8 +948,8 @@ practical_connection_coverage:
     remaining: mechanical_families_DEV016C_then_scoped_runtime_integration_and_gap_closure_DEV016D_E
   dev016c:
     baseline_main: 6e2a5ddfbd49ad832604f557eb421b742d282280
-    implementation: all_focused_mechanical_families_verified_full_catalog_acceptance_in_progress
-    verification: c1_c2_c3a_c3b_c4a_c4b_ci_pass_full_catalog_pending
+    implementation: offline_mechanical_family_compilers_and_full_catalog_gap_audit_complete
+    verification: pass_official_ci_full_mechanical_catalog_focused_replay
     c1_commit: 9fea9637f0d890fc2ff62e8deb410e4ea3f43891
     c1_research_run: 48875725328
     c1_ci_run: 48875725018
@@ -1046,7 +1046,48 @@ practical_connection_coverage:
     focused_mechanical_increment_ids: 100
     focused_union_inventory_units: 6596
     focused_union_inventory_total: 11899
-    final_acceptance: pending_actual_full_catalog_ci
+    final_acceptance: pass_offline_scoped_witnesses_and_gap_audit
+    completed_date: '2026-12-12'
+    verified_commit: e910f7cc80834a2deb22c7fcf7b8a5eebf6a5ee5
+    final_research_run: 48938934771
+    final_research_job: 150518936398
+    final_research_artifact: 16602227962
+    final_ordinary_ci_run: 48938934770
+    final_ordinary_ci_job: 150518936334
+    final_distribution_artifact: 16601492808
+    final_evidence: docs/evidence/dev016c-final-results.json
+    aggregate_sha256: 62978db437f4009eda356762ffda86e222dd98652a73e7d9ae06ac25c617ec87
+    full_mechanical_selected_ids: 9192
+    physical_roots: 9190
+    full_complete_mechanical_root_candidates: 4642
+    full_mechanical_root_partial: 2367
+    full_mechanical_root_no_features: 2181
+    full_mechanical_nominal_ids: 403
+    full_mechanical_increment_ids: 357
+    full_mechanical_nominal_pair_count: 1887
+    full_conditional_friction_pair_count: 474
+    full_hinge_candidate_pair_count: 1807
+    full_strict_hinge_pair_count: 0
+    full_stud_mechanical_union_exact_ids: 2693
+    full_stud_mechanical_union_physical_roots: 2691
+    full_stud_mechanical_root_percent: 29.2818
+    full_stud_mechanical_inventory_units: 6596
+    full_stud_mechanical_inventory_percent: 55.4332
+    full_any_candidate_inventory_units: 7850
+    full_any_candidate_exact_ids: 3139
+    full_mechanical_family_evidence_errors: 2
+    focused_replay_all_six_hashes: pass
+    focused_full_pair_preservation: pass
+    full_mechanical_second_sweep: not_run
+    full_catalog_workflow: manual_only_after_acceptance
+    target_80_95_achieved: false
+    production_verified_usable_coverage: unchanged
+    next_gap_priorities:
+      - standard_long_mixed_friction_pins_and_elastic_fit_evidence
+      - common_round_studs_tiles_and_partial_stud_evidence
+      - short_notched_axles_bushes_half_beams_joiners
+      - independent_wheel_tyre_fit_clip_retention_and_hinge_joint_validation
+    next_integration: scoped_runtime_profiles_body_collision_sequence_export_without_gate_bypass
     c4b_strict_verified_pairs: 0
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
@@ -1054,8 +1095,8 @@ practical_connection_coverage:
     production_profiles_added: 0
     scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
     regression_set_60312: ['11208', '11209', '65202']
-    remaining: actual_full_mechanical_catalog_census_all_family_rules_dedup_replay_gap_review_and_close
-  next_step: DEV-016C
+    remaining: dev016d_gap_closure_and_production_integration_dev016e_broad_acceptance
+  next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
     normalized_physical_types_verified_usable_percent: 80
@@ -1069,7 +1110,7 @@ practical_connection_coverage:
   steps:
     DEV-016A: complete
     DEV-016B: complete
-    DEV-016C: in_progress
+    DEV-016C: complete
     DEV-016D: planned
     DEV-016E: planned
   export_gate_changed: false

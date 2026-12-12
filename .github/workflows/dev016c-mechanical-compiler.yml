@@ -73,9 +73,9 @@ jobs:
           if ! test -f "$ROOT/parts.lst"; then
             python -c 'import json,sys; print("\n".join(k+" "+v["description"] for k,v in json.load(open(sys.argv[1]))["parts"].items()))' "$RUNNER_TEMP/catalog.json" > "$ROOT/parts.lst"
           fi
-          # One-time full acceptance on this PR; restore focused automatic mode after review.
+          # Full catalogue acceptance passed; run full study only on explicit manual dispatch.
           scopes=(focused)
-          if [ "${{ github.event_name == 'pull_request' || inputs.full_catalog }}" = "true" ]; then
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_catalog }}" = "true" ]; then
             scopes+=(full)
           fi
           for scope in "${scopes[@]}"; do
