@@ -313,7 +313,7 @@
     {
       "id": "sideways",
       "file": "sideways.json",
-      "description": "Sidledes orientering utan verifierad profil",
+      "description": "Icke-ortogonal orientering utan verifierad profil",
       "expected": {
         "delivery": "fail",
         "physical": "partial",
@@ -332,7 +332,7 @@
     {
       "id": "unknown-profile",
       "file": "unknown-profile.json",
-      "description": "Kataloggiltig 1×2-kloss utan kopplingsprofil",
+      "description": "Kataloggiltig Technic-pin utan kopplingsprofil",
       "expected": {
         "delivery": "fail",
         "physical": "partial",
