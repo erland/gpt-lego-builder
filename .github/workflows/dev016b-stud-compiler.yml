@@ -7,6 +7,7 @@ on:
       - 'scripts/dev016d_multilevel_seats.py'
       - 'scripts/dev016d_catalog_contract.py'
       - 'scripts/dev016d_receiver_compiler.py'
+      - 'scripts/dev016d_receiver_acceptance.py'
       - 'scripts/test_dev016d_receiver_compiler.py'
       - 'scripts/test_dev016d_catalog_contract.py'
       - 'scripts/test_dev016d_multilevel_seats.py'
@@ -39,6 +40,7 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+  actions: read  # Temporary read-only transfer of the verified D2A artifact.
 jobs:
   research:
     runs-on: ubuntu-latest
@@ -90,10 +92,9 @@ jobs:
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
           python -B scripts/dev016d_bottom_receivers.py --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_multilevel_seats.py --research "$RUNNER_TEMP/research" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow"
-          # One-time full D2 compiler acceptance on this PR. After actual
-          # results are reviewed, restore full regeneration to manual only.
+          # Full D2A acceptance passed; regenerate all roots only on manual dispatch.
           receiver_scope=()
-          if [ "${{ github.event_name == 'pull_request' || inputs.full_receivers }}" = "true" ]; then
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_receivers }}" = "true" ]; then
             receiver_scope+=(--full)
           fi
           python -B scripts/dev016d_receiver_compiler.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research" "${receiver_scope[@]}"
@@ -110,6 +111,18 @@ jobs:
               python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
             fi
           fi
+      # Temporary one-time transfer; no repository write permission or new full sweep.
+      - name: Fetch verified D2A full-catalog evidence
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 32
+        uses: actions/download-artifact@v4
+        with:
+          name: dev-016b-stud-compiler-evidence
+          path: ${{ runner.temp }}/d2a-verified
+          run-id: 48949189480
+          github-token: ${{ github.token }}
+      - name: Validate full index and replay archived witnesses
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 32
+        run: python -B scripts/dev016d_receiver_acceptance.py --verified "$RUNNER_TEMP/d2a-verified" --focused "$RUNNER_TEMP/research" --emit-transfer
       - uses: actions/upload-artifact@v4
         if: always()
         with:
