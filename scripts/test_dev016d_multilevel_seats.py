@@ -30,7 +30,8 @@ class Multilevel(unittest.TestCase):
                     self.assertFalse(r["body_overlaps"])
             self.assertEqual(part_support(kind)["seating_planes_ldu"],[-8,0])
         self.assertEqual(part_support("3023.dat")["canonical_part_id"],"3023b.dat")
-        self.assertEqual(part_support("3023a.dat")["status"],"unsupported")
+        self.assertEqual(part_support("3023a.dat")["kind"],"standard_stud_oriented_supplier")
+        self.assertFalse(part_support("3023a.dat")["oriented_bottom_seats_ldu"])
     def test_wrong_height_collision_duplicate(self):
         for kind in ("11477.dat","15068.dat"):
             x=-10 if kind=="11477.dat" else 0

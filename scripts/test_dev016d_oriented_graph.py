@@ -43,12 +43,12 @@ class OrientedGraph(unittest.TestCase):
         self.assertEqual(analyze((self.s,self.top))["result"],"partial")
         with self.assertRaises(ValueError):
             compile_supplier(PART,(FACES[0],FACES[0]))
-    def test_existing_receiver_can_be_rotated_only_offline(self):
+    def test_existing_receiver_can_be_rotated_in_runtime(self):
         parts=(node("a","3022.dat"),node("b","3070b.dat",(-10,-8,-10)))
         self.assertEqual(self.graph(*parts)["result"],"pass")
         rotated=[node(p.path[0],p.part_id,apply(INV,p.pose.position),multiply(INV,p.pose.rotation)) for p in parts]
         self.assertEqual(self.graph(*rotated)["result"],"pass")
-        self.assertNotEqual(analyze(rotated)["result"],"pass")
+        self.assertEqual(analyze(rotated)["result"],"pass")
 
 if __name__=="__main__":
     unittest.main()

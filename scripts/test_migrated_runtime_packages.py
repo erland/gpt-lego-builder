@@ -167,7 +167,8 @@ def main():
             # D2A: query and actual exports from the generated index, not
             # merely byte parity of the resource or injected research profiles.
             active=json.loads(run('connection_profiles.py','--list').stdout)['parts']
-            test('d2a_active_exact_ids',len(active)==706 and len({p['part_id'] for p in active})==706)
+            test('d2b2_active_exact_ids',len(active)==2269 and len({p['part_id'] for p in active})==2269)
+            test('d2b2_active_supplier_count',sum(p.get('oriented_supplier_evidence')=='D2B2 approved supplier index' for p in active)==1869)
             test('d2a_generated_index_count',sum(p['evidence']=='D2A generated and replayed index'
                 for p in active if p.get('kind')=='standard_stud_bottom_receiver_only')==678)
             if json.loads(catalog.read_text())['source']['kind']=='official_release':

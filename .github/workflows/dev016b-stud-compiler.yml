@@ -17,6 +17,7 @@ on:
       - 'scripts/test_dev016d_catalog_contract.py'
       - 'scripts/test_dev016d_multilevel_seats.py'
       - 'catalog/verified-stud-profiles.json'
+      - 'catalog/verified-oriented-suppliers.json'
       - 'scripts/test_dev016b_stud_compiler.py'
       - 'scripts/test_dev016b_bottom_seats.py'
       - 'scripts/test_dev016b_oriented_seats.py'
@@ -49,7 +50,6 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
-  actions: read # Temporary archived D2B2 acceptance; remove after review.
 jobs:
   research:
     runs-on: ubuntu-latest
@@ -135,24 +135,3 @@ jobs:
           name: dev-016b-stud-compiler-evidence
           path: ${{ runner.temp }}/research/
           if-no-files-found: warn
-  transfer-prepared-index:
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 32
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Transfer exact approved D2B2 index for check-in
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16632586360/zip" --output "$RUNNER_TEMP/accepted.zip"
-          python - "$RUNNER_TEMP/accepted.zip" <<'PY'
-          import base64, hashlib, sys, zipfile, zlib
-          with zipfile.ZipFile(sys.argv[1]) as z:
-              data=z.read("archived-supplier-replay/d2b2-prepared-supplier-index.json")
-          assert hashlib.sha256(data).hexdigest()=="c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
-          encoded=base64.b64encode(zlib.compress(data,9)).decode("ascii")
-          for i in range(0,len(encoded),2048):
-              print("D2B2_INDEX_CHUNK",i,encoded[i:i+2048])
-          print("D2B2_INDEX_LENGTH",len(encoded),len(data))
-          PY

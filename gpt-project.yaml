@@ -133,6 +133,7 @@ skills:
     assets:
     - catalog/catalog.json
     - catalog/verified-stud-profiles.json
+    - catalog/verified-oriented-suppliers.json
     - catalog/SHADOW-LICENSE.txt
     - catalog/SHADOW-NOTICE.md
     - schemas/model.schema.json
@@ -360,6 +361,7 @@ engine:
   - scripts/renderer_handoff.py
   - catalog/catalog.json
   - catalog/verified-stud-profiles.json
+  - catalog/verified-oriented-suppliers.json
   - catalog/SHADOW-LICENSE.txt
   - catalog/SHADOW-NOTICE.md
   - catalog/source.yaml
@@ -394,6 +396,7 @@ engine:
   - scripts/renderer_handoff.py
   - catalog/catalog.json
   - catalog/verified-stud-profiles.json
+  - catalog/verified-oriented-suppliers.json
   - catalog/SHADOW-LICENSE.txt
   - catalog/SHADOW-NOTICE.md
   - catalog/source.yaml

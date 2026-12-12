@@ -112,7 +112,7 @@ def worker(runtime,refs,output,flat):
         run('validate_model.py',model,catalog,'--report',report,*flags,expected=exitcode)
         r=load(report); physical=r['buildability']
         require(r['report_version']=='1.1' and r['result']==expected['delivery'],f'{cid}: delivery')
-        require(physical['profile_version']=='standard-stud-wheel-generated-receivers-v7',f'{cid}: active profile version')
+        require(physical['profile_version']=='standard-stud-wheel-oriented-suppliers-v8',f'{cid}: active profile version')
         require(r['checks']['catalog']=='passed' and r['checks']['schema']=='passed',f'{cid}: static preflight')
         require(physical['result']==expected['physical'],f'{cid}: physical result {physical["result"]}')
         require(r['statistics']['expanded_parts']==expected['parts'],f'{cid}: expanded count')
@@ -228,7 +228,7 @@ def main():
             module_hashes[module]=digest(source)
             for target,(runtime,_) in runtimes.items(): require((runtime/'scripts'/module).read_bytes()==source,f'{target}: module parity {module}')
         profile_assets={}
-        for name in ('verified-stud-profiles.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
+        for name in ('verified-stud-profiles.json','verified-oriented-suppliers.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
             source=(ROOT/'catalog'/name).read_bytes()
             profile_assets[name]=digest(source)
             for target,(runtime,flat) in runtimes.items():

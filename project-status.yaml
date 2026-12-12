@@ -1213,7 +1213,15 @@ practical_connection_coverage:
     d2b1_full_catalog_trigger: restored_explicit_manual_only_ci_pass
     d2b1_final_ci_run: 48972793416
     d2b1_final_source_run: 48972793453
-    d2b2_status: full_individual_replay_pass_shared_activation_preparation_pending_ci
+    d2b2_status: mass_activation_implementation_pending_final_ci
+    d2b2_preparation_ci_run: 49011271303
+    d2b2_preparation_source_run: 49011271291
+    d2b2_preparation_artifact: 16632586360
+    d2b2_prepared_verified_pairs: 7764
+    d2b2_prepared_multiface_cases: 62
+    d2b2_active_exact_ids_expected: 2269
+    d2b2_active_supplier_ids_expected: 1869
+    d2b2_runtime_index: catalog/verified-oriented-suppliers.json
     d2b2_initial_ci_run: 48978447629
     d2b2_initial_source_run: 48978447637
     d2b2_initial_focused_artifact: 16618044733
@@ -1226,8 +1234,8 @@ practical_connection_coverage:
     d2b2_prepared_expected_upgrades: 306
     d2b2_prepared_expected_index_sha256: c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557
     d2b2_prepared_exclusions: [4600.dat, 3956.dat]
-    d2b2_archive_replay_ci: pending_one_time_read_only
-    d2b2_scope: shared_graph_oriented_body_and_occupancy_offline_only
+    d2b2_archive_replay_ci: pass_temporary_transfer_removed
+    d2b2_scope: shared_graph_oriented_body_occupancy_and_fixed_wheel_runtime
     d2b1_full_verified_commit: 38d6bf50e9598a2380fd58652f292728249faa31
     d2b1_full_ci_run: 48963184741
     d2b1_full_research_run: 48963184729
@@ -1250,7 +1258,7 @@ practical_connection_coverage:
     d2b1_full_index_compact_bytes: 691965
     d2b1_full_artifact_independent_check: pass_all_index_profiles_and_pair_check_records
     d2b1_next: common_multiface_body_occupancy_and_runtime_acceptance
-    d2b2_production_activation: none
+    d2b2_production_activation: exact_approved_index_integrated_final_ci_pending
     d2a_full_research_trigger: manual_only_after_verified_full_sweep
     d2a_index_transfer: exact_171675_byte_index_checked_in_temporary_permission_removed
     d2a_replay_commit: 9e8bccc8c4ec7ce9067a3562d5c729f6adb9a10e

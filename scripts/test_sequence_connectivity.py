@@ -62,10 +62,10 @@ def main():
     assert any(f["code"]=="BV303" and f["a"]==["main","first","inner","p"] and f["b"]==["main","second","inner","p"] for f in r["findings"])
     # Unsupported final orientation does not invalidate the upright local build.
     tilted=deepcopy(nested)
-    tilted["submodels"][0]["submodel_instances"][1]["placement"]["rotation"]=[1,0,0,0,0,-1,0,1,0]
+    tilted["submodels"][0]["submodel_instances"][1]["placement"]["rotation"]=[1,0,0,0,2**-.5,-2**-.5,0,2**-.5,2**-.5]
     r=check(tilted,"partial","partial")
     assert all(s["connectivity"]=="passed" for s in r["sequence"]["steps"][:3])
-    for p in (part("b",(10,-24,0)),part("b",(0,-24,0),"3004.dat")):
+    for p in (part("b",(10,-24,0)),part("b",(0,-24,0),"2780.dat")):
         r=check(steps(model([part("a",(0,0,0)),p]),[["a"],["b"]]),"partial","partial")
         assert any(f["code"]=="BV304" for f in r["findings"])
     # Aggregate budget: stop without claiming complete sequence; retain known errors.

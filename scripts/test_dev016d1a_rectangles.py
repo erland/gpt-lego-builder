@@ -21,7 +21,7 @@ class Rectangles(unittest.TestCase):
         self.assertEqual(len(PROFILES),24)
         self.assertEqual(len(LEGACY_PROFILES),10)
         self.assertEqual(part_support("11212.dat")["body_half_x_z_height_ldu"],[30,30,8])
-        for k in ("65202.dat","11208.dat","2780.dat","11212p01.dat","11477p01.dat"):
+        for k in ("11208.dat","2780.dat","11212p01.dat","11477p01.dat"):
             self.assertEqual(part_support(k)["status"],"unsupported")
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/"catalog/verified-stud-profiles.json"; p.parent.mkdir()
@@ -46,7 +46,7 @@ class Rectangles(unittest.TestCase):
         for k in EXPECTED:
             for pos,rot in (((10,-8,0),YAWS[0]),((0,-8,0),(1,0,0,0,0,-1,0,1,0))):
                 r=analyze([PhysicalPart(("a",),k,Pose()),PhysicalPart(("b",),k,Pose(pos,rot))])
-                self.assertEqual(r["result"],"partial")
+                self.assertNotEqual(r["result"],"pass")
     def test_catalog_binding_and_sequence(self):
         m=json.loads((ROOT/"schemas/examples/simple-table.valid.json").read_text())
         p=m["submodels"][0]["parts"][0]; p["ldraw_part"]="11212.dat"

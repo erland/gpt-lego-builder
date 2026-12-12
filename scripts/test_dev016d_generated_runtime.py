@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 class GeneratedRuntime(unittest.TestCase):
     def test_partition_and_tamper(self):
         self.assertEqual(len(GENERATED_RECEIVERS),678)
-        self.assertEqual(len(ACTIVE_PART_IDS),706)
+        self.assertEqual(len(ACTIVE_PART_IDS),2269)
         self.assertTrue(set(GENERATED_RECEIVERS)<=SOURCE_BOUND_PARTS)
         self.assertEqual(sum(len({s[1] for s in p.seats})>1 for p in GENERATED_RECEIVERS.values()),29)
         with tempfile.TemporaryDirectory() as td:

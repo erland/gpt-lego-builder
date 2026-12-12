@@ -19,7 +19,7 @@ from dev016b_oriented_seats import FRAMES,frame_inputs,male_centres,protrusions_
 from dev016d_multilevel_seats import GEOMETRY_SHA
 from dev016d_catalog_contract import select_sample
 from dev016d_receiver_compiler import full_targets
-from connection_profiles import (PROFILES,GENERATED_RECEIVERS,ACTIVE_PART_IDS,LevelReceiver,
+from connection_profiles import (PROFILES,GENERATED_RECEIVERS,BASELINE_ACTIVE_IDS,LevelReceiver,
     Pose,YAWS,IDENTITY,TOL,near,apply,multiply,box_at,stud_box,boxes_overlap)
 
 FORMAT="generated-oriented-stud-supplier-v1"
@@ -155,11 +155,11 @@ def measure(snapshot,approved,roots):
         for n,color,q,spare in row["expanded_rows"]:
             if spare: continue
             k=n.lower()+".dat"; c["nonspare_units"]+=q
-            c["active_before"]+=q*int(k in ACTIVE_PART_IDS)
-            c["new_supplier_opportunity"]+=q*int(k in approved-ACTIVE_PART_IDS)
-            c["active_supplier_upgrade"]+=q*int(k in approved&ACTIVE_PART_IDS)
+            c["active_before"]+=q*int(k in BASELINE_ACTIVE_IDS)
+            c["new_supplier_opportunity"]+=q*int(k in approved-BASELINE_ACTIVE_IDS)
+            c["active_supplier_upgrade"]+=q*int(k in approved&BASELINE_ACTIVE_IDS)
         total.update(c);result[key]=dict(c)
-    return {"inventory":dict(total),"sets":result,"new_physical_roots":len((approved-ACTIVE_PART_IDS)&roots)}
+    return {"inventory":dict(total),"sets":result,"new_physical_roots":len((approved-BASELINE_ACTIVE_IDS)&roots)}
 
 def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,full=False):
     from ldraw.parts import Parts
@@ -168,7 +168,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,full=False):
     require(sha(archive)==GEOMETRY_SHA,"geometry archive drift")
     require(digest(snapshot["sets"])==snapshot["snapshot_sha256"],"snapshot drift")
     eligible={k:v for k,v in catalog["parts"].items() if v["usable_as_model_part"]}
-    norm=normalize(archive,catalog,{k:{"reader_status":"no_data","production_profile":k in ACTIVE_PART_IDS} for k in eligible})
+    norm=normalize(archive,catalog,{k:{"reader_status":"no_data","production_profile":k in BASELINE_ACTIVE_IDS} for k in eligible})
     require(norm["mapping_sha256"]==snapshot["normalization_mapping_sha256"],"normalization drift")
     targets,roots=full_targets(norm["records"],snapshot)
     require(len(roots)==9190,"physical root denominator drift")
@@ -189,7 +189,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,full=False):
                 records[k]={"status":"unresolved_evidence","error_type":type(exc).__name__,"detail":str(exc)[:180]}
     approved={k for k,r in records.items() if r["status"]=="scoped_supplier_witness"}
     side={k for k in approved if any(tuple(f["frame"]) not in FRAMES[:2] for f in records[k]["faces"])}
-    upgrades=approved&ACTIVE_PART_IDS
+    upgrades=approved&BASELINE_ACTIVE_IDS
     index={"format":FORMAT,"scope":"candidate_only_single_face_supplier","catalog_fingerprint":CATALOG_PIN,
            "geometry_archive_sha256":GEOMETRY_SHA,"shadow_commit":PIN,"pyldraw3_commit":PYLDRAW_PIN,
            "normalization_mapping_sha256":norm["mapping_sha256"],
@@ -209,7 +209,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,full=False):
             "root_count":len(roots),"selected_ids":len(ids),"selected_roots":len(set(ids)&roots),
             "status_counts":dict(Counter(r["status"] for r in records.values())),
             "supplier_witness_ids":len(approved),"side_supplier_witness_ids":len(side),
-            "new_exact_ids":len(approved-ACTIVE_PART_IDS),"active_profile_supplier_opportunities":len(upgrades),
+            "new_exact_ids":len(approved-BASELINE_ACTIVE_IDS),"active_profile_supplier_opportunities":len(upgrades),
             "single_face_count":sum(len(records[k]["faces"]) for k in approved),
             "generated_receiver_pair_witnesses":sum(w["reference"] in GENERATED_RECEIVERS for k in approved for f in records[k]["faces"] for w in f["witnesses"]),
             "pair_witness_count":sum(len(f["witnesses"]) for k in approved for f in records[k]["faces"]),

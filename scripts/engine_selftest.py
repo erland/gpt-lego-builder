@@ -105,7 +105,7 @@ def main():
                 run('export_validated_model.py',path,catalog,out,'--format','ldr',expected=1)
                 if out.exists(): raise ValueError('D1B2A recess collision export created')
         active=json.loads(run('connection_profiles.py','--list').stdout)['parts']
-        if len(active)!=706 or len({p['part_id'] for p in active})!=706:
+        if len(active)!=2269 or len({p['part_id'] for p in active})!=2269 or sum(p.get('oriented_supplier_evidence')=='D2B2 approved supplier index' for p in active)!=1869:
             raise ValueError('D2A active index parity failed')
         if sum(p.get('evidence')=='D2A generated and replayed index' for p in active)!=678:
             raise ValueError('D2A generated receiver count mismatch')

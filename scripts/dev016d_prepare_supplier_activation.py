@@ -5,7 +5,7 @@ Replay the archived witnesses together, preserving established receiver cases.
 import argparse,json
 from pathlib import Path
 from assembly_graph import analyze
-from connection_profiles import compile_supplier,GENERATED_RECEIVERS,ACTIVE_PART_IDS,YAWS,Pose
+from connection_profiles import compile_supplier,GENERATED_RECEIVERS,BASELINE_ACTIVE_IDS,YAWS,Pose
 from dev016a_normalize import digest
 from dev016d_receiver_compiler import prove_planes
 from dev016d_oriented_graph_replay import node,replay
@@ -71,11 +71,11 @@ def prepare(index,records):
              "profiles":{k:index["profiles"][k] for k in sorted(shared)}}
     report={"source_index_sha256":hashes[0],"source_record_sha256":hashes[1],
             "source_candidate_ids":len(index["profiles"]),"compiled_ids":compiled_ids,
-            "prepared_ids":len(shared),"new_ids":len(set(shared)-ACTIVE_PART_IDS),"upgrades":len(set(shared)&ACTIVE_PART_IDS),
+            "prepared_ids":len(shared),"new_ids":len(set(shared)-BASELINE_ACTIVE_IDS),"upgrades":len(set(shared)&BASELINE_ACTIVE_IDS),
             "excluded":excluded,"combined_checks":combined["checks"],"prior_receiver_planes":len(planes),
             "prior_multilevel_cases":multilevel,"prepared_index_sha256":digest(payload),
             "prepared_index_bytes":len(json.dumps(payload,sort_keys=True,separators=(",",":")).encode()),
-            "active_exact_ids_unchanged":len(ACTIVE_PART_IDS),"production_activation":False}
+            "active_exact_ids_unchanged":len(BASELINE_ACTIVE_IDS),"production_activation":False}
     return payload,report
 
 def main():
@@ -83,6 +83,9 @@ def main():
     index=json.loads((a.research/"d2b1-supplier-index.json").read_text())
     records=json.loads((a.research/"d2b1-supplier-evidence.json").read_text())
     payload,report=prepare(index,records)
+    active=json.loads((Path(__file__).resolve().parents[1]/"catalog/verified-oriented-suppliers.json").read_text())
+    assert digest(active)=="c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
+    assert payload["profiles"]=={k:v for k,v in active["profiles"].items() if k in index["profiles"]}, "Prepared supplier replay drift"
     (a.research/"d2b2-prepared-supplier-index.json").write_text(json.dumps(payload,sort_keys=True,separators=(",",":")))
     (a.research/"d2b2-prepared-supplier-summary.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     print("DEV016D2B2_PREPARED "+json.dumps(report,sort_keys=True))

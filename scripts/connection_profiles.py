@@ -6,8 +6,9 @@ No claim of a physical impossibility when a standard match is absent.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
+from functools import lru_cache
 import json
 from pathlib import Path
 from runtime_paths import resource_path
@@ -15,7 +16,9 @@ from math import isfinite
 from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
-PROFILE_VERSION = "standard-stud-wheel-generated-receivers-v7"
+LEGACY_PROFILE_VERSION = "standard-stud-wheel-generated-receivers-v7"
+PROFILE_VERSION = "standard-stud-wheel-oriented-suppliers-v8"
+SUPPLIER_INDEX_SHA256 = "c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
 GENERATED_RECEIVER_SHA256 = "378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4"
 MULTILEVEL_PROFILE_SHA256 = "b2e318e6e83a0bf39851fa67ecdabbe6008d84b6761437fb97897c18e7c137e9"
 BOTTOM_RECEIVER_SHA256 = "46ae896fda77fbbbce49b871260d1c7bc12c553496687a36e561cfd22afef801"
@@ -111,7 +114,7 @@ BASE_PROFILES = MappingProxyType({
 
 def load_pilot_profiles(root=Path(__file__).resolve().parents[1]):
     data=json.loads(resource_path(root,"catalog/verified-stud-profiles.json").read_text(encoding="utf-8"))
-    if (data["format"]!=1 or data["profile_version"]!=PROFILE_VERSION or
+    if (data["format"]!=1 or data["profile_version"]!=LEGACY_PROFILE_VERSION or
             data["license"]!="CC-BY-SA-4.0" or not data["parts"] or
             set(data["parts"]) & set(BASE_PROFILES)):
         raise ValueError("Invalid verified stud profile data")
@@ -288,7 +291,7 @@ def load_generated_receivers(root=Path(__file__).resolve().parents[1]):
 
 GENERATED_RECEIVERS=load_generated_receivers()
 SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(GENERATED_RECEIVERS)
-ACTIVE_PART_IDS=frozenset(PROFILES)|frozenset(RECEIVER_PROFILES)|WHEEL_PARTS|frozenset(GENERATED_RECEIVERS)
+BASELINE_ACTIVE_IDS=frozenset(PROFILES)|frozenset(RECEIVER_PROFILES)|WHEEL_PARTS|frozenset(GENERATED_RECEIVERS)
 
 def box_at(pose,low,high):
     corners=[pose.point((x,y,z)) for x in (low[0],high[0])
@@ -454,15 +457,23 @@ def compile_supplier(ident,faces):
         raise ValueError("Overlapping stud envelopes")
     return OrientedProfile(boxes,tuple(studs),seats)
 
-def place_oriented(ident,pose,suppliers,profiles,research_receivers):
+def place_oriented(ident,pose,suppliers,profiles,research_receivers,*,mechanical=False):
     """Use a common oriented body and seat representation in the existing graph.
     Experimental injection only; default callers and production IDs unchanged.
     """
     rotation=cardinal(pose.rotation)
-    if rotation is None or ident in WHEEL_PARTS:
+    if rotation is None:
         return None
+    if ident in WHEEL_PARTS:
+        if not mechanical:
+            return None
+        base=place(ident,pose,profiles=profiles)
+        if base is None:
+            return None
+        # Preserve the reviewed upright wheel/holder pose and pin envelopes.
+        return replace(base,top=(),oriented_studs=tuple(Pin(p,(0,-1,0),*stud_box(p)) for p in base.top))
     actual=Pose(pose.position,rotation)
-    candidate=suppliers.get(ident)
+    candidate=active_supplier(ident) if suppliers is ACTIVE_SUPPLIERS and ident in suppliers else suppliers.get(ident)
     if candidate is None:
         base=place(ident,Pose(),profiles=profiles,research_receivers=research_receivers)
         if base is None or base.pins or base.wheel_pose is not None:
@@ -477,6 +488,46 @@ def place_oriented(ident,pose,suppliers,profiles,research_receivers):
     hi=tuple(max(b[1][i] for b in boxes) for i in range(3))
     return PlacedProfile(None,(),tuple(map(actual.point,candidate.seats)),lo,hi,
         body_boxes=boxes,oriented_studs=studs,seat_axis=apply(rotation,(0,-1,0)))
+
+def load_active_suppliers(root=Path(__file__).resolve().parents[1]):
+    """Admit only the exact approved offline-prepared index, no network or
+    source compiler dependency. Preserve the historical payload as evidence."""
+    raw=resource_path(root,"catalog/verified-oriented-suppliers.json").read_bytes()
+    if sha256(raw).hexdigest()!=SUPPLIER_INDEX_SHA256:
+        raise ValueError("Approved oriented supplier index digest mismatch")
+    d=json.loads(raw)
+    if (d["format"]!="prepared-oriented-stud-supplier-v1" or
+        d["scope"]!="offline_prepared_not_active" or
+        d["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT or
+        d["source_index_sha256"]!="b20e6237c721655968df30910c17e2e0bd1442c765d42a90a2e18a3c9d64736c" or
+        d["source_record_sha256"]!="32e0285ef069732bb67f431ba875c3b938afdf86209782473009ef752f0bfa3e"):
+        raise ValueError("Approved oriented supplier provenance mismatch")
+    result=d["profiles"]
+    if (len(result)!=1869 or len(set(result)-BASELINE_ACTIVE_IDS)!=1563 or
+            len(set(result)&BASELINE_ACTIVE_IDS)!=306 or WHEEL_PARTS&set(result) or "3956.dat" in result):
+        raise ValueError("Approved oriented supplier partition mismatch")
+    return MappingProxyType(result)
+
+ACTIVE_SUPPLIERS=load_active_suppliers()
+ACTIVE_PART_IDS=BASELINE_ACTIVE_IDS|frozenset(ACTIVE_SUPPLIERS)
+SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(ACTIVE_SUPPLIERS.keys()-BASELINE_ACTIVE_IDS)
+
+@lru_cache(maxsize=1869)
+def active_supplier(ident):
+    return compile_supplier(ident,ACTIVE_SUPPLIERS[ident])
+
+def requires_oriented(parts):
+    """Use legacy upright rectangles/receivers and fixed wheels unchanged
+    when no new interface is requested; otherwise use the same graph with
+    oriented interfaces and source-bound geometry for the whole assembly."""
+    return any((p.part_id.lower() in ACTIVE_SUPPLIERS and p.part_id.lower() not in PROFILES)
+               or (p.part_id.lower() in ACTIVE_SUPPLIERS and p.pose.yaw() is None
+                   and cardinal(p.pose.rotation) is not None) for p in parts)
+
+def place_runtime(ident,pose,oriented):
+    if oriented:
+        return place_oriented(ident.lower(),pose,ACTIVE_SUPPLIERS,PROFILES,None,mechanical=True)
+    return place(ident,pose)
 
 def stud_seated(stud,receiver,touched):
     """Only its own exact seat, aligned axis and one ending slab admit a stud."""
@@ -524,9 +575,8 @@ def match_pair(a,b):
     """
     if a is None or b is None:
         return Match("unsupported")
-    if a.oriented_studs is not None or b.oriented_studs is not None:
-        return match_oriented(a,b) if a.oriented_studs is not None and b.oriented_studs is not None else Match("unsupported")
-    if a.receiver_only or b.receiver_only:
+    oriented=a.oriented_studs is not None or b.oriented_studs is not None
+    if not oriented and (a.receiver_only or b.receiver_only):
         for owner,lower,upper in ((0,a,b),(1,b,a)):
             if not upper.receiver_only or lower.profile is None or lower.pins or not lower.top:
                 continue
@@ -553,6 +603,8 @@ def match_pair(a,b):
                         near(x,-y) for x,y in zip(inward,pin.outward)):
                     return Match("matched",(pin.anchor,),owner,"wheel_pin_seating")
         return Match("no_standard_match")
+    if oriented:
+        return match_oriented(a,b) if a.oriented_studs is not None and b.oriented_studs is not None else Match("unsupported")
     for owner,lower,upper in ((0,a,b),(1,b,a)):
         if not near(lower.body_min[1],upper.body_max[1]):
             continue
@@ -580,7 +632,7 @@ def smoke_check():
     assert match_pair(a,place("3003.dat",Pose((10,-24,0)))).status=="unsupported"
     assert match_pair(a,place("unknown.dat",Pose())).status=="unsupported"
 
-def part_support(ident):
+def legacy_part_support(ident):
     """Deterministic construction aid, not model approval."""
     ident=ident.lower()
     p=PROFILES.get(ident)
@@ -610,6 +662,21 @@ def part_support(ident):
                 "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"orientations":"fixed reviewed poses only"}
     return {"part_id":ident,"status":"unsupported","reason":"No active exact-ID connection/body profile; experimental evidence is not runtime support"}
 
+def part_support(ident):
+    ident=ident.lower()
+    result=legacy_part_support(ident)
+    if ident in ACTIVE_SUPPLIERS:
+        p=active_supplier(ident)
+        if result["status"]=="unsupported":
+            result={"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_oriented_supplier",
+                    "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D2B2 approved supplier index"}
+        result.update(oriented_supplier_evidence="D2B2 approved supplier index",
+            oriented_studs_ldu=[{"centre":s.anchor,"outward":s.outward} for s in p.studs],
+            oriented_body_boxes_ldu=p.boxes,oriented_bottom_seats_ldu=p.seats,
+            orientations="cardinal orthogonal in source-bound oriented graph; legacy upright scope retained",
+            oriented_limitations="only listed male studs and preserved bottom seats; nominal clearance, not physical clutch")
+    return result
+
 if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser(description="Inspect active scoped connection profiles; no construction or delivery approval.")
@@ -623,5 +690,5 @@ if __name__=="__main__":
     else:
         smoke_check()
         assert len(RECTANGULAR_EXTENSION)==12 and len(SUPPORT_PLATES)==2 and len(PROFILES)==24
-        assert len(GENERATED_RECEIVERS)==678 and len(ACTIVE_PART_IDS)==706
+        assert len(GENERATED_RECEIVERS)==678 and len(BASELINE_ACTIVE_IDS)==706 and len(ACTIVE_PART_IDS)==2269
         print("Connection profile primitive smoke: PASS (scope-limited standard seating)")

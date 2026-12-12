@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from collections import defaultdict
 from itertools import product
 from math import floor
-from connection_profiles import Pose, TOL, PROFILE_VERSION, PROFILES, place, match_pair, stud_box, stud_seated, boxes_overlap
+from connection_profiles import Pose, TOL, PROFILE_VERSION, PROFILES, place, place_runtime, requires_oriented, match_pair, stud_box, stud_seated, boxes_overlap
 
 @dataclass(frozen=True)
 class Limits:
@@ -38,7 +38,9 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
         raise ValueError("Empty assembly or duplicate physical path")
     for p in nodes:
         check_position(p.pose,limits)
-    profiles=[place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers,research_suppliers=research_suppliers) for p in nodes]
+    production=profiles is PROFILES and research_receivers is None and research_suppliers is None
+    oriented=production and requires_oriented(nodes)
+    profiles=[place_runtime(p.part_id,p.pose,oriented) if production else place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers,research_suppliers=research_suppliers) for p in nodes]
     unknown=[i for i,p in enumerate(profiles) if p is None]
     parent=list(range(len(nodes)))
     def find(i):
@@ -76,10 +78,24 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
             if limited: break
         if limited: break
         for j in sorted(candidates):
-            if pair_tests>=limits.pair_tests:
-                limited="pair_tests"; break
-            pair_tests+=1
             b=profiles[j]
+            if a.oriented_studs is not None and b.oriented_studs is not None:
+                body_cost=len(a.body_envelopes)*len(b.body_envelopes)
+                if pair_tests+body_cost>limits.pair_tests:
+                    limited="pair_tests"; break
+                pair_tests+=body_cost
+                hit=next((d for d in (depths(ab,bb) for ab in a.body_envelopes for bb in b.body_envelopes)
+                          if all(v>TOL for v in d)),None)
+                if hit:
+                    collisions.append({"a":path(j),"b":path(i),"overlap_ldu":list(hit)})
+                    continue
+            cost=1
+            if a.oriented_studs is not None and b.oriented_studs is not None:
+                cost+=len(a.oriented_studs)*(len(b.oriented_studs)+len(b.underside)+2*len(b.body_envelopes)+len(b.pins))
+                cost+=len(b.oriented_studs)*(len(a.underside)+2*len(a.body_envelopes)+len(a.pins))
+            if pair_tests+cost>limits.pair_tests:
+                limited="pair_tests"; break
+            pair_tests+=cost
             match=match_pair(b,a)
             body_depths=depths((a.body_min,a.body_max),(b.body_min,b.body_max))
             # Only independently source-checked piecewise envelopes can
@@ -110,7 +126,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
             # unverified protrusion. Check each standard stud individually;
             # only the exact independently verified seat may admit that stud.
             for owner,lower,upper in ((0,b,a),(1,a,b)):
-                if not upper.receiver_only: continue
+                if upper.oriented_studs is not None or not upper.receiver_only: continue
                 for centre in lower.top:
                     box=stud_box(centre)
                     exempt=(match.status=="matched" and match.kind=="standard_stud_seating"
@@ -126,6 +142,9 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
                             and match.stud_owner==owner and match.centres==(pin.anchor,))
                     if not exempt:
                         d=depths((pin.low,pin.high),solid(other))
+                        if all(v>TOL for v in d): hits.append(d)
+                    for stud in other.oriented_studs or ():
+                        d=depths((pin.low,pin.high),(stud.low,stud.high))
                         if all(v>TOL for v in d): hits.append(d)
             for ap in a.pins:
                 for bp in b.pins:
@@ -166,7 +185,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
         "checks":{"connectivity":connectivity,"assembly_geometry":geometry,
                   "sequence_connectivity":"not_checked","stability":"not_checked"},
         "profile_version":PROFILE_VERSION,
-        "scope":"offline oriented stud/body/occupancy evaluation; no mechanical scope or production approval" if research_suppliers is not None else "upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
+        "scope":"offline oriented stud/body/occupancy evaluation; no mechanical scope or production approval" if research_suppliers is not None else "source-bound oriented stud/body/occupancy and fixed wheel-pin assembly; conservative envelopes only" if oriented else "upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
         "nodes":[{"path":path(i),"part_id":p.part_id,"position_ldu":list(p.pose.position),
                   "rotation":list(p.pose.rotation),"profile_supported":profiles[i] is not None}
                  for i,p in enumerate(nodes)],

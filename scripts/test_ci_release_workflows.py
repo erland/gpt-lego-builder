@@ -105,11 +105,9 @@ for name in ('full_catalog','full_suppliers','full_receivers'):
     entry=study['on']['workflow_dispatch']['inputs'][name]
     assert entry['type']=='boolean' and entry['default']=='false', 'Full source studies must be opt-in: '+name
 assert compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_receiver_acceptance.py --focused')
-assert study['permissions']=={'contents':'read','actions':'read'}, 'Temporary read-only pinned artifact replay'
-transfer=study['jobs']['transfer-prepared-index']
-assert transfer['if']=="github.event_name == 'pull_request' && github.event.pull_request.number == 32"
-assert '16632586360/zip' in transfer['steps'][0]['run']
-assert 'c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557' in transfer['steps'][0]['run']
+assert study['permissions']=={'contents':'read'}
+assert set(study['jobs'])=={'research'}, 'Temporary index transfer job removed'
+assert 'catalog/verified-oriented-suppliers.json' in study['on']['pull_request']['paths']
 assert not any('actions/download-artifact' in step.get('uses','') for job in study['jobs'].values() for step in job['steps'])
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
