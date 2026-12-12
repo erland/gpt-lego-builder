@@ -1,0 +1,215 @@
+{
+  "bar_interface_ids": [
+    "30374.dat",
+    "87994.dat"
+  ],
+  "clip_interface_ids": [
+    "11090.dat",
+    "11476.dat",
+    "15712.dat",
+    "16770.dat",
+    "30377.dat",
+    "4085c.dat",
+    "45917.dat",
+    "60470b.dat",
+    "60475b.dat",
+    "60897.dat",
+    "61252.dat",
+    "6266.dat",
+    "63868.dat",
+    "92280.dat"
+  ],
+  "elapsed_seconds": 1.01,
+  "evidence_errors": {},
+  "hinge_candidate_ids": [
+    "24324.dat",
+    "2446.dat",
+    "2447.dat",
+    "30383.dat",
+    "30386.dat",
+    "30389c.dat",
+    "30541.dat",
+    "30554b.dat",
+    "3937.dat",
+    "3938.dat",
+    "44301b.dat",
+    "44302a.dat",
+    "44302b.dat",
+    "44567b.dat",
+    "4720.dat",
+    "50340.dat",
+    "53923.dat",
+    "54657.dat",
+    "57895.dat",
+    "60593.dat",
+    "60594.dat",
+    "60596.dat",
+    "60607.dat",
+    "60608.dat",
+    "60616b.dat",
+    "60623.dat",
+    "60806.dat",
+    "6134.dat",
+    "92851.dat",
+    "95344.dat"
+  ],
+  "inventory_exact_id_candidates": {
+    "10270-1": {
+      "exact_id_nominal_bar_clip_witness_units": 56,
+      "total": 2504
+    },
+    "10281-1": {
+      "exact_id_nominal_bar_clip_witness_units": 13,
+      "total": 878
+    },
+    "10311-1": {
+      "exact_id_nominal_bar_clip_witness_units": 25,
+      "total": 608
+    },
+    "21309-1": {
+      "exact_id_nominal_bar_clip_witness_units": 53,
+      "total": 1969
+    },
+    "31058-1": {
+      "exact_id_nominal_bar_clip_witness_units": 21,
+      "total": 174
+    },
+    "31088-1": {
+      "exact_id_nominal_bar_clip_witness_units": 12,
+      "total": 230
+    },
+    "42009-1": {
+      "exact_id_nominal_bar_clip_witness_units": 0,
+      "total": 2607
+    },
+    "42110-1": {
+      "exact_id_nominal_bar_clip_witness_units": 2,
+      "total": 2573
+    },
+    "60312-1": {
+      "exact_id_nominal_bar_clip_witness_units": 2,
+      "total": 94
+    },
+    "76908-1": {
+      "exact_id_nominal_bar_clip_witness_units": 10,
+      "total": 262
+    }
+  },
+  "pair_witness_count": 28,
+  "production_profiles_added": 0,
+  "record_sha256": "79eab532e3fa3ca9e951e60333b6492e02593fef46809eda83a7ac11996ca232",
+  "reference_pairs": [
+    {
+      "arbitrary_slide": "not_verified",
+      "bar": "30374.dat",
+      "bar_interface_index": 0,
+      "checks": {
+        "gap": "unsupported",
+        "lateral_offset": "unsupported",
+        "noncollinear": "unsupported",
+        "occupied": "occupied",
+        "seated": "nominal_witness"
+      },
+      "clip": "4085c.dat",
+      "clip_interface_index": 0,
+      "clip_pose_relative_bar": {
+        "position": [
+          0,
+          44,
+          -20
+        ],
+        "rotation": [
+          1,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          -1
+        ]
+      },
+      "engagement_ldu": 8,
+      "snap_insertion_and_retention": "not_verified"
+    }
+  ],
+  "rejection_counts": {
+    "bar_envelope_mismatch": 3,
+    "pass": 18,
+    "seated_core_obstructed": 2
+  },
+  "representatives": {
+    "30374.dat": {
+      "female_candidates": 0,
+      "male_candidates": 1,
+      "observations": [
+        {
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "center": [
+            0,
+            40,
+            0
+          ],
+          "reason": "pass",
+          "role": "male"
+        }
+      ],
+      "status": "scoped_interface_evidence"
+    },
+    "4085c.dat": {
+      "female_candidates": 1,
+      "male_candidates": 0,
+      "observations": [
+        {
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "center": [
+            0,
+            4,
+            -20
+          ],
+          "reason": "pass",
+          "role": "female"
+        }
+      ],
+      "status": "scoped_interface_evidence"
+    }
+  },
+  "selected_ids": 20,
+  "status_counts": {
+    "no_conservative_witness": 4,
+    "scoped_interface_evidence": 16
+  },
+  "witness_bar_ids": [
+    "30374.dat",
+    "87994.dat"
+  ],
+  "witness_clip_ids": [
+    "11090.dat",
+    "11476.dat",
+    "15712.dat",
+    "16770.dat",
+    "30377.dat",
+    "4085c.dat",
+    "45917.dat",
+    "60470b.dat",
+    "60475b.dat",
+    "60897.dat",
+    "61252.dat",
+    "6266.dat",
+    "63868.dat",
+    "92280.dat"
+  ],
+  "source_commit": "907ef7ddda9637b351006ae3fd7f90c59ea7f968",
+  "research_run": 48936793164,
+  "ordinary_ci_run": 48936792765,
+  "research_artifact": 16600313969
+}
