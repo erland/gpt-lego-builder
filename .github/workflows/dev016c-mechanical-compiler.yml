@@ -12,6 +12,11 @@ on:
       - 'scripts/connection_profiles.py'
       - 'docs/evidence/dev016a-inventory-snapshot.json'
   workflow_dispatch:
+    inputs:
+      full_catalog:
+        description: 'Replay all mechanical families across normalized physical roots'
+        type: boolean
+        default: true
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -20,7 +25,7 @@ permissions:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       SHADOW_COMMIT: 9b1131fb1991f8c0bfc072325e4e12f6271aba35
       SHADOW_TREE: b498373d9258a0a723e5ac549171b09208da5bb2
@@ -40,6 +45,7 @@ jobs:
           python -B scripts/test_dev016c_technic_axles.py
           python -B scripts/test_dev016c_bar_clips.py
           python -B scripts/test_dev016c_hinges.py
+          python -B scripts/test_dev016c_verify_replay.py
           python -B scripts/test_wheel_kit.py
       - name: Fetch and verify source archives
         run: |
@@ -67,12 +73,29 @@ jobs:
           if ! test -f "$ROOT/parts.lst"; then
             python -c 'import json,sys; print("\n".join(k+" "+v["description"] for k,v in json.load(open(sys.argv[1]))["parts"].items()))' "$RUNNER_TEMP/catalog.json" > "$ROOT/parts.lst"
           fi
-          python -B scripts/dev016c_wheel_family.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
-          python -B scripts/dev016c_centered_wheels.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
-          python -B scripts/dev016c_technic_pins.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
-          python -B scripts/dev016c_technic_axles.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
-          python -B scripts/dev016c_bar_clips.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
-          python -B scripts/dev016c_hinges.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --output "$RUNNER_TEMP/research"
+          # One-time full acceptance on this PR; restore focused automatic mode after review.
+          scopes=(focused)
+          if [ "${{ github.event_name == 'pull_request' || inputs.full_catalog }}" = "true" ]; then
+            scopes+=(full)
+          fi
+          for scope in "${scopes[@]}"; do
+            OUT="$RUNNER_TEMP/research/$scope"
+            extra=()
+            if [ "$scope" = full ]; then
+              extra+=(--full-catalog)
+            fi
+            python -B scripts/dev016c_wheel_family.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$OUT" "${extra[@]}"
+            python -B scripts/dev016c_centered_wheels.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$OUT/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$OUT"
+            python -B scripts/dev016c_technic_pins.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$OUT/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$OUT"
+            python -B scripts/dev016c_technic_axles.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$OUT/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$OUT"
+            python -B scripts/dev016c_bar_clips.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$OUT/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$OUT"
+            python -B scripts/dev016c_hinges.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$OUT/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --output "$OUT"
+          done
+          if [ -d "$RUNNER_TEMP/research/full" ]; then
+            python -B scripts/dev016c_verify_replay.py --focused "$RUNNER_TEMP/research/focused" --full "$RUNNER_TEMP/research/full" --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --output "$RUNNER_TEMP/research"
+          else
+            python -B scripts/dev016c_verify_replay.py --focused "$RUNNER_TEMP/research/focused" --output "$RUNNER_TEMP/research"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

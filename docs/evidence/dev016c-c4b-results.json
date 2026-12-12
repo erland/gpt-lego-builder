@@ -1,0 +1,570 @@
+{
+  "candidate_group_counts": {
+    "door": 3,
+    "hgBrB": 3,
+    "hgBrC": 9,
+    "hgPlA": 4,
+    "hgPlB": 8,
+    "lckHng": 752,
+    "visor": 1
+  },
+  "candidate_ids": [
+    "14137.dat",
+    "18455.dat",
+    "2440.dat",
+    "2443.dat",
+    "2446.dat",
+    "2447.dat",
+    "30364.dat",
+    "30365.dat",
+    "30383.dat",
+    "30386.dat",
+    "30387.dat",
+    "30388.dat",
+    "30389a.dat",
+    "30389b.dat",
+    "30389c.dat",
+    "30396.dat",
+    "30407.dat",
+    "30540.dat",
+    "30541.dat",
+    "30552.dat",
+    "30553.dat",
+    "3148.dat",
+    "3149d.dat",
+    "3149e.dat",
+    "314d.dat",
+    "3315.dat",
+    "3324d.dat",
+    "3324e.dat",
+    "3597.dat",
+    "3639.dat",
+    "3640.dat",
+    "3937.dat",
+    "3938.dat",
+    "39893.dat",
+    "40902.dat",
+    "41529.dat",
+    "41532.dat",
+    "44300.dat",
+    "44301a.dat",
+    "44301b.dat",
+    "44302a.dat",
+    "44302b.dat",
+    "44567a.dat",
+    "44567b.dat",
+    "44569.dat",
+    "44570.dat",
+    "44572.dat",
+    "44822.dat",
+    "46413.dat",
+    "47975.dat",
+    "47978.dat",
+    "50340.dat",
+    "53029.dat",
+    "53914.dat",
+    "54657.dat",
+    "54661.dat",
+    "54662.dat",
+    "54671.dat",
+    "54672.dat",
+    "57360.dat",
+    "57697.dat",
+    "57895.dat",
+    "57906.dat",
+    "60471.dat",
+    "60596.dat",
+    "60616b.dat",
+    "60623.dat",
+    "6134.dat",
+    "652.dat",
+    "652c01.dat",
+    "653.dat",
+    "76385.dat",
+    "92582.dat"
+  ],
+  "candidate_pair_count": 780,
+  "elapsed_seconds": 9.86,
+  "evidence_errors": {},
+  "inventory_exact_id_candidates": {
+    "10270-1": {
+      "exact_id_hinge_candidate_units": 24,
+      "total": 2504
+    },
+    "10281-1": {
+      "exact_id_hinge_candidate_units": 0,
+      "total": 878
+    },
+    "10311-1": {
+      "exact_id_hinge_candidate_units": 1,
+      "total": 608
+    },
+    "21309-1": {
+      "exact_id_hinge_candidate_units": 29,
+      "total": 1969
+    },
+    "31058-1": {
+      "exact_id_hinge_candidate_units": 4,
+      "total": 174
+    },
+    "31088-1": {
+      "exact_id_hinge_candidate_units": 5,
+      "total": 230
+    },
+    "42009-1": {
+      "exact_id_hinge_candidate_units": 0,
+      "total": 2607
+    },
+    "42110-1": {
+      "exact_id_hinge_candidate_units": 4,
+      "total": 2573
+    },
+    "60312-1": {
+      "exact_id_hinge_candidate_units": 0,
+      "total": 94
+    },
+    "76908-1": {
+      "exact_id_hinge_candidate_units": 10,
+      "total": 262
+    }
+  },
+  "official_alignment_count": 1,
+  "official_alignments": [
+    {
+      "axis_center": [
+        0,
+        10,
+        0
+      ],
+      "axis_reversed": false,
+      "complementary_intervals": [
+        [
+          -20,
+          -2,
+          "female",
+          "male"
+        ],
+        [
+          -2,
+          2,
+          "male",
+          "female"
+        ],
+        [
+          2,
+          20,
+          "female",
+          "male"
+        ]
+      ],
+      "detent_verified": false,
+      "evidence_tier": "official_recipe_and_authored_alignment_only",
+      "first": "3937.dat",
+      "first_interface": 0,
+      "observed_unsigned_radial_angle_deg": 0,
+      "recipe": "3937c01.dat",
+      "second": "3938.dat",
+      "second_interface": 0
+    }
+  ],
+  "official_recipe_count": 24,
+  "production_profiles_added": 0,
+  "profile_ids": [
+    "14137.dat",
+    "18455.dat",
+    "2349a.dat",
+    "2349b.dat",
+    "2440.dat",
+    "2443.dat",
+    "2446.dat",
+    "2447.dat",
+    "30364.dat",
+    "30365.dat",
+    "30383.dat",
+    "30386.dat",
+    "30387.dat",
+    "30388.dat",
+    "30389a.dat",
+    "30389b.dat",
+    "30389c.dat",
+    "30396.dat",
+    "30407.dat",
+    "30540.dat",
+    "30541.dat",
+    "30552.dat",
+    "30553.dat",
+    "3148.dat",
+    "3149d.dat",
+    "3149e.dat",
+    "314d.dat",
+    "3315.dat",
+    "3324d.dat",
+    "3324e.dat",
+    "3597.dat",
+    "3639.dat",
+    "3640.dat",
+    "3937.dat",
+    "3938.dat",
+    "39893.dat",
+    "40902.dat",
+    "41529.dat",
+    "41532.dat",
+    "44300.dat",
+    "44301a.dat",
+    "44301b.dat",
+    "44302a.dat",
+    "44302b.dat",
+    "44567a.dat",
+    "44567b.dat",
+    "44569.dat",
+    "44570.dat",
+    "44572.dat",
+    "44822.dat",
+    "46413.dat",
+    "4720.dat",
+    "47975.dat",
+    "47978.dat",
+    "50340.dat",
+    "53029.dat",
+    "53914.dat",
+    "54657.dat",
+    "54661.dat",
+    "54662.dat",
+    "54671.dat",
+    "54672.dat",
+    "57360.dat",
+    "57697.dat",
+    "57895.dat",
+    "57906.dat",
+    "60471.dat",
+    "60596.dat",
+    "60616b.dat",
+    "60623.dat",
+    "6134.dat",
+    "652.dat",
+    "652c01.dat",
+    "653.dat",
+    "76385.dat",
+    "92582.dat",
+    "92851.dat"
+  ],
+  "record_sha256": "a2b76ece5a57effe05d72c4aacb6bfdf4b471ffc8c9e1e4b08c34ddd49081c45",
+  "reference_pairs": [
+    {
+      "axis_reversed": false,
+      "complementary_intervals": [
+        [
+          -20,
+          -2,
+          "female",
+          "male"
+        ],
+        [
+          -2,
+          2,
+          "male",
+          "female"
+        ],
+        [
+          2,
+          20,
+          "female",
+          "male"
+        ]
+      ],
+      "evidence_tier": "metadata_and_local_geometry_fit_unverified",
+      "first": "3937.dat",
+      "first_interface": 0,
+      "group": "hgBrC",
+      "second": "3938.dat",
+      "second_interface": 0
+    }
+  ],
+  "reference_profiles": {
+    "30383.dat": [
+      {
+        "detents": [],
+        "first_role": "male",
+        "group": "lckHng",
+        "radius": 6,
+        "sequence": [
+          8
+        ],
+        "surface_bands": [
+          {
+            "interval": [
+              -4,
+              4
+            ],
+            "near_axis_surface_polygons": 252,
+            "nearest_surface_radius": 0,
+            "role": "male"
+          }
+        ]
+      }
+    ],
+    "30386.dat": [
+      {
+        "detents": [],
+        "first_role": "male",
+        "group": "lckHng",
+        "radius": 6,
+        "sequence": [
+          8
+        ],
+        "surface_bands": [
+          {
+            "interval": [
+              -4,
+              4
+            ],
+            "near_axis_surface_polygons": 356,
+            "nearest_surface_radius": 0,
+            "role": "male"
+          }
+        ]
+      },
+      {
+        "detents": [],
+        "first_role": "male",
+        "group": "lckHng",
+        "radius": 6,
+        "sequence": [
+          4.5,
+          8,
+          4.5
+        ],
+        "surface_bands": [
+          {
+            "interval": [
+              -8.5,
+              -4
+            ],
+            "near_axis_surface_polygons": 156,
+            "nearest_surface_radius": 5.149296,
+            "role": "male"
+          },
+          {
+            "interval": [
+              -4,
+              4
+            ],
+            "near_axis_surface_polygons": 96,
+            "nearest_surface_radius": 0,
+            "role": "female"
+          },
+          {
+            "interval": [
+              4,
+              8.5
+            ],
+            "near_axis_surface_polygons": 156,
+            "nearest_surface_radius": 5.149296,
+            "role": "male"
+          }
+        ]
+      }
+    ],
+    "3937.dat": [
+      {
+        "detents": [],
+        "first_role": "female",
+        "group": "hgBrC",
+        "radius": 4,
+        "sequence": [
+          18,
+          4,
+          18
+        ],
+        "surface_bands": [
+          {
+            "interval": [
+              -20,
+              -2
+            ],
+            "near_axis_surface_polygons": 46,
+            "nearest_surface_radius": 3.923175,
+            "role": "female"
+          },
+          {
+            "interval": [
+              -2,
+              2
+            ],
+            "near_axis_surface_polygons": 20,
+            "nearest_surface_radius": 1.961587,
+            "role": "male"
+          },
+          {
+            "interval": [
+              2,
+              20
+            ],
+            "near_axis_surface_polygons": 46,
+            "nearest_surface_radius": 3.923175,
+            "role": "female"
+          }
+        ]
+      }
+    ],
+    "3938.dat": [
+      {
+        "detents": [],
+        "first_role": "male",
+        "group": "hgBrC",
+        "radius": 4,
+        "sequence": [
+          18,
+          4,
+          18
+        ],
+        "surface_bands": [
+          {
+            "interval": [
+              -20,
+              -2
+            ],
+            "near_axis_surface_polygons": 120,
+            "nearest_surface_radius": 0,
+            "role": "male"
+          },
+          {
+            "interval": [
+              -2,
+              2
+            ],
+            "near_axis_surface_polygons": 6,
+            "nearest_surface_radius": 2,
+            "role": "female"
+          },
+          {
+            "interval": [
+              2,
+              20
+            ],
+            "near_axis_surface_polygons": 120,
+            "nearest_surface_radius": 0,
+            "role": "male"
+          }
+        ]
+      }
+    ],
+    "44301b.dat": [
+      {
+        "detents": [],
+        "first_role": "male",
+        "group": "lckHng",
+        "radius": 6,
+        "sequence": [
+          8
+        ],
+        "surface_bands": [
+          {
+            "interval": [
+              -4,
+              4
+            ],
+            "near_axis_surface_polygons": 256,
+            "nearest_surface_radius": 0,
+            "role": "male"
+          }
+        ]
+      }
+    ],
+    "44302a.dat": [
+      {
+        "detents": [],
+        "first_role": "male",
+        "group": "lckHng",
+        "radius": 6,
+        "sequence": [
+          4,
+          8,
+          4
+        ],
+        "surface_bands": [
+          {
+            "interval": [
+              -8,
+              -4
+            ],
+            "near_axis_surface_polygons": 156,
+            "nearest_surface_radius": 5.149296,
+            "role": "male"
+          },
+          {
+            "interval": [
+              -4,
+              4
+            ],
+            "near_axis_surface_polygons": 96,
+            "nearest_surface_radius": 0,
+            "role": "female"
+          },
+          {
+            "interval": [
+              4,
+              8
+            ],
+            "near_axis_surface_polygons": 156,
+            "nearest_surface_radius": 5.149296,
+            "role": "male"
+          }
+        ]
+      }
+    ],
+    "44302b.dat": [
+      {
+        "detents": [],
+        "first_role": "male",
+        "group": "lckHng",
+        "radius": 6,
+        "sequence": [
+          4,
+          8,
+          4
+        ],
+        "surface_bands": [
+          {
+            "interval": [
+              -8,
+              -4
+            ],
+            "near_axis_surface_polygons": 156,
+            "nearest_surface_radius": 5.149296,
+            "role": "male"
+          },
+          {
+            "interval": [
+              -4,
+              4
+            ],
+            "near_axis_surface_polygons": 96,
+            "nearest_surface_radius": 0,
+            "role": "female"
+          },
+          {
+            "interval": [
+              4,
+              8
+            ],
+            "near_axis_surface_polygons": 156,
+            "nearest_surface_radius": 5.149296,
+            "role": "male"
+          }
+        ]
+      }
+    ]
+  },
+  "selected_ids": 146,
+  "status_counts": {
+    "finger_profile_and_local_surface_evidence": 77,
+    "no_authored_finger_profile": 40,
+    "partial_metadata_or_geometry": 29
+  },
+  "strict_verified_pair_count": 0,
+  "source_commit": "c2601bd9b77e53c4ad168875721c17e6d9e8ea02",
+  "research_run": 48937636893,
+  "ordinary_ci_run": 48937636895,
+  "research_artifact": 16601043944
+}

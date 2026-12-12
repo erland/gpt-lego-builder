@@ -948,8 +948,8 @@ practical_connection_coverage:
     remaining: mechanical_families_DEV016C_then_scoped_runtime_integration_and_gap_closure_DEV016D_E
   dev016c:
     baseline_main: 6e2a5ddfbd49ad832604f557eb421b742d282280
-    implementation: c1_c2_c3a_c3b_c4a_verified_c4b_finger_evidence_in_progress
-    verification: c1_c2_c3a_c3b_c4a_ci_pass_c4b_pending
+    implementation: all_focused_mechanical_families_verified_full_catalog_acceptance_in_progress
+    verification: c1_c2_c3a_c3b_c4a_c4b_ci_pass_full_catalog_pending
     c1_commit: 9fea9637f0d890fc2ff62e8deb410e4ea3f43891
     c1_research_run: 48875725328
     c1_ci_run: 48875725018
@@ -1029,7 +1029,24 @@ practical_connection_coverage:
     c4a_record_sha256: 79eab532e3fa3ca9e951e60333b6492e02593fef46809eda83a7ac11996ca232
     c4a_evidence: docs/evidence/dev016c-c4a-results.json
     c4b_scope: full_authored_finger_profiles_local_surfaces_and_official_recipe_alignment_candidates
-    c4b_verification: pending_ci
+    c4b_verification: ci_pass_candidate_evidence_only
+    c4b_verified_commit: c2601bd9b77e53c4ad168875721c17e6d9e8ea02
+    c4b_research_run: 48937636893
+    c4b_ci_run: 48937636895
+    c4b_research_artifact: 16601043944
+    c4b_selected_ids: 146
+    c4b_profile_ids: 77
+    c4b_candidate_pair_count: 780
+    c4b_official_recipe_count: 24
+    c4b_official_alignment_count: 1
+    c4b_record_sha256: a2b76ece5a57effe05d72c4aacb6bfdf4b471ffc8c9e1e4b08c34ddd49081c45
+    c4b_evidence: docs/evidence/dev016c-c4b-results.json
+    focused_stud_mechanical_union_ids: 2436
+    focused_mechanical_nominal_ids: 118
+    focused_mechanical_increment_ids: 100
+    focused_union_inventory_units: 6596
+    focused_union_inventory_total: 11899
+    final_acceptance: pending_actual_full_catalog_ci
     c4b_strict_verified_pairs: 0
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
@@ -1037,7 +1054,7 @@ practical_connection_coverage:
     production_profiles_added: 0
     scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
     regression_set_60312: ['11208', '11209', '65202']
-    remaining: actual_c4b_results_full_mechanical_catalog_census_dedup_replay_and_gap_review
+    remaining: actual_full_mechanical_catalog_census_all_family_rules_dedup_replay_gap_review_and_close
   next_step: DEV-016C
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

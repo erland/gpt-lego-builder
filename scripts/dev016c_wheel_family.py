@@ -159,7 +159,7 @@ def pair_witness(holder,rim):
     require(checks["seated"]=="nominal_witness" and all(v!="nominal_witness" for k,v in checks.items() if k!="seated"),"negative pair accepted")
     return checks
 
-def collect(catalog,archive,shadow_zip,parts_lst,shadow_dir,frozen,snapshot,f4):
+def collect(catalog,archive,shadow_zip,parts_lst,shadow_dir,frozen,snapshot,f4,full_catalog=False):
     from ldraw.parts import Parts
     from ldraw.part_geometry import clear_part_geometry_cache
     require(catalog["source"]["kind"]=="official_release" and catalog["source"]["fingerprint"]==CATALOG_PIN,"catalog drift")
@@ -185,6 +185,8 @@ def collect(catalog,archive,shadow_zip,parts_lst,shadow_dir,frozen,snapshot,f4):
             if refs:
                 pin_roots[ident]=refs
         targets=(roots&inventory_ids)|set(pin_roots)|{k for k in roots if WHEEL_RE.search(eligible[k]["description"])}|(REFERENCES&set(eligible))
+        if full_catalog:
+            targets|=roots
         require({"4600.dat","4624.dat","11208.dat","11209.dat","65202.dat"}<=targets,"required actual references missing")
         for i,ident in enumerate(sorted(targets)):
             if i%32==0:
@@ -246,6 +248,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("catalog","geometry","shadow","parts-list","shadow-dir","snapshot","baseline-results","output"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument('--full-catalog',action='store_true',help='Extract all normalized physical roots, plus focused reference IDs')
     a=p.parse_args()
     t=time.monotonic()
     evidence=json.loads(a.baseline_results.read_text())["raw_catalog"]
@@ -253,7 +256,7 @@ def main():
     require(digest(snapshot["sets"])==snapshot["snapshot_sha256"],"inventory drift")
     frozen={"geometry_archive_sha256":evidence["geometry_archive_sha256"],"normalization_mapping_sha256":snapshot["normalization_mapping_sha256"]}
     f4=verify_f4(a.shadow,a.geometry,a.catalog)
-    result=collect(json.loads(a.catalog.read_text()),a.geometry,a.shadow,a.parts_list,a.shadow_dir,frozen,snapshot,f4)
+    result=collect(json.loads(a.catalog.read_text()),a.geometry,a.shadow,a.parts_list,a.shadow_dir,frozen,snapshot,f4,full_catalog=a.full_catalog)
     rows=result["records"]
     pairs=result["pairs"]
     verified={p[k] for p in pairs for k in ("holder","rim")}
@@ -269,7 +272,7 @@ def main():
             for k in set(rows.get(ident,{}).get("feature_kinds",[]))&MECHANICAL:
                 c[k+"_candidate"]+=qty
         inv[owner]=dict(c)
-    summary={"roots_scanned":result["roots_scanned"],"selected_ids":len(rows),"status_counts":dict(Counter(v["status"] for v in rows.values())),
+    summary={"selection_scope":"full_catalog" if a.full_catalog else "focused","roots_scanned":result["roots_scanned"],"selected_ids":len(rows),"status_counts":dict(Counter(v["status"] for v in rows.values())),
              "mechanical_kind_candidate_counts":dict(kinds),"direct_pin_roots":result["direct_pin_roots"],
              "witness_holder_ids":sorted({p["holder"] for p in pairs}),"witness_rim_ids":sorted({p["rim"] for p in pairs}),
              "pair_witness_count":len(pairs),"inventory_exact_id_candidates":inv,
