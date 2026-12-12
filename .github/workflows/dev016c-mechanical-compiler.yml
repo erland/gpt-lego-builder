@@ -39,6 +39,7 @@ jobs:
           python -B scripts/test_dev016c_technic_pins.py
           python -B scripts/test_dev016c_technic_axles.py
           python -B scripts/test_dev016c_bar_clips.py
+          python -B scripts/test_dev016c_hinges.py
           python -B scripts/test_wheel_kit.py
       - name: Fetch and verify source archives
         run: |
@@ -71,6 +72,7 @@ jobs:
           python -B scripts/dev016c_technic_pins.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
           python -B scripts/dev016c_technic_axles.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
           python -B scripts/dev016c_bar_clips.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
+          python -B scripts/dev016c_hinges.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --c1 "$RUNNER_TEMP/research/mechanical-wheel-evidence.json" --snapshot docs/evidence/dev016a-inventory-snapshot.json --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --output "$RUNNER_TEMP/research"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

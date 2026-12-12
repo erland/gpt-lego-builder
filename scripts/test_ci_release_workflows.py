@@ -100,7 +100,7 @@ for run in mechanical_runs:
 mechanical_commands='\n'.join(mechanical_runs)
 assert mechanical_commands.index('test_dev016c_wheel_family.py') < mechanical_commands.index('scripts/dev016c_wheel_family.py')
 assert mechanical_commands.count('python -B scripts/dev016c_wheel_family.py --catalog')==1
-assert mechanical_commands.index('scripts/dev016c_wheel_family.py --catalog') < mechanical_commands.index('scripts/dev016c_centered_wheels.py --catalog') < mechanical_commands.index('scripts/dev016c_technic_pins.py --catalog') < mechanical_commands.index('scripts/dev016c_technic_axles.py --catalog') < mechanical_commands.index('scripts/dev016c_bar_clips.py --catalog')
+assert mechanical_commands.index('scripts/dev016c_wheel_family.py --catalog') < mechanical_commands.index('scripts/dev016c_centered_wheels.py --catalog') < mechanical_commands.index('scripts/dev016c_technic_pins.py --catalog') < mechanical_commands.index('scripts/dev016c_technic_axles.py --catalog') < mechanical_commands.index('scripts/dev016c_bar_clips.py --catalog') < mechanical_commands.index('scripts/dev016c_hinges.py --catalog')
 assert 'dev016b_oriented_seats.py --catalog' not in mechanical_commands
 print('Workflow contracts: PASS')
 
