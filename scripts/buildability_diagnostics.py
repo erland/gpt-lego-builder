@@ -59,7 +59,7 @@ def diagnose(model,catalog,limits=Limits(),*,expected_parts=None,sequence_budget
     binding={"report_version":"buildability-diagnostic-1.1","model_sha256":digest,
              "catalog":{k:catalog.get("source",{}).get(k) for k in ("kind","release","fingerprint")},
              "profile_version":PROFILE_VERSION,"export_gate":"diagnostic_only",
-             "limitations":["Nominal standard studs and one fixed wheel-pin combination only; no general mesh, rolling or clutch proof",
+             "limitations":["Nominal standard studs, scoped bottom receivers and one fixed wheel-pin combination only; no general mesh, rolling or clutch proof",
                             "Sequence checks local STEP end states only; stability, insertion path and physical build not verified"]}
     try:
         parts=expand(model,limits)

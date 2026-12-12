@@ -21,7 +21,7 @@ class Rectangles(unittest.TestCase):
         self.assertEqual(len(PROFILES),22)
         self.assertEqual(len(LEGACY_PROFILES),10)
         self.assertEqual(part_support("11212.dat")["body_half_x_z_height_ldu"],[30,30,8])
-        for k in ("11477.dat","15068.dat","65202.dat","11208.dat","2780.dat","11212p01.dat"):
+        for k in ("65202.dat","11208.dat","2780.dat","11212p01.dat","11477p01.dat"):
             self.assertEqual(part_support(k)["status"],"unsupported")
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/"catalog/verified-stud-profiles.json"; p.parent.mkdir()

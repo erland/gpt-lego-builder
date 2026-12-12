@@ -15,7 +15,9 @@ from math import isfinite
 from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
-PROFILE_VERSION = "standard-stud-wheel-rectangular-v4"
+PROFILE_VERSION = "standard-stud-wheel-receiver-v5"
+BOTTOM_RECEIVER_SHA256 = "46ae896fda77fbbbce49b871260d1c7bc12c553496687a36e561cfd22afef801"
+B2A_RECORD_SHA256 = "7dc89896760c6a518a33c1c9897ec1a88314112f950ec0251fd8d91641125e4d"
 B1_INDEX_SHA256 = "f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63"
 TOL = 1e-6  # LDU for coordinates, absolute component tolerance for rotation.
 PITCH = 20
@@ -154,7 +156,38 @@ def load_rectangular_extension(root=Path(__file__).resolve().parents[1]):
 
 RECTANGULAR_EXTENSION = load_rectangular_extension()
 PROFILES = MappingProxyType({**LEGACY_PROFILES,**RECTANGULAR_EXTENSION})
-SOURCE_BOUND_PARTS = frozenset(PILOT_PROFILES)|frozenset(RECTANGULAR_EXTENSION)
+@dataclass(frozen=True)
+class ReceiverProfile:
+    part_id: str
+    bounds: tuple[Vec,Vec]
+    seats: tuple[Vec,...]
+
+def load_bottom_receivers(root=Path(__file__).resolve().parents[1]):
+    """Full body AABB; only independently corroborated bottom seats.
+    All other protrusions stay inside the conservative body envelope.
+    """
+    data=json.loads(resource_path(root,"catalog/verified-stud-profiles.json").read_text(encoding="utf-8"))
+    rows=data["bottom_receiver_profiles"]
+    actual=sha256(json.dumps(rows,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+    if (actual!=BOTTOM_RECEIVER_SHA256 or data["bottom_receiver_sha256"]!=BOTTOM_RECEIVER_SHA256
+            or data["bottom_receiver_b2a_record_sha256"]!=B2A_RECORD_SHA256
+            or data["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT):
+        raise ValueError("Bottom receiver evidence digest/source mismatch")
+    result={}
+    for ident,row in sorted(rows.items()):
+        if ident in PROFILES or not ident.endswith(".dat") or set(row)!={"bounds","seats"}:
+            raise ValueError("Invalid bottom receiver ID")
+        lo,hi=(finite_tuple(v,3) for v in row["bounds"])
+        seats=tuple(finite_tuple(p,3) for p in row["seats"])
+        if (any(not -320<=lo[i]<hi[i]<=320 for i in range(3)) or not seats or len(seats)>256
+                or len(set(seats))!=len(seats) or any(not near(p[1],hi[1]) or
+                    any(p[i]-6<lo[i]-TOL or p[i]+6>hi[i]+TOL for i in (0,2)) for p in seats)):
+            raise ValueError("Invalid bottom receiver bounds/seats: "+ident)
+        result[ident]=ReceiverProfile(ident,(lo,hi),tuple(sorted(seats)))
+    return MappingProxyType(result)
+
+RECEIVER_PROFILES=load_bottom_receivers()
+SOURCE_BOUND_PARTS = frozenset(PILOT_PROFILES)|frozenset(RECTANGULAR_EXTENSION)|frozenset(RECEIVER_PROFILES)
 HOLDER = WHEEL_KIT["holder"]
 WHEEL = WHEEL_KIT["wheel"]
 HOLDER_PROFILE = Profile(HOLDER,*WHEEL_KIT["holder_body_half_x_z_height"],
@@ -184,6 +217,7 @@ class PlacedProfile:
     body_max: Vec
     pins: tuple[Pin,...]=()
     wheel_pose: Pose|None=None
+    receiver_only: bool=False
 
 def place(part_id,pose,*,profiles=PROFILES):
     ident=part_id.lower()
@@ -191,6 +225,10 @@ def place(part_id,pose,*,profiles=PROFILES):
     if yaw is None:
         return None
     actual=Pose(pose.position,yaw)
+    if profiles is PROFILES and ident in RECEIVER_PROFILES:
+        p=RECEIVER_PROFILES[ident]
+        lo,hi=box_at(actual,*p.bounds)
+        return PlacedProfile(None,(),tuple(sorted(map(actual.point,p.seats))),lo,hi,receiver_only=True)
     # Wheel support exists only in the default, evidence-bound profile set.
     if profiles is PROFILES and ident==WHEEL:
         lo,hi=box_at(actual,WHEEL_KIT["wheel_min"],WHEEL_KIT["wheel_max"])
@@ -237,6 +275,23 @@ def match_pair(a,b):
     """
     if a is None or b is None:
         return Match("unsupported")
+    if a.receiver_only or b.receiver_only:
+        for owner,lower,upper in ((0,a,b),(1,b,a)):
+            if not upper.receiver_only or lower.profile is None or lower.pins or not lower.top:
+                continue
+            if not near(lower.body_min[1],upper.body_max[1]):
+                continue
+            # Every potentially overlapping stud must have an exact proven
+            # seat. Conservative square footprint: no unverified protrusion
+            # may enter the receiver's full envelope.
+            overlapping=[p for p in lower.top if all(p[i]+6>upper.body_min[i]+TOL and
+                          p[i]-6<upper.body_max[i]-TOL for i in (0,2))]
+            if not overlapping: continue
+            if any(not any(all(near(x,y) for x,y in zip(p,q)) for q in upper.underside)
+                   for p in overlapping):
+                return Match("unsupported")
+            return Match("matched",tuple(overlapping),owner)
+        return Match("no_standard_match")
     if a.wheel_pose is not None or b.wheel_pose is not None:
         for owner,holder,wheel in ((0,a,b),(1,b,a)):
             if wheel.wheel_pose is None or not holder.pins:
@@ -284,6 +339,11 @@ def part_support(ident):
                 "body_half_x_z_height_ldu":[p.x_half,p.z_half,p.height],
                 "orientations":"upright cardinal yaw only","catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT if ident in SOURCE_BOUND_PARTS else None,
                 "evidence":"B1 digest-bound rectangle" if ident in RECTANGULAR_EXTENSION else "legacy reviewed rectangle"}
+    if ident in RECEIVER_PROFILES:
+        p=RECEIVER_PROFILES[ident]
+        return {"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_bottom_receiver_only",
+                "body_bounds_ldu":p.bounds,"bottom_seats_ldu":p.seats,"orientations":"upright cardinal yaw only",
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"limitations":"no top/side attachment; full body envelope"}
     if ident in WHEEL_PARTS:
         return {"part_id":ident,"status":"supported_in_scope","kind":"fixed_wheel_kit",
                 "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"orientations":"fixed reviewed poses only"}
@@ -297,7 +357,7 @@ if __name__=="__main__":
     group.add_argument("--list",action="store_true",help="List all active exact-ID profiles")
     args=parser.parse_args()
     if args.part or args.list:
-        ids=sorted(set(PROFILES)|WHEEL_PARTS) if args.list else args.part
+        ids=sorted(set(PROFILES)|WHEEL_PARTS|set(RECEIVER_PROFILES)) if args.list else args.part
         print(json.dumps({"profile_version":PROFILE_VERSION,"parts":[part_support(k) for k in ids]},sort_keys=True))
     else:
         smoke_check()

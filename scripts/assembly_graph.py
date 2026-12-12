@@ -85,6 +85,19 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
             if a.wheel_pose is not None or b.wheel_pose is not None:
                 overlap=depths(solid(a),solid(b))
             hits=[overlap] if all(d>TOL for d in overlap) else []
+            # A receiver retains its entire source body, including every
+            # unverified protrusion. Check each standard stud individually;
+            # only the exact independently verified seat may admit that stud.
+            for owner,lower,upper in ((0,b,a),(1,a,b)):
+                if not upper.receiver_only: continue
+                for centre in lower.top:
+                    x,y,z=centre
+                    box=((x-6,y-4,z-6),(x+6,y,z+6))
+                    exempt=(match.status=="matched" and match.kind=="standard_stud_seating"
+                            and match.stud_owner==owner and centre in match.centres)
+                    if not exempt:
+                        d=depths(box,(upper.body_min,upper.body_max))
+                        if all(v>TOL for v in d): hits.append(d)
             # Only the exact oriented matching pin may enter its own wheel.
             for owner,holder,other in ((0,b,a),(1,a,b)):
                 for pin in holder.pins:
@@ -132,7 +145,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
         "checks":{"connectivity":connectivity,"assembly_geometry":geometry,
                   "sequence_connectivity":"not_checked","stability":"not_checked"},
         "profile_version":PROFILE_VERSION,
-        "scope":"upright nominal standard-stud seating and one fixed wheel-pin assembly; conservative envelopes only",
+        "scope":"upright nominal standard-stud seating (including scoped bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
         "nodes":[{"path":path(i),"part_id":p.part_id,"position_ldu":list(p.pose.position),
                   "rotation":list(p.pose.rotation),"profile_supported":profiles[i] is not None}
                  for i,p in enumerate(nodes)],
