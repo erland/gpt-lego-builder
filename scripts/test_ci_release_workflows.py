@@ -91,8 +91,11 @@ assert 'github.event_name == \'pull_request\' || inputs.full_receivers' not in c
 assert 'scripts/dev016d_receiver_compiler.py' in study['on']['pull_request']['paths']
 assert 'scripts/dev016d_stud_supplier_compiler.py' in study['on']['pull_request']['paths']
 assert "github.event_name == 'workflow_dispatch' && inputs.full_suppliers" in compile_step
-assert "github.event_name == 'pull_request' && github.event.pull_request.number == 32" in compile_step, 'One-time D2B1 full acceptance restricted to this PR'
+assert "${{ github.event_name == 'workflow_dispatch' && inputs.full_suppliers }}" in compile_step, 'Full D2B1 regeneration manual after catalog acceptance'
+assert "github.event.pull_request.number == 32" not in compile_step
 assert "supplier_scope+=(--full)" in compile_step
+assert 'docs/evidence/dev016d-d2b1-full-results.json' in compile_step
+assert 'Full supplier evidence drift' in compile_step
 assert compile_step.count('scripts/dev016d_stud_supplier_compiler.py --catalog')==1
 assert compile_step.index('scripts/dev016d_receiver_acceptance.py --focused') < compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
 # BaseLoader deliberately preserves YAML scalar values as strings (also
