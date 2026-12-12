@@ -1,0 +1,508 @@
+{
+  "axle_interface_ids": [
+    "23948.dat",
+    "32073.dat",
+    "3705.dat",
+    "3706.dat",
+    "3707.dat",
+    "3708.dat",
+    "3737.dat",
+    "44294.dat",
+    "4519.dat",
+    "50451.dat",
+    "60485.dat"
+  ],
+  "elapsed_seconds": 22.8,
+  "evidence_errors": {},
+  "hole_interface_ids": [
+    "10928.dat",
+    "2723.dat",
+    "32060.dat",
+    "32123b.dat",
+    "32270.dat",
+    "45590.dat",
+    "4716.dat",
+    "54725.dat",
+    "56903.dat",
+    "6641.dat",
+    "90840.dat",
+    "u9030.dat"
+  ],
+  "inventory_exact_id_candidates": {
+    "10270-1": {
+      "exact_id_nominal_axle_witness_units": 0,
+      "total": 2504
+    },
+    "10281-1": {
+      "exact_id_nominal_axle_witness_units": 0,
+      "total": 878
+    },
+    "10311-1": {
+      "exact_id_nominal_axle_witness_units": 11,
+      "total": 608
+    },
+    "21309-1": {
+      "exact_id_nominal_axle_witness_units": 11,
+      "total": 1969
+    },
+    "31058-1": {
+      "exact_id_nominal_axle_witness_units": 0,
+      "total": 174
+    },
+    "31088-1": {
+      "exact_id_nominal_axle_witness_units": 0,
+      "total": 230
+    },
+    "42009-1": {
+      "exact_id_nominal_axle_witness_units": 240,
+      "total": 2607
+    },
+    "42110-1": {
+      "exact_id_nominal_axle_witness_units": 215,
+      "total": 2573
+    },
+    "60312-1": {
+      "exact_id_nominal_axle_witness_units": 0,
+      "total": 94
+    },
+    "76908-1": {
+      "exact_id_nominal_axle_witness_units": 0,
+      "total": 262
+    }
+  },
+  "pair_witness_count": 132,
+  "production_profiles_added": 0,
+  "record_sha256": "5bbaa5d404468a55dd516595e1bcae1c2800e9e3075b64df28e5669b2bc93954",
+  "reference_pair_count": 12,
+  "reference_pairs": [
+    {
+      "allowed_dof": [
+        "none_at_nominal_seat"
+      ],
+      "arbitrary_slide": "not_verified",
+      "axle": "3705.dat",
+      "axle_interface_index": 0,
+      "checks": {
+        "gap": "unsupported",
+        "lateral_offset": "unsupported",
+        "noncollinear": "unsupported",
+        "occupied": "occupied",
+        "seated": "nominal_witness",
+        "wrong_roll_45": "cross_core_collision"
+      },
+      "engagement_ldu": 20,
+      "hole": "10928.dat",
+      "hole_interface_index": 0,
+      "hole_pose_relative_axle": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "allowed_dof": [
+        "none_at_nominal_seat"
+      ],
+      "arbitrary_slide": "not_verified",
+      "axle": "3705.dat",
+      "axle_interface_index": 0,
+      "checks": {
+        "gap": "unsupported",
+        "lateral_offset": "unsupported",
+        "noncollinear": "unsupported",
+        "occupied": "occupied",
+        "seated": "nominal_witness",
+        "wrong_roll_45": "cross_core_collision"
+      },
+      "engagement_ldu": 10,
+      "hole": "2723.dat",
+      "hole_interface_index": 0,
+      "hole_pose_relative_axle": {
+        "position": [
+          5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "allowed_dof": [
+        "none_at_nominal_seat"
+      ],
+      "arbitrary_slide": "not_verified",
+      "axle": "3705.dat",
+      "axle_interface_index": 0,
+      "checks": {
+        "gap": "unsupported",
+        "lateral_offset": "unsupported",
+        "noncollinear": "unsupported",
+        "occupied": "occupied",
+        "seated": "nominal_witness",
+        "wrong_roll_45": "cross_core_collision"
+      },
+      "engagement_ldu": 20,
+      "hole": "32060.dat",
+      "hole_interface_index": 0,
+      "hole_pose_relative_axle": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "rejection_counts": {
+    "inset_cross_core_obstructed": 2,
+    "not_exterior_through_slab": 144,
+    "not_keyed_cross_section": 106,
+    "not_pure_axial_scaled_cross_primitive": 2,
+    "pass": 48
+  },
+  "representatives": {
+    "32039.dat": {
+      "female_candidates": 1,
+      "male_candidates": 0,
+      "observations": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "length": 20,
+          "opening": [
+            -10,
+            0,
+            -20
+          ],
+          "reason": "not_keyed_cross_section",
+          "role": "female",
+          "sections": [
+            {
+              "axial": 3,
+              "rays": [
+                6,
+                3.535534,
+                6,
+                3.535534,
+                6,
+                3.535534,
+                6,
+                3.535534
+              ]
+            }
+          ]
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "length": 20,
+          "opening": [
+            10,
+            0,
+            -20
+          ],
+          "reason": "not_keyed_cross_section",
+          "role": "female",
+          "sections": [
+            {
+              "axial": 3,
+              "rays": [
+                6,
+                3.535534,
+                6,
+                3.535534,
+                6,
+                3.535534,
+                6,
+                3.535534
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "no_conservative_witness"
+    },
+    "32123b.dat": {
+      "female_candidates": 1,
+      "male_candidates": 0,
+      "observations": [
+        {
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "length": 10,
+          "opening": [
+            0,
+            0,
+            5
+          ],
+          "reason": "pass",
+          "role": "female"
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "length": 10,
+          "opening": [
+            0,
+            0,
+            -5
+          ],
+          "reason": "pass",
+          "role": "female"
+        }
+      ],
+      "status": "scoped_interface_evidence"
+    },
+    "3705.dat": {
+      "female_candidates": 0,
+      "male_candidates": 1,
+      "observations": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "bounds": [
+            [
+              -6,
+              0.5,
+              -6
+            ],
+            [
+              6,
+              79.5,
+              6
+            ]
+          ],
+          "construction": "beveled_2025_09",
+          "reason": "pass",
+          "role": "male"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "bounds": [
+            [
+              -6,
+              0.5,
+              -6
+            ],
+            [
+              6,
+              79.5,
+              6
+            ]
+          ],
+          "construction": "beveled_2025_09",
+          "reason": "pass",
+          "role": "male"
+        }
+      ],
+      "status": "scoped_interface_evidence"
+    },
+    "3706.dat": {
+      "female_candidates": 0,
+      "male_candidates": 1,
+      "observations": [
+        {
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "bounds": [
+            [
+              -6,
+              0.5,
+              -6
+            ],
+            [
+              6,
+              119.5,
+              6
+            ]
+          ],
+          "construction": "beveled_2025_09",
+          "reason": "pass",
+          "role": "male"
+        },
+        {
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "bounds": [
+            [
+              -6,
+              0.5,
+              -6
+            ],
+            [
+              6,
+              119.5,
+              6
+            ]
+          ],
+          "construction": "beveled_2025_09",
+          "reason": "pass",
+          "role": "male"
+        }
+      ],
+      "status": "scoped_interface_evidence"
+    },
+    "3713.dat": {
+      "female_candidates": 1,
+      "male_candidates": 0,
+      "observations": [
+        {
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "length": 20,
+          "opening": [
+            0,
+            0,
+            10
+          ],
+          "reason": "not_keyed_cross_section",
+          "role": "female",
+          "sections": [
+            {
+              "axial": 3,
+              "rays": [
+                6,
+                3.535534,
+                6,
+                3.535534,
+                6,
+                3.535534,
+                6,
+                3.535534
+              ]
+            }
+          ]
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "length": 20,
+          "opening": [
+            0,
+            0,
+            -10
+          ],
+          "reason": "not_keyed_cross_section",
+          "role": "female",
+          "sections": [
+            {
+              "axial": 3,
+              "rays": [
+                6,
+                3.535534,
+                6,
+                3.535534,
+                6,
+                3.535534,
+                6,
+                3.535534
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "no_conservative_witness"
+    }
+  },
+  "selected_ids": 115,
+  "status_counts": {
+    "no_conservative_witness": 92,
+    "scoped_interface_evidence": 23
+  },
+  "witness_axle_ids": [
+    "23948.dat",
+    "32073.dat",
+    "3705.dat",
+    "3706.dat",
+    "3707.dat",
+    "3708.dat",
+    "3737.dat",
+    "44294.dat",
+    "4519.dat",
+    "50451.dat",
+    "60485.dat"
+  ],
+  "witness_hole_ids": [
+    "10928.dat",
+    "2723.dat",
+    "32060.dat",
+    "32123b.dat",
+    "32270.dat",
+    "45590.dat",
+    "4716.dat",
+    "54725.dat",
+    "56903.dat",
+    "6641.dat",
+    "90840.dat",
+    "u9030.dat"
+  ],
+  "source_commit": "c9403f4909988b7d080731a608a9d09ae2b8d4b3",
+  "research_run": 48935603843,
+  "ordinary_ci_run": 48935603844,
+  "research_artifact": 16599963823
+}

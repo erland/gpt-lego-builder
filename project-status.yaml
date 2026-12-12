@@ -948,8 +948,8 @@ practical_connection_coverage:
     remaining: mechanical_families_DEV016C_then_scoped_runtime_integration_and_gap_closure_DEV016D_E
   dev016c:
     baseline_main: 6e2a5ddfbd49ad832604f557eb421b742d282280
-    implementation: c1_c2_c3a_verified_c3b_cross_axles_in_progress
-    verification: c1_c2_c3a_ci_pass_c3b_pending
+    implementation: c1_c2_c3a_c3b_verified_c4a_bar_clip_in_progress
+    verification: c1_c2_c3a_c3b_ci_pass_c4a_pending
     c1_commit: 9fea9637f0d890fc2ff62e8deb410e4ea3f43891
     c1_research_run: 48875725328
     c1_ci_run: 48875725018
@@ -1005,14 +1005,26 @@ practical_connection_coverage:
     c3b_attempt_evidence: docs/evidence/dev016c-c3b-failed-results.json
     c3b_attempt_hole_interface_ids: 12
     c3b_repair: recognize_official_2025_09_beveled_axle_construction_and_straight_engagement
-    c3b_repair_verification: pending_ci
+    c3b_repair_verification: ci_pass
+    c3b_verified_commit: c9403f4909988b7d080731a608a9d09ae2b8d4b3
+    c3b_research_run: 48935603843
+    c3b_ci_run: 48935603844
+    c3b_research_artifact: 16599963823
+    c3b_axle_ids: 11
+    c3b_hole_ids: 12
+    c3b_pair_witness_count: 132
+    c3b_inventory_exact_id_units: 477
+    c3b_record_sha256: 5bbaa5d404468a55dd516595e1bcae1c2800e9e3075b64df28e5669b2bc93954
+    c3b_evidence: docs/evidence/dev016c-c3b-results.json
+    c4a_scope: pure_centered_r4_bar_and_open_r4_8_clip_with_full_bar_core
+    c4a_verification: pending_ci
     evidence: docs/dev-016c-mechanical-families.md
     pyldraw3_commit: b68587999163fa24d92a82cbcc9430ae004201f6
     experimental_only: true
     production_profiles_added: 0
     scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
     regression_set_60312: ['11208', '11209', '65202']
-    remaining: actual_c3b_results_clips_hinges_independent_tyre_fit_elastic_fit_gap_catalog_replay
+    remaining: actual_c4a_results_hinges_independent_tyre_fit_elastic_fit_gap_catalog_replay
   next_step: DEV-016C
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
