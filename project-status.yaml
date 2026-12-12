@@ -1098,8 +1098,20 @@ practical_connection_coverage:
     remaining: dev016d_gap_closure_and_production_integration_dev016e_broad_acceptance
   dev016d:
     baseline_main: 6553db64d24469bb6a11f4ad8d731fbdaa00da61
-    implementation: d1a_digest_bound_rectangular_runtime_profiles_in_progress
-    verification: pending_actual_ci
+    implementation: d1a_verified_d1b1_scoped_bottom_receivers_in_progress
+    verification: d1a_all_four_ci_pass_d1b1_pending
+    d1a_verified_commit: fe7aff11c9ee8c0f0f7a7a0332047562232343b3
+    d1a_ci_run: 48943307171
+    d1a_distribution_artifact: 16603159647
+    d1a_geometry_artifact: 16604115221
+    d1a_baseline_run: 48943307179
+    d1a_stud_run: 48943307143
+    d1a_mechanical_run: 48943307086
+    d1a_active_exact_ids: 24
+    d1b1_scope: full_aabb_bottom_receiver_only_11477_15068_no_top_side_or_mechanical_activation
+    d1b1_profile_sha256: 46ae896fda77fbbbce49b871260d1c7bc12c553496687a36e561cfd22afef801
+    d1b1_expected_active_exact_ids: 26
+    d1b1_verification: pending_ci
     d1a_scope: activate_only_12_new_b1_rectangles_existing_validator
     d1a_b1_index_sha256: f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63
     d1a_previous_rectangular_profiles: 10
@@ -1110,7 +1122,7 @@ practical_connection_coverage:
     d1a_evidence: docs/dev-016d-production-integration.md
     production_gate_policy_changed: false
     release_authorization: false
-    remaining: actual_d1a_ci_geometry_and_package_acceptance_then_general_scoped_stud_body_and_mechanical_integration
+    remaining: actual_d1b1_ci_and_bottom_receiver_index_review_then_broader_bottom_oriented_stud_and_mechanical_integration
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

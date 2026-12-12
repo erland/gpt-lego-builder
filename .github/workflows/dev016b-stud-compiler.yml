@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/dev016b_*.py'
+      - 'scripts/dev016d_bottom_receivers.py'
+      - 'catalog/verified-stud-profiles.json'
       - 'scripts/test_dev016b_stud_compiler.py'
       - 'scripts/test_dev016b_bottom_seats.py'
       - 'scripts/test_dev016b_oriented_seats.py'
@@ -72,6 +74,7 @@ jobs:
             python -c 'import json,sys; print("\n".join(k+" "+v["description"] for k,v in json.load(open(sys.argv[1]))["parts"].items()))' "$RUNNER_TEMP/catalog.json" > "$ROOT/parts.lst"
           fi
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
+          python -B scripts/dev016d_bottom_receivers.py --research "$RUNNER_TEMP/research"
           python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --probe
           # Full catalog acceptance is manual; ordinary PRs retain focused family verification.
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.full_catalog }}" = "true" ]; then

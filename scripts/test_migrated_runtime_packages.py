@@ -97,7 +97,7 @@ def main():
             ldr=workspace/'model.ldr'; run('export_validated_model.py',good,catalog,ldr,'--format','ldr','--allow-fixture')
             test('ldr_export',ldr.exists() and '3001.dat' in ldr.read_text())
             # D1A: new profile query and actual positive and blocked delivery.
-            query=json.loads(run('connection_profiles.py','--part','11212.dat','11477.dat').stdout)
+            query=json.loads(run('connection_profiles.py','--part','11212.dat','2780.dat').stdout)
             test('d1a_scoped_query',query['parts'][0]['status']=='supported_in_scope' and query['parts'][1]['status']=='unsupported')
             if json.loads(catalog.read_text())['source']['kind']=='official_release':
                 d1=json.loads(good.read_text())
@@ -118,6 +118,26 @@ def main():
                 d1out.unlink()
                 run('export_validated_model.py',d1path,catalog,d1out,'--format','ldr',expected=1)
                 test('d1a_disconnected_no_export',not d1out.exists())
+            # D1B1: real slope receiver-only model and blocked gap export.
+            if json.loads(catalog.read_text())['source']['kind']=='official_release':
+                for ident,x in (('11477.dat',-10),('15068.dat',0)):
+                    m=json.loads(good.read_text())
+                    p=m['submodels'][0]['parts'][0]; p['ldraw_part']='3003.dat'
+                    q=json.loads(json.dumps(p)); q.update(instance_id='p002',ldraw_part=ident)
+                    q['placement']['position'].update(x=x,y=0,z=20)
+                    m['submodels'][0]['parts'].append(q)
+                    m['submodels'][0]['build_steps']=[['p001'],['p002']]
+                    path=workspace/(ident+'.json'); path.write_text(json.dumps(m))
+                    output=workspace/(ident+'.ldr')
+                    run('validate_model.py',path,catalog,'--report',report)
+                    d=json.loads(report.read_text())
+                    test('d1b1_'+ident+'_sequence',d['checks']['sequence_connectivity']=='passed')
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr')
+                    test('d1b1_'+ident+'_export',ident in output.read_text())
+                    q['placement']['position']['y']=-8
+                    path.write_text(json.dumps(m)); output.unlink()
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
+                    test('d1b1_'+ident+'_gap_block',not output.exists())
             out=workspace/'model.mpd'
             run('validate_model.py',mpd,catalog,'--allow-fixture','--report',report,expected=1)
             test('disconnected_delivery_block',json.loads(report.read_text())['checks']['connectivity']=='failed')

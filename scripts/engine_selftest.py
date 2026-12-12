@@ -63,6 +63,22 @@ def main():
             path.write_text(json.dumps(d1)); out.unlink()
             run('export_validated_model.py',path,catalog,out,'--format','ldr',expected=1)
             if out.exists(): raise ValueError('D1A disconnected export created')
+        if kind=='official_release':
+            for ident,x in (('11477.dat',-10),('15068.dat',0)):
+                m=json.loads(good.read_text())
+                p=m['submodels'][0]['parts'][0]; p['ldraw_part']='3003.dat'
+                q=json.loads(json.dumps(p)); q.update(instance_id='p002',ldraw_part=ident)
+                q['placement']['position'].update(x=x,y=0,z=20)
+                m['submodels'][0]['parts'].append(q); m['submodels'][0]['build_steps']=[['p001'],['p002']]
+                path=w/(ident+'.json'); path.write_text(json.dumps(m)); out=w/(ident+'.ldr')
+                run('validate_model.py',path,catalog,'--report',report)
+                if json.loads(report.read_text())['checks']['sequence_connectivity']!='passed':
+                    raise ValueError('D1B1 sequence validation failed')
+                run('export_validated_model.py',path,catalog,out,'--format','ldr')
+                if ident not in out.read_text(): raise ValueError('D1B1 export missing')
+                q['placement']['position']['y']=-8; path.write_text(json.dumps(m)); out.unlink()
+                run('export_validated_model.py',path,catalog,out,'--format','ldr',expected=1)
+                if out.exists(): raise ValueError('D1B1 gap export created')
         legacy = ROOT/'examples/studio-compatibility/03-submodels-mpd/model.json'
         blocked = w/'disconnected.mpd'
         run('validate_model.py',legacy,catalog,'--report',report,*flags,expected=1)
