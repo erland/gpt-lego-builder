@@ -32,13 +32,7 @@ for filename in ('dev016a-baseline.yml','shadow-study.yml'):
     # DEV-016A research workflow exists in this project; both studies remain
     # scoped to relevant files, not documentation-only changes.
     research=yaml.load(research_path.read_text(),Loader=yaml.BaseLoader)
-    if filename=='shadow-study.yml':
-        assert set(research['on'])=={'workflow_dispatch'}
-    else:
-        assert set(research['on'])=={'pull_request','workflow_dispatch'}
-        evidence_path='docs/evidence/dev016a-inventory-snapshot.json'
-        assert evidence_path in research['on']['pull_request']['paths']
-        assert all(not p.startswith('docs/') or p==evidence_path for p in research['on']['pull_request']['paths'])
+    assert set(research['on'])=={'workflow_dispatch'}, 'Historical source studies are manual after acceptance'
     assert research['concurrency']['cancel-in-progress']=='true'
     assert 'github.event.pull_request.number || github.ref' in research['concurrency']['group']
 for workflow in (ci, r):
@@ -77,6 +71,9 @@ assert ci_steps.index(parser_step) < next(i for i,x in enumerate(ci_steps) if x.
 import re
 import subprocess
 study=yaml.load((root/'.github/workflows/dev016b-stud-compiler.yml').read_text(),Loader=yaml.BaseLoader)
+assert set(study['on'])=={'pull_request','workflow_dispatch'}
+assert 'scripts/connection_profiles.py' in study['on']['pull_request']['paths']
+assert 'catalog/verified-stud-profiles.json' in study['on']['pull_request']['paths']
 study_runs=[step['run'] for step in study['jobs']['research']['steps'] if 'run' in step]
 for run in study_runs:
     shell=re.sub(r'\$\{\{.*?\}\}', 'true', run, flags=re.DOTALL)
@@ -84,15 +81,37 @@ for run in study_runs:
     assert check_syntax.returncode==0, check_syntax.stderr
 compile_step, = [run for run in study_runs if 'scripts/dev016b_oriented_seats.py' in run]
 probe_lines=[line for line in compile_step.splitlines() if '--probe' in line]
+assert compile_step.index('scripts/dev016b_bottom_seats.py --catalog') < compile_step.index('scripts/dev016d_multilevel_seats.py --research')
+assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Historical oriented replay explicitly opt-in'
+assert compile_step.index('scripts/dev016d_multilevel_seats.py --research') < compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_catalog_contract.py --catalog') < compile_step.index(probe_lines[0])
+assert compile_step.count('scripts/dev016d_receiver_compiler.py --catalog')==1
+assert 'receiver_scope+=(--full)' in compile_step
+assert "github.event_name == 'workflow_dispatch' && inputs.full_receivers" in compile_step, 'Full D2A regeneration manual after successful catalog acceptance'
+assert 'github.event_name == \'pull_request\' || inputs.full_receivers' not in compile_step
+assert 'scripts/dev016d_receiver_compiler.py' in study['on']['pull_request']['paths']
+assert 'scripts/dev016d_stud_supplier_compiler.py' in study['on']['pull_request']['paths']
+assert "github.event_name == 'workflow_dispatch' && inputs.full_suppliers" in compile_step
+assert "github.event_name == 'pull_request' && github.event.pull_request.number == 32" in compile_step, 'One-time D2B1 full acceptance restricted to this PR'
+assert "supplier_scope+=(--full)" in compile_step
+assert compile_step.count('scripts/dev016d_stud_supplier_compiler.py --catalog')==1
+assert compile_step.index('scripts/dev016d_receiver_acceptance.py --focused') < compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
+# BaseLoader deliberately preserves YAML scalar values as strings (also
+# used to avoid YAML 1.1 coercion of the workflow's 'on' key).
+for name in ('full_catalog','full_suppliers','full_receivers'):
+    entry=study['on']['workflow_dispatch']['inputs'][name]
+    assert entry['type']=='boolean' and entry['default']=='false', 'Full source studies must be opt-in: '+name
+assert compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_receiver_acceptance.py --focused')
+assert 'actions' not in study['permissions'], 'No temporary artifact-transfer permission after check-in'
+assert not any('actions/download-artifact' in step.get('uses','') for job in study['jobs'].values() for step in job['steps'])
+assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'
 assert compile_step.index(probe_lines[0]) < compile_step.index('scripts/dev016b_stud_compiler.py')
 assert compile_step.index('scripts/dev016b_stud_compiler.py') < compile_step.index('--mode baseline') < compile_step.index('--catalog-candidates') < compile_step.index('--mode aggregate')
-assert sum('python -B scripts/dev016b_oriented_seats.py ' in line for line in compile_step.splitlines())==3, 'One probe, one full sweep, one focused fallback; no unconditional duplicate'
-# Mechanical study shell syntax, scoped PR trigger and independent test ordering.
+assert sum('python -B scripts/dev016b_oriented_seats.py ' in line for line in compile_step.splitlines())==2, 'One probe and one full historical sweep, no unrelated manual fallback'
+# Mechanical study shell syntax, manual trigger and independent test ordering.
 mechanical=yaml.load((root/'.github/workflows/dev016c-mechanical-compiler.yml').read_text(),Loader=yaml.BaseLoader)
-assert set(mechanical['on'])=={'pull_request','workflow_dispatch'}
-assert 'scripts/dev016c_*.py' in mechanical['on']['pull_request']['paths']
+assert set(mechanical['on'])=={'workflow_dispatch'}, 'Historical mechanical study is manual after acceptance'
 mechanical_runs=[step['run'] for step in mechanical['jobs']['research']['steps'] if 'run' in step]
 for run in mechanical_runs:
     check_syntax=subprocess.run(['bash','-n'],input=re.sub(r'\$\{\{.*?\}\}', 'true', run, flags=re.DOTALL),text=True,capture_output=True)

@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from assembly_graph import PhysicalPart, Limits, BudgetExceeded, analyze, check_position
-from connection_profiles import Pose, PROFILE_VERSION, PILOT_PROFILES, SHADOW_CATALOG_FINGERPRINT, WHEEL_PARTS
+from connection_profiles import Pose, PROFILE_VERSION, SOURCE_BOUND_PARTS, SHADOW_CATALOG_FINGERPRINT, WHEEL_PARTS
 from sequence_connectivity import check_sequence, SequenceLimits
 
 def expand(model,limits=Limits()):
@@ -59,14 +59,14 @@ def diagnose(model,catalog,limits=Limits(),*,expected_parts=None,sequence_budget
     binding={"report_version":"buildability-diagnostic-1.1","model_sha256":digest,
              "catalog":{k:catalog.get("source",{}).get(k) for k in ("kind","release","fingerprint")},
              "profile_version":PROFILE_VERSION,"export_gate":"diagnostic_only",
-             "limitations":["Nominal standard studs and one fixed wheel-pin combination only; no general mesh, rolling or clutch proof",
+             "limitations":["Nominal standard studs, scoped bottom receivers and one fixed wheel-pin combination only; no general mesh, rolling or clutch proof",
                             "Sequence checks local STEP end states only; stability, insertion path and physical build not verified"]}
     try:
         parts=expand(model,limits)
-        if any(p.part_id.lower() in (set(PILOT_PROFILES)|WHEEL_PARTS) for p in parts) and (
+        if any(p.part_id.lower() in (SOURCE_BOUND_PARTS|WHEEL_PARTS) for p in parts) and (
                 catalog.get('source',{}).get('kind')!='official_release' or
                 catalog.get('source',{}).get('fingerprint')!=SHADOW_CATALOG_FINGERPRINT):
-            raise ValueError('Verified Shadow pilot profiles require the reviewed official LDraw catalog snapshot')
+            raise ValueError('Verified source-bound profiles require the reviewed official LDraw catalog snapshot')
         if expected_parts is not None and len(parts)!=expected_parts:
             raise ValueError("Expanded physical count differs from static preflight")
         report=analyze(parts,limits)

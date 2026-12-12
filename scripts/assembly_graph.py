@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from collections import defaultdict
 from itertools import product
 from math import floor
-from connection_profiles import Pose, TOL, PROFILE_VERSION, PROFILES, place, match_pair
+from connection_profiles import Pose, TOL, PROFILE_VERSION, PROFILES, place, match_pair, stud_box
 
 @dataclass(frozen=True)
 class Limits:
@@ -29,7 +29,7 @@ def check_position(pose,limits):
     if any(abs(v)>limits.coordinate for v in pose.position):
         raise BudgetExceeded("coordinate")
 
-def analyze(parts,limits=Limits(),*,profiles=PROFILES):
+def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None):
     """Pure graph over expanded parts; only verified upright profiles."""
     if len(parts)>limits.parts:
         raise BudgetExceeded("parts")
@@ -38,7 +38,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
         raise ValueError("Empty assembly or duplicate physical path")
     for p in nodes:
         check_position(p.pose,limits)
-    profiles=[place(p.part_id,p.pose,profiles=profiles) for p in nodes]
+    profiles=[place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers) for p in nodes]
     unknown=[i for i,p in enumerate(profiles) if p is None]
     parent=list(range(len(nodes)))
     def find(i):
@@ -81,10 +81,26 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
             b=profiles[j]
             match=match_pair(b,a)
             body_depths=depths((a.body_min,a.body_max),(b.body_min,b.body_max))
-            overlap=body_depths
+            # Only independently source-checked piecewise envelopes can
+            # refine the body test; broad phase and all budgets unchanged.
             if a.wheel_pose is not None or b.wheel_pose is not None:
-                overlap=depths(solid(a),solid(b))
-            hits=[overlap] if all(d>TOL for d in overlap) else []
+                overlaps=[depths(solid(a),solid(b))]
+            else:
+                overlaps=[depths(ab,bb) for ab in a.body_envelopes for bb in b.body_envelopes]
+            hits=[d for d in overlaps if all(v>TOL for v in d)]
+            # A receiver retains its entire source body, including every
+            # unverified protrusion. Check each standard stud individually;
+            # only the exact independently verified seat may admit that stud.
+            for owner,lower,upper in ((0,b,a),(1,a,b)):
+                if not upper.receiver_only: continue
+                for centre in lower.top:
+                    box=stud_box(centre)
+                    exempt=(match.status=="matched" and match.kind=="standard_stud_seating"
+                            and match.stud_owner==owner and centre in match.centres)
+                    if not exempt:
+                        for envelope in upper.body_envelopes:
+                            d=depths(box,envelope)
+                            if all(v>TOL for v in d): hits.append(d)
             # Only the exact oriented matching pin may enter its own wheel.
             for owner,holder,other in ((0,b,a),(1,a,b)):
                 for pin in holder.pins:
@@ -132,7 +148,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES):
         "checks":{"connectivity":connectivity,"assembly_geometry":geometry,
                   "sequence_connectivity":"not_checked","stability":"not_checked"},
         "profile_version":PROFILE_VERSION,
-        "scope":"upright nominal standard-stud seating and one fixed wheel-pin assembly; conservative envelopes only",
+        "scope":"upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
         "nodes":[{"path":path(i),"part_id":p.part_id,"position_ldu":list(p.pose.position),
                   "rotation":list(p.pose.rotation),"profile_supported":profiles[i] is not None}
                  for i,p in enumerate(nodes)],

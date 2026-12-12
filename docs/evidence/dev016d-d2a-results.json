@@ -1,0 +1,414 @@
+{
+  "scope": "actual verified D2A full source study and candidate index; no runtime activation yet",
+  "source_commit": "c383efa647a2216b8a304734963a77aa9a142685",
+  "research_run": 48949189480,
+  "research_job": 150552170105,
+  "research_artifact": 16606676442,
+  "ordinary_ci_run": 48949189590,
+  "ordinary_ci_job": 150552153690,
+  "ordinary_ci_distributions_artifact": 16606485108,
+  "ordinary_ci_geometry_artifact": 16605499233,
+  "conclusion": "pass",
+  "summary": {
+    "elapsed_seconds": 829.95,
+    "evidence_sha256": "11770dcef8a2d0bf56f506be3978daf1cb70938b67ac6400bbef1a282eccc86b",
+    "generated_index_compact_bytes": 171675,
+    "generated_index_sha256": "378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4",
+    "inventory": {
+      "active_or_generated": 2555,
+      "already_active": 873,
+      "generated_witness_units": 1682,
+      "nonspare_units": 11899
+    },
+    "limitations": [
+      "upright bottom receiver scope only; top and side attachments not activated",
+      "nominal inset core and conservative envelope, not clutch/solid/assembly trajectory proof",
+      "exact IDs checked independently; no implicit pattern/alias inheritance",
+      "no runtime activation until reviewed index and package tests"
+    ],
+    "multilevel_new_witness_ids": 29,
+    "new_generated_witness_ids": 678,
+    "physical_root_new_witness_ids": 677,
+    "production_profiles_added": 0,
+    "reference_results": {
+      "11477.dat": {
+        "planes": [
+          -8,
+          0
+        ],
+        "profile": {
+          "boxes": [
+            [
+              [
+                -10,
+                -16.001,
+                -13.469
+              ],
+              [
+                10,
+                -8,
+                20
+              ]
+            ],
+            [
+              [
+                -10,
+                -8,
+                -20
+              ],
+              [
+                10,
+                0,
+                0
+              ]
+            ]
+          ],
+          "seats": [
+            [
+              0,
+              -8,
+              10
+            ],
+            [
+              0,
+              0,
+              -10
+            ]
+          ]
+        },
+        "status": "scoped_receiver_witness",
+        "triangle_count": 152,
+        "witnesses": [
+          {
+            "attempts": 1,
+            "centres": [
+              [
+                0,
+                -8,
+                10
+              ]
+            ],
+            "checks": {
+              "duplicate": "fail",
+              "gap": "fail",
+              "penetration": "fail",
+              "seated": "pass"
+            },
+            "lower": "3022.dat",
+            "lower_position": [
+              10,
+              -8,
+              20
+            ],
+            "lower_rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "plane": -8
+          },
+          {
+            "attempts": 1,
+            "centres": [
+              [
+                0,
+                0,
+                -10
+              ]
+            ],
+            "checks": {
+              "duplicate": "fail",
+              "gap": "fail",
+              "penetration": "fail",
+              "seated": "pass"
+            },
+            "lower": "3022.dat",
+            "lower_position": [
+              10,
+              0,
+              0
+            ],
+            "lower_rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "plane": 0
+          }
+        ]
+      },
+      "15068.dat": {
+        "planes": [
+          -8,
+          0
+        ],
+        "profile": {
+          "boxes": [
+            [
+              [
+                -20,
+                -16.001,
+                -13.469
+              ],
+              [
+                20,
+                -8,
+                20
+              ]
+            ],
+            [
+              [
+                -20,
+                -8,
+                -20
+              ],
+              [
+                20,
+                0,
+                0
+              ]
+            ]
+          ],
+          "seats": [
+            [
+              -10,
+              -8,
+              10
+            ],
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              10,
+              -8,
+              10
+            ],
+            [
+              10,
+              0,
+              -10
+            ]
+          ]
+        },
+        "status": "scoped_receiver_witness",
+        "triangle_count": 286,
+        "witnesses": [
+          {
+            "attempts": 1,
+            "centres": [
+              [
+                -10,
+                -8,
+                10
+              ],
+              [
+                10,
+                -8,
+                10
+              ]
+            ],
+            "checks": {
+              "duplicate": "fail",
+              "gap": "fail",
+              "penetration": "fail",
+              "seated": "pass"
+            },
+            "lower": "3022.dat",
+            "lower_position": [
+              0,
+              -8,
+              20
+            ],
+            "lower_rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "plane": -8
+          },
+          {
+            "attempts": 1,
+            "centres": [
+              [
+                -10,
+                0,
+                -10
+              ],
+              [
+                10,
+                0,
+                -10
+              ]
+            ],
+            "checks": {
+              "duplicate": "fail",
+              "gap": "fail",
+              "penetration": "fail",
+              "seated": "pass"
+            },
+            "lower": "3022.dat",
+            "lower_position": [
+              0,
+              0,
+              0
+            ],
+            "lower_rotation": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "plane": 0
+          }
+        ]
+      }
+    },
+    "root_count": 9190,
+    "scope": "full_physical_roots_and_exact_physical_inventory_ids",
+    "selected_ids": 9196,
+    "selected_roots": 9190,
+    "sets": {
+      "10270-1": {
+        "active_or_generated": 787,
+        "already_active": 185,
+        "generated_witness_units": 602,
+        "nonspare_units": 2504
+      },
+      "10281-1": {
+        "active_or_generated": 220,
+        "already_active": 82,
+        "generated_witness_units": 138,
+        "nonspare_units": 878
+      },
+      "10311-1": {
+        "active_or_generated": 187,
+        "already_active": 34,
+        "generated_witness_units": 153,
+        "nonspare_units": 608
+      },
+      "21309-1": {
+        "active_or_generated": 831,
+        "already_active": 388,
+        "generated_witness_units": 443,
+        "nonspare_units": 1969
+      },
+      "31058-1": {
+        "active_or_generated": 62,
+        "already_active": 35,
+        "generated_witness_units": 27,
+        "nonspare_units": 174
+      },
+      "31088-1": {
+        "active_or_generated": 99,
+        "already_active": 41,
+        "generated_witness_units": 58,
+        "nonspare_units": 230
+      },
+      "42009-1": {
+        "active_or_generated": 29,
+        "already_active": 4,
+        "generated_witness_units": 25,
+        "nonspare_units": 2607
+      },
+      "42110-1": {
+        "active_or_generated": 191,
+        "already_active": 59,
+        "generated_witness_units": 132,
+        "nonspare_units": 2573
+      },
+      "60312-1": {
+        "active_or_generated": 31,
+        "already_active": 13,
+        "generated_witness_units": 18,
+        "nonspare_units": 94
+      },
+      "76908-1": {
+        "active_or_generated": 118,
+        "already_active": 32,
+        "generated_witness_units": 86,
+        "nonspare_units": 262
+      }
+    },
+    "status_counts": {
+      "already_active_not_replaced": 25,
+      "independent_reader_unresolved": 930,
+      "no_upright_authored_receiver": 7173,
+      "partial_geometry_or_metadata": 91,
+      "scoped_receiver_witness": 680,
+      "unresolved_evidence": 297
+    },
+    "unresolved_reasons": {
+      "already_active_not_replaced": 25,
+      "body bounds/budget": 1,
+      "derived slab cover not conservative": 4,
+      "independent source bounds mismatch": 2,
+      "independent_reader_unresolved": 930,
+      "no graph witness with negative checks on plane -8.0": 2,
+      "no graph witness with negative checks on plane 0.0": 65,
+      "no graph witness with negative checks on plane 12.0": 3,
+      "no graph witness with negative checks on plane 120.0": 4,
+      "no graph witness with negative checks on plane 16.0": 3,
+      "no graph witness with negative checks on plane 22.0": 1,
+      "no graph witness with negative checks on plane 24.0": 3,
+      "no graph witness with negative checks on plane 32.0": 1,
+      "no graph witness with negative checks on plane 40.0": 1,
+      "no graph witness with negative checks on plane 48.0": 2,
+      "no graph witness with negative checks on plane 8.0": 34,
+      "no_upright_authored_receiver": 7173,
+      "one or more inset stud cores obstructed": 45,
+      "partial_geometry_or_metadata": 91,
+      "seat outside its ending slab": 2,
+      "seat/plane budget": 1,
+      "unmatched authored seating plane 0.0": 3,
+      "unmatched authored seating plane 120.0": 1,
+      "unmatched authored seating plane 144.0": 1,
+      "unmatched authored seating plane 16.0": 18,
+      "unmatched authored seating plane 192.0": 1,
+      "unmatched authored seating plane 24.0": 61,
+      "unmatched authored seating plane 32.0": 10,
+      "unmatched authored seating plane 48.0": 18,
+      "unmatched authored seating plane 56.0": 3,
+      "unmatched authored seating plane 72.0": 1,
+      "unmatched authored seating plane 8.0": 1,
+      "unmatched authored seating plane 80.0": 3,
+      "unmatched authored seating plane 96.0": 2
+    }
+  },
+  "independent_artifact_check": {
+    "result": "pass",
+    "index_sha256": "378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4",
+    "evidence_sha256": "11770dcef8a2d0bf56f506be3978daf1cb70938b67ac6400bbef1a282eccc86b",
+    "all_678_index_profiles_match_actual_positive_records_and_negative_checks": true
+  },
+  "limitations": [
+    "Full second sweep not run; focused comparison and all archived graph replay pending",
+    "Scoped upright bottom-receiver evidence only; not full functionality or actual production coverage",
+    "Physical fit, top/side and mechanical support not approved",
+    "No release"
+  ]
+}

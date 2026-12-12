@@ -96,6 +96,101 @@ def main():
             test('fixture_validation_pass',json.loads(report.read_text())['result']=='pass')
             ldr=workspace/'model.ldr'; run('export_validated_model.py',good,catalog,ldr,'--format','ldr','--allow-fixture')
             test('ldr_export',ldr.exists() and '3001.dat' in ldr.read_text())
+            # D1A: new profile query and actual positive and blocked delivery.
+            query=json.loads(run('connection_profiles.py','--part','11212.dat','2780.dat').stdout)
+            test('d1a_scoped_query',query['parts'][0]['status']=='supported_in_scope' and query['parts'][1]['status']=='unsupported')
+            if json.loads(catalog.read_text())['source']['kind']=='official_release':
+                d1=json.loads(good.read_text())
+                p=d1['submodels'][0]['parts'][0]
+                p['ldraw_part']='11212.dat'
+                q=json.loads(json.dumps(p))
+                q['instance_id']='p002'; q['placement']['position']['y']=-8
+                d1['submodels'][0]['parts'].append(q)
+                d1['submodels'][0]['build_steps']=[['p001'],['p002']]
+                d1path=workspace/'d1a.json'; d1path.write_text(json.dumps(d1))
+                d1out=workspace/'d1a.ldr'
+                run('validate_model.py',d1path,catalog,'--report',report)
+                test('d1a_sequence_pass',json.loads(report.read_text())['checks']['sequence_connectivity']=='passed')
+                run('export_validated_model.py',d1path,catalog,d1out,'--format','ldr')
+                test('d1a_actual_export',d1out.read_text().count('11212.dat')==2)
+                q['placement']['position']['y']=-16
+                d1path.write_text(json.dumps(d1))
+                d1out.unlink()
+                run('export_validated_model.py',d1path,catalog,d1out,'--format','ldr',expected=1)
+                test('d1a_disconnected_no_export',not d1out.exists())
+            # D1B1: real slope receiver-only model and blocked gap export.
+            if json.loads(catalog.read_text())['source']['kind']=='official_release':
+                for ident,x in (('11477.dat',-10),('15068.dat',0)):
+                    m=json.loads(good.read_text())
+                    p=m['submodels'][0]['parts'][0]; p['ldraw_part']='3003.dat'
+                    q=json.loads(json.dumps(p)); q.update(instance_id='p002',ldraw_part=ident)
+                    q['placement']['position'].update(x=x,y=0,z=20)
+                    m['submodels'][0]['parts'].append(q)
+                    m['submodels'][0]['build_steps']=[['p001'],['p002']]
+                    path=workspace/(ident+'.json'); path.write_text(json.dumps(m))
+                    output=workspace/(ident+'.ldr')
+                    run('validate_model.py',path,catalog,'--report',report)
+                    d=json.loads(report.read_text())
+                    test('d1b1_'+ident+'_sequence',d['checks']['sequence_connectivity']=='passed')
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr')
+                    test('d1b1_'+ident+'_export',ident in output.read_text())
+                    q['placement']['position']['y']=-8
+                    path.write_text(json.dumps(m)); output.unlink()
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
+                    test('d1b1_'+ident+'_gap_block',not output.exists())
+            # D1B2A: actual three-part assembly, two distinct slope seat levels.
+            if json.loads(catalog.read_text())['source']['kind']=='official_release':
+                for ident,x,spacer in (('11477.dat',-10,'3023.dat'),('15068.dat',0,'3023b.dat')):
+                    m=json.loads(good.read_text())
+                    p=m['submodels'][0]['parts'][0]; p['ldraw_part']='3022.dat'
+                    q=json.loads(json.dumps(p)); q.update(instance_id='p002',ldraw_part=spacer)
+                    q['placement']['position'].update(x=0,y=-8,z=10)
+                    s=json.loads(json.dumps(p)); s.update(instance_id='p003',ldraw_part=ident)
+                    s['placement']['position'].update(x=x,y=0,z=0)
+                    m['submodels'][0]['parts'].extend((q,s))
+                    m['submodels'][0]['build_steps']=[['p001'],['p002'],['p003']]
+                    path=workspace/('multilevel-'+ident+'.json'); path.write_text(json.dumps(m))
+                    output=workspace/('multilevel-'+ident+'.ldr')
+                    run('validate_model.py',path,catalog,'--report',report)
+                    d=json.loads(report.read_text())
+                    test('d1b2a_'+ident+'_sequence',d['checks']['sequence_connectivity']=='passed')
+                    test('d1b2a_'+ident+'_two_levels',len(d['buildability']['edges'])==3 and
+                        {p[1] for edge in d['buildability']['edges'] if any(a[-1]=='p003' for a in (edge['a'],edge['b']))
+                         for p in edge['centres_ldu']}=={0,-8})
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr')
+                    test('d1b2a_'+ident+'_export',all(k in output.read_text() for k in ('3022.dat',spacer,ident)) and
+                         output.read_text().count('0 STEP')==2)
+                    q['placement']['position']['z']=-10
+                    path.write_text(json.dumps(m)); output.unlink()
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
+                    test('d1b2a_'+ident+'_recess_collision_block',not output.exists())
+            # D2A: query and actual exports from the generated index, not
+            # merely byte parity of the resource or injected research profiles.
+            active=json.loads(run('connection_profiles.py','--list').stdout)['parts']
+            test('d2a_active_exact_ids',len(active)==706 and len({p['part_id'] for p in active})==706)
+            test('d2a_generated_index_count',sum(p['evidence']=='D2A generated and replayed index'
+                for p in active if p.get('kind')=='standard_stud_bottom_receiver_only')==678)
+            if json.loads(catalog.read_text())['source']['kind']=='official_release':
+                for ident,x,y,z in (('3070b.dat',10,-8,10),('3069b.dat',0,-8,10),('11153.dat',10,-24,20)):
+                    m=json.loads(good.read_text())
+                    p=m['submodels'][0]['parts'][0];p['ldraw_part']='3022.dat'
+                    q=json.loads(json.dumps(p));q.update(instance_id='p002',ldraw_part=ident)
+                    q['placement']['position'].update(x=x,y=y,z=z)
+                    m['submodels'][0]['parts'].append(q);m['submodels'][0]['build_steps']=[['p001'],['p002']]
+                    path=workspace/('generated-'+ident+'.json');path.write_text(json.dumps(m))
+                    output=workspace/('generated-'+ident+'.ldr')
+                    run('validate_model.py',path,catalog,'--report',report)
+                    d=json.loads(report.read_text())
+                    test('d2a_'+ident+'_sequence',d['checks']['sequence_connectivity']=='passed' and
+                        len(d['buildability']['edges'])==1)
+                    run('export_validated_model.py',path,catalog,output,'--format','ldr')
+                    test('d2a_'+ident+'_export',ident in output.read_text() and output.read_text().count('0 STEP')==1)
+                    output.unlink()
+                    for name,offset in (('gap',-64),('penetration',2)):
+                        q['placement']['position']['y']=y+offset
+                        path.write_text(json.dumps(m))
+                        run('export_validated_model.py',path,catalog,output,'--format','ldr',expected=1)
+                        test('d2a_'+ident+'_'+name+'_blocked',not output.exists())
             out=workspace/'model.mpd'
             run('validate_model.py',mpd,catalog,'--allow-fixture','--report',report,expected=1)
             test('disconnected_delivery_block',json.loads(report.read_text())['checks']['connectivity']=='failed')

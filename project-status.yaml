@@ -782,7 +782,7 @@ adaptive_build_steps:
 practical_connection_coverage:
   plan: docs/dev-016-practical-connection-coverage.md
   baseline_main: ca916a1082f3bffba76cc6e7c1615b50ad9e20de
-  status: dev016c_complete_dev016d_next
+  status: dev016d_in_progress
   owner_goal: broad_majority_of_real_lego_parts
   dev016a:
     baseline_main: 01ae6673cf54a0ea882755b55db489139eeee09a
@@ -1096,6 +1096,150 @@ practical_connection_coverage:
     scope: direct_rigid_wpin2_one_ended_retaining_bore_and_frozen_basket_metadata
     regression_set_60312: ['11208', '11209', '65202']
     remaining: dev016d_gap_closure_and_production_integration_dev016e_broad_acceptance
+  dev016d:
+    baseline_main: 6553db64d24469bb6a11f4ad8d731fbdaa00da61
+    implementation: d2a_runtime_mass_activation_verified_d2b1_oriented_supplier_compiler_in_progress
+    verification: d2a_all_runtime_and_source_ci_pass_d2b1_focused_replay_and_ci_pass_full_catalog_pending
+    d1a_verified_commit: fe7aff11c9ee8c0f0f7a7a0332047562232343b3
+    d1a_ci_run: 48943307171
+    d1a_distribution_artifact: 16603159647
+    d1a_geometry_artifact: 16604115221
+    d1a_baseline_run: 48943307179
+    d1a_stud_run: 48943307143
+    d1a_mechanical_run: 48943307086
+    d1a_active_exact_ids: 24
+    d1b1_scope: full_aabb_bottom_receiver_only_11477_15068_no_top_side_or_mechanical_activation
+    d1b1_profile_sha256: 46ae896fda77fbbbce49b871260d1c7bc12c553496687a36e561cfd22afef801
+    d1b1_expected_active_exact_ids: 26
+    d1b1_verification: ci_pass
+    d1b1_verified_commit: 7002e1bbe5e571fff9408fdbc7d3b6fabb855bff
+    d1b1_ci_run: 48944425148
+    d1b1_baseline_run: 48944425102
+    d1b1_stud_run: 48944425090
+    d1b1_mechanical_run: 48944425067
+    d1b1_distribution_artifact: 16603517964
+    d1b1_geometry_artifact: 16603657826
+    d1b1_active_exact_ids: 26
+    d1b1_candidate_projection_sha256: 4afa82c11b8465ad9ba286b35584ee83e5333cca4c83d8ab299d01f9403b148f
+    d1b2a_scope: multiple_underside_seat_planes_and_source_checked_piecewise_body_envelopes
+    d1b2a_profile_sha256: b2e318e6e83a0bf39851fa67ecdabbe6008d84b6761437fb97897c18e7c137e9
+    d1b2a_support_plates: ['3023.dat', '3023b.dat']
+    d1b2a_receiver_ids: ['11477.dat', '15068.dat']
+    d1b2a_required_reference_assemblies: ['3022+3023+11477', '3022+3023b+15068']
+    d1b2a_expected_active_exact_ids: 28
+    d1b2a_verification: ci_pass
+    d1b2a_verified_commit: 5e27cd1e00f498a42ce1a44a4d1fc224858b09dd
+    d1b2a_ci_run: 48946599103
+    d1b2a_baseline_run: 48946599101
+    d1b2a_stud_run: 48946599082
+    d1b2a_mechanical_run: 48946599123
+    d1b2a_distribution_artifact: 16605375549
+    d1b2a_geometry_artifact: 16605525354
+    d1b2a_multilevel_record_sha256: 1475f2ca35991416a44046a3b46ba71383fa4272e98cab501e63ba1758660012
+    d1b2a_active_exact_ids: 28
+    d1b2a_normalized_physical_types_proxy: 27
+    d1r_scope: generic_typed_candidate_projection_vs_direct_pyldraw3_reuse
+    d1r_status: complete_sample_comparison
+    d1r_architecture_decision: offline_generated_compact_scoped_runtime_index_with_independent_graph
+    d1r_verified_commit: 13cd88c26b9a32e62ac0e5c21e633898be795c9e
+    d1r_ci_run: 48947981073
+    d1r_research_run: 48947981089
+    d1r_research_artifact: 16605282524
+    d1r_evidence: docs/evidence/dev016d-d1r-results.json
+    d1r_sample_ids: 122
+    d1r_complete_metadata_and_geometry: 92
+    d1r_candidate_index_sha256: de1cd9baed8e813772e288568324e158572b745e7250edf02e5238aec3fc1e19
+    d1r_direct_negative_models_with_confirmed_contacts: 2
+    d2a_scope: generated_all_physical_roots_and_exact_physical_inventory_ids_upright_receiver_all_levels
+    d2a_verification: pass_full_catalog_generation
+    d2a_verified_commit: c383efa647a2216b8a304734963a77aa9a142685
+    d2a_research_run: 48949189480
+    d2a_research_job: 150552170105
+    d2a_research_artifact: 16606676442
+    d2a_ci_run: 48949189590
+    d2a_distribution_artifact: 16606485108
+    d2a_evidence: docs/evidence/dev016d-d2a-results.json
+    d2a_selected_ids: 9196
+    d2a_physical_roots: 9190
+    d2a_new_generated_witness_ids: 678
+    d2a_new_physical_root_ids: 677
+    d2a_new_multilevel_ids: 29
+    d2a_index_sha256: 378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4
+    d2a_evidence_sha256: 11770dcef8a2d0bf56f506be3978daf1cb70938b67ac6400bbef1a282eccc86b
+    d2a_index_compact_bytes: 171675
+    d2a_previous_active_inventory_units: 873
+    d2a_new_scoped_inventory_units: 1682
+    d2a_active_or_generated_inventory_units: 2555
+    d2a_inventory_total: 11899
+    d2a_candidate_activation: digest_bound_678_profiles_in_development_branch_verified
+    d2a_expected_active_exact_ids: 706
+    d2a_runtime_profile_version: standard-stud-wheel-generated-receivers-v7
+    d2a_runtime_acceptance: pass_all_generated_planes_default_graph_five_runtime_zip_engine
+    d2a_runtime_verified_commit: 0d890469e321b07941b0cfbe0c0a4971b337c322
+    d2a_runtime_ci_run: 48952727840
+    d2a_runtime_ci_job: 150563505868
+    d2a_runtime_distribution_artifact: 16607543278
+    d2a_runtime_geometry_artifact: 16607403541
+    d2a_runtime_source_run: 48952727838
+    d2a_runtime_source_job: 150563505873
+    d2a_runtime_source_artifact: 16608030081
+    d2a_active_exact_ids: 706
+    d2a_runtime_plane_witnesses: 710
+    d2b1_scope: catalogue_wide_single_oriented_exterior_stud_supplier_faces
+    d2b1_activation: none_candidate_only
+    d2b1_verification: focused_source_reproduced_and_ordinary_ci_pass_full_catalog_pending
+    d2b1_repair_verified_commit: c726dd144972e045a9d0891f6b36a87b21ffd4ab
+    d2b1_repair_ci_run: 48953866213
+    d2b1_repair_source_run: 48953866212
+    d2b1_repair_source_artifact: 16607649022
+    d2b1_repair_distribution_artifact: 16608700674
+    d2b1_focused_replay_drift: zero
+    d2b1_focused_source_verified_commit: 59fbcb6fc8fbf777a5b2744af20ea6c16f744bf3
+    d2b1_focused_source_run: 48953566614
+    d2b1_focused_source_job: 150566206537
+    d2b1_focused_source_artifact: 16607881516
+    d2b1_focused_evidence: docs/evidence/dev016d-d2b1-focused-results.json
+    d2b1_focused_selected_ids: 122
+    d2b1_focused_supplier_witness_ids: 26
+    d2b1_focused_new_ids: 19
+    d2b1_focused_existing_upgrades: 7
+    d2b1_focused_pair_witnesses: 108
+    d2b1_focused_generated_receiver_pairs: 81
+    d2b1_focused_index_sha256: a36d617bc892cdb4acf4b502728f88f7684120c06f388c402e34022eda5c871f
+    d2b1_focused_record_sha256: 1436ae2f2bb2eef23c39e44f91b8afb240d15d7ba9e2636e313f50c03e49dd9e
+    d2b1_failed_ordinary_ci_run: 48953566595
+    d2b1_ci_failure_cause: workflow_contract_compared_yaml_baseloader_string_with_boolean
+    d2b1_full_catalog: requested_one_time_pr_acceptance
+    d2b1_full_catalog_trigger: pr32_one_time_then_restore_explicit_manual_only
+    d2b1_next: full_catalog_then_common_multiface_body_occupancy_and_runtime_acceptance
+    d2a_full_research_trigger: manual_only_after_verified_full_sweep
+    d2a_index_transfer: exact_171675_byte_index_checked_in_temporary_permission_removed
+    d2a_replay_commit: 9e8bccc8c4ec7ce9067a3562d5c729f6adb9a10e
+    d2a_replay_ci_run: 48951261084
+    d2a_replay_research_run: 48951261087
+    d2a_replay_artifact: 16606892098
+    d2a_archived_plane_witnesses_replayed: 714
+    d2a_focused_source_replayed_ids: 122
+    d2a_focused_index_profiles: 7
+    d2a_replay_drift: zero
+    d2a_runtime_new_plane_witnesses_expected: 710
+    d1r_no_new_runtime_profiles: true
+    manual_per_part_profiles_policy: exceptional_reviewed_only
+    catalog_family_activation_policy: whole_catalog_generated_scoped_evidence
+    historical_source_studies: manual_only_A_C_and_B_oriented_replay
+    active_source_checks: ordinary_ci_and_path_scoped_B
+    ci_trigger_verification: pass_d1r_head_two_pr_runs_no_push_runs
+    d1a_scope: activate_only_12_new_b1_rectangles_existing_validator
+    d1a_b1_index_sha256: f1d34f08280203956b3369f1f42382b0336011ed663d6f41feec0cf764a5bb63
+    d1a_previous_rectangular_profiles: 10
+    d1a_expected_rectangular_profiles: 22
+    d1a_expected_active_exact_ids_including_fixed_wheel_kit: 24
+    d1a_catalog_fingerprint: sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a
+    d1a_geometry_archive_sha256: 5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241
+    d1a_evidence: docs/dev-016d-production-integration.md
+    production_gate_policy_changed: false
+    release_authorization: false
+    remaining: actual_d2b1_sample_and_full_catalog_then_general_multiface_stud_runtime_and_mechanical_integration
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
@@ -1111,7 +1255,7 @@ practical_connection_coverage:
     DEV-016A: complete
     DEV-016B: complete
     DEV-016C: complete
-    DEV-016D: planned
+    DEV-016D: in_progress
     DEV-016E: planned
   export_gate_changed: false
   manual_physical_studio_acceptance: not_run
@@ -1128,7 +1272,7 @@ ci_optimization:
   all_archive_integrity_and_platform_checks: retained
   full_acceptance: manual_and_release_all_seven_targets
   pdf_acceptance: manual_only_reuses_same_run_model_evidence
-  research: dev016a_relevant_source_paths_or_manual
+  research: historical_A_C_and_B_oriented_manual_active_B_source_checks_path_scoped
   legacy_shadow_study: manual_only_unit_tests_retained
   release_workflow_changed: true
   release_full_acceptance_required_before_publication: true
