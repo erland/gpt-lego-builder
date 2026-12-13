@@ -96,7 +96,7 @@ def add_alternate(ctx,mid,hid,family,m,h,w):
     return True
 
 
-def simultaneous(archive):
+def simultaneous(archive,collect=None):
     ctx=MechanicalReplay(archive)
     counts=Counter(); examples=[]
     for (mid,hid),rows in sorted(ctx.pairs.items()):
@@ -118,6 +118,8 @@ def simultaneous(archive):
                         require(analyze([a,b,c,node('d',hid,b.pose)],research_mechanics=ctx)['result']!='pass','duplicate receiver admitted')
                         require(analyze([a,b,node('c',hid,Pose(add(c.pose.position,scale(m2['outward'],4)),c.pose.rotation))],research_mechanics=ctx)['result']!='pass','gap on opposite seat admitted')
                         counts['opposite_pin_half_negative']+=2
+                        if collect is not None:
+                            collect((family,mid,hid,m2,h2,w),[a,b,c],[[a,b,c,node('d',hid,b.pose)],[a,b,node('c',hid,Pose(add(c.pose.position,scale(m2['outward'],4)),c.pose.rotation))]])
                         if not any(x['kind']=='opposite_pin_halves' for x in examples): examples.append({'kind':'opposite_pin_halves','parts':model([a,b,c])})
                     else: counts['opposite_pin_half_rejected']+=1
                 finally: rows.pop()
@@ -152,6 +154,7 @@ def simultaneous(archive):
                     counts['distinct_'+family+'_positive']+=1
                     require(analyze([a,b,c,node('d',mid,c.pose)],research_mechanics=ctx)['result']!='pass','duplicate male admitted')
                     counts['distinct_'+family+'_negative']+=1
+                    if collect is not None: collect((family,mid,hid,m2,h2,w),[a,b,c],[[a,b,c,node('d',mid,c.pose)]])
                     examples.append({'kind':'distinct_'+family+'_holes','parts':model([a,b,c])});break
                 counts['distinct_'+family+'_rejected']+=1
             finally: rows.pop()

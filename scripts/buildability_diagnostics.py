@@ -6,6 +6,7 @@ from pathlib import Path
 from assembly_graph import PhysicalPart, Limits, BudgetExceeded, analyze, check_position
 from connection_profiles import Pose, PROFILE_VERSION, SOURCE_BOUND_PARTS, SHADOW_CATALOG_FINGERPRINT, WHEEL_PARTS, requires_oriented
 from sequence_connectivity import check_sequence, SequenceLimits
+from mechanical_profiles import requires_mechanical
 
 def expand(model,limits=Limits()):
     definitions=model["submodels"]
@@ -59,11 +60,11 @@ def diagnose(model,catalog,limits=Limits(),*,expected_parts=None,sequence_budget
     binding={"report_version":"buildability-diagnostic-1.1","model_sha256":digest,
              "catalog":{k:catalog.get("source",{}).get(k) for k in ("kind","release","fingerprint")},
              "profile_version":PROFILE_VERSION,"export_gate":"diagnostic_only",
-             "limitations":["Nominal directed standard studs, scoped bottom receivers and one fixed wheel-pin combination only; no general mesh, rolling or clutch proof",
+             "limitations":["Nominal directed standard studs, scoped bottom receivers, nominal axial mechanical seats and one fixed wheel-pin combination only; no general mesh, rolling or clutch proof",
                             "Sequence checks local STEP end states only; stability, insertion path and physical build not verified"]}
     try:
         parts=expand(model,limits)
-        if (requires_oriented(parts) or any(p.part_id.lower() in (SOURCE_BOUND_PARTS|WHEEL_PARTS) for p in parts)) and (
+        if (requires_mechanical(parts) or requires_oriented(parts) or any(p.part_id.lower() in (SOURCE_BOUND_PARTS|WHEEL_PARTS) for p in parts)) and (
                 catalog.get('source',{}).get('kind')!='official_release' or
                 catalog.get('source',{}).get('fingerprint')!=SHADOW_CATALOG_FINGERPRINT):
             raise ValueError('Verified source-bound profiles require the reviewed official LDraw catalog snapshot')

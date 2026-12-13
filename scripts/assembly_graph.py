@@ -41,11 +41,15 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
     if research_mechanics is not None and (profiles is not PROFILES or research_receivers is not None or research_suppliers is not None):
         raise ValueError("Mechanical replay requires the reviewed active stud graph")
     production=profiles is PROFILES and research_receivers is None and research_suppliers is None
-    oriented=production and (research_mechanics is not None or requires_oriented(nodes))
+    mechanics=research_mechanics
+    if production and mechanics is None:
+        from mechanical_profiles import requires_mechanical, runtime_context
+        if requires_mechanical(nodes): mechanics=runtime_context()
+    oriented=production and (mechanics is not None or requires_oriented(nodes))
     profiles=[place_runtime(p.part_id,p.pose,oriented) if production else place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers,research_suppliers=research_suppliers) for p in nodes]
-    if research_mechanics is not None:
-        profiles=[research_mechanics.place(n,p) for n,p in zip(nodes,profiles)]
-    occupied=defaultdict(set) if research_mechanics is not None else None
+    if mechanics is not None:
+        profiles=[mechanics.place(n,p) for n,p in zip(nodes,profiles)]
+    occupied=defaultdict(set) if mechanics is not None else None
     unknown=[i for i,p in enumerate(profiles) if p is None]
     parent=list(range(len(nodes)))
     def find(i):
@@ -85,13 +89,13 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
         for j in sorted(candidates):
             b=profiles[j]
             seat=None
-            if research_mechanics is not None:
-                # Explicit offline archive replay only; budget before interface work.
-                seat_cost=research_mechanics.pair_cost(nodes[j],nodes[i])
+            if mechanics is not None:
+                # Budget before checking source-bound exact interface poses.
+                seat_cost=mechanics.pair_cost(nodes[j],nodes[i])
                 if pair_tests+seat_cost>limits.pair_tests:
                     limited="pair_tests"; break
                 pair_tests+=seat_cost
-                seat=research_mechanics.seat(nodes[j],nodes[i],b,a)
+                seat=mechanics.seat(nodes[j],nodes[i],b,a)
             if seat is None and a.oriented_studs is not None and b.oriented_studs is not None:
                 body_cost=len(a.body_envelopes)*len(b.body_envelopes)
                 if pair_tests+body_cost>limits.pair_tests:
@@ -169,7 +173,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
                 if pair_tests+occupancy_cost>limits.pair_tests:
                     limited="pair_tests"; break
                 pair_tests+=occupancy_cost
-                if research_mechanics.conflicts(seat.keys,occupied):
+                if mechanics.conflicts(seat.keys,occupied):
                     collisions.append({"a":path(j),"b":path(i),"reason":"occupied_mechanical_seat"})
                     continue
             if hits:
@@ -209,7 +213,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
         "checks":{"connectivity":connectivity,"assembly_geometry":geometry,
                   "sequence_connectivity":"not_checked","stability":"not_checked"},
         "profile_version":PROFILE_VERSION,
-        "scope":"offline nominal mechanical seat and stud graph replay; not runtime approval" if research_mechanics is not None else "offline oriented stud/body/occupancy evaluation; no mechanical scope or production approval" if research_suppliers is not None else "source-bound oriented stud/body/occupancy and fixed wheel-pin assembly; conservative envelopes only" if oriented else "upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
+        "scope":"offline nominal mechanical seat and stud graph replay; not runtime approval" if research_mechanics is not None else "source-bound nominal mechanical seats and oriented studs; conservative envelopes only" if mechanics is not None else "offline oriented stud/body/occupancy evaluation; no mechanical scope or production approval" if research_suppliers is not None else "source-bound oriented stud/body/occupancy and fixed wheel-pin assembly; conservative envelopes only" if oriented else "upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
         "nodes":[{"path":path(i),"part_id":p.part_id,"position_ldu":list(p.pose.position),
                   "rotation":list(p.pose.rotation),"profile_supported":profiles[i] is not None}
                  for i,p in enumerate(nodes)],

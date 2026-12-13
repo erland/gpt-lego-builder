@@ -28,41 +28,7 @@ C1 = "5ad527af26b54a6a550f9b049f2653806399ca08449b65ce6bb20c9bc4498df3"
 SHADOW = "9b1131fb1991f8c0bfc072325e4e12f6271aba35"
 
 
-def add(a, b):
-    return tuple(x+y for x, y in zip(a, b))
-
-
-def scale(v, s):
-    return tuple(x*s for x in v)
-
-
-def transpose(r):
-    return tuple(r[j*3+i] for i in range(3) for j in range(3))
-
-
-def pose_of(w, family):
-    p = w["hole_pose_relative_"+family]
-    return Pose(p["position"], p["rotation"])
-
-
-def segment(instance, a, b):
-    # Local, orientation-independent identity of a physical occupied span.
-    return instance, tuple(sorted(tuple(round(x, 6) for x in p) for p in (a, b)))
-
-
-def seat_keys(family, m, h, male_id, hole_id):
-    length = 20 if family == "pin" else h["length"]
-    if family == "pin":
-        a = m["anchor"]
-        b = add(a, scale(m["outward"], 20))
-    else:
-        # Only the centered seat is supported, not arbitrary axial slide.
-        # All eligible centered engagements consume the same whole axle.
-        a = add(m["center"], scale(m["outward"], -m["length"]/2))
-        b = add(m["center"], scale(m["outward"], m["length"]/2))
-    c = h["opening"]
-    d = add(c, scale(h["insertion_axis"], length))
-    return frozenset((segment(male_id, a, b), segment(hole_id, c, d)))
+from mechanical_profiles import add, scale, transpose, pose_of, segment, seat_keys
 
 
 def nominal_seat(family, m, h, mp, hp, male_id, hole_id, occupied=()):
