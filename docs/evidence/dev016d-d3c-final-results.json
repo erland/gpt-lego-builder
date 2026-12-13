@@ -1,0 +1,93 @@
+{
+  "scope": "scoped_nominal_mechanical_runtime_acceptance_on_actual_ci_packages",
+  "verified_commit": "b9c851cb4eb8390162d0a47c5ebd9adb288b4ed8",
+  "version": "1.1.0-ci.395",
+  "ordinary_ci": {
+    "run_id": 49084247619,
+    "job_id": 150985927267,
+    "conclusion": "success",
+    "distribution_artifact": 16663114779,
+    "reference_artifact": 16664031046,
+    "connection_profile_artifact": 16663976535,
+    "adaptive_artifact": 16663951698
+  },
+  "focused_stud_source_ci": {
+    "run_id": 49084247649,
+    "job_id": 150985927221,
+    "conclusion": "success",
+    "artifact_id": 16663088481
+  },
+  "index": {
+    "sha256": "b4670ab762941f6b8de5a2ee2b405bf78b1584687a1456a71413e740b53bb077",
+    "bytes": 106206,
+    "mechanical_ids": 288,
+    "new_ids": 264,
+    "existing_upgrades": 24,
+    "active_union": 2533,
+    "nominal_seats": 1779
+  },
+  "actual_package_cli": {
+    "chat": {
+      "cli_calls": 12,
+      "negative": 4,
+      "positive": 2,
+      "scope": "actual_nominal_runtime_cli"
+    },
+    "claude-project": {
+      "cli_calls": 12,
+      "negative": 4,
+      "positive": 2,
+      "scope": "actual_nominal_runtime_cli"
+    },
+    "claude-skills": {
+      "cli_calls": 12,
+      "negative": 4,
+      "positive": 2,
+      "scope": "actual_nominal_runtime_cli"
+    },
+    "engine": {
+      "cli_calls": 12,
+      "negative": 4,
+      "positive": 2,
+      "scope": "actual_nominal_runtime_cli"
+    },
+    "opencode": {
+      "cli_calls": 12,
+      "negative": 4,
+      "positive": 2,
+      "scope": "actual_nominal_runtime_cli"
+    },
+    "plugin": {
+      "cli_calls": 12,
+      "negative": 4,
+      "positive": 2,
+      "scope": "actual_nominal_runtime_cli"
+    },
+    "project": {
+      "cli_calls": 30,
+      "negative": 10,
+      "positive": 5,
+      "scope": "actual_nominal_runtime_cli"
+    }
+  },
+  "totals": {
+    "positive": 17,
+    "negative": 34,
+    "cli_calls": 102,
+    "cases": 51,
+    "packages": 7
+  },
+  "regressions": {
+    "default_graph_positive": 1779,
+    "default_graph_negative": 3558,
+    "prior_receiver_planes": 710,
+    "project_historical_references": 28,
+    "project_historical_cli_calls": 131,
+    "engine_package_preflight": "pass",
+    "adaptive_model_acceptance": "pass",
+    "workflow_contracts": "pass"
+  },
+  "full_historical_all_target_matrix": "not_run",
+  "physical_acceptance": "not_run",
+  "release_authorization": false
+}
