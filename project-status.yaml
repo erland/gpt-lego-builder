@@ -1309,7 +1309,18 @@ practical_connection_coverage:
     d1a_evidence: docs/dev-016d-production-integration.md
     production_gate_policy_changed: false
     release_authorization: false
-    remaining: remaining_stud_scope_gaps_mechanical_integration_and_measured_coverage
+    d3a_status: archived_axial_world_seat_replay_pass_local_ci_pending
+    d3a_baseline_main: de7f09b879b4de7126a39af6c257037c2bdb2e42
+    d3a_source_artifact: 16602227962
+    d3a_evidence: docs/evidence/dev016d-d3a-results.json
+    d3a_pair_witnesses: 1368
+    d3a_cardinal_world_pose_checks: 32832
+    d3a_negative_checks: 9576
+    d3a_reverse_opening_identity_checks: 1368
+    d3a_conditional_friction_rejected: 474
+    d3a_production_profiles_added: 0
+    d3a_scope: archived_nominal_round_pin_and_straight_cross_axle_exact_seats
+    remaining: remaining_stud_scope_gaps_mechanical_body_occupancy_integration_and_measured_coverage
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
