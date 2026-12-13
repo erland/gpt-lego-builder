@@ -1707,8 +1707,35 @@ practical_connection_coverage:
     d4_remaining_inventory_units: 4867
     d4_coverage_targets_met: false
     d4_release_authorization: false
-    d5_status: planned_after_pr34_merge
-    remaining: d5_weighted_catalogue_driven_mechanical_gap_closure_then_e_representative_model_acceptance_and_deferred_variant_strategy
+    d5_status: in_progress
+    d5a_status: archived_weighted_mechanical_triage_local_pass_ci_pending
+    d5a_baseline_main: e3ef441d5f479aa34183a000f3f69cdb6f928b1d
+    d5a_baseline_pr: 34
+    d5a_baseline_ci_run: 49107418095
+    d5a_baseline_source_run: 49107418094
+    d5a_baseline_active_exact_ids: 2672
+    d5a_baseline_inventory_units: 7032
+    d5a_inventory_denominator: 11899
+    d5a_remaining_inventory_units: 4867
+    d5a_archive_artifact: 16602227962
+    d5a_archive_sha256: 2631f1675e41327c2d80de2ad1cb8ca7f5d134e8c56d3242e71a7cdf4117913d
+    d5a_full_report_sha256: 88c391f6333c8f8e4b24dbfc9b9b90fd51aae031b48d2d385f178ec8c8521135
+    d5a_evidence: docs/evidence/dev016d-d5a-weighted-gaps.json
+    d5a_source_exact_id_union_gap_count: 6715
+    d5a_measured_interference_units: 809
+    d5a_other_flexible_axial_metadata_units: 1033
+    d5a_strict_friction_pairs_rejected: 474
+    d5a_rigid_single_section_axle_ids: 54
+    d5a_rigid_single_section_axle_units: 212
+    d5a_keyed_receiver_ids: 416
+    d5a_keyed_receiver_units: 711
+    d5a_round_receiver_units: 601
+    d5a_local_archive_replay: pass
+    d5a_local_unit: pass
+    d5a_ordinary_ci: pending
+    d5a_production_profiles_added: 0
+    d5a_physical_acceptance: not_run
+    remaining: d5a_ci_then_d5b_rigid_axle_and_keyed_receiver_source_gap_study_then_elastic_evidence_and_remaining_weighted_gaps
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

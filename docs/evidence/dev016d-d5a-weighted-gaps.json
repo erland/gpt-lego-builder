@@ -1,0 +1,129 @@
+{
+  "scope": "D5A offline weighted gap triage; no production admission",
+  "base_commit": "e3ef441d5f479aa34183a000f3f69cdb6f928b1d",
+  "baseline_pr": 34,
+  "baseline_completion_runs": [
+    49107418094,
+    49107418095
+  ],
+  "archive": {
+    "artifact_id": 16602227962,
+    "sha256": "2631f1675e41327c2d80de2ad1cb8ca7f5d134e8c56d3242e71a7cdf4117913d",
+    "canonical_report_sha256": "88c391f6333c8f8e4b24dbfc9b9b90fd51aae031b48d2d385f178ec8c8521135",
+    "source_record_sha256": {
+      "c1": "5ad527af26b54a6a550f9b049f2653806399ca08449b65ce6bb20c9bc4498df3",
+      "pins": "915ca20b1f4f323d5940ea8fb1b717e774a36f27f3813a14904d5963b2f56bb2",
+      "axles": "fd332907ad8e59de3ddd0a56c0b3cffb50db63924cdb75538c4c0e3f5f5fbafe"
+    },
+    "snapshot_sha256": "18ea0b968b82cd45f3ea1c96f5eae6bb418bebba1bb240d0f9cfe5eb5d5aef60"
+  },
+  "active_exact_ids": 2672,
+  "active_inventory_units": 7032,
+  "inventory_denominator": 11899,
+  "gap_inventory_units": 4867,
+  "scanned_inactive_exact_ids_from_c1_or_basket": 6715,
+  "family_counts": {
+    "flexible_axial_metadata_needs_fit_evidence": 153,
+    "keyed_receiver": 416,
+    "measured_elastic_interference": 2,
+    "no_exact_source_record": 81,
+    "no_mechanical_features": 1082,
+    "other_mechanical_metadata": 775,
+    "other_rigid_axial_male": 591,
+    "partial_metadata_or_geometry": 2367,
+    "rigid_single_section_axle": 54,
+    "round_receiver": 1194
+  },
+  "family_inventory_units": {
+    "flexible_axial_metadata_needs_fit_evidence": 1033,
+    "keyed_receiver": 711,
+    "measured_elastic_interference": 809,
+    "no_exact_source_record": 221,
+    "no_mechanical_features": 367,
+    "other_mechanical_metadata": 345,
+    "other_rigid_axial_male": 444,
+    "partial_metadata_or_geometry": 124,
+    "rigid_single_section_axle": 212,
+    "round_receiver": 601
+  },
+  "friction_replay": {
+    "strict_rejected_pairs": 474,
+    "male_ids": [
+      "2780.dat",
+      "4459.dat"
+    ],
+    "radial_excess_ldu_min": 0.366062,
+    "radial_excess_ldu_max": 0.366062,
+    "physical_measurement": false
+  },
+  "rigid_axle_study": {
+    "ids": 54,
+    "inventory_units": 212,
+    "weighted_examples": [
+      [
+        "2853.dat",
+        3
+      ],
+      [
+        "32062.dat",
+        206
+      ],
+      [
+        "50450.dat",
+        3
+      ]
+    ]
+  },
+  "examples": [
+    [
+      "2780.dat",
+      809,
+      "pin_surface_profile_mismatch"
+    ],
+    [
+      "6558.dat",
+      368,
+      "flexible_axial_metadata_needs_fit_evidence"
+    ],
+    [
+      "43093.dat",
+      219,
+      "flexible_axial_metadata_needs_fit_evidence"
+    ],
+    [
+      "32062.dat",
+      206,
+      "not_pure_axial_scaled_cross_primitive"
+    ],
+    [
+      "3713.dat",
+      120,
+      "not_keyed_cross_section"
+    ],
+    [
+      "32054.dat",
+      113,
+      "flexible_axial_metadata_needs_fit_evidence"
+    ],
+    [
+      "33320.dat",
+      107,
+      "round_receiver"
+    ],
+    [
+      "4274.dat",
+      102,
+      "flexible_axial_metadata_needs_fit_evidence"
+    ],
+    [
+      "59443.dat",
+      97,
+      "keyed_receiver"
+    ]
+  ],
+  "notes": "Exclusive priority buckets, not independently verified mating families. Flexible section metadata alone does not establish actual interference or physical elasticity. C1 covers normalized source records, no inheritance from roots to inactive IDs; no-exact-record bucket retained. Full raw replay local, ordinary CI unit test only. No raw geometry archive replay or physical fit evidence in this step.",
+  "local_selftest": "pass",
+  "local_archive_replay": "pass",
+  "production_profiles_added": 0,
+  "release_authorization": false
+}
