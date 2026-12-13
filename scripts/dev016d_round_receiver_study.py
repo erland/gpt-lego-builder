@@ -204,8 +204,12 @@ def graph_witness(mid,hid,m,h,w,base):
 
 
 def compact_projection(accepted):
-    return {k:[{j:c[j] for j in ('male','receiver','index','witness','checks')} for c in v]
-            for k,v in sorted(accepted.items())}
+    projection = {k:[{j:c[j] for j in ('male','receiver','index','witness','checks')} for c in v]
+                  for k,v in sorted(accepted.items())}
+    # Source geometry returns tuples, whereas archived JSON contains lists.
+    # Compare exactly in the persisted representation, without rounding or
+    # relaxing any coordinate, witness or geometry requirement.
+    return json.loads(json.dumps(projection, allow_nan=False))
 
 
 def prepare_index(base,accepted,record_sha256):
@@ -355,6 +359,28 @@ def selftest():
     scope=load_scope()
     evidence=activation_evidence()
     verify_activation(evidence['summary'],evidence['accepted'])
+
+    def source_sequences(value):
+        if isinstance(value,dict):
+            return {k:source_sequences(v) for k,v in value.items()}
+        if isinstance(value,list):
+            return tuple(source_sequences(v) for v in value)
+        return value
+
+    # Reproduce the live-source vs persisted-JSON failure. A genuine change
+    # must still fail; normalization is not a geometric tolerance.
+    live=source_sequences(evidence['accepted'])
+    assert compact_projection(live)==evidence['accepted']
+    verify_activation(evidence['summary'],live)
+    changed=deepcopy(evidence['accepted'])
+    first=next(iter(changed.values()))[0]
+    first['witness']['hole_pose_relative_pin']['position'][0]+=1
+    try:
+        verify_activation(evidence['summary'],source_sequences(changed))
+    except ValueError as exc:
+        assert str(exc)=='source activation evidence drift'
+    else:
+        raise AssertionError('changed source coordinate admitted')
     assert len(set(scope['centered_targets'])|set(scope['endpoint_targets']))==144
     f={'kind':'pin_hole','role':'female','source':'ldcad_shadow','confidence':1,'centered':False,
        'occupied':False,'group':None,'caps':'none','freedoms':['rotate','slide'],'sections':HOLE_PROFILE,
