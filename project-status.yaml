@@ -1790,7 +1790,7 @@ practical_connection_coverage:
     d5b_source_result: pass_69_controls_zero_new_candidates
     d5b_production_profiles_added: 0
     d5b_release_authorization: false
-    d5c_status: in_progress_source_diagnostic_verification
+    d5c_status: complete_bounded_negative_diagnostic_study
     d5c_diagnostic_commit: fc43e487f5fd5f0c26fa0dc4db36d2ce8bb06780
     d5c_scope: same_frozen_470_targets_and_69_reviewed_controls
     d5c_diagnostics:
@@ -1800,9 +1800,20 @@ practical_connection_coverage:
     d5c_d5b_record_digest_must_match: 097185f504e0fa56c98e6bb32e41da7eab4cfb7497f001274ae4caf0a22786d3
     d5c_production_profiles_added: 0
     d5c_threshold_changes: false
-    d5c_ci: pending
-    d5c_source_yield: not_yet_verified
-    remaining: d5c_verify_source_diagnostics_then_correct_only_proven_representation_equivalence_or_prioritize_other_weighted_mechanical_gaps
+    d5c_ci: pass_49114525533_and_49114525540
+    d5c_source_yield: no_proven_representation_equivalence
+    d5c_verified_commit: 3e7cc9e35e0cb4da1592de98a4cc346ac9650898
+    d5c_diagnostic_sha256: 392c4ee58b05b0c6641232348f4314a625bd540c17da7de1fb5d12047e4c196c
+    d5c_source_artifact: 16675434980
+    d5c_unresolved_mesh_ids: 9
+    d5c_unresolved_mesh_inventory_units: 206
+    d5c_mesh_budget_exceeded_ids: 2
+    d5c_mesh_budget_exceeded_inventory_units: 0
+    d5c_cardinal_core_clear_inventory_units: 432
+    d5c_diagonal_core_obstructed_inventory_units: 432
+    d5c_limitation: aggregate_ci_log_verified_not_independent_per_id_artifact_replay
+    d5d_priority: round_receiver_601_inventory_units_then_other_rigid_axial_male_444_units
+    remaining: d5d_bounded_round_receiver_study_reuse_existing_receiver_and_mechanical_gates
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
