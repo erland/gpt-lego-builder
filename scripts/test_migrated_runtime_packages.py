@@ -175,6 +175,7 @@ def main():
             test('d4c_isolated_receiver_ids',sum(p.get('evidence')=='D4C verified isolated receiver index' for p in active)==4)
             test('d4d_affine_receiver_ids',sum(p.get('evidence')=='D4D verified affine receiver index' for p in active)==6)
             test('d4a_active_receiver_ids',sum(p.get('evidence')=='D4A verified complex receiver index' for p in active)==11)
+            test('d5d_active_stepped_receiver_ids',sum(p.get('evidence')=='D5D verified stepped receiver index' for p in active)==21)
             test('d5d_active_mechanical_ids',sum(p.get('mechanical_evidence')=='D5D approved nominal mechanical index' for p in active)==1)
             test('d3c_active_mechanical_ids',sum(p.get('mechanical_evidence')=='D3C approved nominal mechanical index' for p in active)==288)
             test('d2b2_active_supplier_count',sum(p.get('oriented_supplier_evidence')=='D2B2 approved supplier index' for p in active)==1869)
