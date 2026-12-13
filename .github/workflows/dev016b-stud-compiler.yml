@@ -12,6 +12,8 @@ on:
       - 'scripts/dev016d_metadata_diagnostics.py'
       - 'scripts/dev016d_affine_connectors.py'
       - 'scripts/dev016d_variant_identity.py'
+      - 'scripts/dev016d_rigid_axle_study.py'
+      - 'docs/evidence/dev016d-d5b-source-scope.json'
       - 'scripts/dev016d_stud_supplier_compiler.py'
       - 'scripts/test_dev016d_stud_supplier_compiler.py'
       - 'scripts/dev016d_oriented_graph_replay.py'
@@ -52,6 +54,10 @@ on:
         default: false
       complex_receivers:
         description: 'Repeat scoped D4 round/curved receiver and geometric mouth studies'
+        type: boolean
+        default: false
+      rigid_axles:
+        description: 'Repeat scoped D5 rigid cross-axle and keyed receiver study'
         type: boolean
         default: false
 concurrency:
@@ -109,6 +115,10 @@ jobs:
           if ! test -f "$ROOT/parts.lst"; then
             python -c 'import json,sys; print("\n".join(k+" "+v["description"] for k,v in json.load(open(sys.argv[1]))["parts"].items()))' "$RUNNER_TEMP/catalog.json" > "$ROOT/parts.lst"
           fi
+          # D5-only source verification reuses pinned downloads, not unrelated B/D4 sweeps.
+          if [ "${{ (github.event_name == 'pull_request' && github.head_ref == 'dev-016d5-weighted-mechanical-gaps') || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles && !inputs.full_catalog && !inputs.full_receivers && !inputs.full_suppliers && !inputs.complex_receivers) }}" = "true" ]; then
+            exit 0
+          fi
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
           python -B scripts/dev016d_bottom_receivers.py --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_multilevel_seats.py --research "$RUNNER_TEMP/research" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow"
@@ -147,6 +157,11 @@ jobs:
           python -B scripts/dev016d_metadata_diagnostics.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_affine_connectors.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_variant_identity.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
+      - name: Verify D5B rigid axle and keyed receiver candidates
+        if: (github.event_name == 'pull_request' && github.head_ref == 'dev-016d5-weighted-mechanical-gaps') || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles)
+        run: |
+          ROOT="$RUNNER_TEMP/official/ldraw"
+          python -B scripts/dev016d_rigid_axle_study.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
