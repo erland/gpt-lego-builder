@@ -24,7 +24,7 @@ from dev016b_bottom_seats import source_faces, same
 from dev016b_stud_compiler import feature_record, xyz
 from dev016c_technic_pins import PIN_PROFILE, HOLE_PROFILE, authored, pin_half, hole_end, witness
 from dev016c_wheel_family import MECHANICAL
-from dev016d_complex_receivers import weights, mouth, compile_part
+from dev016d_complex_receivers import weights, mouth, compile_part, prepared_index
 from dev016d_mechanical_graph import node, d3c_index, d3c_context
 from dev016d_mechanical_seats import replay_pair, rotate_at_opening
 from dev016d_multilevel_seats import GEOMETRY_SHA
@@ -299,6 +299,13 @@ def run_stepped(parts,gz,sz,names,w,output):
              'production_profiles_added':0}
     write_json(output/'d5d-r6r4-evidence.json',records)
     write_json(output/'d5d-r6r4-summary.json',summary)
+    expected=json.loads((ROOT/'docs/evidence/dev016d-d5d-r6r4-family-results.json').read_text())
+    require(summary==expected['summary'],'stepped source summary drift')
+    projection={k:{j:r[j] for j in ('profile','witnesses','inventory_units')} for k,r in candidates.items()}
+    require(json.loads(json.dumps(projection,allow_nan=False))==expected['candidate_profiles'],'stepped source witness drift')
+    raw=prepared_index(records,{**summary,'catalog_fingerprint':CATALOG_PIN,'geometry_archive_sha256':GEOMETRY_SHA})
+    require(raw==(ROOT/'catalog/verified-stepped-receivers.json').read_bytes(),'stepped source index drift')
+    print('DEV016D5D_R6R4 full source activation parity PASS')
     print('DEV016D5D_R6R4_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
 
 
