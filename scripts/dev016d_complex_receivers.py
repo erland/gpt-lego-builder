@@ -189,6 +189,20 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot):
     return records,report
 
 
+def prepared_index(records,report):
+    # Admit only the complete independently verified family output, not
+    # hand-selected IDs; controls never replace a previously active profile.
+    require(digest(records)==report["record_sha256"],"complex family record digest drift")
+    rows={k:v["profile"] for k,v in records.items()
+          if k not in CONTROLS and v["status"]=="scoped_receiver_candidate"}
+    require(len(rows)==report["candidate_ids"],"complex candidate partition drift")
+    index={"format":"scoped-complex-upright-receivers-v1",
+           "catalog_fingerprint":report["catalog_fingerprint"],
+           "geometry_archive_sha256":report["geometry_archive_sha256"],
+           "source_record_sha256":report["record_sha256"],"profiles":rows}
+    return json.dumps(index,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+
+
 def selftest():
     # Use actual triangulated square/cylindrical surfaces, no injected pass.
     def ring(r,lo,hi):
@@ -238,4 +252,8 @@ if __name__=="__main__":
         a.output.mkdir(parents=True,exist_ok=True)
         write_json(a.output/"d4a-complex-receiver-evidence.json",records)
         write_json(a.output/"d4a-complex-receiver-summary.json",report)
+        raw=prepared_index(records,report)
+        (a.output/"d4a-prepared-complex-receivers.json").write_bytes(raw)
+        committed=Path(__file__).resolve().parents[1]/"catalog/verified-complex-receivers.json"
+        require(committed.read_bytes()==raw,"D4A exact committed index differs from pinned source replay")
         print("DEV016D4A_SUMMARY "+json.dumps(report,sort_keys=True,separators=(",",":")))

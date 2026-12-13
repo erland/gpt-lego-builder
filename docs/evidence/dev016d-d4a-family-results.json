@@ -1,0 +1,1065 @@
+{
+  "source_commit": "b7b36aa8c89c0115fea84ef33814d98c027e2194",
+  "ordinary_ci_run": 49086426257,
+  "source_run": 49086426252,
+  "source_job": 150992805038,
+  "source_artifact": 16664328352,
+  "summary": {
+    "active_exact_ids": 2533,
+    "active_normalized_physical_groups": 2531,
+    "body_refined_ids": 11,
+    "candidate_ids": 11,
+    "candidate_inventory_units": 387,
+    "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
+    "controls": {
+      "3024.dat": "scoped_receiver_candidate",
+      "3070b.dat": "scoped_receiver_candidate"
+    },
+    "family_gap_units": 1039,
+    "family_selected_ids": 122,
+    "geometry_archive_sha256": "5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241",
+    "inventory_active_exact_id_units": 6200,
+    "inventory_denominator": 11899,
+    "physical_root_denominator": 9190,
+    "production_profiles_added": 0,
+    "record_sha256": "fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e",
+    "scope": "exact-ID scoped support opportunity, not verified usable inventory or physical fit",
+    "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+    "status_counts": {
+      "independent_reader_unresolved": 34,
+      "no_independent_mouth_witness": 19,
+      "no_scoped_mouth_metadata": 29,
+      "partial_geometry_or_metadata": 26,
+      "scoped_receiver_candidate": 11,
+      "unresolved_evidence": 3
+    },
+    "top_mapped_gaps": [
+      [
+        "2780.dat",
+        809
+      ],
+      [
+        "6558.dat",
+        368
+      ],
+      [
+        "98138.dat",
+        238
+      ],
+      [
+        "43093.dat",
+        219
+      ],
+      [
+        "32062.dat",
+        206
+      ],
+      [
+        "24309.dat",
+        196
+      ],
+      [
+        "6141.dat",
+        159
+      ],
+      [
+        "3713.dat",
+        120
+      ],
+      [
+        "32054.dat",
+        113
+      ],
+      [
+        "33320.dat",
+        107
+      ],
+      [
+        "4274.dat",
+        102
+      ],
+      [
+        "59443.dat",
+        97
+      ],
+      [
+        "2431.dat",
+        75
+      ],
+      [
+        "3062b.dat",
+        75
+      ],
+      [
+        "63864.dat",
+        72
+      ],
+      [
+        "49307.dat",
+        71
+      ],
+      [
+        "32607.dat",
+        58
+      ],
+      [
+        "6632.dat",
+        57
+      ],
+      [
+        "85861.dat",
+        50
+      ],
+      [
+        "11478.dat",
+        49
+      ],
+      [
+        "89678.dat",
+        48
+      ],
+      [
+        "87083.dat",
+        47
+      ],
+      [
+        "35480.dat",
+        45
+      ],
+      [
+        "2423.dat",
+        42
+      ],
+      [
+        "94925.dat",
+        41
+      ]
+    ],
+    "variant_opportunity_ids": {
+      "declared_identity_alias": 170,
+      "documented_pattern_base": 2775
+    },
+    "variant_opportunity_units": {
+      "declared_identity_alias": 0,
+      "documented_pattern_base": 0
+    }
+  },
+  "candidate_profiles": {
+    "11609.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -13.038,
+              -8,
+              -11.434
+            ],
+            [
+              13.038,
+              -5.5,
+              13.685
+            ]
+          ],
+          [
+            [
+              -8,
+              -5.5,
+              -8
+            ],
+            [
+              8,
+              0,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            0,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 0
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 5240.024352,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 3045.50761
+      },
+      "frozen_inventory_units": 0
+    },
+    "20482.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -4,
+              -8,
+              -4
+            ],
+            [
+              4,
+              0,
+              4
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              10,
+              8,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 6400,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 3712
+      },
+      "frozen_inventory_units": 24
+    },
+    "32607.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -10,
+              -4,
+              -25.8
+            ],
+            [
+              27.6,
+              3.3,
+              10
+            ]
+          ],
+          [
+            [
+              -8,
+              3.3,
+              -8
+            ],
+            [
+              8,
+              8,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 16152.96,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 11029.584
+      },
+      "frozen_inventory_units": 58
+    },
+    "33291.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -12,
+              -4,
+              -12
+            ],
+            [
+              12,
+              2,
+              12
+            ]
+          ],
+          [
+            [
+              -8,
+              2,
+              -8
+            ],
+            [
+              8,
+              8,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 6912,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 4992
+      },
+      "frozen_inventory_units": 4
+    },
+    "43888.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              -4,
+              -6
+            ],
+            [
+              6,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              10,
+              144,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            144,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              144,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            144,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 144
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 59200,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 58176
+      },
+      "frozen_inventory_units": 1
+    },
+    "44675.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -16.862,
+              0,
+              -2.198
+            ],
+            [
+              16.862,
+              5.489,
+              20
+            ]
+          ],
+          [
+            [
+              -20,
+              5.489,
+              -20
+            ],
+            [
+              20,
+              24,
+              20
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            -10,
+            24,
+            10
+          ],
+          [
+            10,
+            24,
+            10
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              -10,
+              24,
+              10
+            ],
+            [
+              10,
+              24,
+              10
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            0,
+            24,
+            20
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 24
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 38400,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 33726.694777
+      },
+      "frozen_inventory_units": 0
+    },
+    "49307.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -10,
+              -16,
+              -7.787
+            ],
+            [
+              10,
+              -12,
+              7.787
+            ]
+          ],
+          [
+            [
+              -10,
+              -12,
+              -10
+            ],
+            [
+              10,
+              0,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            0,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 0
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 6400,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 6045.92
+      },
+      "frozen_inventory_units": 71
+    },
+    "6091.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -10,
+              0,
+              -29.205
+            ],
+            [
+              10,
+              16,
+              10
+            ]
+          ],
+          [
+            [
+              -10,
+              16,
+              -30
+            ],
+            [
+              10,
+              32,
+              -10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            32,
+            -20
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              32,
+              -20
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            32,
+            -10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 32
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 25600,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 18945.6
+      },
+      "frozen_inventory_units": 20
+    },
+    "6141.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              -4,
+              -6
+            ],
+            [
+              6,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              10,
+              8,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 4800,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 3776
+      },
+      "frozen_inventory_units": 159
+    },
+    "71075a.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              -4,
+              -6
+            ],
+            [
+              6,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              10,
+              40,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            40,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              40,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            40,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 40
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 17600,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 16576
+      },
+      "frozen_inventory_units": 0
+    },
+    "85861.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              -4,
+              -6
+            ],
+            [
+              6,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              10,
+              8,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8
+        }
+      ],
+      "body_measure": {
+        "original_slabs": 1,
+        "original_volume_ldu3": 4800,
+        "refined_slabs": 2,
+        "refined_volume_ldu3": 3776
+      },
+      "frozen_inventory_units": 50
+    }
+  },
+  "weighted_status_counts": {
+    "scoped_receiver_candidate": 387,
+    "no_scoped_mouth_metadata": 255,
+    "no_independent_mouth_witness": 245,
+    "independent_reader_unresolved": 145,
+    "partial_geometry_or_metadata": 6,
+    "unresolved_evidence": 1
+  },
+  "index_sha256": "ca1edb8788ea744a55e35615d2b336c0bf3f657f6e35a90d0f6a76a6f5b86ee8",
+  "local_runtime_acceptance": {
+    "default_graph_positive": 11,
+    "default_graph_negative": 33,
+    "unsupported_orientation_checks": 11,
+    "model_cli_positive": 11,
+    "model_cli_negative": 33,
+    "actual_entrypoint_calls": 88,
+    "method": "actual runpy CLI entrypoints with cached imports after subprocess timeout",
+    "prior_receiver_planes": 710,
+    "prior_mechanical_poses": 1779,
+    "prior_mechanical_negative_checks": 3558,
+    "prior_wheel_cases": 12
+  },
+  "expected_active_exact_ids": 2544,
+  "expected_active_inventory_exact_id_units": 6587,
+  "physical_acceptance": "not_run",
+  "new_package_ci": "pending"
+}

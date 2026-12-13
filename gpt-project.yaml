@@ -135,6 +135,7 @@ skills:
     - catalog/verified-stud-profiles.json
     - catalog/verified-oriented-suppliers.json
     - catalog/verified-mechanical-seats.json
+    - catalog/verified-complex-receivers.json
     - catalog/SHADOW-LICENSE.txt
     - catalog/SHADOW-NOTICE.md
     - schemas/model.schema.json
@@ -366,6 +367,7 @@ engine:
   - catalog/verified-stud-profiles.json
   - catalog/verified-oriented-suppliers.json
   - catalog/verified-mechanical-seats.json
+  - catalog/verified-complex-receivers.json
   - catalog/SHADOW-LICENSE.txt
   - catalog/SHADOW-NOTICE.md
   - catalog/source.yaml
@@ -403,6 +405,7 @@ engine:
   - catalog/verified-stud-profiles.json
   - catalog/verified-oriented-suppliers.json
   - catalog/verified-mechanical-seats.json
+  - catalog/verified-complex-receivers.json
   - catalog/SHADOW-LICENSE.txt
   - catalog/SHADOW-NOTICE.md
   - catalog/source.yaml

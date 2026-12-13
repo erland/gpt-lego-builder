@@ -17,7 +17,8 @@ from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
 LEGACY_PROFILE_VERSION = "standard-stud-wheel-generated-receivers-v7"
-PROFILE_VERSION = "standard-stud-wheel-oriented-mechanical-seats-v9"
+PROFILE_VERSION = "standard-stud-wheel-complex-receivers-v10"
+COMPLEX_RECEIVER_SHA256 = "ca1edb8788ea744a55e35615d2b336c0bf3f657f6e35a90d0f6a76a6f5b86ee8"
 SUPPLIER_INDEX_SHA256 = "c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
 GENERATED_RECEIVER_SHA256 = "378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4"
 MULTILEVEL_PROFILE_SHA256 = "b2e318e6e83a0bf39851fa67ecdabbe6008d84b6761437fb97897c18e7c137e9"
@@ -271,11 +272,14 @@ def load_generated_receivers(root=Path(__file__).resolve().parents[1]):
     rows=index["profiles"]
     if len(rows)!=678 or set(rows)&(set(PROFILES)|set(RECEIVER_PROFILES)|WHEEL_PARTS):
         raise ValueError("Generated receiver index partition mismatch")
+    return checked_receiver_rows(rows)
+
+def checked_receiver_rows(rows):
     result={}
     for ident,row in sorted(rows.items()):
         if (not ident.endswith(".dat") or ident!=ident.lower() or "/" in ident or "\\" in ident
                 or set(row)!={"seats","boxes"}):
-            raise ValueError("Invalid generated receiver ID")
+            raise ValueError("Invalid scoped receiver ID")
         seats=tuple(sorted(finite_tuple(p,3) for p in row["seats"]))
         boxes=tuple((finite_tuple(lo,3),finite_tuple(hi,3)) for lo,hi in row["boxes"])
         if (not 1<=len(seats)<=256 or len(set(seats))!=len(seats)
@@ -285,7 +289,7 @@ def load_generated_receivers(root=Path(__file__).resolve().parents[1]):
                 or any(not any(near(p[1],hi[1]) and p[1]-4>=lo[1]-TOL
                               and all(lo[i]-TOL<=p[i]-6 and p[i]+6<=hi[i]+TOL for i in (0,2))
                               for lo,hi in boxes) for p in seats)):
-            raise ValueError("Invalid generated receiver shape: "+ident)
+            raise ValueError("Invalid scoped receiver shape: "+ident)
         result[ident]=LevelReceiver(seats,boxes)
     return MappingProxyType(result)
 
@@ -512,6 +516,23 @@ ACTIVE_SUPPLIERS=load_active_suppliers()
 ACTIVE_PART_IDS=BASELINE_ACTIVE_IDS|frozenset(ACTIVE_SUPPLIERS)
 SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(ACTIVE_SUPPLIERS.keys()-BASELINE_ACTIVE_IDS)
 
+
+def load_complex_receivers(root=Path(__file__).resolve().parents[1]):
+    raw=resource_path(root,"catalog/verified-complex-receivers.json").read_bytes()
+    if sha256(raw).hexdigest()!=COMPLEX_RECEIVER_SHA256:
+        raise ValueError("Complex receiver index digest mismatch")
+    d=json.loads(raw)
+    if (d["format"]!="scoped-complex-upright-receivers-v1" or d["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT
+            or d["geometry_archive_sha256"]!="5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241"
+            or d["source_record_sha256"]!="fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e"
+            or len(d["profiles"])!=11 or set(d["profiles"])&ACTIVE_PART_IDS):
+        raise ValueError("Complex receiver index provenance or partition mismatch")
+    return checked_receiver_rows(d["profiles"])
+
+COMPLEX_RECEIVERS=load_complex_receivers()
+SCOPED_STUD_IDS=ACTIVE_PART_IDS|frozenset(COMPLEX_RECEIVERS)
+SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(COMPLEX_RECEIVERS)
+
 @lru_cache(maxsize=1869)
 def active_supplier(ident):
     return compile_supplier(ident,ACTIVE_SUPPLIERS[ident])
@@ -520,11 +541,17 @@ def requires_oriented(parts):
     """Use legacy upright rectangles/receivers and fixed wheels unchanged
     when no new interface is requested; otherwise use the same graph with
     oriented interfaces and source-bound geometry for the whole assembly."""
-    return any((p.part_id.lower() in ACTIVE_SUPPLIERS and p.part_id.lower() not in PROFILES)
+    return any(p.part_id.lower() in COMPLEX_RECEIVERS or (p.part_id.lower() in ACTIVE_SUPPLIERS and p.part_id.lower() not in PROFILES)
                or (p.part_id.lower() in ACTIVE_SUPPLIERS and p.pose.yaw() is None
                    and cardinal(p.pose.rotation) is not None) for p in parts)
 
 def place_runtime(ident,pose,oriented):
+    if ident.lower() in COMPLEX_RECEIVERS:
+        # Only the independently reviewed upright receiver scope is active.
+        if pose.yaw() is None: return None
+        if oriented:
+            return place_oriented(ident.lower(),pose,ACTIVE_SUPPLIERS,PROFILES,COMPLEX_RECEIVERS,mechanical=True)
+        return place(ident,pose,research_receivers=COMPLEX_RECEIVERS)
     if oriented:
         return place_oriented(ident.lower(),pose,ACTIVE_SUPPLIERS,PROFILES,None,mechanical=True)
     return place(ident,pose)
@@ -675,6 +702,13 @@ def part_support(ident):
             oriented_body_boxes_ldu=p.boxes,oriented_bottom_seats_ldu=p.seats,
             orientations="cardinal orthogonal in source-bound oriented graph; legacy upright scope retained",
             oriented_limitations="only listed male studs and preserved bottom seats; nominal clearance, not physical clutch")
+    if ident in COMPLEX_RECEIVERS:
+        p=COMPLEX_RECEIVERS[ident]
+        result={"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_bottom_receiver_only",
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D4A verified complex receiver index",
+                "body_boxes_ldu":p.boxes,"bottom_seats_ldu":p.seats,
+                "seating_planes_ldu":sorted({v[1] for v in p.seats}),
+                "orientations":"upright cardinal yaw only","limitations":"only listed bottom seats; no top/side attachment or physical retention proof"}
     from mechanical_profiles import mechanical_support
     mechanic=mechanical_support(ident)
     if mechanic is not None:
@@ -693,7 +727,7 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.part or args.list:
         from mechanical_profiles import runtime_context, pair_poses
-        ids=sorted(ACTIVE_PART_IDS|runtime_context().boxes.keys()) if args.list else args.part
+        ids=sorted(SCOPED_STUD_IDS|runtime_context().boxes.keys()) if args.list else args.part
         report={"profile_version":PROFILE_VERSION,"parts":[part_support(k) for k in ids]}
         if args.part: report["mechanical_pair_poses"]=pair_poses(ids)
         print(json.dumps(report,sort_keys=True))

@@ -112,7 +112,7 @@ def worker(runtime,refs,output,flat):
         run('validate_model.py',model,catalog,'--report',report,*flags,expected=exitcode)
         r=load(report); physical=r['buildability']
         require(r['report_version']=='1.1' and r['result']==expected['delivery'],f'{cid}: delivery')
-        require(physical['profile_version']=='standard-stud-wheel-oriented-mechanical-seats-v9',f'{cid}: active profile version')
+        require(physical['profile_version']=='standard-stud-wheel-complex-receivers-v10',f'{cid}: active profile version')
         require(r['checks']['catalog']=='passed' and r['checks']['schema']=='passed',f'{cid}: static preflight')
         require(physical['result']==expected['physical'],f'{cid}: physical result {physical["result"]}')
         require(r['statistics']['expanded_parts']==expected['parts'],f'{cid}: expanded count')
@@ -228,7 +228,7 @@ def main():
             module_hashes[module]=digest(source)
             for target,(runtime,_) in runtimes.items(): require((runtime/'scripts'/module).read_bytes()==source,f'{target}: module parity {module}')
         profile_assets={}
-        for name in ('verified-stud-profiles.json','verified-oriented-suppliers.json','verified-mechanical-seats.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
+        for name in ('verified-stud-profiles.json','verified-oriented-suppliers.json','verified-mechanical-seats.json','verified-complex-receivers.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
             source=(ROOT/'catalog'/name).read_bytes()
             profile_assets[name]=digest(source)
             for target,(runtime,flat) in runtimes.items():
@@ -261,7 +261,15 @@ def main():
         with ThreadPoolExecutor(max_workers=4) as pool:
             mechanical_results=dict(pool.map(mechanical,runtimes))
         print('DEV016D3C actual package CLI '+json.dumps(mechanical_results,sort_keys=True),flush=True)
+        from test_dev016d_complex_runtime import check_cli as check_complex
+        def complex_receiver(target):
+            runtime,flat=runtimes[target]
+            return target,check_complex(runtime,flat,w/('d4a-'+target),project/'schemas/examples/simple-table.valid.json',full=target=='project')
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            complex_results=dict(pool.map(complex_receiver,runtimes))
+        print('DEV016D4A actual package CLI '+json.dumps(complex_results,sort_keys=True),flush=True)
         summary={'result':'pass','scope':'offline actual package CLI; no host, Studio or physical build',
+                 'complex_receiver_acceptance':complex_results,
                  'mechanical_acceptance':mechanical_results,
                  'version':args.version,'catalog_kind':baseline['catalog_kind'],'catalog_fingerprint':baseline['catalog_fingerprint'],
                  'catalog_sha256':catalog_hash,'archives':archive_hashes,'module_hashes':module_hashes,'profile_assets_sha256':profile_assets,
