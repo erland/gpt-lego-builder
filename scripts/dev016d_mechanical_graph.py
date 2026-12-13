@@ -8,6 +8,8 @@ surface evidence, not a solid collision/retention or production proof.
 import argparse
 from dataclasses import dataclass
 from collections import defaultdict, Counter
+from hashlib import sha256
+from functools import lru_cache
 from pathlib import Path
 from math import sqrt
 import json
@@ -25,6 +27,25 @@ from dev016a_baseline import require
 
 from mechanical_profiles import (MechanicalProfiles, frame_box, same_box,
     envelope, contains, spans_conflict, Seat)
+
+
+def d3c_index():
+    """Reconstruct the original immutable D3C index for historical studies."""
+    index=json.loads((Path(__file__).resolve().parents[1]/'catalog/verified-mechanical-seats.json').read_text())
+    for extension in index.pop('source_extensions',[]):
+        ids=set(extension['added_ids'])
+        require(ids<=index['boxes'].keys() and not ids&index['male_interfaces'].keys(),'historical extension scope')
+        index['pairs']=[p for p in index['pairs'] if p[1] not in ids]
+        for k in ids:
+            del index['boxes'][k];del index['hole_interfaces'][k]
+    raw=json.dumps(index,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    require(sha256(raw).hexdigest()=='b4670ab762941f6b8de5a2ee2b405bf78b1584687a1456a71413e740b53bb077','original D3C index drift')
+    return index
+
+
+@lru_cache(maxsize=1)
+def d3c_context():
+    return MechanicalProfiles(d3c_index())
 
 
 class MechanicalReplay(MechanicalProfiles):
