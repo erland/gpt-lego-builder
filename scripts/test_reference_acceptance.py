@@ -112,7 +112,7 @@ def worker(runtime,refs,output,flat):
         run('validate_model.py',model,catalog,'--report',report,*flags,expected=exitcode)
         r=load(report); physical=r['buildability']
         require(r['report_version']=='1.1' and r['result']==expected['delivery'],f'{cid}: delivery')
-        require(physical['profile_version']=='standard-stud-wheel-pilot-v3',f'{cid}: active profile version')
+        require(physical['profile_version']=='standard-stud-wheel-oriented-suppliers-v8',f'{cid}: active profile version')
         require(r['checks']['catalog']=='passed' and r['checks']['schema']=='passed',f'{cid}: static preflight')
         require(physical['result']==expected['physical'],f'{cid}: physical result {physical["result"]}')
         require(r['statistics']['expanded_parts']==expected['parts'],f'{cid}: expanded count')
@@ -172,7 +172,7 @@ def worker(runtime,refs,output,flat):
                 require(kind=='fixture','Official repair skipped')
             else: require(repaired['delivery']=='pass','Repaired reference did not pass')
     passed=sum(v['status']=='pass' for v in results.values())
-    require(passed==(28 if kind=='official_release' else 11),'Unexpected case count')
+    require(passed==(28 if kind=='official_release' else 10),'Unexpected case count')
     save(output/'results.json',{'catalog_kind':kind,'catalog_fingerprint':load(catalog)['source']['fingerprint'],
          'cases':results,'passed_cases':passed,'cli_entrypoint_calls':calls})
     print(f'{runtime}: {passed}/28 references, {calls} actual CLI entrypoint calls PASS')
@@ -228,7 +228,7 @@ def main():
             module_hashes[module]=digest(source)
             for target,(runtime,_) in runtimes.items(): require((runtime/'scripts'/module).read_bytes()==source,f'{target}: module parity {module}')
         profile_assets={}
-        for name in ('verified-stud-profiles.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
+        for name in ('verified-stud-profiles.json','verified-oriented-suppliers.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
             source=(ROOT/'catalog'/name).read_bytes()
             profile_assets[name]=digest(source)
             for target,(runtime,flat) in runtimes.items():

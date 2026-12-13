@@ -1,6 +1,6 @@
 """Exercise reused matcher offline without downloaded data."""
 from copy import deepcopy
-from connection_profiles import PROFILES,BASE_PROFILES,Profile,Pose,place
+from connection_profiles import PROFILES,LEGACY_PROFILES,BASE_PROFILES,Profile,Pose,place
 from shadow_stud_pilot import PILOT_DIMENSIONS,candidate_profiles,exercise
 from audit_shadow_sources import PIN,CATALOG_PIN
 
@@ -15,7 +15,7 @@ def main():
                         for pt in points)
         data["parts"][ident]={"status":"candidate","issues":[],"connectors":rows}
     profiles=candidate_profiles(data)
-    assert len(profiles)==10 and len(BASE_PROFILES)==3 and len(PROFILES)==10
+    assert len(profiles)==10 and len(BASE_PROFILES)==3 and len(LEGACY_PROFILES)==10 and len(PROFILES)==24
     assert exercise(profiles)==438
     for change in ("missing","partial","bad_length","wrong_source"):
         bad=deepcopy(data)

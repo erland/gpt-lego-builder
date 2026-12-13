@@ -10,7 +10,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from zipfile import ZipFile
-from connection_profiles import BASE_PROFILES, BASE_PROFILE_VERSION, IDENTITY, transform, multiply
+from connection_profiles import BASE_PROFILES, BASE_PROFILE_VERSION, RECTANGULAR_EXTENSION, B1_INDEX_SHA256, IDENTITY, transform, multiply
 
 def check(archive,profiles=BASE_PROFILES):
     report={}
@@ -121,6 +121,29 @@ def main():
     if json.loads(json.dumps(evidence))!=expected:
         raise ValueError("Official connection profile source drift: review actual evidence against the pinned archive before updating profiles")
     print("DEV-014A official LDraw profile evidence: PASS (reviewed source hashes match)")
+    # Recheck source surfaces of the new profiles on every official CI/release.
+    frozen="5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241"
+    with a.archive.open("rb") as stream:
+        actual=sha256()
+        for block in iter(lambda:stream.read(1024*1024),b""): actual.update(block)
+    if actual.hexdigest()!=frozen:
+        raise ValueError("DEV-016D1A official geometry snapshot drift")
+    extension=check(a.archive,RECTANGULAR_EXTENSION)
+    evidence["dev016d1a"]={"result":"pass","b1_index_sha256":B1_INDEX_SHA256,"geometry_archive_sha256":frozen,
+                          "parts":extension["parts"]}
+    a.report.write_text(json.dumps(evidence,indent=2,sort_keys=True)+"\n")
+    print("DEV016D1A_SOURCE_PASS "+json.dumps({"new_profiles":len(extension["parts"]),"index_sha256":B1_INDEX_SHA256,
+                                             "geometry_archive_sha256":frozen},sort_keys=True))
+    from dev016d_multilevel_seats import verify_geometry
+    from connection_profiles import SUPPORT_PLATES,MULTILEVEL_PROFILE_SHA256
+    plate_evidence=check(a.archive,SUPPORT_PLATES)
+    level_evidence=verify_geometry(a.archive)
+    evidence["dev016d1b2a"]={"result":"pass","profile_sha256":MULTILEVEL_PROFILE_SHA256,
+                           "support_plates":plate_evidence["parts"],"multilevel":level_evidence}
+    a.report.write_text(json.dumps(evidence,indent=2,sort_keys=True)+"\n")
+    print("DEV016D1B2A_SOURCE_PASS "+json.dumps({"profile_sha256":MULTILEVEL_PROFILE_SHA256,
+        "plates":sorted(SUPPORT_PLATES),"receivers":{k:{"planes":v["planes"],"triangle_count":v["triangle_count"]}
+          for k,v in level_evidence["receivers"].items()}},sort_keys=True))
 
 if __name__=="__main__":
     main()

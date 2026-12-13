@@ -1,0 +1,893 @@
+{
+  "scope": "actual focused D2B1 single-face supplier source comparison, candidate only",
+  "source_commit": "59fbcb6fc8fbf777a5b2744af20ea6c16f744bf3",
+  "research_run": 48953566614,
+  "research_job": 150566206537,
+  "research_artifact": 16607881516,
+  "research_conclusion": "success",
+  "ordinary_ci_run": 48953566595,
+  "ordinary_ci_job": 150566205517,
+  "ordinary_ci_conclusion": "failure",
+  "ordinary_ci_failure": "test_ci_release_workflows.py line 96 compared yaml.BaseLoader string 'false' to bool False",
+  "result": {
+    "active_profile_supplier_opportunities": 7,
+    "elapsed_seconds": 8.95,
+    "generated_receiver_pair_witnesses": 81,
+    "index_compact_bytes": 7992,
+    "index_sha256": "a36d617bc892cdb4acf4b502728f88f7684120c06f388c402e34022eda5c871f",
+    "inventory": {
+      "active_before": 2555,
+      "active_supplier_upgrade": 691,
+      "new_supplier_opportunity": 397,
+      "nonspare_units": 11899
+    },
+    "limitations": [
+      "Single face at a time; no combined-face body or multi-part occupancy proof",
+      "Nominal pair evidence, not actual runtime/export support, clutch or insertion trajectory",
+      "Independent male primitive and complete primary metadata; unverified protrusions remain in body"
+    ],
+    "new_exact_ids": 19,
+    "new_physical_roots": 19,
+    "pair_witness_count": 108,
+    "production_profiles_added": 0,
+    "record_sha256": "1436ae2f2bb2eef23c39e44f91b8afb240d15d7ba9e2636e313f50c03e49dd9e",
+    "regressions": {
+      "3022.dat": {
+        "faces": [
+          {
+            "body": [
+              [
+                -20,
+                0,
+                -20
+              ],
+              [
+                20,
+                8,
+                20
+              ]
+            ],
+            "frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "studs": [
+              [
+                -10,
+                0,
+                -10
+              ],
+              [
+                -10,
+                0,
+                10
+              ],
+              [
+                10,
+                0,
+                -10
+              ],
+              [
+                10,
+                0,
+                10
+              ]
+            ],
+            "witnesses": [
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    0,
+                    -10
+                  ],
+                  [
+                    -10,
+                    0,
+                    10
+                  ],
+                  [
+                    10,
+                    0,
+                    -10
+                  ],
+                  [
+                    10,
+                    0,
+                    10
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  0,
+                  -8,
+                  0
+                ],
+                "receiver_position_in_supplier_local": [
+                  0,
+                  -8,
+                  0
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "reference": "3022.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    0,
+                    -10
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  -10,
+                  -8,
+                  -10
+                ],
+                "receiver_position_in_supplier_local": [
+                  -10,
+                  -8,
+                  -10
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "reference": "3070b.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    0,
+                    -10
+                  ],
+                  [
+                    10,
+                    0,
+                    -10
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  0,
+                  -8,
+                  -10
+                ],
+                "receiver_position_in_supplier_local": [
+                  0,
+                  -8,
+                  -10
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "reference": "3069b.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    0,
+                    -10
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  -10,
+                  -8,
+                  -40
+                ],
+                "receiver_position_in_supplier_local": [
+                  -10,
+                  -8,
+                  -40
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "reference": "11153.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "rejections": {},
+        "status": "scoped_supplier_witness",
+        "triangle_count": 316
+      },
+      "99781.dat": {
+        "faces": [
+          {
+            "body": [
+              [
+                -20,
+                0,
+                -18
+              ],
+              [
+                20,
+                20,
+                10
+              ]
+            ],
+            "frame": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "studs": [
+              [
+                -10,
+                0,
+                0
+              ],
+              [
+                10,
+                0,
+                0
+              ]
+            ],
+            "witnesses": [
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    0,
+                    0
+                  ],
+                  [
+                    10,
+                    0,
+                    0
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  0,
+                  -8,
+                  10
+                ],
+                "receiver_position_in_supplier_local": [
+                  0,
+                  -8,
+                  10
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "reference": "3022.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    0,
+                    0
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  -10,
+                  -8,
+                  0
+                ],
+                "receiver_position_in_supplier_local": [
+                  -10,
+                  -8,
+                  0
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "reference": "3070b.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    0,
+                    0
+                  ],
+                  [
+                    10,
+                    0,
+                    0
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  0,
+                  -8,
+                  0
+                ],
+                "receiver_position_in_supplier_local": [
+                  0,
+                  -8,
+                  0
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "reference": "3069b.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 3,
+                "centres": [
+                  [
+                    -10,
+                    0,
+                    0
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  -10,
+                  -24,
+                  30
+                ],
+                "receiver_position_in_supplier_local": [
+                  -10,
+                  -24,
+                  30
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "reference": "11153.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "body": [
+              [
+                -20,
+                -14,
+                -20
+              ],
+              [
+                20,
+                10,
+                4
+              ]
+            ],
+            "frame": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "studs": [
+              [
+                -10,
+                -14,
+                -10
+              ],
+              [
+                10,
+                -14,
+                -10
+              ]
+            ],
+            "witnesses": [
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    -14,
+                    -10
+                  ],
+                  [
+                    10,
+                    -14,
+                    -10
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  0,
+                  -22,
+                  0
+                ],
+                "receiver_position_in_supplier_local": [
+                  0,
+                  0,
+                  -22
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1,
+                  0,
+                  1,
+                  0
+                ],
+                "reference": "3022.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    -14,
+                    -10
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  -10,
+                  -22,
+                  -10
+                ],
+                "receiver_position_in_supplier_local": [
+                  -10,
+                  10,
+                  -22
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1,
+                  0,
+                  1,
+                  0
+                ],
+                "reference": "3070b.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    -14,
+                    -10
+                  ],
+                  [
+                    10,
+                    -14,
+                    -10
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  0,
+                  -22,
+                  -10
+                ],
+                "receiver_position_in_supplier_local": [
+                  0,
+                  10,
+                  -22
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1,
+                  0,
+                  1,
+                  0
+                ],
+                "reference": "3069b.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "attempts": 1,
+                "centres": [
+                  [
+                    -10,
+                    -14,
+                    -10
+                  ]
+                ],
+                "checks": {
+                  "duplicate_receiver": "collision",
+                  "gap": "no_match",
+                  "penetration": "collision",
+                  "seated": "nominal_witness",
+                  "wrong_axis": "unsupported"
+                },
+                "position_in_face_frame": [
+                  -10,
+                  -22,
+                  -40
+                ],
+                "receiver_position_in_supplier_local": [
+                  -10,
+                  40,
+                  -22
+                ],
+                "receiver_rotation_in_supplier_local": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1,
+                  0,
+                  1,
+                  0
+                ],
+                "reference": "11153.dat",
+                "rotation_in_face_frame": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "rejections": {},
+        "status": "scoped_supplier_witness",
+        "triangle_count": 434
+      }
+    },
+    "root_count": 9190,
+    "scope": "stratified_sample",
+    "selected_ids": 122,
+    "selected_roots": 122,
+    "sets": {
+      "10270-1": {
+        "active_before": 787,
+        "active_supplier_upgrade": 223,
+        "new_supplier_opportunity": 319,
+        "nonspare_units": 2504
+      },
+      "10281-1": {
+        "active_before": 220,
+        "active_supplier_upgrade": 56,
+        "new_supplier_opportunity": 7,
+        "nonspare_units": 878
+      },
+      "10311-1": {
+        "active_before": 187,
+        "active_supplier_upgrade": 34,
+        "new_supplier_opportunity": 0,
+        "nonspare_units": 608
+      },
+      "21309-1": {
+        "active_before": 831,
+        "active_supplier_upgrade": 233,
+        "new_supplier_opportunity": 48,
+        "nonspare_units": 1969
+      },
+      "31058-1": {
+        "active_before": 62,
+        "active_supplier_upgrade": 22,
+        "new_supplier_opportunity": 2,
+        "nonspare_units": 174
+      },
+      "31088-1": {
+        "active_before": 99,
+        "active_supplier_upgrade": 36,
+        "new_supplier_opportunity": 5,
+        "nonspare_units": 230
+      },
+      "42009-1": {
+        "active_before": 29,
+        "active_supplier_upgrade": 2,
+        "new_supplier_opportunity": 0,
+        "nonspare_units": 2607
+      },
+      "42110-1": {
+        "active_before": 191,
+        "active_supplier_upgrade": 43,
+        "new_supplier_opportunity": 2,
+        "nonspare_units": 2573
+      },
+      "60312-1": {
+        "active_before": 31,
+        "active_supplier_upgrade": 6,
+        "new_supplier_opportunity": 2,
+        "nonspare_units": 94
+      },
+      "76908-1": {
+        "active_before": 118,
+        "active_supplier_upgrade": 36,
+        "new_supplier_opportunity": 12,
+        "nonspare_units": 262
+      }
+    },
+    "side_supplier_witness_ids": 1,
+    "single_face_count": 27,
+    "status_counts": {
+      "no_conservative_supplier_witness": 6,
+      "no_independent_rigid_stud": 15,
+      "no_male_stud_metadata": 75,
+      "scoped_supplier_witness": 26
+    },
+    "supplier_witness_ids": 26
+  }
+}

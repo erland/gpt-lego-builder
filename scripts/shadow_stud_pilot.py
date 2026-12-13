@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from types import MappingProxyType
 
-from connection_profiles import PROFILES, BASE_PROFILES, Profile, Pose, YAWS, place, match_pair
+from connection_profiles import PROFILES, LEGACY_PROFILES, BASE_PROFILES, Profile, Pose, YAWS, place, match_pair
 from assembly_graph import PhysicalPart, analyze
 from read_shadow_connectors import standard_points
 from audit_shadow_sources import PIN, CATALOG_PIN, sha
@@ -103,7 +103,7 @@ def main():
     if data["ldraw_archive_sha256"]!=sha(a.geometry):
         raise ValueError("Candidate geometry mismatch")
     profiles=candidate_profiles(data)
-    assert {k:(p.x_half,p.z_half,p.height) for k,p in profiles.items()}=={k:(p.x_half,p.z_half,p.height) for k,p in PROFILES.items()},'Shipped pilot data differs from verified source'
+    assert {k:(p.x_half,p.z_half,p.height) for k,p in profiles.items()}=={k:(p.x_half,p.z_half,p.height) for k,p in LEGACY_PROFILES.items()},'Shipped historical pilot data differs from verified source'
     # Reuse A's actual geometry traversal and generalize the rectangular tube
     # grid to both axes. Check studs, body bounds, rim, tubes and protrusion.
     evidence=check(a.geometry,{k:profiles[k] for k in PILOT_DIMENSIONS})

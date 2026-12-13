@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "metadata": {
     "model_id": "sideways",
-    "name": "Sidledes orientering utan verifierad profil",
+    "name": "Sidledes orientering utan matchande studkoppling",
     "description": "DEV-014E reference fixture; manual physical and Studio verification not yet run.",
     "status": "draft"
   },
   "requirements": {
-    "source_prompt": "Sidledes orientering utan verifierad profil",
+    "source_prompt": "Sidledes orientering utan matchande studkoppling",
     "design_intent": "Hand-authored reference for nominal standard stud seating and explicit assembly.",
     "max_parts": 2,
     "detail_level": "simple",

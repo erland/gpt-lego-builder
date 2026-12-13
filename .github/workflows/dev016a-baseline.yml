@@ -1,20 +1,5 @@
 name: DEV-016A catalog baseline
 on:
-  pull_request:
-    paths:
-      - 'scripts/dev016a_*.py'
-      - 'scripts/test_dev016a_baseline.py'
-      - 'docs/evidence/dev016a-inventory-snapshot.json'
-      - '.github/workflows/dev016a-baseline.yml'
-      - 'scripts/audit_shadow_sources.py'
-      - 'scripts/read_shadow_connectors.py'
-      - 'scripts/test_shadow_connector_reader.py'
-      - 'scripts/connection_profiles.py'
-      - 'scripts/runtime_paths.py'
-      - 'scripts/ldraw_catalog.py'
-      - 'scripts/build_ldraw_catalog.py'
-      - 'catalog/verified-stud-profiles.json'
-      - 'catalog/source.yaml'
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}

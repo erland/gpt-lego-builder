@@ -9,7 +9,7 @@ from pathlib import Path
 import zipfile
 
 from audit_shadow_sources import CATALOG_PIN, PIN, members, sha
-from connection_profiles import PROFILES, WHEEL_PARTS, Pose, place
+from connection_profiles import PROFILES, WHEEL_PARTS, RECEIVER_PROFILES, Pose, place
 from read_shadow_connectors import Reader, standard_points
 from dev016a_normalize import normalize
 
@@ -52,7 +52,7 @@ def baseline(shadow, geometry, catalog):
             and catalog["source"]["fingerprint"] == CATALOG_PIN, "Unreviewed catalog snapshot")
     eligible = {k: v for k,v in catalog["parts"].items() if v["usable_as_model_part"]}
     require(len(eligible) == catalog["statistics"]["usable_parts"], "Catalog count mismatch")
-    active = set(PROFILES) | set(WHEEL_PARTS)
+    active = set(PROFILES) | set(WHEEL_PARTS) | set(RECEIVER_PROFILES)
     require(active <= set(eligible), "Production profile not in official catalog")
     require(all(place(i, Pose()) is not None for i in active), "Production profile placement mismatch")
     result = {}

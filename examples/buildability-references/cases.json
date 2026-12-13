@@ -313,26 +313,32 @@
     {
       "id": "sideways",
       "file": "sideways.json",
-      "description": "Sidledes orientering utan verifierad profil",
+      "description": "Sidledes orientering utan matchande studkoppling",
       "expected": {
         "delivery": "fail",
-        "physical": "partial",
-        "connectivity": "partial",
-        "assembly_geometry": "partial",
-        "sequence_connectivity": "partial",
+        "physical": "fail",
+        "connectivity": "failed",
+        "assembly_geometry": "passed",
+        "sequence_connectivity": "failed",
         "parts": 2,
         "required_codes": [
-          "BV091"
+          "BV101",
+          "BV302"
         ],
         "components": 2,
-        "edges": 0
+        "edges": 0,
+        "step_components": [
+          1,
+          2
+        ]
       },
-      "repair_reference": "offset"
+      "repair_reference": "offset",
+      "official_only": true
     },
     {
       "id": "unknown-profile",
       "file": "unknown-profile.json",
-      "description": "Kataloggiltig 1×2-kloss utan kopplingsprofil",
+      "description": "Kataloggiltig Technic-pin utan kopplingsprofil",
       "expected": {
         "delivery": "fail",
         "physical": "partial",

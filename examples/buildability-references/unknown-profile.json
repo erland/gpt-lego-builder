@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "metadata": {
     "model_id": "unknown-profile",
-    "name": "Kataloggiltig 1×2-kloss utan kopplingsprofil",
+    "name": "Kataloggiltig Technic-pin utan kopplingsprofil",
     "description": "DEV-014E reference fixture; manual physical and Studio verification not yet run.",
     "status": "draft"
   },
   "requirements": {
-    "source_prompt": "Kataloggiltig 1×2-kloss utan kopplingsprofil",
+    "source_prompt": "Kataloggiltig Technic-pin utan kopplingsprofil",
     "design_intent": "Hand-authored reference for nominal standard stud seating and explicit assembly.",
     "max_parts": 2,
     "detail_level": "simple",
@@ -63,7 +63,7 @@
         },
         {
           "instance_id": "b",
-          "ldraw_part": "3004.dat",
+          "ldraw_part": "2780.dat",
           "color": 1,
           "placement": {
             "position": {

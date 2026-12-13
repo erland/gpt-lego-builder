@@ -35,10 +35,10 @@ def main():
         check(model([part("a",(0,0,0)),part("b",pos)]),"fail",2,0)
     check(model([part("a",(0,0,0)),part("b",(10,-24,0))]),"partial",2,0)
     check(model([part("a",(0,0,0)),part("b",(0,-26,0))]),"partial",2,0)
-    check(model([part("a",(0,0,0)),part("b",(0,-24,0),"3004.dat")]),"partial",2,0)
-    check(model([part("a",(0,0,0)),part("b",(0,-24,0),rot=(1,0,0,0,0,-1,0,1,0))]),"partial",2,0)
+    check(model([part("a",(0,0,0)),part("b",(0,-24,0),"2780.dat")]),"partial",2,0)
+    check(model([part("a",(0,0,0)),part("b",(0,-24,0),rot=(1,0,0,0,2**-.5,-2**-.5,0,2**-.5,2**-.5))]),"partial",2,0)
     r=check(model([part("a",(0,0,0)),part("b",(0,-12,0)),
-                   part("unknown",(200,0,0),"3004.dat")]),"fail",3,0)
+                   part("unknown",(200,0,0),"2780.dat")]),"fail",3,0)
     assert r["checks"]["connectivity"]=="partial" and r["checks"]["assembly_geometry"]=="failed"
     assert r["body_overlaps"][0]["overlap_ldu"]==[40,12,40]
     bridge=model([part("left",(-20,0,0)),part("right",(20,0,0)),
