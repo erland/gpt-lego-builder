@@ -1636,7 +1636,24 @@ practical_connection_coverage:
     d4c_scope: offline_exact_primitive_observation_and_affine_source_diagnostics
     d4c_local_test: pass_metadata_provenance_and_reader_omission_diagnostics
     d4c_production_profiles_added: 9
-    d4e_status: source_verified_113_aliases_integrated_local_model_graph_export_pass_ci_pending
+    d4e_status: complete
+    d4e_completed_date: '2026-12-13'
+    d4e_final_verified_commit: 26a6bbcdba26013ac5960feb054d6a876817b77a
+    d4e_final_ci_run: 49101189443
+    d4e_final_ci_job: 151039474699
+    d4e_final_source_run: 49101189448
+    d4e_final_source_job: 151039474733
+    d4e_final_source_artifact: 16670693862
+    d4e_final_distribution_artifact: 16670742227
+    d4e_final_reference_artifact: 16670703896
+    d4e_final_package_version: 1.1.0-ci.407
+    d4e_final_results: docs/evidence/dev016d-d4e-final-results.json
+    d4e_final_package_positive: 10
+    d4e_final_package_negative: 10
+    d4e_final_package_cli_calls: 50
+    d4e_final_archive_and_index_parity: pass_all_seven
+    d4e_verified_active_exact_ids: 2672
+    d4e_verified_inventory_units: 7032
     d4e_verified_source_commit: 672e29c1c8292657eebbdd5430efd4204102f048
     d4e_verified_ci_run: 49098358126
     d4e_verified_ci_job: 151030507875
@@ -1662,8 +1679,8 @@ practical_connection_coverage:
     d4e_local_original_id_exports: 226
     d4e_local_representative_cli_cases: 8
     d4e_local_representative_cli_calls: 20
-    d4e_exact_index_replay: pending_ci
-    d4e_package_acceptance: pending_ci
+    d4e_exact_index_replay: pass_pinned_source
+    d4e_package_acceptance: pass_all_seven_actual_zip_packages
     d4e_physical_acceptance: not_run
     d4e_release_authorization: false
     d4e_baseline_active_exact_ids: 2559
@@ -1676,7 +1693,22 @@ practical_connection_coverage:
     d4e_normalization_mapping_sha256: 5e066366f4d800d6ecd4bd0b55dac06e1707da7100c3bd9485a44cb9c625a64c
     d4e_scope: exact_identity_wrapper_chain_surface_and_independent_metadata_equality_offline
     d4e_production_profiles_added: 113
-    remaining: d4e_exact_source_replay_and_seven_package_acceptance_then_remaining_weighted_mechanical_gaps_and_pattern_strategy
+    d4_status: complete_scoped_complex_geometry_and_identity
+    d4_completed_date: '2026-12-13'
+    d4_verified_commit: 26a6bbcdba26013ac5960feb054d6a876817b77a
+    d4_final_results: docs/evidence/dev016d-d4e-final-results.json
+    d4_new_receiver_ids: 26
+    d4_new_identity_alias_ids: 113
+    d4_exact_ids_added: 139
+    d4_final_active_exact_ids: 2672
+    d4_final_active_normalized_physical_groups: 2557
+    d4_final_inventory_units: 7032
+    d4_inventory_units_added: 832
+    d4_remaining_inventory_units: 4867
+    d4_coverage_targets_met: false
+    d4_release_authorization: false
+    d5_status: planned_after_pr34_merge
+    remaining: d5_weighted_catalogue_driven_mechanical_gap_closure_then_e_representative_model_acceptance_and_deferred_variant_strategy
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
