@@ -131,10 +131,10 @@ def refined_profile(faces,seats):
     return best,{"original_volume_ldu3":round(before,6),"refined_volume_ldu3":round(volume(best.boxes),6),"original_slabs":len(original.boxes),"refined_slabs":len(best.boxes)}
 
 
-def compile_part(ident,g,reader,gz,names):
+def compile_part(ident,g,reader,gz,names,*,mouth_filter=mouth):
     if not g.complete or str(g.connection_metadata.coverage)!="complete" or not g.bounds:
         return {"status":"partial_geometry_or_metadata"}
-    fs=[f for f in map(feature_record,g.connection_metadata.features) if mouth(f)]
+    fs=[f for f in map(feature_record,g.connection_metadata.features) if mouth(f) and mouth_filter(f)]
     if not fs: return {"status":"no_scoped_mouth_metadata"}
     reader.work=0; raw,issues=reader.read("parts/"+ident)
     if issues: return {"status":"independent_reader_unresolved","issue_count":len(issues)}
