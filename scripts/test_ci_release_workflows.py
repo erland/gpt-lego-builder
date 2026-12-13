@@ -113,6 +113,9 @@ assert 'scripts/dev016d_complex_receivers.py' in study['on']['pull_request']['pa
 d4a,=[step for step in study['jobs']['research']['steps'] if step.get('name')=='Verify D4A round and curved receiver candidates']
 assert d4a['if']=="(github.event_name == 'pull_request' && github.head_ref == 'dev-016d4-complex-geometry') || (github.event_name == 'workflow_dispatch' && inputs.complex_receivers)"
 assert d4a['run'].count('scripts/dev016d_complex_receivers.py --catalog')==1
+assert 'scripts/dev016d_geometry_mouths.py' in study['on']['pull_request']['paths']
+assert d4a['run'].count('scripts/dev016d_geometry_mouths.py --catalog')==1
+assert d4a['run'].index('scripts/dev016d_complex_receivers.py --catalog') < d4a['run'].index('scripts/dev016d_geometry_mouths.py --catalog')
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'

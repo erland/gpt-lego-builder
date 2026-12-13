@@ -1410,7 +1410,25 @@ practical_connection_coverage:
     d3c_local_model_sequence_export_positive: 5
     d3c_runtime_package_acceptance: pass_all_seven_actual_ci_zip_packages
     d3c_release_authorization: false
-    d4a_status: family_source_verified_scoped_runtime_integration_local_pass_package_ci_pending
+    d4a_status: complete
+    d4a_completed_date: '2026-12-13'
+    d4a_verified_runtime_commit: db6e2c2ee0c5bf6b93211c27464e3db12cc50ddd
+    d4a_runtime_ci_run: 49089669601
+    d4a_runtime_ci_job: 151003090873
+    d4a_runtime_source_run: 49089669592
+    d4a_runtime_source_job: 151003090793
+    d4a_runtime_source_artifact: 16665572428
+    d4a_distribution_artifact: 16666331231
+    d4a_reference_artifact: 16665543688
+    d4a_final_evidence: docs/evidence/dev016d-d4a-final-results.json
+    d4a_verified_package_version: 1.1.0-ci.399
+    d4a_verified_active_exact_ids: 2544
+    d4a_verified_inventory_exact_id_support_units: 6587
+    d4a_package_positive_cases: 17
+    d4a_package_negative_cases: 39
+    d4a_package_cli_calls: 112
+    d4a_exact_source_index_replay: pass
+    d4a_physical_acceptance: not_run
     d4a_verified_source_commit: b7b36aa8c89c0115fea84ef33814d98c027e2194
     d4a_verified_ci_run: 49086426257
     d4a_verified_ci_job: 150992804603
@@ -1434,7 +1452,7 @@ practical_connection_coverage:
     d4a_local_cli_positive: 11
     d4a_local_cli_negative: 33
     d4a_local_cli_calls: 88
-    d4a_package_acceptance: pending_ci
+    d4a_package_acceptance: pass_all_seven_actual_ci_zip_packages
     d4a_release_authorization: false
     d4a_baseline_main: 402f0f1f0f6bc0e600b77b1183ede05c43372d8f
     d4a_d3c_completion_ci_run: 49085101792
@@ -1453,7 +1471,14 @@ practical_connection_coverage:
     d4a_variant_opportunity_inventory_units: 0
     d4a_scope: offline_nominal_receiver_mouth_and_conservative_y_slab_refinement
     d4a_production_profiles_added: 11
-    remaining: d4a_exact_source_index_replay_and_seven_package_acceptance_then_remaining_family_and_variant_gaps
+    d4b_status: geometric_mouth_rule_implemented_local_unit_pass_source_ci_pending
+    d4b_source_partition: d4a_no_scoped_mouth_metadata_or_no_independent_mouth_witness
+    d4b_selected_ids: 48
+    d4b_selected_inventory_units: 500
+    d4b_source_control_ids: 13
+    d4b_local_test: pass_closed_round_square_walls_rim_gap_obstruction_and_metadata_conflict
+    d4b_production_profiles_added: 0
+    remaining: d4b_pinned_source_acceptance_then_weighted_gap_and_variant_identity
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
