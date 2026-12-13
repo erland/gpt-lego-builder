@@ -1410,7 +1410,25 @@ practical_connection_coverage:
     d3c_local_model_sequence_export_positive: 5
     d3c_runtime_package_acceptance: pass_all_seven_actual_ci_zip_packages
     d3c_release_authorization: false
-    remaining: remaining_family_and_complex_geometry_gaps_variant_identity_and_measured_coverage
+    d4a_status: scoped_round_curved_receiver_compiler_implemented_local_unit_and_baseline_pass_source_ci_pending
+    d4a_baseline_main: 402f0f1f0f6bc0e600b77b1183ede05c43372d8f
+    d4a_d3c_completion_ci_run: 49085101792
+    d4a_d3c_completion_source_run: 49085101838
+    d4a_baseline_artifact: 16556254326
+    d4a_baseline_evidence: docs/evidence/dev016d-d4a-baseline.json
+    d4a_active_exact_ids: 2533
+    d4a_active_normalized_physical_groups: 2531
+    d4a_physical_root_denominator: 9190
+    d4a_inventory_active_exact_id_units: 6200
+    d4a_inventory_denominator: 11899
+    d4a_family_selected_ids: 122
+    d4a_family_gap_units: 1039
+    d4a_identity_alias_opportunity_ids: 170
+    d4a_documented_pattern_opportunity_ids: 2775
+    d4a_variant_opportunity_inventory_units: 0
+    d4a_scope: offline_nominal_receiver_mouth_and_conservative_y_slab_refinement
+    d4a_production_profiles_added: 0
+    remaining: d4a_pinned_source_family_acceptance_then_variant_identity_remaining_mechanical_gaps_and_measured_coverage
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

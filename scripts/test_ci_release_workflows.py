@@ -101,7 +101,7 @@ assert compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
 assert compile_step.index('scripts/dev016d_receiver_acceptance.py --focused') < compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
 # BaseLoader deliberately preserves YAML scalar values as strings (also
 # used to avoid YAML 1.1 coercion of the workflow's 'on' key).
-for name in ('full_catalog','full_suppliers','full_receivers'):
+for name in ('full_catalog','full_suppliers','full_receivers','complex_receivers'):
     entry=study['on']['workflow_dispatch']['inputs'][name]
     assert entry['type']=='boolean' and entry['default']=='false', 'Full source studies must be opt-in: '+name
 assert compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_receiver_acceptance.py --focused')
@@ -109,6 +109,10 @@ assert study['permissions']=={'contents':'read'}
 assert set(study['jobs'])=={'research'}, 'Temporary index transfer job removed'
 assert 'catalog/verified-oriented-suppliers.json' in study['on']['pull_request']['paths']
 assert not any('actions/download-artifact' in step.get('uses','') for job in study['jobs'].values() for step in job['steps'])
+assert 'scripts/dev016d_complex_receivers.py' in study['on']['pull_request']['paths']
+d4a,=[step for step in study['jobs']['research']['steps'] if step.get('name')=='Verify D4A round and curved receiver candidates']
+assert d4a['if']=="(github.event_name == 'pull_request' && github.head_ref == 'dev-016d4-complex-geometry') || (github.event_name == 'workflow_dispatch' && inputs.complex_receivers)"
+assert d4a['run'].count('scripts/dev016d_complex_receivers.py --catalog')==1
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'

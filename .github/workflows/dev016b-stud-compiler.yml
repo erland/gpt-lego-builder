@@ -7,6 +7,7 @@ on:
       - 'scripts/dev016d_multilevel_seats.py'
       - 'scripts/dev016d_catalog_contract.py'
       - 'scripts/dev016d_receiver_compiler.py'
+      - 'scripts/dev016d_complex_receivers.py'
       - 'scripts/dev016d_stud_supplier_compiler.py'
       - 'scripts/test_dev016d_stud_supplier_compiler.py'
       - 'scripts/dev016d_oriented_graph_replay.py'
@@ -43,6 +44,10 @@ on:
         default: false
       full_suppliers:
         description: 'Generate all physical-root D2B oriented stud supplier evidence'
+        type: boolean
+        default: false
+      complex_receivers:
+        description: 'Repeat scoped D4A round/curved receiver study'
         type: boolean
         default: false
 concurrency:
@@ -129,6 +134,11 @@ jobs:
             python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --catalog-candidates "$RUNNER_TEMP/research/stud-compiler.json"
             python -B scripts/dev016b_verify_replay.py --mode aggregate --research "$RUNNER_TEMP/research"
           fi
+      - name: Verify D4A round and curved receiver candidates
+        if: (github.event_name == 'pull_request' && github.head_ref == 'dev-016d4-complex-geometry') || (github.event_name == 'workflow_dispatch' && inputs.complex_receivers)
+        run: |
+          ROOT="$RUNNER_TEMP/official/ldraw"
+          python -B scripts/dev016d_complex_receivers.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
