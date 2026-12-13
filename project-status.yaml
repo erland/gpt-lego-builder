@@ -1834,7 +1834,27 @@ practical_connection_coverage:
     d5c2_evidence: docs/evidence/dev016d-d5c2-final-results.json
     d5c2_release_authorization: false
     d5d_priority: round_receiver_601_inventory_units_then_other_rigid_axial_male_444_units
-    remaining: d5d_bounded_round_receiver_study_reuse_existing_receiver_and_mechanical_gates
+    d5d_status: in_progress_bounded_round_receiver_source_study
+    d5d_base_commit: 750bdb6db87f49129ddb05cc2f80400dfbf7cfe6
+    d5d_source_scope: docs/evidence/dev016d-d5d-source-scope.json
+    d5d_source_scope_sha256: 799cd1d1cf828b5800a5862151a3f19aaec0b7a84a9a41c2fc843677a73d3843
+    d5d_family_ids: 1194
+    d5d_family_inventory_units: 601
+    d5d_exact_20_ldu_targets: 144
+    d5d_exact_20_ldu_inventory_units: 43
+    d5d_centered_target_ids: 141
+    d5d_endpoint_target_ids: 4
+    d5d_reviewed_pin_controls: 3
+    d5d_deferred_metadata_units:
+      stepped_round_r6_r4: 235
+      other_round_r8_r6: 101
+      other_round_r4: 100
+      square_only: 89
+      other_pin_hole_metadata: 33
+    d5d_production_profiles_added: 0
+    d5d_ci: pending
+    d5d_source_yield: not_yet_verified
+    remaining: d5d_verify_pinned_20_ldu_source_and_graph_results_then_prioritize_remaining_round_metadata_buckets
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
