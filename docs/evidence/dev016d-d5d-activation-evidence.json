@@ -1,0 +1,668 @@
+{
+  "scope": "D5D source-confirmed compact projection for activation",
+  "verified_commit": "cb8d5aaca06c590229dfd3265ae1e30e7f29f6dc",
+  "source_run": 49124710345,
+  "ordinary_run": 49124710307,
+  "source_artifact": 16681295055,
+  "source_archive_sha256": "eac6ad2e56e04669c527076d9e78ad3d5ed296744e57b797f1e811c94717956c",
+  "source_record_sha256": "1aa5e42e9e29ab208110a2273c521471bd3c01070aa59db9180301a7c3130ee2",
+  "distribution_artifact": 16681210823,
+  "distribution_version": "1.1.0-ci.423",
+  "distribution_archive_sha256": "32b6d6b3b572a7627a02cca4761ea6aed87e9c9f642ecfb568ea07722edb6002",
+  "all_seven_archive_checksums_verified": true,
+  "summary": {
+    "candidate_ids": 1,
+    "candidate_inventory_units": 5,
+    "candidate_pair_witnesses": 5,
+    "candidate_part_ids": [
+      "42610.dat"
+    ],
+    "family_ids": 1194,
+    "family_inventory_units": 601,
+    "male_controls": 3,
+    "metadata_bucket_inventory_units": {
+      "other_pin_hole_metadata": 33,
+      "other_round_r4": 100,
+      "other_round_r8_r6": 101,
+      "square_only": 89,
+      "standard_20_ldu": 43,
+      "stepped_round_r6_r4": 235
+    },
+    "production_profiles_added": 0,
+    "record_sha256": "1aa5e42e9e29ab208110a2273c521471bd3c01070aa59db9180301a7c3130ee2",
+    "scope": "D5D offline 20 LDU round receiver study; not runtime",
+    "selected_ids": 144,
+    "selected_inventory_units": 43,
+    "status_counts": {
+      "graph_candidate": 1,
+      "no_graph_witness_with_reviewed_counterpart": 2,
+      "no_strict_interface_evidence": 140,
+      "unresolved_evidence": 1
+    },
+    "weighted_status_counts": {
+      "graph_candidate": 5,
+      "no_graph_witness_with_reviewed_counterpart": 0,
+      "no_strict_interface_evidence": 38,
+      "unresolved_evidence": 0
+    }
+  },
+  "accepted": {
+    "42610.dat": [
+      {
+        "checks": {
+          "graph_negative": 5,
+          "graph_positive": 2,
+          "nominal_world_poses": 24
+        },
+        "index": {
+          "boxes": {
+            "3673.dat": [
+              [
+                -20,
+                -8,
+                -8
+              ],
+              [
+                20,
+                8,
+                8
+              ]
+            ],
+            "42610.dat": [
+              [
+                -14,
+                -14,
+                -10
+              ],
+              [
+                14,
+                14,
+                10
+              ]
+            ]
+          },
+          "format": "nominal-mechanical-seats-v1",
+          "hole_interfaces": {
+            "42610.dat": [
+              {
+                "insertion_axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "opening": [
+                  0,
+                  0,
+                  10
+                ]
+              }
+            ]
+          },
+          "male_interfaces": {
+            "3673.dat": [
+              {
+                "anchor": [
+                  0,
+                  0,
+                  0
+                ],
+                "outward": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "pairs": [
+            [
+              "3673.dat",
+              "42610.dat",
+              "pin",
+              0,
+              0
+            ]
+          ]
+        },
+        "male": "3673.dat",
+        "receiver": "42610.dat",
+        "witness": {
+          "checks": {
+            "gap": "unsupported",
+            "noncollinear": "unsupported",
+            "occupied": "occupied",
+            "offset": "unsupported",
+            "partial_insertion": "unsupported",
+            "seated": "nominal_witness"
+          },
+          "hole_pose_relative_pin": {
+            "position": [
+              10,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "checks": {
+          "graph_negative": 5,
+          "graph_positive": 2,
+          "nominal_world_poses": 24
+        },
+        "index": {
+          "boxes": {
+            "3673.dat": [
+              [
+                -20,
+                -8,
+                -8
+              ],
+              [
+                20,
+                8,
+                8
+              ]
+            ],
+            "42610.dat": [
+              [
+                -14,
+                -14,
+                -10
+              ],
+              [
+                14,
+                14,
+                10
+              ]
+            ]
+          },
+          "format": "nominal-mechanical-seats-v1",
+          "hole_interfaces": {
+            "42610.dat": [
+              {
+                "insertion_axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "opening": [
+                  0,
+                  0,
+                  10
+                ]
+              }
+            ]
+          },
+          "male_interfaces": {
+            "3673.dat": [
+              {
+                "anchor": [
+                  0,
+                  0,
+                  0
+                ],
+                "outward": [
+                  -1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "pairs": [
+            [
+              "3673.dat",
+              "42610.dat",
+              "pin",
+              0,
+              0
+            ]
+          ]
+        },
+        "male": "3673.dat",
+        "receiver": "42610.dat",
+        "witness": {
+          "checks": {
+            "gap": "unsupported",
+            "noncollinear": "unsupported",
+            "occupied": "occupied",
+            "offset": "unsupported",
+            "partial_insertion": "unsupported",
+            "seated": "nominal_witness"
+          },
+          "hole_pose_relative_pin": {
+            "position": [
+              -10,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "checks": {
+          "graph_negative": 5,
+          "graph_positive": 2,
+          "nominal_world_poses": 24
+        },
+        "index": {
+          "boxes": {
+            "4211807.dat": [
+              [
+                -20,
+                -8,
+                -8
+              ],
+              [
+                20,
+                8,
+                8
+              ]
+            ],
+            "42610.dat": [
+              [
+                -14,
+                -14,
+                -10
+              ],
+              [
+                14,
+                14,
+                10
+              ]
+            ]
+          },
+          "format": "nominal-mechanical-seats-v1",
+          "hole_interfaces": {
+            "42610.dat": [
+              {
+                "insertion_axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "opening": [
+                  0,
+                  0,
+                  10
+                ]
+              }
+            ]
+          },
+          "male_interfaces": {
+            "4211807.dat": [
+              {
+                "anchor": [
+                  0,
+                  0,
+                  0
+                ],
+                "outward": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "pairs": [
+            [
+              "4211807.dat",
+              "42610.dat",
+              "pin",
+              0,
+              0
+            ]
+          ]
+        },
+        "male": "4211807.dat",
+        "receiver": "42610.dat",
+        "witness": {
+          "checks": {
+            "gap": "unsupported",
+            "noncollinear": "unsupported",
+            "occupied": "occupied",
+            "offset": "unsupported",
+            "partial_insertion": "unsupported",
+            "seated": "nominal_witness"
+          },
+          "hole_pose_relative_pin": {
+            "position": [
+              10,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "checks": {
+          "graph_negative": 5,
+          "graph_positive": 2,
+          "nominal_world_poses": 24
+        },
+        "index": {
+          "boxes": {
+            "4211807.dat": [
+              [
+                -20,
+                -8,
+                -8
+              ],
+              [
+                20,
+                8,
+                8
+              ]
+            ],
+            "42610.dat": [
+              [
+                -14,
+                -14,
+                -10
+              ],
+              [
+                14,
+                14,
+                10
+              ]
+            ]
+          },
+          "format": "nominal-mechanical-seats-v1",
+          "hole_interfaces": {
+            "42610.dat": [
+              {
+                "insertion_axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "opening": [
+                  0,
+                  0,
+                  10
+                ]
+              }
+            ]
+          },
+          "male_interfaces": {
+            "4211807.dat": [
+              {
+                "anchor": [
+                  0,
+                  0,
+                  0
+                ],
+                "outward": [
+                  -1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "pairs": [
+            [
+              "4211807.dat",
+              "42610.dat",
+              "pin",
+              0,
+              0
+            ]
+          ]
+        },
+        "male": "4211807.dat",
+        "receiver": "42610.dat",
+        "witness": {
+          "checks": {
+            "gap": "unsupported",
+            "noncollinear": "unsupported",
+            "occupied": "occupied",
+            "offset": "unsupported",
+            "partial_insertion": "unsupported",
+            "seated": "nominal_witness"
+          },
+          "hole_pose_relative_pin": {
+            "position": [
+              -10,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "checks": {
+          "graph_negative": 5,
+          "graph_positive": 2,
+          "nominal_world_poses": 24
+        },
+        "index": {
+          "boxes": {
+            "42865.dat": [
+              [
+                -20,
+                -6.5001660459999995,
+                -8
+              ],
+              [
+                20,
+                6.5001660459999995,
+                8
+              ]
+            ],
+            "42610.dat": [
+              [
+                -14,
+                -14,
+                -10
+              ],
+              [
+                14,
+                14,
+                10
+              ]
+            ]
+          },
+          "format": "nominal-mechanical-seats-v1",
+          "hole_interfaces": {
+            "42610.dat": [
+              {
+                "insertion_axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "opening": [
+                  0,
+                  0,
+                  10
+                ]
+              }
+            ]
+          },
+          "male_interfaces": {
+            "42865.dat": [
+              {
+                "anchor": [
+                  0,
+                  0,
+                  0
+                ],
+                "outward": [
+                  -1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "pairs": [
+            [
+              "42865.dat",
+              "42610.dat",
+              "pin",
+              0,
+              0
+            ]
+          ]
+        },
+        "male": "42865.dat",
+        "receiver": "42610.dat",
+        "witness": {
+          "checks": {
+            "gap": "unsupported",
+            "noncollinear": "unsupported",
+            "occupied": "occupied",
+            "offset": "unsupported",
+            "partial_insertion": "unsupported",
+            "seated": "nominal_witness"
+          },
+          "hole_pose_relative_pin": {
+            "position": [
+              -10,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "rejection_observations": {
+    "hole_not_exterior_20_ldu_slab": 1041,
+    "hole_surface_profile_mismatch": 16,
+    "pass": 5
+  },
+  "graph_rejected_ids": [
+    "32186.dat",
+    "87751.dat"
+  ],
+  "unresolved_ids": [
+    "39369.dat"
+  ],
+  "r6r4_scope": {
+    "family_ids": 65,
+    "family_inventory_units": 235,
+    "family_ids_sha256": "df359f8aa056a11833f90f1464b23a5686599217755d64965821af66af6e2eb1",
+    "selected_ids": [
+      "15279.dat",
+      "16091.dat",
+      "2375.dat",
+      "24130.dat",
+      "2417.dat",
+      "2423.dat",
+      "2518.dat",
+      "2536.dat",
+      "2536a.dat",
+      "2536c.dat",
+      "2563.dat",
+      "2563a.dat",
+      "2682a.dat",
+      "289.dat",
+      "30103.dat",
+      "30169.dat",
+      "30340.dat",
+      "30385.dat",
+      "30663.dat",
+      "33286.dat",
+      "33320.dat",
+      "35480.dat",
+      "3565.dat",
+      "3614.dat",
+      "39611.dat",
+      "407.dat",
+      "4319.dat",
+      "4588.dat",
+      "4727.dat",
+      "4728.dat",
+      "52.dat",
+      "52494.dat",
+      "6135.dat",
+      "6148.dat",
+      "6901.dat",
+      "70770.dat",
+      "71076.dat",
+      "7264.dat",
+      "750.dat",
+      "752.dat",
+      "760.dat",
+      "77845.dat"
+    ],
+    "selected_ids_sha256": "602e89dc2dcde345b1c6818af84ddbcf3ba42a3bc2f573196c57696c65d5790b",
+    "selected_inventory_units": 213,
+    "scope": "Existing upright authored R6 mouth with R4 deeper section; not physical fit or activation"
+  },
+  "local_checks": {
+    "archive_partition_replay": "pass",
+    "historical_weighted_gap_replay": "pass",
+    "default_graph_positive": 1784,
+    "default_graph_negative": 3568,
+    "new_additional_rotated_positive": 5,
+    "new_additional_pose_negatives": 15,
+    "new_models_validated": 5,
+    "new_models_negative": 10,
+    "new_raw_id_exports": 10,
+    "all_distribution_rebuild": "pending",
+    "full_local_cli_suite": "timed_out_not_completed"
+  },
+  "prepared_index_sha256": "94f5ac3ed43a1ea65f16eed6faf7bad1124f3eb786869091d00cfdfaa9253b32",
+  "physical_acceptance": "not_run",
+  "release_authorization": false
+}
