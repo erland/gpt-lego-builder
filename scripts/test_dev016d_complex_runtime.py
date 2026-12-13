@@ -13,7 +13,7 @@ def cases(stage="d4a"):
     return [(ident,w) for ident,row in sorted(report['candidate_profiles'].items()) for w in row['witnesses']]
 
 def selftest():
-    assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys())==2559 and len(COMPLEX_RECEIVERS)==26
+    assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys())==2560 and len(COMPLEX_RECEIVERS)==26
     assert not set(COMPLEX_RECEIVERS)&runtime_context().boxes.keys()
     count=0
     for ident,w in cases("d4a")+cases("d4c")+cases("d4c-single")+cases("d4d"):
