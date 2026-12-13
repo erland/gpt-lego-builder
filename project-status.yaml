@@ -1471,14 +1471,36 @@ practical_connection_coverage:
     d4a_variant_opportunity_inventory_units: 0
     d4a_scope: offline_nominal_receiver_mouth_and_conservative_y_slab_refinement
     d4a_production_profiles_added: 11
-    d4b_status: geometric_mouth_rule_implemented_local_unit_pass_source_ci_pending
+    d4b_status: complete_offline_study_no_new_approved_profiles
+    d4b_completed_date: '2026-12-13'
+    d4b_verified_commit: e277e16143519321e80a4c6b2f9ee934d548e5b0
+    d4b_ci_run: 49090580641
+    d4b_ci_job: 151005925295
+    d4b_source_run: 49090580656
+    d4b_source_job: 151005925354
+    d4b_source_artifact: 16666352318
+    d4b_source_record_sha256: f8cb80822edf6d94cc436664e0e5fc03b0e651adeea9c3d448282edbe88aa48e
+    d4b_final_evidence: docs/evidence/dev016d-d4b-final-results.json
+    d4b_candidate_ids: 0
+    d4b_candidate_inventory_units: 0
+    d4b_control_reproduced: 5
+    d4b_control_not_reproduced: 8
+    d4b_reader_unresolved_ids: 6
+    d4b_reader_unresolved_inventory_units: 248
+    d4b_metadata_conflict_ids: 9
+    d4b_metadata_conflict_inventory_units: 197
+    d4b_no_complete_mouth_ids: 32
+    d4b_no_complete_mouth_inventory_units: 55
+    d4b_other_unresolved_ids: 1
+    d4b_active_exact_ids_unchanged: 2544
+    d4b_inventory_exact_id_support_units_unchanged: 6587
     d4b_source_partition: d4a_no_scoped_mouth_metadata_or_no_independent_mouth_witness
     d4b_selected_ids: 48
     d4b_selected_inventory_units: 500
     d4b_source_control_ids: 13
     d4b_local_test: pass_closed_round_square_walls_rim_gap_obstruction_and_metadata_conflict
     d4b_production_profiles_added: 0
-    remaining: d4b_pinned_source_acceptance_then_weighted_gap_and_variant_identity
+    remaining: diagnose_general_source_reader_and_metadata_conflict_classes_then_weighted_gap_and_variant_identity
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
