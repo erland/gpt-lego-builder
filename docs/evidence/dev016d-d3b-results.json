@@ -1,0 +1,142 @@
+{
+  "counts": {
+    "axle_accepted": 657,
+    "conditional_friction_rejected": 474,
+    "negative_duplicate": 1329,
+    "negative_pose": 5316,
+    "pin_accepted": 672,
+    "pin_rejected": 39,
+    "positive_rotated": 1329
+  },
+  "mixed_examples": [
+    {
+      "family": "axle",
+      "parts": [
+        {
+          "part": "23948.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "32064b.dat",
+          "position": [
+            0,
+            10,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "3070b.dat",
+          "position": [
+            0,
+            18,
+            -10
+          ],
+          "rotation": [
+            -1,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "family": "pin",
+      "parts": [
+        {
+          "part": "3673.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "18677.dat",
+          "position": [
+            10,
+            -10,
+            -10
+          ],
+          "rotation": [
+            0,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "3070b.dat",
+          "position": [
+            10,
+            -18,
+            -20
+          ],
+          "rotation": [
+            -1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  ],
+  "production_profiles_added": 0,
+  "rejected_findings": {
+    "pin:BV101,BV201": 39
+  },
+  "scope": "offline_nominal_mechanical_stud_graph_not_runtime"
+}

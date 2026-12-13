@@ -1309,7 +1309,10 @@ practical_connection_coverage:
     d1a_evidence: docs/dev-016d-production-integration.md
     production_gate_policy_changed: false
     release_authorization: false
-    d3a_status: archived_axial_world_seat_replay_pass_local_ci_pending
+    d3a_status: complete_offline_ci_verified
+    d3a_verified_commit: e7e26fe4ed1ffea5795c0691123b491233f50abe
+    d3a_ci_run: 49075343086
+    d3a_ci_job: 150957955744
     d3a_baseline_main: de7f09b879b4de7126a39af6c257037c2bdb2e42
     d3a_source_artifact: 16602227962
     d3a_evidence: docs/evidence/dev016d-d3a-results.json
@@ -1320,7 +1323,21 @@ practical_connection_coverage:
     d3a_conditional_friction_rejected: 474
     d3a_production_profiles_added: 0
     d3a_scope: archived_nominal_round_pin_and_straight_cross_axle_exact_seats
-    remaining: remaining_stud_scope_gaps_mechanical_body_occupancy_integration_and_measured_coverage
+    d3b_status: offline_shared_graph_replay_pass_local_ci_pending
+    d3b_evidence: docs/evidence/dev016d-d3b-results.json
+    d3b_archived_pairs: 1368
+    d3b_graph_accepted_pairs: 1329
+    d3b_graph_rejected_pairs: 39
+    d3b_axle_accepted: 657
+    d3b_pin_accepted: 672
+    d3b_positive_rotated: 1329
+    d3b_negative_pose_checks: 5316
+    d3b_negative_duplicate_checks: 1329
+    d3b_conditional_friction_rejected: 474
+    d3b_mixed_examples: 2
+    d3b_production_profiles_added: 0
+    d3b_scope: explicit_offline_nominal_axial_seat_graph_no_solid_or_retention_proof
+    remaining: mechanical_clearance_and_occupancy_evidence_runtime_activation_and_measured_coverage
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
