@@ -105,10 +105,10 @@ def main():
                 run('export_validated_model.py',path,catalog,out,'--format','ldr',expected=1)
                 if out.exists(): raise ValueError('D1B2A recess collision export created')
         active=json.loads(run('connection_profiles.py','--list').stdout)['parts']
-        if len(active)!=2672 or len({p['part_id'] for p in active})!=2672 or sum(p.get('identity_evidence')=='D4E verified identity alias index' for p in active)!=113:
+        if len(active)!=2673 or len({p['part_id'] for p in active})!=2673 or sum(p.get('identity_evidence')=='D4E verified identity alias index' for p in active)!=113:
             raise ValueError('D4E identity index parity failed')
         active=[p for p in active if not p.get('identity_evidence')]
-        if len(active)!=2559 or len({p['part_id'] for p in active})!=2559 or sum(p.get('oriented_supplier_evidence')=='D2B2 approved supplier index' for p in active)!=1869:
+        if len(active)!=2560 or len({p['part_id'] for p in active})!=2560 or sum(p.get('oriented_supplier_evidence')=='D2B2 approved supplier index' for p in active)!=1869:
             raise ValueError('D2A active index parity failed')
         if sum(p.get('evidence')=='D4A verified complex receiver index' for p in active)!=11:
             raise ValueError('D4A active receiver count mismatch')
@@ -118,6 +118,8 @@ def main():
             raise ValueError('D4C isolated receiver count mismatch')
         if sum(p.get('evidence')=='D4D verified affine receiver index' for p in active)!=6:
             raise ValueError('D4D affine receiver count mismatch')
+        if sum(p.get('mechanical_evidence')=='D5D approved nominal mechanical index' for p in active)!=1:
+            raise ValueError('D5D active mechanical index parity failed')
         if sum(p.get('mechanical_evidence')=='D3C approved nominal mechanical index' for p in active)!=288:
             raise ValueError('D3C active mechanical index parity failed')
         if sum(p.get('evidence')=='D2A generated and replayed index' for p in active)!=678:
