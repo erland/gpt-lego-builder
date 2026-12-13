@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """D4A exact source-witness acceptance in the ordinary graph and real ZIP CLIs."""
 import copy,json,os,subprocess,sys
+from math import ceil
 from pathlib import Path
 from connection_profiles import COMPLEX_RECEIVERS, SCOPED_STUD_IDS, Pose, part_support, place_runtime
 from assembly_graph import PhysicalPart, analyze
 from mechanical_profiles import runtime_context
+from geometry_validation import GRID_XZ_LDU, PLATE_HEIGHT_LDU
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -12,14 +14,38 @@ def cases(stage="d4a"):
     report=json.loads((ROOT/f'docs/evidence/dev016d-{stage}-family-results.json').read_text())
     return [(ident,w) for ident,row in sorted(report['candidate_profiles'].items()) for w in row['witnesses']]
 
+def witness_frame(position):
+    """Translate the entire fixture onto the existing basic-part grid.
+
+    Source witnesses fix the receiver at zero for geometry research.
+    The delivery validator also requires the basic supplier's absolute
+    position to be grid aligned. Preserve the relative seat exactly;
+    do not change production grid rules or round either part independently.
+    """
+    steps=(GRID_XZ_LDU,PLATE_HEIGHT_LDU,GRID_XZ_LDU)
+    offset=tuple(round(v/s)*s-v for v,s in zip(position,steps))
+    lower=tuple(v+d for v,d in zip(position,offset))
+    assert tuple(v-d for v,d in zip(lower,offset))==tuple(position)
+    return lower,offset
+
+
 def selftest():
     assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys())==2581 and len(COMPLEX_RECEIVERS)==47
     assert not set(COMPLEX_RECEIVERS)&runtime_context().boxes.keys()
+    assert witness_frame((10,18,10))==((10,16,10),(0,-2,0))
+    assert witness_frame((10,24,10))==((10,24,10),(0,0,0))
     count=0
     for ident,w in cases("d4a")+cases("d4c")+cases("d4c-single")+cases("d4d")+cases("d5d-r6r4"):
         p=COMPLEX_RECEIVERS[ident];pos=w['lower_position'];yaw=w['lower_rotation']
         a=PhysicalPart(('a',),w['lower'],Pose(pos,yaw));b=PhysicalPart(('b',),ident,Pose())
         r=analyze([a,b]);assert r['result']=='pass' and r['edges'][0]['centres_ldu']==w['centres'],ident
+        lower,offset=witness_frame(pos)
+        translated_a=PhysicalPart(('a',),w['lower'],Pose(lower,yaw))
+        translated_b=PhysicalPart(('b',),ident,Pose(offset))
+        translated=analyze([translated_a,translated_b])
+        assert translated['result']=='pass' and len(translated['edges'])==1,ident
+        assert translated['edges'][0]['centres_ldu']==[
+            [v+d for v,d in zip(centre,offset)] for centre in w['centres']],ident
         gap=PhysicalPart(('a',),a.part_id,Pose((pos[0],max(x[1][1] for x in p.boxes)+32,pos[2]),yaw))
         pen=PhysicalPart(('a',),a.part_id,Pose((pos[0],pos[1]-2,pos[2]),yaw))
         assert analyze([gap,b])['result']!='pass' and not analyze([gap,b])['edges'],ident
@@ -48,8 +74,9 @@ def check_cli(runtime,flat,workspace,template,full=False,stage="d4a"):
     for i,(ident,w) in enumerate(selected):
         m=copy.deepcopy(base);m['dimensions']={'unit':'LDU','min':dict.fromkeys('xyz',-400),'max':dict.fromkeys('xyz',400)}
         sm=m['submodels'][0];p=copy.deepcopy(sm['parts'][0]);q=copy.deepcopy(p)
-        p.update(ldraw_part=w['lower'],instance_id='p001');p['placement']={'position':dict(zip('xyz',w['lower_position'])),'rotation':w['lower_rotation']}
-        q.update(ldraw_part=ident,instance_id='p002');q['placement']={'position':dict.fromkeys('xyz',0),'rotation':[1,0,0,0,1,0,0,0,1]}
+        lower,offset=witness_frame(w['lower_position'])
+        p.update(ldraw_part=w['lower'],instance_id='p001');p['placement']={'position':dict(zip('xyz',lower)),'rotation':w['lower_rotation']}
+        q.update(ldraw_part=ident,instance_id='p002');q['placement']={'position':dict(zip('xyz',offset)),'rotation':[1,0,0,0,1,0,0,0,1]}
         sm['parts']=[p,q];sm['build_steps']=[['p001'],['p002']]
         f=workspace/f'd4a-{i}.json';report=workspace/f'd4a-{i}-report.json';out=workspace/f'd4a-{i}.ldr'
         f.write_text(json.dumps(m));run('validate_model.py',f,catalog,'--report',report)
@@ -59,7 +86,9 @@ def check_cli(runtime,flat,workspace,template,full=False,stage="d4a"):
         out.unlink();results['positive']+=1
         for variant in (('gap','penetration','duplicate') if full else ('duplicate',)):
             bad=copy.deepcopy(m);s=bad['submodels'][0]
-            if variant=='gap':s['parts'][0]['placement']['position']['y']=max(b[1][1] for b in COMPLEX_RECEIVERS[ident].boxes)+32
+            if variant=='gap':
+                upper=max(b[1][1] for b in COMPLEX_RECEIVERS[ident].boxes)+offset[1]
+                s['parts'][0]['placement']['position']['y']=ceil((upper+32)/PLATE_HEIGHT_LDU)*PLATE_HEIGHT_LDU
             elif variant=='penetration':s['parts'][0]['placement']['position']['y']-=2
             else:
                 duplicate=copy.deepcopy(q);duplicate['instance_id']='p003';s['parts'].append(duplicate);s['build_steps'].append(['p003'])
