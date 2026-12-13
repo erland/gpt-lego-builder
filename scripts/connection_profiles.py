@@ -17,7 +17,7 @@ from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
 LEGACY_PROFILE_VERSION = "standard-stud-wheel-generated-receivers-v7"
-PROFILE_VERSION = "standard-stud-wheel-oriented-suppliers-v8"
+PROFILE_VERSION = "standard-stud-wheel-oriented-mechanical-seats-v9"
 SUPPLIER_INDEX_SHA256 = "c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
 GENERATED_RECEIVER_SHA256 = "378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4"
 MULTILEVEL_PROFILE_SHA256 = "b2e318e6e83a0bf39851fa67ecdabbe6008d84b6761437fb97897c18e7c137e9"
@@ -675,6 +675,13 @@ def part_support(ident):
             oriented_body_boxes_ldu=p.boxes,oriented_bottom_seats_ldu=p.seats,
             orientations="cardinal orthogonal in source-bound oriented graph; legacy upright scope retained",
             oriented_limitations="only listed male studs and preserved bottom seats; nominal clearance, not physical clutch")
+    from mechanical_profiles import mechanical_support
+    mechanic=mechanical_support(ident)
+    if mechanic is not None:
+        if result["status"]=="unsupported":
+            result={"part_id":ident,"status":"supported_in_scope","kind":"nominal_mechanical_seat",
+                    "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT}
+        result.update(mechanic)
     return result
 
 if __name__=="__main__":
@@ -685,8 +692,11 @@ if __name__=="__main__":
     group.add_argument("--list",action="store_true",help="List all active exact-ID profiles")
     args=parser.parse_args()
     if args.part or args.list:
-        ids=sorted(ACTIVE_PART_IDS) if args.list else args.part
-        print(json.dumps({"profile_version":PROFILE_VERSION,"parts":[part_support(k) for k in ids]},sort_keys=True))
+        from mechanical_profiles import runtime_context, pair_poses
+        ids=sorted(ACTIVE_PART_IDS|runtime_context().boxes.keys()) if args.list else args.part
+        report={"profile_version":PROFILE_VERSION,"parts":[part_support(k) for k in ids]}
+        if args.part: report["mechanical_pair_poses"]=pair_poses(ids)
+        print(json.dumps(report,sort_keys=True))
     else:
         smoke_check()
         assert len(RECTANGULAR_EXTENSION)==12 and len(SUPPORT_PLATES)==2 and len(PROFILES)==24

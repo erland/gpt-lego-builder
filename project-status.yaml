@@ -1098,8 +1098,8 @@ practical_connection_coverage:
     remaining: dev016d_gap_closure_and_production_integration_dev016e_broad_acceptance
   dev016d:
     baseline_main: 6553db64d24469bb6a11f4ad8d731fbdaa00da61
-    implementation: d2a_d2b2_scoped_stud_runtime_mass_activation_verified
-    verification: d2b2_ordinary_and_source_ci_pass_all_seven_actual_packages_scoped_acceptance
+    implementation: d2a_d2b2_d3c_scoped_stud_and_mechanical_runtime_mass_activation_verified
+    verification: d3c_ordinary_and_source_ci_pass_all_seven_actual_packages_scoped_acceptance
     d1a_verified_commit: fe7aff11c9ee8c0f0f7a7a0332047562232343b3
     d1a_ci_run: 48943307171
     d1a_distribution_artifact: 16603159647
@@ -1309,7 +1309,108 @@ practical_connection_coverage:
     d1a_evidence: docs/dev-016d-production-integration.md
     production_gate_policy_changed: false
     release_authorization: false
-    remaining: remaining_stud_scope_gaps_mechanical_integration_and_measured_coverage
+    d3a_status: complete_offline_ci_verified
+    d3a_verified_commit: e7e26fe4ed1ffea5795c0691123b491233f50abe
+    d3a_ci_run: 49075343086
+    d3a_ci_job: 150957955744
+    d3a_baseline_main: de7f09b879b4de7126a39af6c257037c2bdb2e42
+    d3a_source_artifact: 16602227962
+    d3a_evidence: docs/evidence/dev016d-d3a-results.json
+    d3a_pair_witnesses: 1368
+    d3a_cardinal_world_pose_checks: 32832
+    d3a_negative_checks: 9576
+    d3a_reverse_opening_identity_checks: 1368
+    d3a_conditional_friction_rejected: 474
+    d3a_production_profiles_added: 0
+    d3a_scope: archived_nominal_round_pin_and_straight_cross_axle_exact_seats
+    d3b_status: complete_offline_ci_verified
+    d3b_completed_date: '2026-12-13'
+    d3b_cleanup_verified_commit: 462f88030cd2286d8b5b0748e6d74df31f35b0ba
+    d3b_cleanup_ci_run: 49081904267
+    d3b_cleanup_ci_job: 150978604017
+    d3b_cleanup_source_run: 49081904237
+    d3b_cleanup_source_job: 150978603958
+    d3b_initial_verified_commit: fba9e03e98377a8852fd8750db8af0bba796b096
+    d3b_initial_ci_run: 49077305719
+    d3b_initial_source_run: 49077305685
+    d3b_simultaneous_evidence: docs/evidence/dev016d-d3b-simultaneous-results.json
+    d3b_simultaneous_positive: 450
+    d3b_simultaneous_negative: 900
+    d3b_opposite_pin_half_positive: 448
+    d3b_distinct_hole_positive: 2
+    d3b_reverse_entry_occupied: 2
+    d3b_source_reexpansion: pass_pinned_geometry_all_archived_interfaces
+    d3b_verified_commit: c69a52fe1aace40c1c1c544d4e07eced9e991f91
+    d3b_verified_ci_run: 49078220589
+    d3b_verified_ci_job: 150967054469
+    d3b_verified_source_run: 49078220628
+    d3b_verified_source_job: 150967054444
+    d3b_verified_source_artifact: 16660689009
+    d3b_verified_distribution_artifact: 16661645628
+    d3b_final_evidence: docs/evidence/dev016d-d3b-final-results.json
+    d3b_source_reexpansion_exact_ids: 301
+    d3b_source_reexpansion_interfaces: 1783
+    d3b_source_reexpansion_geometry_sha256: 5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241
+    d3b_source_reexpansion_expected_exact_ids: 301
+    d3b_source_reexpansion_expected_interfaces: 1783
+    d3b_temporary_archive_download: removed_after_verified_acceptance
+    d3b_evidence: docs/evidence/dev016d-d3b-results.json
+    d3b_archived_pairs: 1368
+    d3b_graph_accepted_pairs: 1329
+    d3b_graph_rejected_pairs: 39
+    d3b_axle_accepted: 657
+    d3b_pin_accepted: 672
+    d3b_positive_rotated: 1329
+    d3b_negative_pose_checks: 5316
+    d3b_negative_duplicate_checks: 1329
+    d3b_conditional_friction_rejected: 474
+    d3b_mixed_examples: 2
+    d3b_production_profiles_added: 0
+    d3b_scope: explicit_offline_nominal_axial_seat_graph_no_solid_or_retention_proof
+    d3c_status: complete
+    d3c_completed_date: '2026-12-13'
+    d3c_verified_commit: b9c851cb4eb8390162d0a47c5ebd9adb288b4ed8
+    d3c_ci_run: 49084247619
+    d3c_ci_job: 150985927267
+    d3c_source_run: 49084247649
+    d3c_source_job: 150985927221
+    d3c_source_artifact: 16663088481
+    d3c_distribution_artifact: 16663114779
+    d3c_reference_artifact: 16664031046
+    d3c_final_evidence: docs/evidence/dev016d-d3c-final-results.json
+    d3c_verified_package_version: 1.1.0-ci.395
+    d3c_active_exact_ids: 2533
+    d3c_graph_positive: 1779
+    d3c_graph_negative: 3558
+    d3c_prior_receiver_planes: 710
+    d3c_project_reference_cases: 28
+    d3c_project_reference_cli_calls: 131
+    d3c_package_targets: [project, engine, chat, plugin, claude-skills, claude-project, opencode]
+    d3c_package_positive_cases: 17
+    d3c_package_negative_cases: 34
+    d3c_package_cli_calls: 102
+    d3c_full_historical_all_target_matrix: not_run
+    d3c_physical_acceptance: not_run
+    d3c_coverage_targets_80_95_achieved: false
+    d3c_scope: exact_nominal_axial_seats_only_no_friction_slide_retention
+    d3c_preparation_evidence: docs/evidence/dev016d-d3c-preparation.json
+    d3c_index: catalog/verified-mechanical-seats.json
+    d3c_index_sha256: b4670ab762941f6b8de5a2ee2b405bf78b1584687a1456a71413e740b53bb077
+    d3c_index_bytes: 106206
+    d3c_source_pairs: 1329
+    d3c_simultaneous_alternative_witnesses: 450
+    d3c_exact_pose_rows: 1779
+    d3c_mechanical_ids: 288
+    d3c_new_ids: 264
+    d3c_upgraded_ids: 24
+    d3c_expected_active_exact_ids: 2533
+    d3c_runtime_profile_version: standard-stud-wheel-oriented-mechanical-seats-v9
+    d3c_local_default_graph_positive: 1779
+    d3c_local_default_graph_negative: 3558
+    d3c_local_model_sequence_export_positive: 5
+    d3c_runtime_package_acceptance: pass_all_seven_actual_ci_zip_packages
+    d3c_release_authorization: false
+    remaining: remaining_family_and_complex_geometry_gaps_variant_identity_and_measured_coverage
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

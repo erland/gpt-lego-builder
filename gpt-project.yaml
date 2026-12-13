@@ -134,6 +134,7 @@ skills:
     - catalog/catalog.json
     - catalog/verified-stud-profiles.json
     - catalog/verified-oriented-suppliers.json
+    - catalog/verified-mechanical-seats.json
     - catalog/SHADOW-LICENSE.txt
     - catalog/SHADOW-NOTICE.md
     - schemas/model.schema.json
@@ -150,6 +151,7 @@ skills:
     - scripts/model_validation.py
     - scripts/geometry_validation.py
     - scripts/connection_profiles.py
+    - scripts/mechanical_profiles.py
     - scripts/assembly_graph.py
     - scripts/buildability_diagnostics.py
     - scripts/sequence_connectivity.py
@@ -347,6 +349,7 @@ engine:
   - scripts/model_validation.py
   - scripts/geometry_validation.py
   - scripts/connection_profiles.py
+  - scripts/mechanical_profiles.py
   - scripts/assembly_graph.py
   - scripts/buildability_diagnostics.py
   - scripts/sequence_connectivity.py
@@ -362,6 +365,7 @@ engine:
   - catalog/catalog.json
   - catalog/verified-stud-profiles.json
   - catalog/verified-oriented-suppliers.json
+  - catalog/verified-mechanical-seats.json
   - catalog/SHADOW-LICENSE.txt
   - catalog/SHADOW-NOTICE.md
   - catalog/source.yaml
@@ -382,6 +386,7 @@ engine:
   - scripts/model_validation.py
   - scripts/geometry_validation.py
   - scripts/connection_profiles.py
+  - scripts/mechanical_profiles.py
   - scripts/assembly_graph.py
   - scripts/buildability_diagnostics.py
   - scripts/sequence_connectivity.py
@@ -397,6 +402,7 @@ engine:
   - catalog/catalog.json
   - catalog/verified-stud-profiles.json
   - catalog/verified-oriented-suppliers.json
+  - catalog/verified-mechanical-seats.json
   - catalog/SHADOW-LICENSE.txt
   - catalog/SHADOW-NOTICE.md
   - catalog/source.yaml

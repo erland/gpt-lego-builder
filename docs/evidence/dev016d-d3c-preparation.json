@@ -1,0 +1,23 @@
+{
+  "alternative_witnesses": 450,
+  "candidate_union": 2533,
+  "checks": {
+    "axle_positive": 658,
+    "duplicate_rejected": 1779,
+    "friction_rejected": 474,
+    "negative_pose": 7116,
+    "pin_positive": 1121,
+    "prior_rejected": 39,
+    "simultaneous_negative": 898,
+    "simultaneous_positive": 450
+  },
+  "exact_pose_rows": 1779,
+  "existing_upgrades": 24,
+  "index_bytes": 106206,
+  "index_sha256": "b4670ab762941f6b8de5a2ee2b405bf78b1584687a1456a71413e740b53bb077",
+  "mechanical_ids": 288,
+  "new_ids": 264,
+  "production_activation": false,
+  "scope": "prepared_not_active",
+  "source_pairs": 1329
+}

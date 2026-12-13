@@ -29,7 +29,7 @@ def check_position(pose,limits):
     if any(abs(v)>limits.coordinate for v in pose.position):
         raise BudgetExceeded("coordinate")
 
-def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,research_suppliers=None):
+def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,research_suppliers=None,research_mechanics=None):
     """Pure graph over expanded parts; only verified upright profiles."""
     if len(parts)>limits.parts:
         raise BudgetExceeded("parts")
@@ -38,9 +38,18 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
         raise ValueError("Empty assembly or duplicate physical path")
     for p in nodes:
         check_position(p.pose,limits)
+    if research_mechanics is not None and (profiles is not PROFILES or research_receivers is not None or research_suppliers is not None):
+        raise ValueError("Mechanical replay requires the reviewed active stud graph")
     production=profiles is PROFILES and research_receivers is None and research_suppliers is None
-    oriented=production and requires_oriented(nodes)
+    mechanics=research_mechanics
+    if production and mechanics is None:
+        from mechanical_profiles import requires_mechanical, runtime_context
+        if requires_mechanical(nodes): mechanics=runtime_context()
+    oriented=production and (mechanics is not None or requires_oriented(nodes))
     profiles=[place_runtime(p.part_id,p.pose,oriented) if production else place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers,research_suppliers=research_suppliers) for p in nodes]
+    if mechanics is not None:
+        profiles=[mechanics.place(n,p) for n,p in zip(nodes,profiles)]
+    occupied=defaultdict(set) if mechanics is not None else None
     unknown=[i for i,p in enumerate(profiles) if p is None]
     parent=list(range(len(nodes)))
     def find(i):
@@ -79,7 +88,15 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
         if limited: break
         for j in sorted(candidates):
             b=profiles[j]
-            if a.oriented_studs is not None and b.oriented_studs is not None:
+            seat=None
+            if mechanics is not None:
+                # Budget before checking source-bound exact interface poses.
+                seat_cost=mechanics.pair_cost(nodes[j],nodes[i])
+                if pair_tests+seat_cost>limits.pair_tests:
+                    limited="pair_tests"; break
+                pair_tests+=seat_cost
+                seat=mechanics.seat(nodes[j],nodes[i],b,a)
+            if seat is None and a.oriented_studs is not None and b.oriented_studs is not None:
                 body_cost=len(a.body_envelopes)*len(b.body_envelopes)
                 if pair_tests+body_cost>limits.pair_tests:
                     limited="pair_tests"; break
@@ -89,21 +106,22 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
                 if hit:
                     collisions.append({"a":path(j),"b":path(i),"overlap_ldu":list(hit)})
                     continue
-            cost=1
+            cost=1+(len(a.body_envelopes)*len(b.body_envelopes) if seat is not None else 0)
             if a.oriented_studs is not None and b.oriented_studs is not None:
                 cost+=len(a.oriented_studs)*(len(b.oriented_studs)+len(b.underside)+2*len(b.body_envelopes)+len(b.pins))
                 cost+=len(b.oriented_studs)*(len(a.underside)+2*len(a.body_envelopes)+len(a.pins))
             if pair_tests+cost>limits.pair_tests:
                 limited="pair_tests"; break
             pair_tests+=cost
-            match=match_pair(b,a)
+            match=seat.match if seat is not None else match_pair(b,a)
             body_depths=depths((a.body_min,a.body_max),(b.body_min,b.body_max))
             # Only independently source-checked piecewise envelopes can
             # refine the body test; broad phase and all budgets unchanged.
             if a.wheel_pose is not None or b.wheel_pose is not None:
                 overlaps=[depths(solid(a),solid(b))]
             else:
-                overlaps=[depths(ab,bb) for ab in a.body_envelopes for bb in b.body_envelopes]
+                overlaps=[depths(ab,bb) for ab in a.body_envelopes for bb in b.body_envelopes
+                          if seat is None or not seat.permits(ab,bb)]
             hits=[d for d in overlaps if all(v>TOL for v in d)]
             # The oriented representation shares the same broad phase, body
             # collision, budgets and component graph. Only the exact matched
@@ -114,7 +132,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
                     for stud in supplier.oriented_studs:
                         box=(stud.low,stud.high)
                         touched=[r for r in receiver.body_envelopes if boxes_overlap(box,r)]
-                        exempt=(match.status=="matched" and match.stud_owner==owner
+                        exempt=(seat is None and match.status=="matched" and match.stud_owner==owner
                                 and stud.anchor in match.centres and stud_seated(stud,receiver,touched))
                         if not exempt:
                             hits.extend(depths(box,r) for r in touched)
@@ -150,12 +168,22 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
                 for bp in b.pins:
                     d=depths((ap.low,ap.high),(bp.low,bp.high))
                     if all(v>TOL for v in d): hits.append(d)
+            if seat is not None:
+                occupancy_cost=sum(len(occupied.get(k[0],())) for k in seat.keys)
+                if pair_tests+occupancy_cost>limits.pair_tests:
+                    limited="pair_tests"; break
+                pair_tests+=occupancy_cost
+                if mechanics.conflicts(seat.keys,occupied):
+                    collisions.append({"a":path(j),"b":path(i),"reason":"occupied_mechanical_seat"})
+                    continue
             if hits:
                 collisions.append({"a":path(j),"b":path(i),"overlap_ldu":list(hits[0])})
                 continue
             if match.status=="matched":
+                if seat is not None:
+                    for key in seat.keys: occupied[key[0]].add(key)
                 edges.append({"a":path(j),"b":path(i),"type":match.kind,
-                              ("pin_owner" if match.kind=="wheel_pin_seating" else "stud_owner"):path(j if match.stud_owner==0 else i),
+                              ("mechanical_owner" if seat is not None else "pin_owner" if match.kind=="wheel_pin_seating" else "stud_owner"):path(j if match.stud_owner==0 else i),
                               "centres_ldu":[list(p) for p in match.centres]})
                 union(j,i)
             elif match.status=="unsupported" or (
@@ -185,7 +213,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
         "checks":{"connectivity":connectivity,"assembly_geometry":geometry,
                   "sequence_connectivity":"not_checked","stability":"not_checked"},
         "profile_version":PROFILE_VERSION,
-        "scope":"offline oriented stud/body/occupancy evaluation; no mechanical scope or production approval" if research_suppliers is not None else "source-bound oriented stud/body/occupancy and fixed wheel-pin assembly; conservative envelopes only" if oriented else "upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
+        "scope":"offline nominal mechanical seat and stud graph replay; not runtime approval" if research_mechanics is not None else "source-bound nominal mechanical seats and oriented studs; conservative envelopes only" if mechanics is not None else "offline oriented stud/body/occupancy evaluation; no mechanical scope or production approval" if research_suppliers is not None else "source-bound oriented stud/body/occupancy and fixed wheel-pin assembly; conservative envelopes only" if oriented else "upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
         "nodes":[{"path":path(i),"part_id":p.part_id,"position_ldu":list(p.pose.position),
                   "rotation":list(p.pose.rotation),"profile_supported":profiles[i] is not None}
                  for i,p in enumerate(nodes)],

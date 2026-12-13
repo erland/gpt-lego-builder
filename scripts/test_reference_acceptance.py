@@ -32,7 +32,7 @@ LAYOUTS={
 MODULES=('validate_model.py','model_validation.py','export_validated_model.py',
          'failure_handling.py','renderer_handoff.py','ldraw_export.py',
          'buildability_diagnostics.py','assembly_graph.py','sequence_connectivity.py','group_build_steps.py',
-         'connection_profiles.py','geometry_validation.py','ldraw_catalog.py','runtime_paths.py')
+         'connection_profiles.py','mechanical_profiles.py','geometry_validation.py','ldraw_catalog.py','runtime_paths.py')
 def digest(data): return hashlib.sha256(data).hexdigest()
 def load(path): return json.loads(path.read_text(encoding='utf-8'))
 def save(path,data): path.write_text(json.dumps(data,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf-8')
@@ -112,7 +112,7 @@ def worker(runtime,refs,output,flat):
         run('validate_model.py',model,catalog,'--report',report,*flags,expected=exitcode)
         r=load(report); physical=r['buildability']
         require(r['report_version']=='1.1' and r['result']==expected['delivery'],f'{cid}: delivery')
-        require(physical['profile_version']=='standard-stud-wheel-oriented-suppliers-v8',f'{cid}: active profile version')
+        require(physical['profile_version']=='standard-stud-wheel-oriented-mechanical-seats-v9',f'{cid}: active profile version')
         require(r['checks']['catalog']=='passed' and r['checks']['schema']=='passed',f'{cid}: static preflight')
         require(physical['result']==expected['physical'],f'{cid}: physical result {physical["result"]}')
         require(r['statistics']['expanded_parts']==expected['parts'],f'{cid}: expanded count')
@@ -228,7 +228,7 @@ def main():
             module_hashes[module]=digest(source)
             for target,(runtime,_) in runtimes.items(): require((runtime/'scripts'/module).read_bytes()==source,f'{target}: module parity {module}')
         profile_assets={}
-        for name in ('verified-stud-profiles.json','verified-oriented-suppliers.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
+        for name in ('verified-stud-profiles.json','verified-oriented-suppliers.json','verified-mechanical-seats.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
             source=(ROOT/'catalog'/name).read_bytes()
             profile_assets[name]=digest(source)
             for target,(runtime,flat) in runtimes.items():
@@ -252,7 +252,17 @@ def main():
         baseline=result['project']
         for target,actual in result.items():
             require(actual==baseline,f'{target}: reference result/byte hash parity')
+        # Targeted new-family acceptance across the seven actual packages;
+        # preserve the scoped full historical reference matrix.
+        from test_dev016d_mechanical_runtime import check_cli
+        def mechanical(target):
+            runtime,flat=runtimes[target]
+            return target,check_cli(runtime,flat,w/('d3c-'+target),project/'schemas/examples/simple-table.valid.json',full=target=='project')
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            mechanical_results=dict(pool.map(mechanical,runtimes))
+        print('DEV016D3C actual package CLI '+json.dumps(mechanical_results,sort_keys=True),flush=True)
         summary={'result':'pass','scope':'offline actual package CLI; no host, Studio or physical build',
+                 'mechanical_acceptance':mechanical_results,
                  'version':args.version,'catalog_kind':baseline['catalog_kind'],'catalog_fingerprint':baseline['catalog_fingerprint'],
                  'catalog_sha256':catalog_hash,'archives':archive_hashes,'module_hashes':module_hashes,'profile_assets_sha256':profile_assets,
                  'reference_sha256':{p.name:digest(p.read_bytes()) for p in sorted(refs.iterdir())},

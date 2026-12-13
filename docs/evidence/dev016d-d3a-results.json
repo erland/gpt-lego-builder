@@ -1,0 +1,26 @@
+{
+  "families": {
+    "axle": {
+      "conditional_friction_rejected": 0,
+      "female_ids": 57,
+      "male_ids": 12,
+      "negative_pose_occupancy_self_checks": 4599,
+      "pair_witnesses": 657,
+      "proper_world_poses": 15768,
+      "reverse_opening_identity_checks": 657,
+      "source_record_sha256": "fd332907ad8e59de3ddd0a56c0b3cffb50db63924cdb75538c4c0e3f5f5fbafe"
+    },
+    "pin": {
+      "conditional_friction_rejected": 474,
+      "female_ids": 237,
+      "male_ids": 3,
+      "negative_pose_occupancy_self_checks": 4977,
+      "pair_witnesses": 711,
+      "proper_world_poses": 17064,
+      "reverse_opening_identity_checks": 711,
+      "source_record_sha256": "915ca20b1f4f323d5940ea8fb1b717e774a36f27f3813a14904d5963b2f56bb2"
+    }
+  },
+  "production_profiles_added": 0,
+  "scope": "offline_strict_axial_seat_replay_not_runtime"
+}
