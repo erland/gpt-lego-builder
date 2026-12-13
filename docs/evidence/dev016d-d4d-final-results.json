@@ -1,0 +1,77 @@
+{
+  "scope": "completed_scoped_affine_receiver_runtime",
+  "verified_commit": "21eb0627e2bfef45d0b9459760fd02c352132f7f",
+  "ordinary_ci": {
+    "run_id": 49096985181,
+    "job_id": 151026157488,
+    "conclusion": "success",
+    "version": "1.1.0-ci.405",
+    "distribution_artifact": 16669112717,
+    "reference_artifact": 16669396498
+  },
+  "source_ci": {
+    "run_id": 49096985184,
+    "job_id": 151026157748,
+    "conclusion": "success",
+    "artifact_id": 16669066782,
+    "record_sha256": "b172ea285154e3d88ecdc0eb89cd96c2006a1371ffeb44f64247e6c189ff4418",
+    "exact_affine_index_replay": true
+  },
+  "actual_affine_package_cli": {
+    "chat": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "claude-project": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "claude-skills": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "engine": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "opencode": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "plugin": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "project": {
+      "cli_calls": 48,
+      "negative": 18,
+      "positive": 6,
+      "scope": "actual_complex_receiver_runtime_cli"
+    }
+  },
+  "totals": {
+    "positive": 12,
+    "negative": 24,
+    "cli_calls": 72,
+    "cases": 36,
+    "packages": 7
+  },
+  "active_exact_ids": 2559,
+  "inventory_exact_id_support_units": 7032,
+  "inventory_denominator": 11899,
+  "nominal_affine_seats": 13,
+  "physical_acceptance": "not_run",
+  "release_authorization": false
+}

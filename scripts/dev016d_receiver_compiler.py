@@ -59,18 +59,19 @@ def authored_receivers(fs):
             and len(f.get("sections",[]))==1 and f["sections"][0][0] in ("round","square")
             and f["sections"][0][1]==6 and f["sections"][0][2]>=4 and not f["sections"][0][3]]
 
-def graph(ident,profile,lower,pos,yaw=YAWS[0],duplicate=False):
+def graph(ident,profile,lower,pos,yaw=YAWS[0],duplicate=False,*,reference_suppliers=None):
     a=PhysicalPart(("base",),lower,Pose(pos,yaw))
     b=PhysicalPart(("receiver",),ident,Pose())
     nodes=[a,b]
     if duplicate: nodes.append(PhysicalPart(("duplicate",),ident,Pose()))
-    return analyze(nodes,research_receivers={ident:profile})
+    return analyze(nodes,research_receivers={ident:profile},research_suppliers=reference_suppliers)
 
-def prove_planes(ident,profile):
+def prove_planes(ident,profile,*,reference_suppliers=None):
     """For every admitted plane, find an actual graph witness and verify
     independent negative mutations. Limit work per plane, not part count.
     A failure is an unresolved profile, never a permissive fallback.
     """
+    references=REFERENCES if reference_suppliers is None else tuple(sorted(reference_suppliers))
     proofs=[]
     for y in sorted({p[1] for p in profile.seats}):
         placements=set()
@@ -78,11 +79,13 @@ def prove_planes(ident,profile):
         attempts=0
         for p in (v for v in profile.seats if v[1]==y):
             if found or attempts>=96: break
-            for lower in REFERENCES:
+            for lower in references:
                 if found or attempts>=96: break
                 for yaw in YAWS:
                     if found or attempts>=96: break
-                    for local in PROFILES[lower].top_centres:
+                    centres=(PROFILES[lower].top_centres if reference_suppliers is None else
+                             tuple(s.anchor for s in reference_suppliers[lower].studs if s.outward==(0,-1,0)))
+                    for local in centres:
                         q=Pose(rotation=yaw).point(local)
                         pos=tuple(p[i]-q[i] for i in range(3))
                         key=(lower,pos,yaw)
@@ -90,14 +93,14 @@ def prove_planes(ident,profile):
                         placements.add(key)
                         attempts+=1
                         if attempts>96: break
-                        r=graph(ident,profile,lower,pos,yaw)
+                        r=graph(ident,profile,lower,pos,yaw,reference_suppliers=reference_suppliers)
                         if r["result"]!="pass" or len(r["edges"])!=1: continue
                         cs=r["edges"][0]["centres_ldu"]
                         if not cs or any(not near(v[1],y) for v in cs): continue
                         far=(pos[0],max(b[1][1] for b in profile.boxes)+32,pos[2])
-                        gap=graph(ident,profile,lower,far,yaw)
-                        penetration=graph(ident,profile,lower,(pos[0],pos[1]-2,pos[2]),yaw)
-                        duplicate=graph(ident,profile,lower,pos,yaw,True)
+                        gap=graph(ident,profile,lower,far,yaw,reference_suppliers=reference_suppliers)
+                        penetration=graph(ident,profile,lower,(pos[0],pos[1]-2,pos[2]),yaw,reference_suppliers=reference_suppliers)
+                        duplicate=graph(ident,profile,lower,pos,yaw,True,reference_suppliers=reference_suppliers)
                         # No universal half-stud negative: another legitimate
                         # plane/lattice could exist. Exact-contact geometry
                         # and unknown collisions stay in the graph gate.

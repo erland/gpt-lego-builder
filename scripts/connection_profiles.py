@@ -17,7 +17,9 @@ from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
 LEGACY_PROFILE_VERSION = "standard-stud-wheel-generated-receivers-v7"
-PROFILE_VERSION = "standard-stud-wheel-oriented-mechanical-seats-v9"
+PROFILE_VERSION = "standard-stud-wheel-identity-aliases-v14"
+GEOMETRIC_RECEIVER_SHA256 = "4e0a3446d1d2b9b9f8a9968fb5d7873e56c1f0d18be6f594e37be86177e8fd79"
+COMPLEX_RECEIVER_SHA256 = "ca1edb8788ea744a55e35615d2b336c0bf3f657f6e35a90d0f6a76a6f5b86ee8"
 SUPPLIER_INDEX_SHA256 = "c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
 GENERATED_RECEIVER_SHA256 = "378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4"
 MULTILEVEL_PROFILE_SHA256 = "b2e318e6e83a0bf39851fa67ecdabbe6008d84b6761437fb97897c18e7c137e9"
@@ -271,11 +273,14 @@ def load_generated_receivers(root=Path(__file__).resolve().parents[1]):
     rows=index["profiles"]
     if len(rows)!=678 or set(rows)&(set(PROFILES)|set(RECEIVER_PROFILES)|WHEEL_PARTS):
         raise ValueError("Generated receiver index partition mismatch")
+    return checked_receiver_rows(rows)
+
+def checked_receiver_rows(rows):
     result={}
     for ident,row in sorted(rows.items()):
         if (not ident.endswith(".dat") or ident!=ident.lower() or "/" in ident or "\\" in ident
                 or set(row)!={"seats","boxes"}):
-            raise ValueError("Invalid generated receiver ID")
+            raise ValueError("Invalid scoped receiver ID")
         seats=tuple(sorted(finite_tuple(p,3) for p in row["seats"]))
         boxes=tuple((finite_tuple(lo,3),finite_tuple(hi,3)) for lo,hi in row["boxes"])
         if (not 1<=len(seats)<=256 or len(set(seats))!=len(seats)
@@ -285,7 +290,7 @@ def load_generated_receivers(root=Path(__file__).resolve().parents[1]):
                 or any(not any(near(p[1],hi[1]) and p[1]-4>=lo[1]-TOL
                               and all(lo[i]-TOL<=p[i]-6 and p[i]+6<=hi[i]+TOL for i in (0,2))
                               for lo,hi in boxes) for p in seats)):
-            raise ValueError("Invalid generated receiver shape: "+ident)
+            raise ValueError("Invalid scoped receiver shape: "+ident)
         result[ident]=LevelReceiver(seats,boxes)
     return MappingProxyType(result)
 
@@ -512,6 +517,63 @@ ACTIVE_SUPPLIERS=load_active_suppliers()
 ACTIVE_PART_IDS=BASELINE_ACTIVE_IDS|frozenset(ACTIVE_SUPPLIERS)
 SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(ACTIVE_SUPPLIERS.keys()-BASELINE_ACTIVE_IDS)
 
+
+def load_complex_receivers(root=Path(__file__).resolve().parents[1], *, filename="verified-complex-receivers.json", expected_sha=COMPLEX_RECEIVER_SHA256,
+                           source_sha="fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e", count=11):
+    raw=resource_path(root,"catalog/"+filename).read_bytes()
+    if sha256(raw).hexdigest()!=expected_sha:
+        raise ValueError("Complex receiver index digest mismatch")
+    d=json.loads(raw)
+    if (d["format"]!="scoped-complex-upright-receivers-v1" or d["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT
+            or d["geometry_archive_sha256"]!="5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241"
+            or d["source_record_sha256"]!=source_sha
+            or len(d["profiles"])!=count or set(d["profiles"])&ACTIVE_PART_IDS):
+        raise ValueError("Complex receiver index provenance or partition mismatch")
+    return checked_receiver_rows(d["profiles"])
+
+D4A_COMPLEX_RECEIVERS=load_complex_receivers()
+GEOMETRIC_RECEIVERS=load_complex_receivers(filename="verified-geometric-receivers.json", expected_sha=GEOMETRIC_RECEIVER_SHA256,
+    source_sha="436204a52b8dbd1a3dade61694d1c24ee503f6cd66e532bc9a8a3eb0d6ab75c7", count=5)
+ISOLATED_RECEIVERS=load_complex_receivers(filename="verified-isolated-receivers.json", expected_sha="2de3a9543e31cd33a677674ae4760cd1fb58bb98751870956e904cd40cc91825",
+    source_sha="8dbcea2ecd5623a241215c1f04c7575b8216c4bcb9b2c833e8e132ac305a6d8c", count=4)
+AFFINE_RECEIVERS=load_complex_receivers(filename="verified-affine-receivers.json", expected_sha="fd2b35a03210b50433ac9c090a045deb04c37d99e79905daa2313a7530713b54",
+    source_sha="b172ea285154e3d88ecdc0eb89cd96c2006a1371ffeb44f64247e6c189ff4418", count=6)
+if len(D4A_COMPLEX_RECEIVERS.keys()|GEOMETRIC_RECEIVERS.keys()|ISOLATED_RECEIVERS.keys()|AFFINE_RECEIVERS.keys())!=26:
+    raise ValueError("Overlapping complex receiver indexes")
+COMPLEX_RECEIVERS=MappingProxyType({**D4A_COMPLEX_RECEIVERS,**GEOMETRIC_RECEIVERS,**ISOLATED_RECEIVERS,**AFFINE_RECEIVERS})
+SCOPED_STUD_IDS=ACTIVE_PART_IDS|frozenset(COMPLEX_RECEIVERS)
+SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(COMPLEX_RECEIVERS)
+
+
+def load_identity_aliases(root=Path(__file__).resolve().parents[1]):
+    raw=resource_path(root,"catalog/verified-identity-aliases.json").read_bytes()
+    if sha256(raw).hexdigest()!="faad67673142afb4610b2e625acc227db37e343b93733cba9ec891bdedc3fcd2":
+        raise ValueError("Verified identity alias index digest mismatch")
+    d=json.loads(raw); rows=d["aliases"]
+    if (d["format"]!="verified-identity-aliases-v1" or d["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT
+            or d["source_record_sha256"]!="0dfc00ba8eb13afb43d45e5bd985b3503e015e25b54d244d4f4a1af99848f904"
+            or len(rows)!=113 or len(set(rows.values()))!=82 or rows.keys()&SCOPED_STUD_IDS
+            or rows.keys()&set(rows.values())):
+        raise ValueError("Verified identity alias provenance or partition mismatch")
+    return MappingProxyType(rows)
+
+IDENTITY_ALIASES=load_identity_aliases()
+SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(IDENTITY_ALIASES)
+
+
+@lru_cache(maxsize=1)
+def verified_aliases():
+    from mechanical_profiles import runtime_context
+    active=SCOPED_STUD_IDS|runtime_context().boxes.keys()
+    if IDENTITY_ALIASES.keys()&active or not set(IDENTITY_ALIASES.values())<=active:
+        raise ValueError("Verified identity alias root not in active exact-ID scope")
+    return IDENTITY_ALIASES
+
+
+def canonical_profile_id(ident):
+    ident=ident.lower()
+    return verified_aliases()[ident] if ident in IDENTITY_ALIASES else ident
+
 @lru_cache(maxsize=1869)
 def active_supplier(ident):
     return compile_supplier(ident,ACTIVE_SUPPLIERS[ident])
@@ -520,11 +582,18 @@ def requires_oriented(parts):
     """Use legacy upright rectangles/receivers and fixed wheels unchanged
     when no new interface is requested; otherwise use the same graph with
     oriented interfaces and source-bound geometry for the whole assembly."""
-    return any((p.part_id.lower() in ACTIVE_SUPPLIERS and p.part_id.lower() not in PROFILES)
+    return any(p.part_id.lower() in COMPLEX_RECEIVERS or (p.part_id.lower() in ACTIVE_SUPPLIERS and p.part_id.lower() not in PROFILES)
                or (p.part_id.lower() in ACTIVE_SUPPLIERS and p.pose.yaw() is None
                    and cardinal(p.pose.rotation) is not None) for p in parts)
 
 def place_runtime(ident,pose,oriented):
+    ident=canonical_profile_id(ident)
+    if ident.lower() in COMPLEX_RECEIVERS:
+        # Only the independently reviewed upright receiver scope is active.
+        if pose.yaw() is None: return None
+        if oriented:
+            return place_oriented(ident.lower(),pose,ACTIVE_SUPPLIERS,PROFILES,COMPLEX_RECEIVERS,mechanical=True)
+        return place(ident,pose,research_receivers=COMPLEX_RECEIVERS)
     if oriented:
         return place_oriented(ident.lower(),pose,ACTIVE_SUPPLIERS,PROFILES,None,mechanical=True)
     return place(ident,pose)
@@ -664,6 +733,11 @@ def legacy_part_support(ident):
 
 def part_support(ident):
     ident=ident.lower()
+    root=canonical_profile_id(ident)
+    if root!=ident:
+        return {**part_support(root),"part_id":ident,"canonical_part_id":root,
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,
+                "identity_evidence":"D4E verified identity alias index"}
     result=legacy_part_support(ident)
     if ident in ACTIVE_SUPPLIERS:
         p=active_supplier(ident)
@@ -675,6 +749,13 @@ def part_support(ident):
             oriented_body_boxes_ldu=p.boxes,oriented_bottom_seats_ldu=p.seats,
             orientations="cardinal orthogonal in source-bound oriented graph; legacy upright scope retained",
             oriented_limitations="only listed male studs and preserved bottom seats; nominal clearance, not physical clutch")
+    if ident in COMPLEX_RECEIVERS:
+        p=COMPLEX_RECEIVERS[ident]
+        result={"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_bottom_receiver_only",
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D4D verified affine receiver index" if ident in AFFINE_RECEIVERS else "D4C verified isolated receiver index" if ident in ISOLATED_RECEIVERS else "D4C verified geometric receiver index" if ident in GEOMETRIC_RECEIVERS else "D4A verified complex receiver index",
+                "body_boxes_ldu":p.boxes,"bottom_seats_ldu":p.seats,
+                "seating_planes_ldu":sorted({v[1] for v in p.seats}),
+                "orientations":"upright cardinal yaw only","limitations":"only listed bottom seats; no top/side attachment or physical retention proof"}
     from mechanical_profiles import mechanical_support
     mechanic=mechanical_support(ident)
     if mechanic is not None:
@@ -693,7 +774,7 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.part or args.list:
         from mechanical_profiles import runtime_context, pair_poses
-        ids=sorted(ACTIVE_PART_IDS|runtime_context().boxes.keys()) if args.list else args.part
+        ids=sorted(SCOPED_STUD_IDS|runtime_context().boxes.keys()|verified_aliases().keys()) if args.list else args.part
         report={"profile_version":PROFILE_VERSION,"parts":[part_support(k) for k in ids]}
         if args.part: report["mechanical_pair_poses"]=pair_poses(ids)
         print(json.dumps(report,sort_keys=True))

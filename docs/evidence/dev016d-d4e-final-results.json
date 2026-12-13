@@ -1,0 +1,157 @@
+{
+  "scope": "completed_scoped_D4_complex_geometry_and_identity_aliases_not_full_catalog_usable",
+  "verified_commit": "26a6bbcdba26013ac5960feb054d6a876817b77a",
+  "ordinary_ci": {
+    "run_id": 49101189443,
+    "job_id": 151039474699,
+    "conclusion": "success",
+    "version": "1.1.0-ci.407",
+    "distribution_artifact": 16670742227,
+    "reference_artifact": 16670703896,
+    "all_seven_archive_checksums_verified": true,
+    "all_seven_identity_index_bytes_match_source": true
+  },
+  "source_ci": {
+    "run_id": 49101189448,
+    "job_id": 151039474733,
+    "conclusion": "success",
+    "artifact_id": 16670693862,
+    "record_sha256": "0dfc00ba8eb13afb43d45e5bd985b3503e015e25b54d244d4f4a1af99848f904",
+    "candidate_mapping_sha256": "1efd72b9142c99fde6cf13042dfc69baef9d461aeb70937f4ca4472f411e9eef",
+    "index_sha256": "faad67673142afb4610b2e625acc227db37e343b93733cba9ec891bdedc3fcd2",
+    "independently_recomputed_digests": true,
+    "exact_index_replay": true
+  },
+  "alias_study": {
+    "selected": 180,
+    "admitted": 113,
+    "active_roots": 82,
+    "unresolved_reader": 55,
+    "nonidentity_chain": 12,
+    "deferred_patterns": 3040
+  },
+  "actual_alias_package_cli": {
+    "chat": {
+      "cli_calls": 5,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_identity_alias_runtime_cli"
+    },
+    "claude-project": {
+      "cli_calls": 5,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_identity_alias_runtime_cli"
+    },
+    "claude-skills": {
+      "cli_calls": 5,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_identity_alias_runtime_cli"
+    },
+    "engine": {
+      "cli_calls": 5,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_identity_alias_runtime_cli"
+    },
+    "opencode": {
+      "cli_calls": 5,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_identity_alias_runtime_cli"
+    },
+    "plugin": {
+      "cli_calls": 5,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_identity_alias_runtime_cli"
+    },
+    "project": {
+      "cli_calls": 20,
+      "negative": 4,
+      "positive": 4,
+      "scope": "actual_identity_alias_runtime_cli"
+    }
+  },
+  "totals": {
+    "positive": 10,
+    "negative": 10,
+    "cli_calls": 50,
+    "cases": 20,
+    "packages": 7
+  },
+  "ordinary_regressions": {
+    "alias_model_positive": 113,
+    "alias_model_negative": 226,
+    "mixed_root_duplicate": 113,
+    "original_id_exports": 226,
+    "prior_mechanical_poses": 1779,
+    "prior_mechanical_negatives": 3558,
+    "project_references": 28,
+    "project_reference_calls": 131,
+    "engine_preflight": "pass"
+  },
+  "d4_delta": {
+    "new_receiver_ids": 26,
+    "new_identity_alias_ids": 113,
+    "total_exact_ids_added": 139,
+    "inventory_units_added": 832
+  },
+  "coverage_recomputed_from_actual_project_package_and_frozen_baseline": {
+    "baseline_exact_ids": 2533,
+    "final_exact_ids": 2672,
+    "raw_eligible_ids": 25235,
+    "baseline_active_normalized_physical_groups": 2531,
+    "final_active_normalized_physical_groups": 2557,
+    "physical_root_denominator": 9190,
+    "baseline_inventory_units": 6200,
+    "final_inventory_units": 7032,
+    "inventory_denominator": 11899,
+    "remaining_inventory_units": 4867,
+    "scope": "scoped support opportunity, not verified usable inventory or physical types"
+  },
+  "remaining_top_inventory_gaps": [
+    [
+      "2780.dat",
+      809
+    ],
+    [
+      "6558.dat",
+      368
+    ],
+    [
+      "43093.dat",
+      219
+    ],
+    [
+      "32062.dat",
+      206
+    ],
+    [
+      "3713.dat",
+      120
+    ],
+    [
+      "32054.dat",
+      113
+    ],
+    [
+      "33320.dat",
+      107
+    ],
+    [
+      "4274.dat",
+      102
+    ],
+    [
+      "59443.dat",
+      97
+    ]
+  ],
+  "next": "D5 weighted catalogue-driven mechanical gap closure in a new PR after merge; prioritize friction pins/axle pins and short axles/bushes without relaxing evidence gates; defer zero-weight variant research; retain E representative actual model acceptance",
+  "coverage_targets_80_95": "unchanged_not_met",
+  "physical_acceptance": "not_run",
+  "full_historical_all_target_matrix": "not_run",
+  "release_authorization": false
+}

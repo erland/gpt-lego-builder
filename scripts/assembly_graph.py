@@ -1,9 +1,9 @@
 """Bounded nominal standard-stud connectivity (DEV-014B)."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from collections import defaultdict
 from itertools import product
 from math import floor
-from connection_profiles import Pose, TOL, PROFILE_VERSION, PROFILES, place, place_runtime, requires_oriented, match_pair, stud_box, stud_seated, boxes_overlap
+from connection_profiles import Pose, TOL, PROFILE_VERSION, PROFILES, place, place_runtime, requires_oriented, match_pair, stud_box, stud_seated, boxes_overlap, canonical_profile_id
 
 @dataclass(frozen=True)
 class Limits:
@@ -41,6 +41,11 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
     if research_mechanics is not None and (profiles is not PROFILES or research_receivers is not None or research_suppliers is not None):
         raise ValueError("Mechanical replay requires the reviewed active stud graph")
     production=profiles is PROFILES and research_receivers is None and research_suppliers is None
+    # Resolve only the profile lookup identity in the production graph.
+    # Keep physical instance paths and original model/export IDs untouched.
+    originals=nodes
+    if production and research_mechanics is None:
+        nodes=[p if (root:=canonical_profile_id(p.part_id))==p.part_id else replace(p,part_id=root) for p in nodes]
     mechanics=research_mechanics
     if production and mechanics is None:
         from mechanical_profiles import requires_mechanical, runtime_context
@@ -216,7 +221,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
         "scope":"offline nominal mechanical seat and stud graph replay; not runtime approval" if research_mechanics is not None else "source-bound nominal mechanical seats and oriented studs; conservative envelopes only" if mechanics is not None else "offline oriented stud/body/occupancy evaluation; no mechanical scope or production approval" if research_suppliers is not None else "source-bound oriented stud/body/occupancy and fixed wheel-pin assembly; conservative envelopes only" if oriented else "upright nominal standard-stud seating (including scoped multilevel bottom receivers) and one fixed wheel-pin assembly; conservative envelopes only",
         "nodes":[{"path":path(i),"part_id":p.part_id,"position_ldu":list(p.pose.position),
                   "rotation":list(p.pose.rotation),"profile_supported":profiles[i] is not None}
-                 for i,p in enumerate(nodes)],
+                 for i,p in enumerate(originals)],
         "edges":edges,"components":components,
         "isolated_in_verified_graph":[g[0] for g in components if len(g)==1] if components is not None else None,
         "unknown_parts":[path(i) for i in unknown],"uncertain_pairs":uncertain,

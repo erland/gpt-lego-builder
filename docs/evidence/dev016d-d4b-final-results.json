@@ -1,0 +1,137 @@
+{
+  "scope": "completed_offline_study_zero_new_approved_profiles",
+  "verified_commit": "e277e16143519321e80a4c6b2f9ee934d548e5b0",
+  "ordinary_ci": {
+    "run_id": 49090580641,
+    "job_id": 151005925295,
+    "conclusion": "success",
+    "distribution_artifact": 16665748449,
+    "reference_artifact": 16666670168
+  },
+  "source_ci": {
+    "run_id": 49090580656,
+    "job_id": 151005925354,
+    "conclusion": "success",
+    "artifact_id": 16666352318
+  },
+  "summary": {
+    "candidate_ids": 0,
+    "candidate_inventory_units": 0,
+    "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
+    "controls": {
+      "11609.dat": "metadata_conflict",
+      "20482.dat": "metadata_conflict",
+      "3024.dat": "geometric_receiver_candidate",
+      "3070b.dat": "geometric_receiver_candidate",
+      "32607.dat": "metadata_conflict",
+      "33291.dat": "metadata_conflict",
+      "43888.dat": "no_complete_geometric_mouth",
+      "44675.dat": "metadata_conflict",
+      "49307.dat": "geometric_receiver_candidate",
+      "6091.dat": "no_complete_geometric_mouth",
+      "6141.dat": "geometric_receiver_candidate",
+      "71075a.dat": "geometric_receiver_candidate",
+      "85861.dat": "metadata_conflict"
+    },
+    "d4a_record_sha256": "fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e",
+    "geometry_archive_sha256": "5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241",
+    "production_profiles_added": 0,
+    "record_sha256": "f8cb80822edf6d94cc436664e0e5fc03b0e651adeea9c3d448282edbe88aa48e",
+    "scope": "offline_geometry_only_mouth_study_not_runtime",
+    "selected_ids": 48,
+    "selected_inventory_units": 500,
+    "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+    "status_counts": {
+      "independent_reader_unresolved": 6,
+      "metadata_conflict": 9,
+      "no_complete_geometric_mouth": 32,
+      "unresolved_evidence": 1
+    },
+    "weighted_status_counts": {
+      "independent_reader_unresolved": 248,
+      "metadata_conflict": 197,
+      "no_complete_geometric_mouth": 55,
+      "unresolved_evidence": 0
+    }
+  },
+  "artifact_canonical_record_digest_verified": true,
+  "control_positive_ids": 5,
+  "control_nonreproduced_ids": 8,
+  "weighted_gaps": [
+    [
+      "98138.dat",
+      238,
+      "independent_reader_unresolved"
+    ],
+    [
+      "24309.dat",
+      196,
+      "metadata_conflict"
+    ],
+    [
+      "50950.dat",
+      24,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "93273.dat",
+      18,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "32828.dat",
+      10,
+      "independent_reader_unresolved"
+    ],
+    [
+      "10314.dat",
+      2,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "30602.dat",
+      2,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "32803.dat",
+      2,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "37352.dat",
+      2,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "66956.dat",
+      2,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "79194.dat",
+      2,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "24201.dat",
+      1,
+      "no_complete_geometric_mouth"
+    ],
+    [
+      "88930.dat",
+      1,
+      "metadata_conflict"
+    ]
+  ],
+  "unresolved_graph_witness": {
+    "id": "41766.dat",
+    "detail": "no graph witness with negative checks on plane 24.0",
+    "inventory_units": 0
+  },
+  "active_exact_ids_unchanged": 2544,
+  "inventory_exact_id_support_units_unchanged": 6587,
+  "inventory_denominator": 11899,
+  "production_profiles_added": 0,
+  "release_authorization": false
+}

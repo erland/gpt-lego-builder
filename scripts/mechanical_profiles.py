@@ -12,7 +12,7 @@ from pathlib import Path
 from runtime_paths import resource_path
 from dataclasses import dataclass
 from connection_profiles import (ACTIVE_PART_IDS, WHEEL_PARTS, Match, Pose,
-    PlacedProfile, TOL, box_at, cardinal, intersection, apply, near, multiply, SHADOW_CATALOG_FINGERPRINT)
+    PlacedProfile, TOL, box_at, cardinal, intersection, apply, near, multiply, SHADOW_CATALOG_FINGERPRINT, canonical_profile_id)
 
 
 def add(a,b):
@@ -248,8 +248,11 @@ def mechanical_support(ident):
 
 
 def pair_poses(ids):
-    wanted={x.lower() for x in ids}
-    return [{"male":mid,"receiver":hid,"family":family,
+    wanted=defaultdict(list)
+    for ident in sorted({x.lower() for x in ids}):
+        wanted[canonical_profile_id(ident)].append(ident)
+    return [{"male":male,"receiver":receiver,"family":family,
              "receiver_pose_relative_male":row["hole_pose_relative_"+family]}
             for (mid,hid),rows in sorted(runtime_context().pairs.items())
-            if mid in wanted and hid in wanted for family,_,_,row in rows]
+            if mid in wanted and hid in wanted for family,_,_,row in rows
+            for male in wanted[mid] for receiver in wanted[hid]]

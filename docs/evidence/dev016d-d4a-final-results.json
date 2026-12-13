@@ -1,0 +1,92 @@
+{
+  "scope": "scoped_complex_receiver_runtime_acceptance_on_actual_ci_packages",
+  "verified_commit": "db6e2c2ee0c5bf6b93211c27464e3db12cc50ddd",
+  "version": "1.1.0-ci.399",
+  "ordinary_ci": {
+    "run_id": 49089669601,
+    "job_id": 151003090873,
+    "conclusion": "success",
+    "distribution_artifact": 16666331231,
+    "reference_artifact": 16665543688
+  },
+  "source_ci": {
+    "run_id": 49089669592,
+    "job_id": 151003090793,
+    "conclusion": "success",
+    "artifact_id": 16665572428,
+    "exact_index_reproduction": true,
+    "record_sha256": "fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e"
+  },
+  "index": {
+    "sha256": "ca1edb8788ea744a55e35615d2b336c0bf3f657f6e35a90d0f6a76a6f5b86ee8",
+    "candidate_ids": 11,
+    "active_exact_ids": 2544,
+    "inventory_exact_id_support_units": 6587,
+    "inventory_denominator": 11899
+  },
+  "actual_package_cli": {
+    "chat": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "claude-project": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "claude-skills": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "engine": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "opencode": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "plugin": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "project": {
+      "cli_calls": 88,
+      "negative": 33,
+      "positive": 11,
+      "scope": "actual_complex_receiver_runtime_cli"
+    }
+  },
+  "totals": {
+    "positive": 17,
+    "negative": 39,
+    "cli_calls": 112,
+    "cases": 56,
+    "packages": 7
+  },
+  "regressions": {
+    "default_graph_positive": 11,
+    "default_graph_negative": 33,
+    "unsupported_orientation_rejections": 11,
+    "prior_receiver_planes": 710,
+    "prior_mechanical_poses": 1779,
+    "prior_mechanical_negative_checks": 3558,
+    "project_historical_references": 28,
+    "project_historical_cli_calls": 131,
+    "engine_preflight": "pass"
+  },
+  "full_historical_all_target_matrix": "not_run",
+  "physical_acceptance": "not_run",
+  "release_authorization": false
+}

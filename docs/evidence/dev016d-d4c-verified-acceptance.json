@@ -1,0 +1,98 @@
+{
+  "scope": "verified_five_geometric_profiles_and_offline_four_isolated_candidates",
+  "verified_commit": "6c1ce9d2fbb43ec7a6607ab6e804c65593daafe8",
+  "ordinary_ci": {
+    "run_id": 49094613030,
+    "job_id": 151018639002,
+    "conclusion": "success",
+    "version": "1.1.0-ci.403",
+    "distribution_artifact": 16668346596,
+    "reference_artifact": 16668032750
+  },
+  "source_ci": {
+    "run_id": 49094613036,
+    "job_id": 151018639001,
+    "conclusion": "success",
+    "artifact_id": 16668281524,
+    "geometric_record_sha256": "436204a52b8dbd1a3dade61694d1c24ee503f6cd66e532bc9a8a3eb0d6ab75c7",
+    "isolated_record_sha256": "8dbcea2ecd5623a241215c1f04c7575b8216c4bcb9b2c833e8e132ac305a6d8c",
+    "exact_geometric_index_replay": true
+  },
+  "actual_package_cli": {
+    "chat": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "claude-project": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "claude-skills": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "engine": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "opencode": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "plugin": {
+      "cli_calls": 4,
+      "negative": 1,
+      "positive": 1,
+      "scope": "actual_complex_receiver_runtime_cli"
+    },
+    "project": {
+      "cli_calls": 40,
+      "negative": 15,
+      "positive": 5,
+      "scope": "actual_complex_receiver_runtime_cli"
+    }
+  },
+  "totals": {
+    "positive": 11,
+    "negative": 21,
+    "cli_calls": 64,
+    "cases": 32,
+    "packages": 7
+  },
+  "isolated_source": {
+    "candidate_ids": 4,
+    "inventory_units": 196,
+    "record_digest_verified": true,
+    "index_sha256": "2de3a9543e31cd33a677674ae4760cd1fb58bb98751870956e904cd40cc91825",
+    "index_bytes": 799,
+    "local_positive": 4,
+    "local_negative": 12,
+    "local_cli_calls": 32,
+    "method": "actual runpy CLI entrypoints with cached imports after subprocess timeout",
+    "actual_new_zip_acceptance": "pending"
+  },
+  "active_exact_ids_verified": 2549,
+  "expected_active_exact_ids": 2553,
+  "expected_inventory_exact_id_support_units": 6784,
+  "inventory_denominator": 11899,
+  "affine_study": {
+    "selected_ids": 6,
+    "selected_inventory_units": 248,
+    "archived_connector_transforms_replayed": 10,
+    "unit_test": "pass",
+    "pinned_source": "pending",
+    "production_profiles_added": 0
+  },
+  "physical_acceptance": "not_run",
+  "release_authorization": false
+}
