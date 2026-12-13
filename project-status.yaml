@@ -1708,7 +1708,15 @@ practical_connection_coverage:
     d4_coverage_targets_met: false
     d4_release_authorization: false
     d5_status: in_progress
-    d5a_status: archived_weighted_mechanical_triage_local_pass_ci_pending
+    d5a_status: complete
+    d5a_completed_date: '2026-12-13'
+    d5a_verified_commit: 9480287db7916382829b43e178a94b7bc3e7902a
+    d5a_verified_ci_run: 49108381570
+    d5a_verified_ci_job: 151062199602
+    d5a_distribution_artifact: 16674245495
+    d5a_reference_artifact: 16674121284
+    d5a_verified_package_version: 1.1.0-ci.410
+    d5a_package_regression: pass
     d5a_baseline_main: e3ef441d5f479aa34183a000f3f69cdb6f928b1d
     d5a_baseline_pr: 34
     d5a_baseline_ci_run: 49107418095
@@ -1732,10 +1740,30 @@ practical_connection_coverage:
     d5a_round_receiver_units: 601
     d5a_local_archive_replay: pass
     d5a_local_unit: pass
-    d5a_ordinary_ci: pending
+    d5a_ordinary_ci: pass
     d5a_production_profiles_added: 0
     d5a_physical_acceptance: not_run
-    remaining: d5a_ci_then_d5b_rigid_axle_and_keyed_receiver_source_gap_study_then_elastic_evidence_and_remaining_weighted_gaps
+    d5b_status: offline_rigid_axle_source_study_implemented_local_unit_archive_graph_pass_source_ci_pending
+    d5b_scope: docs/evidence/dev016d-d5b-source-scope.json
+    d5b_scope_sha256: c4b48f377d700dc7802b9611293f28c8d87706dbaec3e466b9f02c8c17a56956
+    d5b_selected_axle_ids: 54
+    d5b_selected_axle_units: 212
+    d5b_selected_keyed_receiver_ids: 416
+    d5b_selected_keyed_receiver_units: 711
+    d5b_selected_ids: 470
+    d5b_selected_inventory_units: 923
+    d5b_reviewed_control_ids: 69
+    d5b_archived_strict_metadata_eligible_axles: 11
+    d5b_archived_strict_metadata_eligible_receivers: 218
+    d5b_local_archive_scope_replay: pass
+    d5b_local_unit: pass
+    d5b_local_archived_graph_pairs: 657
+    d5b_local_workflow_contract: pass
+    d5b_local_release_policy_regression: timeout_not_completed
+    d5b_source_result: pending_ci
+    d5b_production_profiles_added: 0
+    d5b_release_authorization: false
+    remaining: d5b_actual_pinned_geometry_and_graph_results_then_verified_mechanical_activation_and_remaining_weighted_gaps
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
