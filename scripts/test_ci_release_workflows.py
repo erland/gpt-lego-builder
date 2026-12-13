@@ -119,6 +119,9 @@ assert d4a['run'].index('scripts/dev016d_complex_receivers.py --catalog') < d4a[
 assert 'scripts/dev016d_metadata_diagnostics.py' in study['on']['pull_request']['paths']
 assert d4a['run'].count('scripts/dev016d_metadata_diagnostics.py --catalog')==1
 assert d4a['run'].index('scripts/dev016d_geometry_mouths.py --catalog') < d4a['run'].index('scripts/dev016d_metadata_diagnostics.py --catalog')
+assert 'scripts/dev016d_affine_connectors.py' in study['on']['pull_request']['paths']
+assert d4a['run'].count('scripts/dev016d_affine_connectors.py --catalog')==1
+assert d4a['run'].index('scripts/dev016d_metadata_diagnostics.py --catalog') < d4a['run'].index('scripts/dev016d_affine_connectors.py --catalog')
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'

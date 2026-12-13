@@ -1500,7 +1500,37 @@ practical_connection_coverage:
     d4b_source_control_ids: 13
     d4b_local_test: pass_closed_round_square_walls_rim_gap_obstruction_and_metadata_conflict
     d4b_production_profiles_added: 0
-    d4c_status: source_verified_five_profiles_integrated_local_pass_single_stud_probe_and_package_ci_pending
+    d4c_status: five_profiles_package_verified_four_isolated_profiles_integrated_local_pass_ci_pending
+    d4c_first_activation_verified_commit: 6c1ce9d2fbb43ec7a6607ab6e804c65593daafe8
+    d4c_first_activation_ci_run: 49094613030
+    d4c_first_activation_ci_job: 151018639002
+    d4c_first_activation_source_run: 49094613036
+    d4c_first_activation_source_job: 151018639001
+    d4c_first_activation_source_artifact: 16668281524
+    d4c_first_activation_distribution_artifact: 16668346596
+    d4c_first_activation_reference_artifact: 16668032750
+    d4c_verified_acceptance: docs/evidence/dev016d-d4c-verified-acceptance.json
+    d4c_first_activation_package_cases: 32
+    d4c_first_activation_package_cli_calls: 64
+    d4c_isolated_record_sha256: 8dbcea2ecd5623a241215c1f04c7575b8216c4bcb9b2c833e8e132ac305a6d8c
+    d4c_isolated_index: catalog/verified-isolated-receivers.json
+    d4c_isolated_index_sha256: 2de3a9543e31cd33a677674ae4760cd1fb58bb98751870956e904cd40cc91825
+    d4c_isolated_index_bytes: 799
+    d4c_isolated_candidate_ids: 4
+    d4c_isolated_inventory_units: 196
+    d4c_isolated_local_cli_positive: 4
+    d4c_isolated_local_cli_negative: 12
+    d4c_isolated_local_cli_calls: 32
+    d4c_isolated_expected_active_exact_ids: 2553
+    d4c_isolated_expected_inventory_units: 6784
+    d4c_isolated_package_ci: pending
+    d4d_status: offline_affine_round_source_rule_implemented_local_unit_and_archived_transform_pass_source_ci_pending
+    d4d_selected_ids: 6
+    d4d_selected_inventory_units: 248
+    d4d_archived_connector_transforms: 10
+    d4d_scope: explicit_mirror_cor_and_axial_yonly_round_single_section
+    d4d_source_semantics: https://www.melkert.net/LDCad/tech/meta
+    d4d_production_profiles_added: 0
     d4c_verified_source_commit: 07f3522f1a3f7d64a6c4890419b85ba8b912b7a0
     d4c_verified_ci_run: 49093496608
     d4c_verified_ci_job: 151015094170
@@ -1536,8 +1566,8 @@ practical_connection_coverage:
     d4c_local_combined_complex_unsupported_orientation: 16
     d4c_single_stud_probe_scope: four_graph_witness_failures_only
     d4c_single_stud_probe_local_test: pass
-    d4c_single_stud_probe_source: pending_ci
-    d4c_package_acceptance: pending_ci
+    d4c_single_stud_probe_source: pass_all_four_actual_pinned_source_candidates
+    d4c_package_acceptance: pass_all_seven_for_first_five_isolated_four_pending
     d4c_release_authorization: false
     d4c_d4b_completion_verified_commit: b0d67413853cecf60b7d49ecd5021a0f79120046
     d4c_d4b_completion_ci_run: 49091044413
@@ -1547,8 +1577,8 @@ practical_connection_coverage:
     d4c_controls: 13
     d4c_scope: offline_exact_primitive_observation_and_affine_source_diagnostics
     d4c_local_test: pass_metadata_provenance_and_reader_omission_diagnostics
-    d4c_production_profiles_added: 5
-    remaining: d4c_exact_source_replay_single_stud_probe_seven_package_acceptance_then_verified_affine_reader_semantics_and_variant_gaps
+    d4c_production_profiles_added: 9
+    remaining: d4c_isolated_exact_replay_and_seven_package_acceptance_d4d_affine_source_results_then_variant_gaps
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

@@ -222,6 +222,13 @@ def probe_single_stud(records, selected, archive, research):
     write_json(research/'d4c-single-stud-evidence.json',result)
     write_json(research/'d4c-single-stud-summary.json',summary)
     print('DEV016D4C_SINGLE_STUD_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
+    require(summary['record_sha256']=='8dbcea2ecd5623a241215c1f04c7575b8216c4bcb9b2c833e8e132ac305a6d8c','isolated witness record drift')
+    index={'format':'scoped-complex-upright-receivers-v1','catalog_fingerprint':CATALOG_PIN,
+           'geometry_archive_sha256':GEOMETRY_SHA,'source_record_sha256':summary['record_sha256'],
+           'profiles':{k:v['profile'] for k,v in sorted(result.items()) if v['status']=='single_stud_receiver_candidate'}}
+    raw=json.dumps(index,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    require((Path(__file__).resolve().parents[1]/'catalog/verified-isolated-receivers.json').read_bytes()==raw,'isolated committed index differs from source replay')
+    (research/'d4c-prepared-isolated-receivers.json').write_bytes(raw)
 
 
 def selftest():

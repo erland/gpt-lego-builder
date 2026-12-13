@@ -17,7 +17,7 @@ from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
 LEGACY_PROFILE_VERSION = "standard-stud-wheel-generated-receivers-v7"
-PROFILE_VERSION = "standard-stud-wheel-geometric-receivers-v11"
+PROFILE_VERSION = "standard-stud-wheel-isolated-receivers-v12"
 GEOMETRIC_RECEIVER_SHA256 = "4e0a3446d1d2b9b9f8a9968fb5d7873e56c1f0d18be6f594e37be86177e8fd79"
 COMPLEX_RECEIVER_SHA256 = "ca1edb8788ea744a55e35615d2b336c0bf3f657f6e35a90d0f6a76a6f5b86ee8"
 SUPPLIER_INDEX_SHA256 = "c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
@@ -534,9 +534,11 @@ def load_complex_receivers(root=Path(__file__).resolve().parents[1], *, filename
 D4A_COMPLEX_RECEIVERS=load_complex_receivers()
 GEOMETRIC_RECEIVERS=load_complex_receivers(filename="verified-geometric-receivers.json", expected_sha=GEOMETRIC_RECEIVER_SHA256,
     source_sha="436204a52b8dbd1a3dade61694d1c24ee503f6cd66e532bc9a8a3eb0d6ab75c7", count=5)
-if D4A_COMPLEX_RECEIVERS.keys()&GEOMETRIC_RECEIVERS.keys():
+ISOLATED_RECEIVERS=load_complex_receivers(filename="verified-isolated-receivers.json", expected_sha="2de3a9543e31cd33a677674ae4760cd1fb58bb98751870956e904cd40cc91825",
+    source_sha="8dbcea2ecd5623a241215c1f04c7575b8216c4bcb9b2c833e8e132ac305a6d8c", count=4)
+if len(D4A_COMPLEX_RECEIVERS.keys()|GEOMETRIC_RECEIVERS.keys()|ISOLATED_RECEIVERS.keys())!=20:
     raise ValueError("Overlapping complex receiver indexes")
-COMPLEX_RECEIVERS=MappingProxyType({**D4A_COMPLEX_RECEIVERS,**GEOMETRIC_RECEIVERS})
+COMPLEX_RECEIVERS=MappingProxyType({**D4A_COMPLEX_RECEIVERS,**GEOMETRIC_RECEIVERS,**ISOLATED_RECEIVERS})
 SCOPED_STUD_IDS=ACTIVE_PART_IDS|frozenset(COMPLEX_RECEIVERS)
 SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(COMPLEX_RECEIVERS)
 
@@ -712,7 +714,7 @@ def part_support(ident):
     if ident in COMPLEX_RECEIVERS:
         p=COMPLEX_RECEIVERS[ident]
         result={"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_bottom_receiver_only",
-                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D4C verified geometric receiver index" if ident in GEOMETRIC_RECEIVERS else "D4A verified complex receiver index",
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D4C verified isolated receiver index" if ident in ISOLATED_RECEIVERS else "D4C verified geometric receiver index" if ident in GEOMETRIC_RECEIVERS else "D4A verified complex receiver index",
                 "body_boxes_ldu":p.boxes,"bottom_seats_ldu":p.seats,
                 "seating_planes_ldu":sorted({v[1] for v in p.seats}),
                 "orientations":"upright cardinal yaw only","limitations":"only listed bottom seats; no top/side attachment or physical retention proof"}

@@ -130,6 +130,10 @@ class Reader:
                 issues.add(f"{src}: {exc}")
         return rows,issues
 
+    def affine_rows(self, child, position, matrix, source):
+        """Historical reader remains rigid; offline studies may opt in."""
+        raise ValueError("unsupported affine connector inheritance")
+
     def read(self,path,trail=()):
         need(path not in trail and len(trail)<32,"geometry cycle/depth")
         if path in self.cache:
@@ -153,7 +157,13 @@ class Reader:
             try:
                 t=Pose(numbers(" ".join(f[2:5]),3),numbers(" ".join(f[5:14]),9))
             except ValueError:
-                issues.add(f"{path}:{i}: scaled/mirrored inherited connector omitted")
+                try:
+                    transformed=self.affine_rows(child,numbers(" ".join(f[2:5]),3),numbers(" ".join(f[5:14]),9),f"{path}:{i}")
+                except ValueError:
+                    issues.add(f"{path}:{i}: scaled/mirrored inherited connector omitted")
+                    continue
+                need(len(rows)+len(transformed)<=20000,"connector expansion budget")
+                rows.extend(transformed)
                 continue
             need(len(rows)+len(child)<=20000,"connector expansion budget")
             rows.extend(placed(x,t) for x in child)
