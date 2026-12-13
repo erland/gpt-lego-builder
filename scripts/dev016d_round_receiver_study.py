@@ -8,6 +8,7 @@ inventing reverse orientations. No runtime activation or new fit criteria.
 """
 import argparse
 from collections import Counter
+from copy import deepcopy
 import json
 from math import sqrt
 from pathlib import Path
@@ -23,11 +24,12 @@ from dev016b_bottom_seats import source_faces, same
 from dev016b_stud_compiler import feature_record, xyz
 from dev016c_technic_pins import PIN_PROFILE, HOLE_PROFILE, authored, pin_half, hole_end, witness
 from dev016c_wheel_family import MECHANICAL
-from dev016d_complex_receivers import weights
-from dev016d_mechanical_graph import node
+from dev016d_complex_receivers import weights, mouth, compile_part
+from dev016d_mechanical_graph import node, d3c_index, d3c_context
 from dev016d_mechanical_seats import replay_pair, rotate_at_opening
 from dev016d_multilevel_seats import GEOMETRY_SHA
 from dev016d_weighted_mechanical_gaps import classify, C1, PINS, SNAPSHOT
+from read_shadow_connectors import Reader
 
 ROOT=Path(__file__).resolve().parents[1]
 SCOPE='799cd1d1cf828b5800a5862151a3f19aaec0b7a84a9a41c2fc843677a73d3843'
@@ -35,7 +37,7 @@ ARCHIVE='2631f1675e41327c2d80de2ad1cb8ca7f5d134e8c56d3242e71a7cdf4117913d'
 
 
 def active_ids():
-    return set(SCOPED_STUD_IDS)|set(verified_aliases())|set(runtime_context().boxes)
+    return set(SCOPED_STUD_IDS)|set(verified_aliases())|set(d3c_context().boxes)
 
 
 def receivers(row):
@@ -201,13 +203,108 @@ def graph_witness(mid,hid,m,h,w,base):
             'index':index,'checks':{'graph_positive':2,'graph_negative':5,'nominal_world_poses':24}},[]
 
 
+def compact_projection(accepted):
+    return {k:[{j:c[j] for j in ('male','receiver','index','witness','checks')} for c in v]
+            for k,v in sorted(accepted.items())}
+
+
+def prepare_index(base,accepted,record_sha256):
+    """Append every proven nominal seat; reuse the current compact format."""
+    index=deepcopy(base)
+    for hid,rows in sorted(accepted.items()):
+        require(hid not in index['boxes'] and rows,'non-new receiver or empty evidence')
+        for row in rows:
+            mid=row['male'];candidate=row['index']
+            require(row['receiver']==hid and row['checks']=={'graph_negative':5,'graph_positive':2,'nominal_world_poses':24},'incomplete source graph evidence')
+            require(candidate['pairs']==[[mid,hid,'pin',0,0]] and candidate['boxes'][mid]==index['boxes'][mid],'source counterpart drift')
+            m=candidate['male_interfaces'][mid][0];h={**candidate['hole_interfaces'][hid][0],'length':20}
+            mi=index['male_interfaces'][mid].index(m)
+            b=candidate['boxes'][hid]
+            require(hid not in index['boxes'] or index['boxes'][hid]==b,'receiver box drift')
+            index['boxes'][hid]=b;hs=index['hole_interfaces'].setdefault(hid,[])
+            if h not in hs: hs.append(h)
+            pair=[mid,hid,'pin',mi,hs.index(h)]
+            require(pair not in index['pairs'],'duplicate source seat')
+            index['pairs'].append(pair)
+    index['source_extensions']=[{'stage':'D5D','record_sha256':record_sha256,'added_ids':sorted(accepted)}]
+    return index
+
+
+def activation_evidence():
+    return json.loads((ROOT/'docs/evidence/dev016d-d5d-activation-evidence.json').read_text())
+
+
+def verify_activation(summary,accepted):
+    evidence=activation_evidence()
+    require(summary==evidence['summary'] and compact_projection(accepted)==evidence['accepted'],'source activation evidence drift')
+    index=prepare_index(d3c_index(),evidence['accepted'],summary['record_sha256'])
+    require(index==json.loads((ROOT/'catalog/verified-mechanical-seats.json').read_text()),'committed activation index differs from actual source')
+    return index
+
+
+def stepped_mouth(f):
+    # Reuse the established upright stud-mouth predicate. The R4 step
+    # is not an allowed engagement region, and a pin hole is not a stud
+    # receiver without the independent existing geometry and graph proof.
+    return (mouth(f) and f['sections'][0][0]=='round'
+            and {4,6}<={s[1] for s in f['sections'] if s[0]=='round'})
+
+
+def stepped_scope_from_archive(archive,snapshot):
+    with ZipFile(archive) as z:
+        c1=json.loads(z.read('full/mechanical-wheel-evidence.json'))
+    require(digest(c1)==C1,'stepped source lineage drift')
+    active=active_ids();w=weights(snapshot)
+    ids=sorted(k for k,r in c1['records'].items()
+               if k not in active and classify(r)=='round_receiver'
+               and metadata_bucket(receivers(r))=='stepped_round_r6_r4')
+    selected=[k for k in ids if any(stepped_mouth(f) for f in receivers(c1['records'][k]))]
+    return {'family_ids':len(ids),'family_inventory_units':sum(w[k] for k in ids),
+            'family_ids_sha256':digest(ids),'selected_ids':selected,'selected_ids_sha256':digest(selected),
+            'selected_inventory_units':sum(w[k] for k in selected),
+            'scope':'Existing upright authored R6 mouth with R4 deeper section; not physical fit or activation'}
+
+
+def run_stepped(parts,gz,sz,names,w,output):
+    from ldraw.part_geometry import clear_part_geometry_cache
+    scope=activation_evidence()['r6r4_scope'];selected=scope['selected_ids']
+    require(digest(selected)==scope['selected_ids_sha256'] and len(selected)==42
+            and sum(w[k] for k in selected)==213 and not set(selected)&active_ids(),'stepped scope drift')
+    reader=Reader(sz,gz,members(sz,'shadow/',32*1024*1024),names)
+    records={}
+    for i,k in enumerate(selected):
+        if i%16==0: clear_part_geometry_cache(parts);reader.cache.clear()
+        try:
+            g=parts.geometry(k.removesuffix('.dat'))
+            fs=list(map(feature_record,g.connection_metadata.features))
+            family={'status':'mechanical_candidate','mechanical_features':[r for r in fs if r['kind'] in MECHANICAL]}
+            require(classify(family)=='round_receiver' and metadata_bucket(receivers(family))=='stepped_round_r6_r4'
+                    and any(stepped_mouth(f) for f in receivers(family)),'fresh stepped metadata drift')
+            row=compile_part(k,g,reader,gz,names,mouth_filter=stepped_mouth)
+        except (ValueError,KeyError,AssertionError,UnicodeError,RuntimeError) as exc:
+            row={'status':'unresolved_evidence','detail':str(exc)[:180]}
+        records[k]={**row,'inventory_units':w[k]}
+    candidates={k:r for k,r in records.items() if r['status']=='scoped_receiver_candidate'}
+    summary={'scope':'D5D R6/R4 existing 4 LDU stud-mouth proof; offline only',
+             'selected_ids':len(selected),'selected_inventory_units':sum(w[k] for k in selected),
+             'status_counts':dict(Counter(r['status'] for r in records.values())),
+             'weighted_status_counts':{s:sum(w[k] for k,r in records.items() if r['status']==s)
+                                       for s in sorted({r['status'] for r in records.values()})},
+             'candidate_ids':len(candidates),'candidate_inventory_units':sum(w[k] for k in candidates),
+             'candidate_part_ids':sorted(candidates),'record_sha256':digest(records),
+             'production_profiles_added':0}
+    write_json(output/'d5d-r6r4-evidence.json',records)
+    write_json(output/'d5d-r6r4-summary.json',summary)
+    print('DEV016D5D_R6R4_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
+
+
 def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
     from ldraw.parts import Parts
     from ldraw.part_geometry import clear_part_geometry_cache
     require(catalog['source']['kind']=='official_release' and catalog['source']['fingerprint']==CATALOG_PIN,'catalog drift')
     require(sha(archive)==GEOMETRY_SHA,'geometry archive drift')
     scope=load_scope();w,selected=check_snapshot(snapshot,scope)
-    parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir);ctx=runtime_context()
+    parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir);ctx=d3c_context()
     controls={};records={};accepted={}
     with ZipFile(archive) as gz,ZipFile(shadow) as sz:
         require(sz.comment.decode('ascii')==PIN,'Shadow drift');names=members(gz,'ldraw/',2*1024*1024*1024)
@@ -248,10 +345,16 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
     write_json(output/'d5d-round-receiver-evidence.json',result)
     write_json(output/'d5d-round-receiver-summary.json',summary)
     print('DEV016D5D_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
+    verify_activation(summary,accepted)
+    print('DEV016D5D full source activation parity PASS')
+    with ZipFile(archive) as gz,ZipFile(shadow) as sz:
+        run_stepped(parts,gz,sz,members(gz,'ldraw/',2*1024*1024*1024),w,output)
 
 
 def selftest():
     scope=load_scope()
+    evidence=activation_evidence()
+    verify_activation(evidence['summary'],evidence['accepted'])
     assert len(set(scope['centered_targets'])|set(scope['endpoint_targets']))==144
     f={'kind':'pin_hole','role':'female','source':'ldcad_shadow','confidence':1,'centered':False,
        'occupied':False,'group':None,'caps':'none','freedoms':['rotate','slide'],'sections':HOLE_PROFILE,
@@ -263,7 +366,10 @@ def selftest():
                 dict(f,confidence=.9),dict(f,sections=[('round',6,20,False)])):
         assert not eligible(bad)
     assert metadata_bucket([dict(f,sections=[('round',6,4,False),('round',4,8,False)])])=='stepped_round_r6_r4'
-    # Existing real compact pin pair and exact graph; no new runtime index.
+    step=dict(f,axis=(0,-1,0),freedoms=['rotate'],sections=[('round',6,4,False),('round',4,8,False)])
+    assert stepped_mouth(step) and not stepped_mouth(dict(step,freedoms=['rotate','slide']))
+    assert not stepped_mouth(dict(step,axis=(0,1,0))) and not stepped_mouth(dict(step,sections=[('round',4,8,False),('round',6,4,False)]))
+    # Existing real compact pin pair and exact graph.
     ctx=runtime_context();mid,hid=next((m,h) for (m,h),rows in ctx.pairs.items() if any(r[0]=='pin' for r in rows))
     family,m,h,row=next(r for r in ctx.pairs[mid,hid] if r[0]=='pin')
     assert analyze([node('a',mid),node('b',hid,pose_of(row,family))],research_mechanics=ctx)['result']=='pass'
@@ -279,7 +385,8 @@ if __name__=='__main__':
         require(a.snapshot is not None,'archive replay needs frozen snapshot')
         snapshot=json.loads(a.snapshot.read_text());check_snapshot(snapshot,load_scope())
         require(scope_from_archive(a.c5_archive,snapshot)==load_scope(),'archived round receiver scope differs')
-        print('DEV016D5D archived catalogue partition replay PASS')
+        require(stepped_scope_from_archive(a.c5_archive,snapshot)==activation_evidence()['r6r4_scope'],'archived stepped scope differs')
+        print('DEV016D5D archived catalogue and R6/R4 partition replay PASS')
     if a.geometry:
         require(all(getattr(a,n.replace('-','_')) for n in ('catalog','shadow','parts-list','shadow-dir','snapshot','output')),'missing source inputs')
         run(json.loads(a.catalog.read_text()),a.geometry,a.shadow,a.parts_list,a.shadow_dir,json.loads(a.snapshot.read_text()),a.output)
