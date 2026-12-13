@@ -116,7 +116,7 @@ jobs:
             python -c 'import json,sys; print("\n".join(k+" "+v["description"] for k,v in json.load(open(sys.argv[1]))["parts"].items()))' "$RUNNER_TEMP/catalog.json" > "$ROOT/parts.lst"
           fi
           # D5-only source verification reuses pinned downloads, not unrelated B/D4 sweeps.
-          if [ "${{ (github.event_name == 'pull_request' && github.head_ref == 'dev-016d5-weighted-mechanical-gaps') || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles && !inputs.full_catalog && !inputs.full_receivers && !inputs.full_suppliers && !inputs.complex_receivers) }}" = "true" ]; then
+          if [ "${{ (github.event_name == 'pull_request' && (github.head_ref == 'dev-016d5-weighted-mechanical-gaps' || github.head_ref == 'dev-016d5c2-section-ray-equivalence')) || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles && !inputs.full_catalog && !inputs.full_receivers && !inputs.full_suppliers && !inputs.complex_receivers) }}" = "true" ]; then
             exit 0
           fi
           python -B scripts/dev016b_bottom_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research"
@@ -158,7 +158,7 @@ jobs:
           python -B scripts/dev016d_affine_connectors.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_variant_identity.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
       - name: Verify D5B rigid axle and keyed receiver candidates
-        if: (github.event_name == 'pull_request' && github.head_ref == 'dev-016d5-weighted-mechanical-gaps') || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles)
+        if: (github.event_name == 'pull_request' && (github.head_ref == 'dev-016d5-weighted-mechanical-gaps' || github.head_ref == 'dev-016d5c2-section-ray-equivalence')) || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles)
         run: |
           ROOT="$RUNNER_TEMP/official/ldraw"
           python -B scripts/dev016d_rigid_axle_study.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --output "$RUNNER_TEMP/research"
