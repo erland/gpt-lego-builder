@@ -1811,7 +1811,28 @@ practical_connection_coverage:
     d5c_mesh_budget_exceeded_inventory_units: 0
     d5c_cardinal_core_clear_inventory_units: 432
     d5c_diagonal_core_obstructed_inventory_units: 432
-    d5c_limitation: aggregate_ci_log_verified_not_independent_per_id_artifact_replay
+    d5c_limitation: bounded_negative_study_not_exhaustive
+    d5c_closure_ci: pass_49115762383_and_49115762393
+    d5c_main_ci: pass_49116653974
+    d5c2_status: complete_bounded_negative_source_study
+    d5c2_source_scope_ids: 15
+    d5c2_source_scope_inventory_units: 149
+    d5c2_scope_derivation: pinned_d5c_diagnostics_missing_cardinal_hits_other_radii_in_range
+    d5c2_prior_count_corrected: 11_to_15_same_149_inventory_units
+    d5c2_reference_artifact: 16676454208
+    d5c2_production_profiles_added: 0
+    d5c2_ci: pass_49117928837_and_49117928766
+    d5c2_verified_commit: fc303dd90741f027c69b9556f3fdf4b87a9f1cd9
+    d5c2_source_artifact: 16677364828
+    d5c2_record_sha256: 574a0c522d77d865447f47199d6063392f816ce9da2cb06e2568a5e831701467
+    d5c2_independent_archive_and_canonical_digest_verification: pass
+    d5c2_receiver_observations_rejected: 32
+    d5c2_candidate_ids: 0
+    d5c2_candidate_inventory_units: 0
+    d5c2_distribution_artifact: 16677673502
+    d5c2_all_seven_archive_checksums: pass
+    d5c2_evidence: docs/evidence/dev016d-d5c2-final-results.json
+    d5c2_release_authorization: false
     d5d_priority: round_receiver_601_inventory_units_then_other_rigid_axial_male_444_units
     remaining: d5d_bounded_round_receiver_study_reuse_existing_receiver_and_mechanical_gates
   next_step: DEV-016D

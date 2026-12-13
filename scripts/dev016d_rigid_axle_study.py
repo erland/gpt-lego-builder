@@ -167,6 +167,82 @@ def section_diagnostics(local,length):
             'diagonal_core_obstructed':cross_intrusion(local,length,pi/4)}
 
 
+def missing_cardinal_scope(section):
+    """Derived from D5C diagnostics, not from part identities."""
+    rays=[r['rays_22_5_degrees'][::2] for r in section['samples']]
+    return (any(v is None for r in rays for v in r)
+            and all(v is None and j%2==0 or v is not None and
+                    (5.8<=v<=6.2 if j%2==0 else 2.65<=v<=3.9)
+                    for r in rays for j,v in enumerate(r)))
+
+
+def closed_slice(points,axis,value):
+    """Vertices of the exact intersection of a convex hull and a plane.
+
+    Retain tangent points, coplanar edges and faces. All interpolated
+    points lie on the input convex hull; no tolerance or extrapolation.
+    """
+    out={p for p in points if p[axis]==value}
+    for i,a in enumerate(points):
+        for b in points[i+1:]:
+            if (a[axis]<value<b[axis]) or (b[axis]<value<a[axis]):
+                t=(value-a[axis])/(b[axis]-a[axis])
+                out.add(tuple(x+t*(y-x) for x,y in zip(a,b)))
+    return sorted(out)
+
+
+def exact_cardinal_radius(faces,y,k):
+    """Nearest actual source triangle intersection on one cardinal ray.
+
+    A pair of exact plane cuts computes a point or interval on the line.
+    Never bridges a gap between separate triangles.
+    """
+    radial=0 if k in (0,4) else 2
+    transverse=2-radial
+    sign=1 if k in (0,2) else -1
+    hits=[]
+    for tri in faces:
+        if not min(p[1] for p in tri)<=y<=max(p[1] for p in tri): continue
+        if not min(p[transverse] for p in tri)<=0<=max(p[transverse] for p in tri): continue
+        exact=[tuple(Fraction(v) for v in p) for p in tri]
+        points=closed_slice(exact,1,Fraction(y))
+        points=closed_slice(points,transverse,Fraction(0))
+        if points:
+            lo=min(sign*p[radial] for p in points)
+            hi=max(sign*p[radial] for p in points)
+            if hi>=0: hits.append(max(Fraction(0),lo))
+    return min(hits) if hits else None
+
+
+def closed_cardinal_signature(faces,length,role):
+    """Preserve all original samples and dimensional limits.
+
+    The legacy ray implementation ignores point intersections and can
+    omit coplanar boundaries. Require exact cardinal hits, including
+    the old nonmissing ones; diagonals retain the original algorithm.
+    """
+    require(role=='female','C2 restricted to keyed receivers')
+    result=[]
+    recovered=0
+    for y in (length*.15,length*.5,length*.85):
+        segs=list(section_segments(faces,y))
+        r=[ray_radius(segs,k*pi/4) for k in range(8)]
+        for k in (0,2,4,6):
+            exact=exact_cardinal_radius(faces,y,k)
+            if exact is None: return False,result
+            # Existing hits must agree to the original ray numerical
+            # precision. Exact radii themselves use unchanged limits.
+            if r[k] is not None and abs(float(exact)-r[k])>1e-8:
+                return False,result
+            recovered+=int(r[k] is None)
+            if not Fraction('5.8')<=exact<=Fraction('6.2'): return False,result
+            r[k]=float(exact)
+        if any(r[k] is None or not 2.65<=r[k]<=3.9 for k in (1,3,5,7)):
+            return False,result
+        result.append({'axial':y,'rays':[round(v,6) for v in r]})
+    return recovered>0,result
+
+
 def topology_diagnostics(faces):
     """Compare exact edge incidence before and after collinear subdivision.
 
@@ -227,7 +303,7 @@ def source_box(role,p):
     return frame_box(p['opening'],p['insertion_axis'],p['bounds'])
 
 
-def compile_id(ident,role,parts,gz,names,lengths,control,diagnostic=None):
+def compile_id(ident,role,parts,gz,names,lengths,control,diagnostic=None,c2=None):
     g=parts.geometry(ident.removesuffix('.dat'))
     require(g.complete and g.bounds and str(g.connection_metadata.coverage)=='complete','partial geometry or metadata')
     features=list(map(feature_record,g.connection_metadata.features))
@@ -274,6 +350,13 @@ def compile_id(ident,role,parts,gz,names,lengths,control,diagnostic=None):
                     d['local_bounds']=bounds(local)
                     if role=='female' and method=='not_keyed_cross_section':
                         d['section']=section_diagnostics(local,l)
+                        if c2 is not None and missing_cardinal_scope(d['section']):
+                            # Re-run the entire existing receiver proof, not
+                            # merely its section gate. Preserve D5B/C evidence.
+                            new,why=hole_proof(faces,hashes,entry,direction,l,
+                                               section_check=closed_cardinal_signature)
+                            c2.append({'entry':entry,'axis':direction,'length':l,
+                                       'result':why['reason'],'proof':new})
                     if role=='male' and method=='not_closed_connected_mesh':
                         d['topology']=topology_diagnostics(local)
                 except (ValueError,ArithmeticError) as exc:
@@ -317,7 +400,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
     require(len(active)==2672 and sum(w[k] for k in active)==7032,'baseline drift')
     selected={k for ids in scope['targets'].values() for k in ids};controls={k for ids in scope['controls'].values() for k in ids}
     require(len(selected)==470 and sum(w[k] for k in selected)==923 and not selected&active and len(controls)==69 and controls<=active,'scope partition drift')
-    parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir);records={};diagnostics={};refs={'male':{},'female':{}};candidates={'male':{},'female':{}}
+    parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir);records={};diagnostics={};c2_records={};refs={'male':{},'female':{}};candidates={'male':{},'female':{}}
     with ZipFile(archive) as gz,ZipFile(shadow) as sz:
         require(sz.comment.decode('ascii')==PIN,'Shadow drift');names=members(gz,'ldraw/',2*1024*1024*1024)
         for role in ('female','male'):
@@ -330,12 +413,13 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
         for role in ('male','female'):
             for i,k in enumerate(scope['targets'][role]):
                 if i%16==0: clear_part_geometry_cache(parts)
-                diagnostic={}
-                try: row,proofs=compile_id(k,role,parts,gz,names,lengths,False,diagnostic)
+                diagnostic={};c2=[]
+                try: row,proofs=compile_id(k,role,parts,gz,names,lengths,False,diagnostic,c2)
                 except (ValueError,KeyError,AssertionError,UnicodeError,RuntimeError) as exc:
                     row={'status':'unresolved_evidence','detail':str(exc)[:180]};proofs=[]
                 records[k]={**row,'role':role,'control':False,'inventory_units':w[k]}
                 diagnostics[k]={**diagnostic,'role':role,'status':row['status'],'inventory_units':w[k]}
+                if c2: c2_records[k]={'observations':c2,'inventory_units':w[k]}
                 if proofs: candidates[role][k]=proofs
     accepted={}
     for role,rows in candidates.items():
@@ -386,6 +470,40 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
     write_json(output/'d5c-root-cause-evidence.json',diagnostics)
     write_json(output/'d5c-root-cause-summary.json',diagnostic_summary)
     print('DEV016D5C_SUMMARY '+json.dumps(diagnostic_summary,sort_keys=True,separators=(',',':')))
+    require(diagnostic_summary['diagnostic_sha256']=='392c4ee58b05b0c6641232348f4314a625bd540c17da7de1fb5d12047e4c196c',
+            'D5C baseline diagnostic evidence changed')
+    derived={k for k,row in diagnostics.items() if any(
+        'section' in d and missing_cardinal_scope(d['section']) for d in row.get('interfaces',[]))}
+    require(set(c2_records)==derived and len(derived)==15 and sum(w[k] for k in derived)==149,
+            'C2 evidence-derived scope drift')
+    c2_accepted={}
+    for k,row in sorted(c2_records.items()):
+        ps=[d['proof'] for d in row['observations'] if d['proof']]
+        if not ps:
+            row['status']='no_full_receiver_proof';continue
+        if not all(same_box(source_box('female',ps[0]),source_box('female',p)) for p in ps):
+            row['status']='inconsistent_source_envelopes';continue
+        for j,qs in sorted(refs['male'].items()):
+            for p in ps:
+                for q in qs:
+                    witness=pair_witness(q,p)
+                    if witness:
+                        result=graph_witness(j,k,q,p,witness)
+                        if result: c2_accepted[k]=result;break
+                if k in c2_accepted: break
+            if k in c2_accepted: break
+        row['status']='graph_candidate' if k in c2_accepted else 'no_graph_witness_with_reviewed_counterpart'
+    c2_evidence={'records':c2_records,'accepted':c2_accepted}
+    c2_summary={'scope':'offline closed cardinal intersections; no runtime activation',
+                'selected_ids':len(derived),'selected_inventory_units':sum(w[k] for k in derived),
+                'selected_part_ids':sorted(derived),'candidate_ids':len(c2_accepted),
+                'candidate_inventory_units':sum(w[k] for k in c2_accepted),
+                'candidate_part_ids':sorted(c2_accepted),
+                'status_counts':dict(Counter(r['status'] for r in c2_records.values())),
+                'record_sha256':digest(c2_evidence),'production_profiles_added':0}
+    write_json(output/'d5c2-section-evidence.json',c2_evidence)
+    write_json(output/'d5c2-section-summary.json',c2_summary)
+    print('DEV016D5C2_SUMMARY '+json.dumps(c2_summary,sort_keys=True,separators=(',',':')))
 
 
 def selftest():
@@ -427,6 +545,24 @@ def selftest():
     assert metadata_failures(dict(meta,sections=[['axle',6,20,True]]),'female')==['rigid']
     sd=section_diagnostics(faces,40)
     assert len(sd['samples'])==3 and all(len(row['rays_22_5_degrees'])==16 for row in sd['samples'])
+    # Exact tangent point and coplanar edge are real intersections;
+    # neither a missing surface nor separated faces may be bridged.
+    point=[((6,10,0),(7,11,1),(7,11,-1))]
+    assert ray_radius(list(section_segments(point,10)),0) is None
+    assert exact_cardinal_radius(point,10,0)==6
+    edge=[((6,10,-1),(6,10,1),(7,9,0))]
+    assert exact_cardinal_radius(edge,10,0)==6
+    assert exact_cardinal_radius(edge,11,0) is None
+    gap=[((6,10,1),(6,11,1),(6,10,2)),((6,10,-1),(6,11,-1),(6,10,-2))]
+    assert exact_cardinal_radius(gap,10,0) is None
+    closer=[((5,10,0),(5,11,1),(5,11,-1))]
+    assert exact_cardinal_radius(point+closer,10,0)==5
+    coplanar=[((4,10,0),(6,10,0),(5,10,0))]
+    assert exact_cardinal_radius(coplanar,10,0)==4
+    for k in (0,2,4,6):
+        assert exact_cardinal_radius(faces,20,k)==6
+    assert not closed_cardinal_signature(faces,40,'female')[0]  # no recovered ray
+    print('DEV016D5C2 exact point/edge intersections, no-gap and nearest-hit tests PASS')
     print('DEV016D5C metadata, section diagnostics and exact edge subdivision tests PASS')
     # Existing real compact pair: exercises the same graph with no new index.
     ctx=runtime_context();mid,hid=next((m,h) for (m,h),rows in ctx.pairs.items() if any(r[0]=='axle' for r in rows))

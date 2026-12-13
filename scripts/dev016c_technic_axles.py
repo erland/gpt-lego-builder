@@ -162,12 +162,12 @@ def axle_proof(faces,raw,hashes,f,axis):
     if not ok: return None,{"reason":"axle_cross_section_mismatch","sections":signature}
     return {"center":center,"outward":axis,"length":length,"straight_length_ldu":source["straight_length_ldu"],"source":source,"sections":signature,"geometry_hashes":hashes},{"reason":"pass","construction":source["construction"],"bounds":b}
 
-def hole_proof(faces,hashes,opening,axis,length):
+def hole_proof(faces,hashes,opening,axis,length,*,section_check=section_signature):
     b=bounds(faces,opening,axis)
     if abs(b[0][1])>EPS or abs(b[1][1]-length)>EPS:
         return None,{"reason":"not_exterior_through_slab","bounds":b}
     local=local_faces(faces,opening,axis)
-    ok,signature=section_signature(local,length,"female")
+    ok,signature=section_check(local,length,"female")
     if not ok: return None,{"reason":"not_keyed_cross_section","sections":signature}
     if cross_intrusion(local,length):
         return None,{"reason":"inset_cross_core_obstructed","sections":signature}

@@ -1,0 +1,52 @@
+{
+  "scope": "completed_bounded_negative_exact_cardinal_ray_study_not_runtime",
+  "verified_commit": "fc303dd90741f027c69b9556f3fdf4b87a9f1cd9",
+  "ordinary_ci": {
+    "run_id": 49117928837,
+    "job_id": 151092379316,
+    "conclusion": "success",
+    "version": "1.1.0-ci.417",
+    "distribution_artifact": 16677673502,
+    "distribution_archive_sha256": "85767f41c0d4df76eabc2f00cebf0f48d1801e4ede1b2e51ca427da4bab058cf",
+    "all_seven_archive_checksums_verified": true,
+    "project_references": 28,
+    "project_cli_calls": 131,
+    "engine_preflight": "pass"
+  },
+  "source_ci": {
+    "run_id": 49117928766,
+    "job_id": 151092379205,
+    "conclusion": "success",
+    "artifact_id": 16677364828,
+    "archive_sha256": "fdfd11c451c6cea06cf1160008c6434a089c4eb9b80db7145fc2060aef02aa8b",
+    "independently_recomputed_canonical_digests": {
+      "d5b": "097185f504e0fa56c98e6bb32e41da7eab4cfb7497f001274ae4caf0a22786d3",
+      "d5c": "392c4ee58b05b0c6641232348f4314a625bd540c17da7de1fb5d12047e4c196c",
+      "d5c2": "574a0c522d77d865447f47199d6063392f816ce9da2cb06e2568a5e831701467"
+    }
+  },
+  "selected_ids": 15,
+  "selected_inventory_units": 149,
+  "controls_reproduced": 69,
+  "receiver_observations": 32,
+  "rejection_counts": {
+    "not_keyed_cross_section": 32
+  },
+  "weighted_records": {
+    "3713.dat": 120,
+    "42135.dat": 13,
+    "64781.dat": 12,
+    "32039.dat": 4
+  },
+  "candidate_ids": 0,
+  "candidate_inventory_units": 0,
+  "production_profiles_added": 0,
+  "threshold_changes": false,
+  "active_exact_ids": 2672,
+  "inventory_exact_id_support_units": 7032,
+  "inventory_denominator": 11899,
+  "interpretation": "Exact closed cardinal intersections did not produce any full receiver section proof. The result does not distinguish every internal failure (missing exact intersection, mismatch with an old radius, or another dimensional failure); no representation equivalence established. No per-ID exceptions, runtime/index changes or activation. Keep historical offline evidence; do not extend this family study without new independent evidence.",
+  "next": "D5D bounded round receivers (601 inventory units), then other rigid axial males (444 units); reuse existing gates.",
+  "physical_acceptance": "not_run",
+  "release_authorization": false
+}
