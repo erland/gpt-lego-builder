@@ -1539,7 +1539,23 @@ practical_connection_coverage:
     d4c_isolated_expected_active_exact_ids: 2553
     d4c_isolated_expected_inventory_units: 6784
     d4c_isolated_package_ci: pass_all_seven_actual_zip_packages
-    d4d_status: source_verified_six_profiles_integrated_local_graph_cli_pass_ci_pending
+    d4d_status: complete
+    d4d_completed_date: '2026-12-13'
+    d4d_final_verified_commit: 21eb0627e2bfef45d0b9459760fd02c352132f7f
+    d4d_final_ci_run: 49096985181
+    d4d_final_ci_job: 151026157488
+    d4d_final_source_run: 49096985184
+    d4d_final_source_job: 151026157748
+    d4d_final_source_artifact: 16669066782
+    d4d_final_distribution_artifact: 16669112717
+    d4d_final_reference_artifact: 16669396498
+    d4d_final_package_version: 1.1.0-ci.405
+    d4d_package_positive: 12
+    d4d_package_negative: 24
+    d4d_package_cli_calls: 72
+    d4d_final_results: docs/evidence/dev016d-d4d-final-results.json
+    d4d_verified_active_exact_ids: 2559
+    d4d_verified_inventory_units: 7032
     d4d_verified_source_commit: 9b2856f7243523c2147b02eb0fa87b2081bbdcff
     d4d_verified_ci_run: 49096044734
     d4d_verified_ci_job: 151023148892
@@ -1564,8 +1580,8 @@ practical_connection_coverage:
     d4d_local_cli_positive: 6
     d4d_local_cli_negative: 18
     d4d_local_cli_calls: 48
-    d4d_exact_index_replay: pending_ci
-    d4d_package_acceptance: pending_ci
+    d4d_exact_index_replay: pass_pinned_source
+    d4d_package_acceptance: pass_all_seven_actual_zip_packages
     d4d_release_authorization: false
     d4d_selected_ids: 6
     d4d_selected_inventory_units: 248
@@ -1620,7 +1636,18 @@ practical_connection_coverage:
     d4c_scope: offline_exact_primitive_observation_and_affine_source_diagnostics
     d4c_local_test: pass_metadata_provenance_and_reader_omission_diagnostics
     d4c_production_profiles_added: 9
-    remaining: d4d_exact_source_replay_and_seven_package_acceptance_then_variant_identity_and_remaining_weighted_gaps
+    d4e_status: generic_identity_alias_study_implemented_local_unit_and_archived_partition_pass_source_ci_pending
+    d4e_baseline_active_exact_ids: 2559
+    d4e_baseline_inventory_units: 7032
+    d4e_selected_alias_ids: 180
+    d4e_alias_roots: 131
+    d4e_deferred_pattern_ids: 3040
+    d4e_variant_opportunity_ids: 3220
+    d4e_variant_inventory_units: 0
+    d4e_normalization_mapping_sha256: 5e066366f4d800d6ecd4bd0b55dac06e1707da7100c3bd9485a44cb9c625a64c
+    d4e_scope: exact_identity_wrapper_chain_surface_and_independent_metadata_equality_offline
+    d4e_production_profiles_added: 0
+    remaining: d4e_pinned_source_alias_study_then_verified_variant_activation_and_remaining_weighted_gaps
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

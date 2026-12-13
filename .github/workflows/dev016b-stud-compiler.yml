@@ -11,6 +11,7 @@ on:
       - 'scripts/dev016d_geometry_mouths.py'
       - 'scripts/dev016d_metadata_diagnostics.py'
       - 'scripts/dev016d_affine_connectors.py'
+      - 'scripts/dev016d_variant_identity.py'
       - 'scripts/dev016d_stud_supplier_compiler.py'
       - 'scripts/test_dev016d_stud_supplier_compiler.py'
       - 'scripts/dev016d_oriented_graph_replay.py'
@@ -145,6 +146,7 @@ jobs:
           python -B scripts/dev016d_geometry_mouths.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_metadata_diagnostics.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
           python -B scripts/dev016d_affine_connectors.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
+          python -B scripts/dev016d_variant_identity.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --research "$RUNNER_TEMP/research"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
