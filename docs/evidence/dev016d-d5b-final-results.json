@@ -1,0 +1,151 @@
+{
+  "scope": "completed_offline_rigid_axle_and_keyed_receiver_study_negative_result_not_runtime",
+  "verified_commit": "b2e5ab2445cdd00ff15328a4c31b0e62c5d8e8d9",
+  "ordinary_ci": {
+    "run_id": 49110210051,
+    "job_id": 151067975298,
+    "conclusion": "success",
+    "version": "1.1.0-ci.411",
+    "distribution_artifact": 16675250059,
+    "reference_artifact": 16674578432,
+    "all_seven_archive_checksums_verified": true
+  },
+  "source_ci": {
+    "run_id": 49110210067,
+    "job_id": 151067975582,
+    "conclusion": "success",
+    "artifact_id": 16674597828,
+    "record_sha256": "097185f504e0fa56c98e6bb32e41da7eab4cfb7497f001274ae4caf0a22786d3",
+    "independently_recomputed_digest": true
+  },
+  "scope_sha256": "c4b48f377d700dc7802b9611293f28c8d87706dbaec3e466b9f02c8c17a56956",
+  "selected_ids": 470,
+  "selected_inventory_units": 923,
+  "controls": {
+    "ids": 69,
+    "reproduced": 69
+  },
+  "candidate_ids": 0,
+  "candidate_inventory_units": 0,
+  "status_counts": {
+    "no_strict_interface_evidence": 229,
+    "outside_strict_metadata_scope": 241
+  },
+  "weighted_status_counts": {
+    "no_strict_interface_evidence": 679,
+    "outside_strict_metadata_scope": 244
+  },
+  "exclusive_rejection_buckets": [
+    {
+      "role": "female",
+      "reasons": [
+        "not_keyed_cross_section"
+      ],
+      "ids": 56,
+      "inventory_units": 433
+    },
+    {
+      "role": "female",
+      "reasons": [
+        "outside_strict_metadata_scope"
+      ],
+      "ids": 198,
+      "inventory_units": 238
+    },
+    {
+      "role": "male",
+      "reasons": [
+        "not_closed_connected_mesh"
+      ],
+      "ids": 11,
+      "inventory_units": 206
+    },
+    {
+      "role": "female",
+      "reasons": [
+        "not_exterior_through_slab"
+      ],
+      "ids": 160,
+      "inventory_units": 40
+    },
+    {
+      "role": "male",
+      "reasons": [
+        "outside_strict_metadata_scope"
+      ],
+      "ids": 43,
+      "inventory_units": 6
+    },
+    {
+      "role": "female",
+      "reasons": [
+        "inset_cross_core_obstructed"
+      ],
+      "ids": 1,
+      "inventory_units": 0
+    },
+    {
+      "role": "female",
+      "reasons": [
+        "not_exterior_through_slab",
+        "not_keyed_cross_section"
+      ],
+      "ids": 1,
+      "inventory_units": 0
+    }
+  ],
+  "weighted_examples": [
+    {
+      "id": "32062.dat",
+      "inventory_units": 206,
+      "reason": "not_closed_connected_mesh"
+    },
+    {
+      "id": "3713.dat",
+      "inventory_units": 120,
+      "reason": "not_keyed_cross_section"
+    },
+    {
+      "id": "59443.dat",
+      "inventory_units": 97,
+      "reason": "outside_strict_metadata_scope"
+    },
+    {
+      "id": "6632.dat",
+      "inventory_units": 57,
+      "reason": "not_keyed_cross_section"
+    },
+    {
+      "id": "11478.dat",
+      "inventory_units": 49,
+      "reason": "not_keyed_cross_section"
+    },
+    {
+      "id": "94925.dat",
+      "inventory_units": 41,
+      "reason": "not_keyed_cross_section"
+    },
+    {
+      "id": "41677.dat",
+      "inventory_units": 40,
+      "reason": "not_keyed_cross_section"
+    }
+  ],
+  "ordinary_regression": {
+    "mechanical_poses": 1779,
+    "mechanical_negatives": 3558,
+    "project_references": 28,
+    "project_reference_calls": 131,
+    "engine_preflight": "pass",
+    "alias_package_cases": 20,
+    "alias_package_cli_calls": 50
+  },
+  "active_exact_ids": 2672,
+  "inventory_exact_id_support_units": 7032,
+  "inventory_denominator": 11899,
+  "production_profiles_added": 0,
+  "interpretation": "No strict interface evidence for any target. Mesh failure alone does not distinguish exact edge subdivision/T-junctions from genuine gaps, nonmanifold edges or disconnected surfaces. Cross-section rejection does not establish cause without actual section diagnostics. Metadata exclusions are not demonstrated geometry failures. All existing controls remain valid; no activation or threshold change.",
+  "next": "Bounded generic root cause diagnostics for cross-section (433 units), exact mesh topology (206), and strict metadata exclusions (244); preserve independent cross-core and roll gates; correct only source-proven representation equivalence, otherwise stop and prioritize other rigid families. No per-ID exceptions.",
+  "physical_acceptance": "not_run",
+  "release_authorization": false
+}
