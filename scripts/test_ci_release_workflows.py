@@ -128,9 +128,9 @@ assert d4a['run'].index('scripts/dev016d_affine_connectors.py --catalog') < d4a[
 assert 'scripts/dev016d_rigid_axle_study.py' in study['on']['pull_request']['paths']
 assert 'docs/evidence/dev016d-d5b-source-scope.json' in study['on']['pull_request']['paths']
 d5b,=[step for step in study['jobs']['research']['steps'] if step.get('name')=='Verify D5B rigid axle and keyed receiver candidates']
-assert d5b['if']=="(github.event_name == 'pull_request' && github.head_ref == 'dev-016d5-weighted-mechanical-gaps') || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles)"
+assert d5b['if']=="(github.event_name == 'pull_request' && (github.head_ref == 'dev-016d5-weighted-mechanical-gaps' || github.head_ref == 'dev-016d5c2-section-ray-equivalence')) || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles)"
 assert d5b['run'].count('scripts/dev016d_rigid_axle_study.py --catalog')==1
-assert "github.head_ref == 'dev-016d5-weighted-mechanical-gaps'" in compile_step and 'exit 0' in compile_step
+assert "(github.head_ref == 'dev-016d5-weighted-mechanical-gaps' || github.head_ref == 'dev-016d5c2-section-ray-equivalence')" in compile_step and 'exit 0' in compile_step
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'
