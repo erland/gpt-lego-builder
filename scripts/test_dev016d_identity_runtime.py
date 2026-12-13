@@ -83,7 +83,7 @@ def exported_ids(path):
 
 def selftest():
     aliases=verified_aliases();assert len(aliases)==113 and len(set(aliases.values()))==82
-    assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys()|aliases.keys())==2672
+    assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys()|aliases.keys())==2694
     cat=load_catalog(ROOT/'catalog/catalog.json');official=cat['source']['kind']=='official_release'
     base=json.loads((ROOT/'schemas/examples/simple-table.valid.json').read_text());schema=load_schema(ROOT)
     roots={root:witness(root,base,cat if official else None) for root in sorted(set(aliases.values()))}

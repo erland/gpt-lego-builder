@@ -1,0 +1,98 @@
+{
+  "scope": "DEV-016D5D final bounded family study and activation acceptance",
+  "verified_commit": "5856b721569849fc356b3e8cabf13c0e9e0780dc",
+  "source_ci": {
+    "run_id": 49131613728,
+    "job_id": 151135769318,
+    "conclusion": "success",
+    "artifact_id": 16683865558,
+    "archive_sha256": "b563ac2185424b47ebf7003c14f43c68133c0f9be6c6f7aee127a4384aaa922c",
+    "canonical_record_sha256": {
+      "round_receiver": "1aa5e42e9e29ab208110a2273c521471bd3c01070aa59db9180301a7c3130ee2",
+      "r6r4": "e843d3f7395497136dcd811143dba8900468458e8adf29831a4718a51dd14e84"
+    },
+    "independently_recomputed": true,
+    "both_source_activation_parity": "pass"
+  },
+  "ordinary_ci": {
+    "run_id": 49131613715,
+    "job_id": 151135769309,
+    "conclusion": "success",
+    "mechanical_graph_positive": 1784,
+    "mechanical_graph_negative": 3568,
+    "receiver_graph_positive": 47,
+    "receiver_graph_negative": 141,
+    "unsupported_orientation_rejections": 47,
+    "engine_preflight": "pass",
+    "project_references": 28,
+    "project_reference_cli_calls": 131,
+    "r6r4_project_cli": {
+      "positive": 21,
+      "negative": 63,
+      "cli_calls": 168
+    },
+    "r6r4_other_six_targets_each": {
+      "positive": 1,
+      "negative": 1,
+      "cli_calls": 4
+    },
+    "r6r4_total_cli_calls": 192
+  },
+  "distributions": {
+    "version": "1.1.0-ci.443",
+    "artifact_id": 16683657434,
+    "archive_sha256": "0608cae96feb8f0221944bbfbf0e9253c05b4815816927f4f5879568f1d2a19c",
+    "all_seven_manifest_sizes_and_sha256": "pass",
+    "all_seven_zip_integrity": "pass",
+    "both_verified_indexes_in_all_seven": "pass",
+    "archive_sha256_by_target": {
+      "chat": "9304ffefd41593b5dc50623c570cf1f35c2bdc7ba2d4461a86c62149cbc289b7",
+      "claude-project": "2e94f8b227e16f8b89e663582963e65a9f8a2d8df3a4f4a96651f91e9706354e",
+      "claude-skills": "d9f735bc2b3cf9aff91ff571bb6557c3760ba6f9efa38ec5d200fa04ee610c2a",
+      "engine": "e65098029b1e354346beb82f14992c7720a7eb2833ecb8b24415526b1da4c38c",
+      "opencode": "2778bc626237e3503335daa7254cafbbe2fc671e4bb4408d668961cefdae7bd5",
+      "plugin": "4d1ac41f8e5d6ada5e06a21f376e94fc682457ffba2f331334232974951a599d",
+      "project": "1de5ea747e8c22da430f02d17e8b1ca8fd2fe5b91bb1b924005997588c000730"
+    }
+  },
+  "activated_indexes": {
+    "mechanical": {
+      "sha256": "94f5ac3ed43a1ea65f16eed6faf7bad1124f3eb786869091d00cfdfaa9253b32",
+      "new_ids": 1,
+      "new_nominal_pose_rows": 5
+    },
+    "stepped_receivers": {
+      "sha256": "f4fdb6091eb94069fb09c8697233ae98c369eb4f9147b7a7f66a982d6b63035f",
+      "new_ids": 21,
+      "independently_regenerated_from_actual_source": "pass"
+    }
+  },
+  "coverage": {
+    "before_ids": 2672,
+    "after_ids": 2694,
+    "before_inventory_units": 7032,
+    "after_inventory_units": 7204,
+    "denominator": 11899,
+    "added_ids": 22,
+    "added_inventory_units": 172,
+    "scope": "exact-ID scoped support, not physical usability"
+  },
+  "repaired_fixture": {
+    "failed_run": 49130790587,
+    "code": "GE111",
+    "cause": "absolute grid of test fixture, 18 LDU relative seat",
+    "fix_commit": "5856b721569849fc356b3e8cabf13c0e9e0780dc",
+    "common_translation_only": true,
+    "production_grid_unchanged": true
+  },
+  "limitations": {
+    "whole_body_slab_only_rejection_ids": 139,
+    "whole_body_slab_only_rejection_units": 34,
+    "physical_studio_acceptance": "not_run",
+    "full_manual_release_acceptance": "not_run",
+    "release_authorization": false,
+    "absolute_basic_part_grid_constraint": "unchanged",
+    "no_new_family_studies_before_architecture_review": true
+  },
+  "next_step": "bounded capability-first architecture review of interface-local geometry, whole-body collision representation, relative coordinate validation and catalogue-wide reuse; no new family-specific implementation"
+}

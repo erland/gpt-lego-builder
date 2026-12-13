@@ -1,0 +1,1669 @@
+{
+  "summary": {
+    "candidate_ids": 21,
+    "candidate_inventory_units": 167,
+    "candidate_part_ids": [
+      "15279.dat",
+      "16091.dat",
+      "2417.dat",
+      "2423.dat",
+      "2518.dat",
+      "2682a.dat",
+      "30103.dat",
+      "30340.dat",
+      "30663.dat",
+      "33320.dat",
+      "407.dat",
+      "4727.dat",
+      "4728.dat",
+      "52494.dat",
+      "6148.dat",
+      "6901.dat",
+      "71076.dat",
+      "7264.dat",
+      "750.dat",
+      "752.dat",
+      "760.dat"
+    ],
+    "production_profiles_added": 0,
+    "record_sha256": "e843d3f7395497136dcd811143dba8900468458e8adf29831a4718a51dd14e84",
+    "scope": "D5D R6/R4 existing 4 LDU stud-mouth proof; offline only",
+    "selected_ids": 42,
+    "selected_inventory_units": 213,
+    "status_counts": {
+      "independent_reader_unresolved": 15,
+      "no_independent_mouth_witness": 3,
+      "scoped_receiver_candidate": 21,
+      "unresolved_evidence": 3
+    },
+    "weighted_status_counts": {
+      "independent_reader_unresolved": 45,
+      "no_independent_mouth_witness": 0,
+      "scoped_receiver_candidate": 167,
+      "unresolved_evidence": 1
+    }
+  },
+  "source_artifact": 16682536988,
+  "source_archive_sha256": "e6148c138df234a189697e811a056d8797b2ab72b8c11c5e4792b8d95af0f4c5",
+  "source_run": 49129310603,
+  "verified_commit": "0ee13ea988bf85c58bea1c99f434403ad163b7d0",
+  "candidate_profiles": {
+    "15279.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -5.016,
+              -63.993,
+              -19.391
+            ],
+            [
+              5.016,
+              -40.568,
+              6.014
+            ]
+          ],
+          [
+            [
+              -8,
+              -40.568,
+              -8
+            ],
+            [
+              8,
+              0,
+              14.729
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 5,
+      "witnesses": [
+        {
+          "attempts": 2,
+          "centres": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            0,
+            -10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 0,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "16091.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -20.001,
+              -8.001,
+              -20.001
+            ],
+            [
+              20.001,
+              -1.9995000000000003,
+              20.001
+            ]
+          ],
+          [
+            [
+              -11.163,
+              -1.9995000000000003,
+              -8
+            ],
+            [
+              11.163,
+              8,
+              12.095
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "2417.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -46,
+              -4,
+              -66
+            ],
+            [
+              46,
+              0,
+              46
+            ]
+          ],
+          [
+            [
+              -48,
+              0,
+              -68
+            ],
+            [
+              48,
+              8,
+              48
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            -40,
+            8,
+            0
+          ],
+          [
+            -40,
+            8,
+            40
+          ],
+          [
+            0,
+            8,
+            -60
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            40,
+            8,
+            0
+          ],
+          [
+            40,
+            8,
+            40
+          ]
+        ]
+      },
+      "inventory_units": 13,
+      "witnesses": [
+        {
+          "attempts": 18,
+          "centres": [
+            [
+              -40,
+              8,
+              0
+            ]
+          ],
+          "lower": "3023b.dat",
+          "lower_position": [
+            -50,
+            8,
+            0
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "2423.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -26,
+              -4,
+              -68
+            ],
+            [
+              26,
+              3,
+              10
+            ]
+          ],
+          [
+            [
+              -8,
+              3,
+              -68
+            ],
+            [
+              8,
+              8,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            -60
+          ],
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 42,
+      "witnesses": [
+        {
+          "attempts": 2,
+          "centres": [
+            [
+              0,
+              8,
+              -60
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            -70
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "2518.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -20,
+              -4,
+              -27.438
+            ],
+            [
+              59.198,
+              8,
+              27.438
+            ]
+          ],
+          [
+            [
+              30,
+              8,
+              -45.002
+            ],
+            [
+              121.533,
+              25.08,
+              45.002
+            ]
+          ],
+          [
+            [
+              73.651,
+              25.08,
+              -45.002
+            ],
+            [
+              176,
+              43.298,
+              45.002
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            -10,
+            8,
+            0
+          ],
+          [
+            10,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 17,
+          "centres": [
+            [
+              -10,
+              8,
+              0
+            ],
+            [
+              10,
+              8,
+              0
+            ]
+          ],
+          "lower": "3023b.dat",
+          "lower_position": [
+            0,
+            8,
+            0
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "2682a.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -17.696,
+              -36.028,
+              12.672
+            ],
+            [
+              17.696,
+              -10.35,
+              49.08
+            ]
+          ],
+          [
+            [
+              -13.655,
+              -10.35,
+              -10
+            ],
+            [
+              13.655,
+              8,
+              22.945
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 2,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            -10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "30103.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -28.25,
+              -39.61,
+              -7.83
+            ],
+            [
+              28.25,
+              -15.84,
+              7.6
+            ]
+          ],
+          [
+            [
+              -20.327,
+              -15.84,
+              -7.6
+            ],
+            [
+              20.327,
+              0,
+              8.52
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 19,
+          "centres": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "lower": "3023b.dat",
+          "lower_position": [
+            0,
+            0,
+            -10
+          ],
+          "lower_rotation": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "plane": 0,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "30340.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              -4,
+              -6
+            ],
+            [
+              6,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              -24,
+              0,
+              -43
+            ],
+            [
+              24,
+              8,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 20,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "lower": "3023b.dat",
+          "lower_position": [
+            0,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "30663.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -20.001,
+              -8.001,
+              -20.001
+            ],
+            [
+              20.001,
+              -1.9995000000000003,
+              20.001
+            ]
+          ],
+          [
+            [
+              -8,
+              -1.9995000000000003,
+              -8
+            ],
+            [
+              8,
+              8,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "33320.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -7.017,
+              -22.678,
+              -18.686
+            ],
+            [
+              7.017,
+              -11.475,
+              7.34
+            ]
+          ],
+          [
+            [
+              -11.295,
+              -11.475,
+              -13.204
+            ],
+            [
+              11.295,
+              0,
+              10.421
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 107,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            0,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 0,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "407.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              -4,
+              -6
+            ],
+            [
+              6,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              10,
+              40,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            40,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              40,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            40,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 40,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "4727.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -20,
+              -4,
+              -20
+            ],
+            [
+              20,
+              8,
+              20
+            ]
+          ],
+          [
+            [
+              -10,
+              8,
+              -10
+            ],
+            [
+              10,
+              24,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            24,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              24,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            24,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 24,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "4728.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -19.682,
+              -4,
+              -20
+            ],
+            [
+              19.682,
+              8,
+              20
+            ]
+          ],
+          [
+            [
+              -10,
+              8,
+              -10
+            ],
+            [
+              10,
+              24,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            24,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              24,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            24,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 24,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "52494.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -12,
+              -4,
+              -20
+            ],
+            [
+              12,
+              10.000141678,
+              10
+            ]
+          ],
+          [
+            [
+              -8,
+              10.000141678,
+              -8
+            ],
+            [
+              8,
+              16,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            16,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              16,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            16,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 16,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "6148.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -20,
+              -4,
+              -24.606
+            ],
+            [
+              59.878,
+              8,
+              24.606
+            ]
+          ],
+          [
+            [
+              37.707,
+              8,
+              -34.7
+            ],
+            [
+              124.507,
+              25.3051,
+              34.7
+            ]
+          ],
+          [
+            [
+              96.658,
+              25.3051,
+              -29.6
+            ],
+            [
+              139.8,
+              32.501,
+              29.6
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            -10,
+            8,
+            0
+          ],
+          [
+            10,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 17,
+          "centres": [
+            [
+              -10,
+              8,
+              0
+            ],
+            [
+              10,
+              8,
+              0
+            ]
+          ],
+          "lower": "3023b.dat",
+          "lower_position": [
+            0,
+            8,
+            0
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "6901.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -19.508,
+              -4.588,
+              -19.508
+            ],
+            [
+              19.508,
+              3,
+              19.508
+            ]
+          ],
+          [
+            [
+              -8,
+              3,
+              -8
+            ],
+            [
+              8,
+              8,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "71076.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              -4,
+              -6
+            ],
+            [
+              6,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              -10,
+              0,
+              -10
+            ],
+            [
+              10,
+              40,
+              10
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            40,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              40,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            40,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 40,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "7264.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              -4,
+              -6
+            ],
+            [
+              6,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              -33.979,
+              0,
+              -44.098
+            ],
+            [
+              33.979,
+              8,
+              10
+            ]
+          ],
+          [
+            [
+              -35.315,
+              8,
+              -48.632
+            ],
+            [
+              35.315,
+              11.204,
+              -22.48
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 20,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "lower": "3023b.dat",
+          "lower_position": [
+            0,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "plane": 8,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "750.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -8,
+              0,
+              -8
+            ],
+            [
+              8,
+              16,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            16,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              16,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            16,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 16,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "752.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -6,
+              0,
+              -6
+            ],
+            [
+              6,
+              2.66667,
+              6
+            ]
+          ],
+          [
+            [
+              -8,
+              2.66667,
+              -8
+            ],
+            [
+              8,
+              18,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            18,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              18,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            18,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 18,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    },
+    "760.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -8,
+              0,
+              -8
+            ],
+            [
+              8,
+              16,
+              8
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            16,
+            0
+          ]
+        ]
+      },
+      "inventory_units": 0,
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              16,
+              0
+            ]
+          ],
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            16,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 16,
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          }
+        }
+      ]
+    }
+  },
+  "index_sha256": "f4fdb6091eb94069fb09c8697233ae98c369eb4f9147b7a7f66a982d6b63035f"
+}

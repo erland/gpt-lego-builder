@@ -139,6 +139,7 @@ skills:
     - catalog/verified-geometric-receivers.json
     - catalog/verified-isolated-receivers.json
     - catalog/verified-affine-receivers.json
+    - catalog/verified-stepped-receivers.json
     - catalog/verified-identity-aliases.json
     - catalog/SHADOW-LICENSE.txt
     - catalog/SHADOW-NOTICE.md
@@ -375,6 +376,7 @@ engine:
   - catalog/verified-geometric-receivers.json
   - catalog/verified-isolated-receivers.json
   - catalog/verified-affine-receivers.json
+  - catalog/verified-stepped-receivers.json
   - catalog/verified-identity-aliases.json
   - catalog/SHADOW-LICENSE.txt
   - catalog/SHADOW-NOTICE.md
@@ -417,6 +419,7 @@ engine:
   - catalog/verified-geometric-receivers.json
   - catalog/verified-isolated-receivers.json
   - catalog/verified-affine-receivers.json
+  - catalog/verified-stepped-receivers.json
   - catalog/verified-identity-aliases.json
   - catalog/SHADOW-LICENSE.txt
   - catalog/SHADOW-NOTICE.md

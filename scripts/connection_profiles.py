@@ -538,9 +538,12 @@ ISOLATED_RECEIVERS=load_complex_receivers(filename="verified-isolated-receivers.
     source_sha="8dbcea2ecd5623a241215c1f04c7575b8216c4bcb9b2c833e8e132ac305a6d8c", count=4)
 AFFINE_RECEIVERS=load_complex_receivers(filename="verified-affine-receivers.json", expected_sha="fd2b35a03210b50433ac9c090a045deb04c37d99e79905daa2313a7530713b54",
     source_sha="b172ea285154e3d88ecdc0eb89cd96c2006a1371ffeb44f64247e6c189ff4418", count=6)
-if len(D4A_COMPLEX_RECEIVERS.keys()|GEOMETRIC_RECEIVERS.keys()|ISOLATED_RECEIVERS.keys()|AFFINE_RECEIVERS.keys())!=26:
+STEPPED_RECEIVERS=load_complex_receivers(filename="verified-stepped-receivers.json", expected_sha="f4fdb6091eb94069fb09c8697233ae98c369eb4f9147b7a7f66a982d6b63035f",
+    source_sha="e843d3f7395497136dcd811143dba8900468458e8adf29831a4718a51dd14e84", count=21)
+D4_SCOPED_STUD_IDS=ACTIVE_PART_IDS|frozenset(D4A_COMPLEX_RECEIVERS.keys()|GEOMETRIC_RECEIVERS.keys()|ISOLATED_RECEIVERS.keys()|AFFINE_RECEIVERS.keys())
+if len(D4A_COMPLEX_RECEIVERS.keys()|GEOMETRIC_RECEIVERS.keys()|ISOLATED_RECEIVERS.keys()|AFFINE_RECEIVERS.keys()|STEPPED_RECEIVERS.keys())!=47:
     raise ValueError("Overlapping complex receiver indexes")
-COMPLEX_RECEIVERS=MappingProxyType({**D4A_COMPLEX_RECEIVERS,**GEOMETRIC_RECEIVERS,**ISOLATED_RECEIVERS,**AFFINE_RECEIVERS})
+COMPLEX_RECEIVERS=MappingProxyType({**D4A_COMPLEX_RECEIVERS,**GEOMETRIC_RECEIVERS,**ISOLATED_RECEIVERS,**AFFINE_RECEIVERS,**STEPPED_RECEIVERS})
 SCOPED_STUD_IDS=ACTIVE_PART_IDS|frozenset(COMPLEX_RECEIVERS)
 SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(COMPLEX_RECEIVERS)
 
@@ -752,7 +755,7 @@ def part_support(ident):
     if ident in COMPLEX_RECEIVERS:
         p=COMPLEX_RECEIVERS[ident]
         result={"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_bottom_receiver_only",
-                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D4D verified affine receiver index" if ident in AFFINE_RECEIVERS else "D4C verified isolated receiver index" if ident in ISOLATED_RECEIVERS else "D4C verified geometric receiver index" if ident in GEOMETRIC_RECEIVERS else "D4A verified complex receiver index",
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D5D verified stepped receiver index" if ident in STEPPED_RECEIVERS else "D4D verified affine receiver index" if ident in AFFINE_RECEIVERS else "D4C verified isolated receiver index" if ident in ISOLATED_RECEIVERS else "D4C verified geometric receiver index" if ident in GEOMETRIC_RECEIVERS else "D4A verified complex receiver index",
                 "body_boxes_ldu":p.boxes,"bottom_seats_ldu":p.seats,
                 "seating_planes_ldu":sorted({v[1] for v in p.seats}),
                 "orientations":"upright cardinal yaw only","limitations":"only listed bottom seats; no top/side attachment or physical retention proof"}

@@ -11,8 +11,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from audit_shadow_sources import CATALOG_PIN, PIN
-from connection_profiles import SCOPED_STUD_IDS, verified_aliases
-from mechanical_profiles import runtime_context
+from connection_profiles import D4_SCOPED_STUD_IDS, verified_aliases
+from dev016d_mechanical_graph import d3c_context
 from dev016a_baseline import require, write_json
 from dev016a_normalize import digest
 from dev016d_complex_receivers import weights
@@ -46,7 +46,7 @@ def classify(row, conditional=False):
 
 def run(archive,snapshot):
     require(digest(snapshot['sets'])==snapshot['snapshot_sha256']==SNAPSHOT,'frozen basket drift')
-    active=set(SCOPED_STUD_IDS)|set(runtime_context().boxes)|set(verified_aliases())
+    active=set(D4_SCOPED_STUD_IDS)|set(d3c_context().boxes)|set(verified_aliases())
     w=weights(snapshot)
     require(len(active)==2672 and sum(w.values())==11899 and sum(w[k] for k in active)==7032,'D4 baseline drift')
     with ZipFile(archive) as z:

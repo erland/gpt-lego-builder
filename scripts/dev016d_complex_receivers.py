@@ -23,7 +23,7 @@ from dev016d_multilevel_seats import GEOMETRY_SHA, derive_boxes, verify_cover
 from dev016d_receiver_compiler import checked_profile, prove_planes, full_targets
 from read_shadow_connectors import Reader
 from connection_profiles import ACTIVE_PART_IDS
-from mechanical_profiles import runtime_context
+from dev016d_mechanical_graph import d3c_context
 
 FAMILY = re.compile(r"^(?:Slope Brick|Brick|Plate|Tile)\b.*\b(?:Round|Curved)\b", re.I)
 # Existing geometrically checked ordinary receivers, not approval exceptions.
@@ -31,7 +31,7 @@ CONTROLS = {"3070b.dat", "3024.dat"}
 
 
 def active_ids():
-    return set(ACTIVE_PART_IDS) | set(runtime_context().boxes)
+    return set(ACTIVE_PART_IDS) | set(d3c_context().boxes)
 
 
 def weights(snapshot):
@@ -131,10 +131,10 @@ def refined_profile(faces,seats):
     return best,{"original_volume_ldu3":round(before,6),"refined_volume_ldu3":round(volume(best.boxes),6),"original_slabs":len(original.boxes),"refined_slabs":len(best.boxes)}
 
 
-def compile_part(ident,g,reader,gz,names):
+def compile_part(ident,g,reader,gz,names,*,mouth_filter=mouth):
     if not g.complete or str(g.connection_metadata.coverage)!="complete" or not g.bounds:
         return {"status":"partial_geometry_or_metadata"}
-    fs=[f for f in map(feature_record,g.connection_metadata.features) if mouth(f)]
+    fs=[f for f in map(feature_record,g.connection_metadata.features) if mouth(f) and mouth_filter(f)]
     if not fs: return {"status":"no_scoped_mouth_metadata"}
     reader.work=0; raw,issues=reader.read("parts/"+ident)
     if issues: return {"status":"independent_reader_unresolved","issue_count":len(issues)}

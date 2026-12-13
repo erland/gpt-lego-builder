@@ -1,0 +1,415 @@
+{
+  "c1_record_sha256": "5ad527af26b54a6a550f9b049f2653806399ca08449b65ce6bb20c9bc4498df3",
+  "c3a_record_sha256": "915ca20b1f4f323d5940ea8fb1b717e774a36f27f3813a14904d5963b2f56bb2",
+  "family_ids_sha256": "ed5ed2ab7d24e70a5bfd1a1f4caa9cc076c7b64b2b536f61a378af951755a796",
+  "family_ids": 1194,
+  "family_inventory_units": 601,
+  "centered_targets": [
+    "10089.dat",
+    "10130.dat",
+    "11094.dat",
+    "116980.dat",
+    "116980p01.dat",
+    "11950.dat",
+    "11953.dat",
+    "11954.dat",
+    "15361.dat",
+    "15540.dat",
+    "18940.dat",
+    "19086.dat",
+    "23323.dat",
+    "23800.dat",
+    "24118.dat",
+    "24119.dat",
+    "24120.dat",
+    "2459.dat",
+    "24851.dat",
+    "2509.dat",
+    "25560.dat",
+    "2607.dat",
+    "28216.dat",
+    "32007.dat",
+    "32020.dat",
+    "32137.dat",
+    "32173.dat",
+    "32181.dat",
+    "32183c01.dat",
+    "32186.dat",
+    "32225.dat",
+    "32294.dat",
+    "32339.dat",
+    "32482.dat",
+    "32578.dat",
+    "3538.dat",
+    "39369.dat",
+    "39370.dat",
+    "40574.dat",
+    "40575.dat",
+    "41531.dat",
+    "41663.dat",
+    "41671.dat",
+    "41752.dat",
+    "41753.dat",
+    "42531.dat",
+    "42545.dat",
+    "43056.dat",
+    "44137.dat",
+    "44148.dat",
+    "44775.dat",
+    "44811.dat",
+    "4500.dat",
+    "4518.dat",
+    "4518a.dat",
+    "45275.dat",
+    "45749.dat",
+    "45803.dat",
+    "4617.dat",
+    "4617b.dat",
+    "46882.dat",
+    "47297.dat",
+    "47298.dat",
+    "47306.dat",
+    "47328.dat",
+    "48168.dat",
+    "48912.dat",
+    "48913.dat",
+    "50858.dat",
+    "50920.dat",
+    "50922.dat",
+    "5292.dat",
+    "53983.dat",
+    "53983p01.dat",
+    "53983p02.dat",
+    "5429.dat",
+    "54714.dat",
+    "54715.dat",
+    "55816.dat",
+    "55889.dat",
+    "57587.dat",
+    "57915.dat",
+    "59521.dat",
+    "59807.dat",
+    "60208.dat",
+    "60635.dat",
+    "60637.dat",
+    "61069.dat",
+    "61070.dat",
+    "61071.dat",
+    "61073.dat",
+    "64178.dat",
+    "64391.dat",
+    "64392.dat",
+    "64393.dat",
+    "64394.dat",
+    "64651.dat",
+    "64680.dat",
+    "64681.dat",
+    "64682.dat",
+    "64683.dat",
+    "64713.dat",
+    "6540b.dat",
+    "65421.dat",
+    "6606.dat",
+    "6609.dat",
+    "66727.dat",
+    "67141.dat",
+    "69633.dat",
+    "69911.dat",
+    "80021.dat",
+    "80267.dat",
+    "80268.dat",
+    "80284.dat",
+    "80285.dat",
+    "80738.dat",
+    "86123.dat",
+    "86501.dat",
+    "87080.dat",
+    "87086.dat",
+    "87751.dat",
+    "87944.dat",
+    "89509.dat",
+    "90605.dat",
+    "90607.dat",
+    "90608.dat",
+    "90613.dat",
+    "90615.dat",
+    "90616.dat",
+    "90623.dat",
+    "90625.dat",
+    "90626.dat",
+    "919.dat",
+    "92910.dat",
+    "92911.dat",
+    "95227.dat",
+    "98590.dat",
+    "99009.dat",
+    "u9336.dat",
+    "u9485.dat",
+    "u9486.dat"
+  ],
+  "endpoint_targets": [
+    "2904.dat",
+    "42610.dat",
+    "61073.dat",
+    "99010.dat"
+  ],
+  "male_controls": [
+    "3673.dat",
+    "4211807.dat",
+    "42865.dat"
+  ],
+  "metadata_bucket_counts": {
+    "other_pin_hole_metadata": 556,
+    "standard_20_ldu": 144,
+    "other_round_r8_r6": 207,
+    "other_round_r4": 98,
+    "square_only": 124,
+    "stepped_round_r6_r4": 65
+  },
+  "metadata_bucket_inventory_units": {
+    "other_pin_hole_metadata": 33,
+    "standard_20_ldu": 43,
+    "other_round_r8_r6": 101,
+    "other_round_r4": 100,
+    "square_only": 89,
+    "stepped_round_r6_r4": 235
+  },
+  "weighted_records": {
+    "10169.dat": [
+      1,
+      "other_pin_hole_metadata"
+    ],
+    "10314.dat": [
+      2,
+      "other_pin_hole_metadata"
+    ],
+    "11090.dat": [
+      40,
+      "other_round_r4"
+    ],
+    "11208.dat": [
+      4,
+      "other_round_r4"
+    ],
+    "11303.dat": [
+      1,
+      "other_pin_hole_metadata"
+    ],
+    "11610.dat": [
+      4,
+      "other_round_r4"
+    ],
+    "11954.dat": [
+      6,
+      "standard_20_ldu"
+    ],
+    "15279.dat": [
+      5,
+      "stepped_round_r6_r4"
+    ],
+    "15456.dat": [
+      4,
+      "square_only"
+    ],
+    "20310.dat": [
+      4,
+      "square_only"
+    ],
+    "22388.dat": [
+      13,
+      "square_only"
+    ],
+    "2343.dat": [
+      1,
+      "other_pin_hole_metadata"
+    ],
+    "24119.dat": [
+      10,
+      "standard_20_ldu"
+    ],
+    "2417.dat": [
+      13,
+      "stepped_round_r6_r4"
+    ],
+    "2423.dat": [
+      42,
+      "stepped_round_r6_r4"
+    ],
+    "25376.dat": [
+      1,
+      "other_pin_hole_metadata"
+    ],
+    "2850b.dat": [
+      8,
+      "other_round_r8_r6"
+    ],
+    "2852.dat": [
+      8,
+      "other_round_r8_r6"
+    ],
+    "30602.dat": [
+      2,
+      "other_pin_hole_metadata"
+    ],
+    "3185.dat": [
+      3,
+      "other_pin_hole_metadata"
+    ],
+    "32017.dat": [
+      15,
+      "other_round_r8_r6"
+    ],
+    "32063.dat": [
+      1,
+      "other_round_r8_r6"
+    ],
+    "32065.dat": [
+      1,
+      "other_round_r8_r6"
+    ],
+    "32187.dat": [
+      2,
+      "other_pin_hole_metadata"
+    ],
+    "33320.dat": [
+      107,
+      "stepped_round_r6_r4"
+    ],
+    "35186.dat": [
+      2,
+      "other_round_r8_r6"
+    ],
+    "35464.dat": [
+      14,
+      "square_only"
+    ],
+    "35480.dat": [
+      45,
+      "stepped_round_r6_r4"
+    ],
+    "3633.dat": [
+      8,
+      "other_pin_hole_metadata"
+    ],
+    "37352.dat": [
+      2,
+      "other_pin_hole_metadata"
+    ],
+    "3747b.dat": [
+      1,
+      "square_only"
+    ],
+    "37695.dat": [
+      6,
+      "other_pin_hole_metadata"
+    ],
+    "37762.dat": [
+      28,
+      "other_round_r4"
+    ],
+    "3899.dat": [
+      2,
+      "other_pin_hole_metadata"
+    ],
+    "4081b.dat": [
+      8,
+      "other_round_r4"
+    ],
+    "42610.dat": [
+      5,
+      "standard_20_ldu"
+    ],
+    "43898.dat": [
+      6,
+      "stepped_round_r6_r4"
+    ],
+    "4588.dat": [
+      1,
+      "stepped_round_r6_r4"
+    ],
+    "46882.dat": [
+      4,
+      "standard_20_ldu"
+    ],
+    "50745.dat": [
+      4,
+      "square_only"
+    ],
+    "50943.dat": [
+      1,
+      "other_pin_hole_metadata"
+    ],
+    "50950.dat": [
+      24,
+      "square_only"
+    ],
+    "6005.dat": [
+      16,
+      "square_only"
+    ],
+    "62462.dat": [
+      39,
+      "other_round_r8_r6"
+    ],
+    "62531.dat": [
+      3,
+      "other_round_r8_r6"
+    ],
+    "64178.dat": [
+      4,
+      "standard_20_ldu"
+    ],
+    "64391.dat": [
+      2,
+      "standard_20_ldu"
+    ],
+    "64644.dat": [
+      16,
+      "stepped_round_r6_r4"
+    ],
+    "64683.dat": [
+      2,
+      "standard_20_ldu"
+    ],
+    "6542b.dat": [
+      16,
+      "other_round_r8_r6"
+    ],
+    "6573.dat": [
+      1,
+      "other_pin_hole_metadata"
+    ],
+    "72206.dat": [
+      4,
+      "other_round_r8_r6"
+    ],
+    "79194.dat": [
+      2,
+      "other_round_r4"
+    ],
+    "87080.dat": [
+      5,
+      "standard_20_ldu"
+    ],
+    "87086.dat": [
+      5,
+      "standard_20_ldu"
+    ],
+    "92693.dat": [
+      4,
+      "other_round_r8_r6"
+    ],
+    "93606.dat": [
+      3,
+      "square_only"
+    ],
+    "98282.dat": [
+      6,
+      "square_only"
+    ],
+    "98313.dat": [
+      14,
+      "other_round_r4"
+    ]
+  }
+}

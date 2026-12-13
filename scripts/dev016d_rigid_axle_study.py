@@ -16,7 +16,7 @@ from zipfile import ZipFile
 
 from audit_shadow_sources import CATALOG_PIN, PIN, members, sha
 from assembly_graph import analyze
-from connection_profiles import SCOPED_STUD_IDS, Pose, apply, verified_aliases
+from connection_profiles import D4_SCOPED_STUD_IDS, Pose, apply, verified_aliases
 from mechanical_profiles import MechanicalProfiles, runtime_context, frame_box, same_box, pose_of, add, scale, axis_frame
 from dev016a_baseline import require, write_json
 from dev016a_normalize import digest
@@ -25,7 +25,7 @@ from dev016b_stud_compiler import feature_record, xyz
 from dev016c_technic_axles import (SLOPE, axle_interface, axle_proof, hole_proof,
     pair_witness, section_signature, local_faces, bounds, section_segments, ray_radius, cross_intrusion)
 from dev016d_complex_receivers import weights
-from dev016d_mechanical_graph import node
+from dev016d_mechanical_graph import node, d3c_context
 from dev016d_mechanical_seats import rotate_at_opening
 from dev016d_multilevel_seats import GEOMETRY_SHA
 from dev016d_weighted_mechanical_gaps import classify, C1, AXLES, SNAPSHOT
@@ -40,7 +40,7 @@ def scope_from_archive(archive):
         c1=json.loads(z.read('full/mechanical-wheel-evidence.json'))
         axles=json.loads(z.read('full/technic-axle-evidence.json'))
     require(digest(c1)==C1 and digest(axles)==AXLES and axles['c1_record_sha256']==C1,'archive provenance drift')
-    active=set(SCOPED_STUD_IDS)|set(verified_aliases())|set(runtime_context().boxes)
+    active=set(D4_SCOPED_STUD_IDS)|set(verified_aliases())|set(d3c_context().boxes)
     targets={role:sorted(k for k,v in c1['records'].items() if k not in active and classify(v)==family)
              for role,family in (('male','rigid_single_section_axle'),('female','keyed_receiver'))}
     scope={'c1_record_sha256':C1,'targets':targets,'controls':{'male':sorted(axles['axles']),'female':sorted(axles['holes'])}}
@@ -396,7 +396,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
     require(catalog['source']['kind']=='official_release' and catalog['source']['fingerprint']==CATALOG_PIN,'catalog drift')
     require(sha(archive)==GEOMETRY_SHA and digest(snapshot['sets'])==snapshot['snapshot_sha256']==SNAPSHOT,'pinned source drift')
     scope=json.loads((ROOT/'docs/evidence/dev016d-d5b-source-scope.json').read_text());require(digest(scope)==SCOPE and scope['c1_record_sha256']==C1,'scope drift')
-    active=set(SCOPED_STUD_IDS)|set(verified_aliases())|set(runtime_context().boxes);w=weights(snapshot)
+    active=set(D4_SCOPED_STUD_IDS)|set(verified_aliases())|set(d3c_context().boxes);w=weights(snapshot)
     require(len(active)==2672 and sum(w[k] for k in active)==7032,'baseline drift')
     selected={k for ids in scope['targets'].values() for k in ids};controls={k for ids in scope['controls'].values() for k in ids}
     require(len(selected)==470 and sum(w[k] for k in selected)==923 and not selected&active and len(controls)==69 and controls<=active,'scope partition drift')
@@ -407,7 +407,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
             for i,k in enumerate(scope['controls'][role]):
                 if i%16==0: clear_part_geometry_cache(parts)
                 row,proofs=compile_id(k,role,parts,gz,names,(),True)
-                require(proofs and same_box(source_box(role,proofs[0]),runtime_context().boxes[k]),'control proof drift '+k)
+                require(proofs and same_box(source_box(role,proofs[0]),d3c_context().boxes[k]),'control proof drift '+k)
                 refs[role][k]=proofs;records[k]={**row,'role':role,'control':True,'inventory_units':w[k]}
         lengths={p['length'] for ps in refs['female'].values() for p in ps}
         for role in ('male','female'):

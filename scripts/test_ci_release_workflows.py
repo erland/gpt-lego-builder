@@ -101,7 +101,7 @@ assert compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
 assert compile_step.index('scripts/dev016d_receiver_acceptance.py --focused') < compile_step.index('scripts/dev016d_stud_supplier_compiler.py --catalog')
 # BaseLoader deliberately preserves YAML scalar values as strings (also
 # used to avoid YAML 1.1 coercion of the workflow's 'on' key).
-for name in ('full_catalog','full_suppliers','full_receivers','complex_receivers','rigid_axles'):
+for name in ('full_catalog','full_suppliers','full_receivers','complex_receivers','rigid_axles','round_receivers'):
     entry=study['on']['workflow_dispatch']['inputs'][name]
     assert entry['type']=='boolean' and entry['default']=='false', 'Full source studies must be opt-in: '+name
 assert compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < compile_step.index('scripts/dev016d_receiver_acceptance.py --focused')
@@ -131,6 +131,12 @@ d5b,=[step for step in study['jobs']['research']['steps'] if step.get('name')=='
 assert d5b['if']=="(github.event_name == 'pull_request' && (github.head_ref == 'dev-016d5-weighted-mechanical-gaps' || github.head_ref == 'dev-016d5c2-section-ray-equivalence')) || (github.event_name == 'workflow_dispatch' && inputs.rigid_axles)"
 assert d5b['run'].count('scripts/dev016d_rigid_axle_study.py --catalog')==1
 assert "(github.head_ref == 'dev-016d5-weighted-mechanical-gaps' || github.head_ref == 'dev-016d5c2-section-ray-equivalence')" in compile_step and 'exit 0' in compile_step
+assert 'scripts/dev016d_round_receiver_study.py' in study['on']['pull_request']['paths']
+assert 'docs/evidence/dev016d-d5d-source-scope.json' in study['on']['pull_request']['paths']
+d5d,=[step for step in study['jobs']['research']['steps'] if step.get('name')=='Verify D5D round mechanical receiver candidates']
+assert d5d['if']=="(github.event_name == 'pull_request' && github.head_ref == 'dev-016d5d-round-receivers') || (github.event_name == 'workflow_dispatch' && inputs.round_receivers)"
+assert d5d['run'].count('scripts/dev016d_round_receiver_study.py --catalog')==1
+assert "github.head_ref == 'dev-016d5d-round-receivers'" in compile_step and '(inputs.rigid_axles || inputs.round_receivers)' in compile_step
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'
