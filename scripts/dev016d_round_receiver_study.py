@@ -16,7 +16,7 @@ from zipfile import ZipFile
 
 from audit_shadow_sources import CATALOG_PIN, PIN, members, sha
 from assembly_graph import analyze
-from connection_profiles import SCOPED_STUD_IDS, Pose, apply, near, verified_aliases
+from connection_profiles import D4_SCOPED_STUD_IDS, Pose, apply, near, verified_aliases
 from mechanical_profiles import MechanicalProfiles, runtime_context, frame_box, same_box, pose_of, add, scale, axis_frame
 from dev016a_baseline import require, write_json
 from dev016a_normalize import digest
@@ -37,7 +37,7 @@ ARCHIVE='2631f1675e41327c2d80de2ad1cb8ca7f5d134e8c56d3242e71a7cdf4117913d'
 
 
 def active_ids():
-    return set(SCOPED_STUD_IDS)|set(verified_aliases())|set(d3c_context().boxes)
+    return set(D4_SCOPED_STUD_IDS)|set(verified_aliases())|set(d3c_context().boxes)
 
 
 def receivers(row):
@@ -183,7 +183,7 @@ def graph_witness(mid,hid,m,h,w,base):
            'male_interfaces':{mid:[{k:m[k] for k in ('anchor','outward')}]},
            'hole_interfaces':{hid:[{k:h[k] for k in ('opening','insertion_axis')}]},
            'pairs':[[mid,hid,'pin',0,0]]}
-    if hid in base.boxes or hid in SCOPED_STUD_IDS or hid in verified_aliases(): return None,['already_active']
+    if hid in base.boxes or hid in D4_SCOPED_STUD_IDS or hid in verified_aliases(): return None,['already_active']
     try: ctx=MechanicalProfiles(json.loads(json.dumps(index)))
     except ValueError as exc: return None,[str(exc)]
     a=node('a',mid);b=node('b',hid,pose_of(w,'pin'))
