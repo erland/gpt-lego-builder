@@ -1834,7 +1834,7 @@ practical_connection_coverage:
     d5c2_evidence: docs/evidence/dev016d-d5c2-final-results.json
     d5c2_release_authorization: false
     d5d_priority: round_receiver_601_inventory_units_then_other_rigid_axial_male_444_units
-    d5d_status: in_progress_all_proven_candidates_integrated_final_acceptance_pending
+    d5d_status: complete_bounded_source_study_and_activation_acceptance
     d5d_base_commit: 750bdb6db87f49129ddb05cc2f80400dfbf7cfe6
     d5d_source_scope: docs/evidence/dev016d-d5d-source-scope.json
     d5d_source_scope_sha256: 799cd1d1cf828b5800a5862151a3f19aaec0b7a84a9a41c2fc843677a73d3843
@@ -1875,7 +1875,20 @@ practical_connection_coverage:
     d5d_prior_distribution_version: 1.1.0-ci.423
     d5d_prior_distribution_checksums: pass_all_seven
     d5d_local_full_cli_acceptance: timed_out_not_completed
-    d5d_ci: pending_final_stepped_activation_acceptance
+    d5d_ci: pass_49131613715_and_49131613728
+    d5d_final_verified_commit: 5856b721569849fc356b3e8cabf13c0e9e0780dc
+    d5d_final_source_artifact: 16683865558
+    d5d_final_distribution_artifact: 16683657434
+    d5d_final_distribution_version: 1.1.0-ci.443
+    d5d_final_source_canonical_digests: pass
+    d5d_final_both_source_activation_parity: pass
+    d5d_final_distribution_sizes_sha256_zip_integrity_and_both_indexes: pass_all_seven
+    d5d_final_project_r6r4_cli: 21_positive_63_negative_168_calls
+    d5d_final_other_six_targets_r6r4_cli: 1_positive_1_negative_4_calls_each
+    d5d_final_evidence: docs/evidence/dev016d-d5d-final-results.json
+    d5d_fixture_grid_failed_run: 49130790587
+    d5d_fixture_grid_fix: common_translation_preserves_relative_pose_and_absolute_grid_gate
+    d5d_fixture_grid_fix_commit: 5856b721569849fc356b3e8cabf13c0e9e0780dc
     d5d_fixed_source_ci: pass_49129310603
     d5d_fixed_ordinary_ci: pass_49129310580
     d5d_fixed_verified_commit: 0ee13ea988bf85c58bea1c99f434403ad163b7d0
@@ -1911,7 +1924,7 @@ practical_connection_coverage:
     d5d_local_all_receiver_graph_negatives: 141
     d5d_local_all_receiver_unsupported_orientations: 47
     d5d_r6r4_local_full_cli_acceptance: timed_out_not_completed
-    remaining: d5d_verify_final_activation_source_and_distribution_ci_then_close_pr37_and_review_general_interface_architecture
+    remaining: capability_first_general_interface_geometry_collision_and_relative_coordinate_architecture_review_no_new_family_studies
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
