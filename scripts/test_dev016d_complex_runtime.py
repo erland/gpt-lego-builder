@@ -8,15 +8,15 @@ from mechanical_profiles import runtime_context
 
 ROOT=Path(__file__).resolve().parents[1]
 
-def cases():
-    report=json.loads((ROOT/'docs/evidence/dev016d-d4a-family-results.json').read_text())
+def cases(stage="d4a"):
+    report=json.loads((ROOT/f'docs/evidence/dev016d-{stage}-family-results.json').read_text())
     return [(ident,w) for ident,row in sorted(report['candidate_profiles'].items()) for w in row['witnesses']]
 
 def selftest():
-    assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys())==2544 and len(COMPLEX_RECEIVERS)==11
+    assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys())==2549 and len(COMPLEX_RECEIVERS)==16
     assert not set(COMPLEX_RECEIVERS)&runtime_context().boxes.keys()
     count=0
-    for ident,w in cases():
+    for ident,w in cases("d4a")+cases("d4c"):
         p=COMPLEX_RECEIVERS[ident];pos=w['lower_position'];yaw=w['lower_rotation']
         a=PhysicalPart(('a',),w['lower'],Pose(pos,yaw));b=PhysicalPart(('b',),ident,Pose())
         r=analyze([a,b]);assert r['result']=='pass' and r['edges'][0]['centres_ldu']==w['centres'],ident
@@ -25,17 +25,17 @@ def selftest():
         assert analyze([gap,b])['result']!='pass' and not analyze([gap,b])['edges'],ident
         assert analyze([pen,b])['body_overlaps'],ident
         assert analyze([a,b,PhysicalPart(('c',),ident,Pose())])['body_overlaps'],ident
-        assert part_support(ident)['evidence']=='D4A verified complex receiver index'
+        assert part_support(ident)['evidence'] in ('D4A verified complex receiver index','D4C verified geometric receiver index')
         assert place_runtime(ident,Pose(rotation=(1,0,0,0,0,-1,0,1,0)),True) is None
         count+=1
-    assert count==11
-    print('DEV016D4A default graph PASS: 11 positives, 33 negatives, 11 unsupported orientation checks')
+    assert count==16
+    print('DEV016D4A/C default graph PASS: 16 positives, 48 negatives, 16 unsupported orientation checks')
 
-def check_cli(runtime,flat,workspace,template,full=False):
+def check_cli(runtime,flat,workspace,template,full=False,stage="d4a"):
     catalog=runtime/('assets/catalog.json' if flat else 'catalog/catalog.json')
     if json.loads(catalog.read_text())['source']['kind']!='official_release':
         return {'scope':'fixture_not_run','positive':0,'negative':0,'cli_calls':0}
-    selected=cases()
+    selected=cases(stage)
     if not full: selected=selected[:1]
     workspace.mkdir(parents=True,exist_ok=True)
     results={'scope':'actual_complex_receiver_runtime_cli','positive':0,'negative':0,'cli_calls':0}

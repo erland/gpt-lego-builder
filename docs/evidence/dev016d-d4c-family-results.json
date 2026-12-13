@@ -1,0 +1,1185 @@
+{
+  "source_commit": "07f3522f1a3f7d64a6c4890419b85ba8b912b7a0",
+  "ordinary_ci_run": 49093496608,
+  "ordinary_ci_job": 151015094170,
+  "source_run": 49093496634,
+  "source_job": 151015094316,
+  "source_artifact": 16667033878,
+  "source_record_digest_verified": true,
+  "summary": {
+    "candidate_ids": 5,
+    "candidate_inventory_units": 1,
+    "catalog_fingerprint": "sha256:dde1935ccdd429318addd47fd76dd4cdfecdd964b24e927a61cb628441403b0a",
+    "controls": {
+      "11609.dat": "geometric_receiver_candidate",
+      "20482.dat": "metadata_conflict",
+      "3024.dat": "geometric_receiver_candidate",
+      "3070b.dat": "geometric_receiver_candidate",
+      "32607.dat": "geometric_receiver_candidate",
+      "33291.dat": "geometric_receiver_candidate",
+      "43888.dat": "no_complete_geometric_mouth",
+      "44675.dat": "geometric_receiver_candidate",
+      "49307.dat": "geometric_receiver_candidate",
+      "6091.dat": "no_complete_geometric_mouth",
+      "6141.dat": "geometric_receiver_candidate",
+      "71075a.dat": "geometric_receiver_candidate",
+      "85861.dat": "geometric_receiver_candidate"
+    },
+    "d4a_record_sha256": "fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e",
+    "d4b_record_sha256": "f8cb80822edf6d94cc436664e0e5fc03b0e651adeea9c3d448282edbe88aa48e",
+    "geometry_archive_sha256": "5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241",
+    "production_profiles_added": 0,
+    "record_sha256": "436204a52b8dbd1a3dade61694d1c24ee503f6cd66e532bc9a8a3eb0d6ab75c7",
+    "scope": "offline_metadata_diagnostics_not_runtime",
+    "selected_ids": 15,
+    "selected_inventory_units": 445,
+    "shadow_commit": "9b1131fb1991f8c0bfc072325e4e12f6271aba35",
+    "status_counts": {
+      "geometric_receiver_candidate": 5,
+      "independent_reader_unresolved": 6,
+      "unresolved_evidence": 4
+    },
+    "weighted_status_counts": {
+      "geometric_receiver_candidate": 1,
+      "independent_reader_unresolved": 248,
+      "unresolved_evidence": 196
+    }
+  },
+  "candidate_profiles": {
+    "11301.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -80,
+              -4,
+              -20
+            ],
+            [
+              80,
+              27.966,
+              20
+            ]
+          ],
+          [
+            [
+              -64.944,
+              27.966,
+              -20
+            ],
+            [
+              64.944,
+              48,
+              20
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            -20,
+            48,
+            0
+          ],
+          [
+            0,
+            48,
+            0
+          ],
+          [
+            20,
+            48,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 17,
+          "centres": [
+            [
+              -20,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3023b.dat",
+          "lower_position": [
+            -10,
+            48,
+            0
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 48
+        }
+      ],
+      "inventory_units": 0
+    },
+    "6923.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -200.041,
+              0,
+              -80.063
+            ],
+            [
+              200.041,
+              8,
+              80.063
+            ]
+          ],
+          [
+            [
+              -180,
+              8,
+              -60
+            ],
+            [
+              180,
+              16,
+              60
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            -160,
+            16,
+            -40
+          ],
+          [
+            -160,
+            16,
+            -20
+          ],
+          [
+            -160,
+            16,
+            0
+          ],
+          [
+            -160,
+            16,
+            20
+          ],
+          [
+            -160,
+            16,
+            40
+          ],
+          [
+            -140,
+            16,
+            -40
+          ],
+          [
+            -140,
+            16,
+            -20
+          ],
+          [
+            -140,
+            16,
+            0
+          ],
+          [
+            -140,
+            16,
+            20
+          ],
+          [
+            -140,
+            16,
+            40
+          ],
+          [
+            -120,
+            16,
+            -40
+          ],
+          [
+            -120,
+            16,
+            -20
+          ],
+          [
+            -120,
+            16,
+            0
+          ],
+          [
+            -120,
+            16,
+            20
+          ],
+          [
+            -120,
+            16,
+            40
+          ],
+          [
+            -100,
+            16,
+            -40
+          ],
+          [
+            -100,
+            16,
+            -20
+          ],
+          [
+            -100,
+            16,
+            0
+          ],
+          [
+            -100,
+            16,
+            20
+          ],
+          [
+            -100,
+            16,
+            40
+          ],
+          [
+            -80,
+            16,
+            -40
+          ],
+          [
+            -80,
+            16,
+            -20
+          ],
+          [
+            -80,
+            16,
+            0
+          ],
+          [
+            -80,
+            16,
+            20
+          ],
+          [
+            -80,
+            16,
+            40
+          ],
+          [
+            -60,
+            16,
+            -40
+          ],
+          [
+            -60,
+            16,
+            -20
+          ],
+          [
+            -60,
+            16,
+            0
+          ],
+          [
+            -60,
+            16,
+            20
+          ],
+          [
+            -60,
+            16,
+            40
+          ],
+          [
+            -40,
+            16,
+            -40
+          ],
+          [
+            -40,
+            16,
+            -20
+          ],
+          [
+            -40,
+            16,
+            0
+          ],
+          [
+            -40,
+            16,
+            20
+          ],
+          [
+            -40,
+            16,
+            40
+          ],
+          [
+            -20,
+            16,
+            -40
+          ],
+          [
+            -20,
+            16,
+            -20
+          ],
+          [
+            -20,
+            16,
+            0
+          ],
+          [
+            -20,
+            16,
+            20
+          ],
+          [
+            -20,
+            16,
+            40
+          ],
+          [
+            0,
+            16,
+            -40
+          ],
+          [
+            0,
+            16,
+            -20
+          ],
+          [
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            16,
+            20
+          ],
+          [
+            0,
+            16,
+            40
+          ],
+          [
+            20,
+            16,
+            -40
+          ],
+          [
+            20,
+            16,
+            -20
+          ],
+          [
+            20,
+            16,
+            0
+          ],
+          [
+            20,
+            16,
+            20
+          ],
+          [
+            20,
+            16,
+            40
+          ],
+          [
+            40,
+            16,
+            -40
+          ],
+          [
+            40,
+            16,
+            -20
+          ],
+          [
+            40,
+            16,
+            0
+          ],
+          [
+            40,
+            16,
+            20
+          ],
+          [
+            40,
+            16,
+            40
+          ],
+          [
+            60,
+            16,
+            -40
+          ],
+          [
+            60,
+            16,
+            -20
+          ],
+          [
+            60,
+            16,
+            0
+          ],
+          [
+            60,
+            16,
+            20
+          ],
+          [
+            60,
+            16,
+            40
+          ],
+          [
+            80,
+            16,
+            -40
+          ],
+          [
+            80,
+            16,
+            -20
+          ],
+          [
+            80,
+            16,
+            0
+          ],
+          [
+            80,
+            16,
+            20
+          ],
+          [
+            80,
+            16,
+            40
+          ],
+          [
+            100,
+            16,
+            -40
+          ],
+          [
+            100,
+            16,
+            -20
+          ],
+          [
+            100,
+            16,
+            0
+          ],
+          [
+            100,
+            16,
+            20
+          ],
+          [
+            100,
+            16,
+            40
+          ],
+          [
+            120,
+            16,
+            -40
+          ],
+          [
+            120,
+            16,
+            -20
+          ],
+          [
+            120,
+            16,
+            0
+          ],
+          [
+            120,
+            16,
+            20
+          ],
+          [
+            120,
+            16,
+            40
+          ],
+          [
+            140,
+            16,
+            -40
+          ],
+          [
+            140,
+            16,
+            -20
+          ],
+          [
+            140,
+            16,
+            0
+          ],
+          [
+            140,
+            16,
+            20
+          ],
+          [
+            140,
+            16,
+            40
+          ],
+          [
+            160,
+            16,
+            -40
+          ],
+          [
+            160,
+            16,
+            -20
+          ],
+          [
+            160,
+            16,
+            0
+          ],
+          [
+            160,
+            16,
+            20
+          ],
+          [
+            160,
+            16,
+            40
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              -160,
+              16,
+              -40
+            ],
+            [
+              -160,
+              16,
+              -20
+            ],
+            [
+              -140,
+              16,
+              -40
+            ],
+            [
+              -140,
+              16,
+              -20
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            -150,
+            16,
+            -30
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 16
+        }
+      ],
+      "inventory_units": 0
+    },
+    "7212.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -60,
+              0,
+              -60
+            ],
+            [
+              60,
+              8,
+              60
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            -40,
+            8,
+            -20
+          ],
+          [
+            -40,
+            8,
+            0
+          ],
+          [
+            -40,
+            8,
+            20
+          ],
+          [
+            -20,
+            8,
+            -40
+          ],
+          [
+            -20,
+            8,
+            -20
+          ],
+          [
+            -20,
+            8,
+            0
+          ],
+          [
+            -20,
+            8,
+            20
+          ],
+          [
+            -20,
+            8,
+            40
+          ],
+          [
+            0,
+            8,
+            -40
+          ],
+          [
+            0,
+            8,
+            -20
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            8,
+            20
+          ],
+          [
+            0,
+            8,
+            40
+          ],
+          [
+            20,
+            8,
+            -40
+          ],
+          [
+            20,
+            8,
+            -20
+          ],
+          [
+            20,
+            8,
+            0
+          ],
+          [
+            20,
+            8,
+            20
+          ],
+          [
+            20,
+            8,
+            40
+          ],
+          [
+            40,
+            8,
+            -20
+          ],
+          [
+            40,
+            8,
+            0
+          ],
+          [
+            40,
+            8,
+            20
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              -40,
+              8,
+              -20
+            ],
+            [
+              -40,
+              8,
+              0
+            ],
+            [
+              -20,
+              8,
+              -20
+            ],
+            [
+              -20,
+              8,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            -30,
+            8,
+            -10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8
+        }
+      ],
+      "inventory_units": 0
+    },
+    "8491.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -14,
+              0,
+              -14
+            ],
+            [
+              14,
+              8,
+              14
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 1,
+          "centres": [
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3022.dat",
+          "lower_position": [
+            10,
+            8,
+            10
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 8
+        }
+      ],
+      "inventory_units": 0
+    },
+    "88930.dat": {
+      "profile": {
+        "boxes": [
+          [
+            [
+              -40,
+              -16.001,
+              -6.441
+            ],
+            [
+              40,
+              -11.16907,
+              20
+            ]
+          ],
+          [
+            [
+              -40,
+              -11.16907,
+              -20
+            ],
+            [
+              40,
+              0,
+              20
+            ]
+          ]
+        ],
+        "seats": [
+          [
+            -20,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            0,
+            0
+          ]
+        ]
+      },
+      "witnesses": [
+        {
+          "attempts": 17,
+          "centres": [
+            [
+              -20,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "checks": {
+            "duplicate": "fail",
+            "gap": "fail",
+            "penetration": "fail",
+            "seated": "pass"
+          },
+          "lower": "3023b.dat",
+          "lower_position": [
+            -10,
+            0,
+            0
+          ],
+          "lower_rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "plane": 0
+        }
+      ],
+      "inventory_units": 1
+    }
+  },
+  "reader_issues": [
+    {
+      "id": "98138.dat",
+      "inventory_units": 238,
+      "path": "parts/s/98138s02.dat",
+      "line": 12,
+      "reference": "stud4o.dat",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "class": "orthogonal_reflection"
+    },
+    {
+      "id": "77813.dat",
+      "inventory_units": 0,
+      "path": "parts/s/98138s02.dat",
+      "line": 12,
+      "reference": "stud4o.dat",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "class": "orthogonal_reflection"
+    },
+    {
+      "id": "7836.dat",
+      "inventory_units": 0,
+      "path": "parts/s/7836s01.dat",
+      "line": 11,
+      "reference": "stud4o.dat",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "class": "orthogonal_reflection"
+    },
+    {
+      "id": "32828.dat",
+      "inventory_units": 10,
+      "path": "parts/32828.dat",
+      "line": 16,
+      "reference": "stud4o.dat",
+      "matrix": [
+        -1,
+        0,
+        0,
+        0,
+        -1.25,
+        0,
+        0,
+        0,
+        1
+      ],
+      "class": "scaled_or_sheared"
+    },
+    {
+      "id": "7249.dat",
+      "inventory_units": 0,
+      "path": "parts/7249.dat",
+      "line": 47,
+      "reference": "stug3-1x3.dat",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        -2.85,
+        0,
+        0,
+        0,
+        1
+      ],
+      "class": "scaled_or_sheared"
+    },
+    {
+      "id": "8235.dat",
+      "inventory_units": 0,
+      "path": "parts/s/8235s01.dat",
+      "line": 24,
+      "reference": "stug3-1x3.dat",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        -1.25,
+        0,
+        0,
+        0,
+        1
+      ],
+      "class": "scaled_or_sheared"
+    }
+  ],
+  "inherited_connector_semantics": {
+    "stud4o": {
+      "gender": "F",
+      "sections": [
+        [
+          "R",
+          6,
+          4
+        ]
+      ],
+      "caps": "a",
+      "mirror": "cor",
+      "scale": "YOnly",
+      "source": "p/stud4o.dat:8"
+    },
+    "stug3_1x3": {
+      "gender": "M",
+      "sections": [
+        [
+          "R",
+          4,
+          4
+        ]
+      ],
+      "caps": "one",
+      "mirror": "cor",
+      "scale": "YOnly",
+      "source": "p/stud3.dat:8",
+      "connector_count": 3
+    }
+  },
+  "graph_witness_failures": [
+    {
+      "id": "24309.dat",
+      "inventory_units": 196,
+      "seat": [
+        0,
+        24,
+        -10
+      ],
+      "plane": 24
+    },
+    {
+      "id": "6216.dat",
+      "inventory_units": 0,
+      "seat": [
+        0,
+        48,
+        0
+      ],
+      "plane": 48
+    },
+    {
+      "id": "7610.dat",
+      "inventory_units": 0,
+      "seat": [
+        0,
+        8,
+        0
+      ],
+      "plane": 8
+    },
+    {
+      "id": "80677.dat",
+      "inventory_units": 0,
+      "seat": [
+        0,
+        8,
+        0
+      ],
+      "plane": 8
+    }
+  ],
+  "graph_witness_probe": "single_stud_fixture_unit_pass_actual_source_pending",
+  "candidate_seats": 113,
+  "index_sha256": "4e0a3446d1d2b9b9f8a9968fb5d7873e56c1f0d18be6f594e37be86177e8fd79",
+  "index_bytes": 2755,
+  "local_runtime": {
+    "all_complex_planes_positive": 16,
+    "all_complex_negative": 48,
+    "all_complex_unsupported_orientation": 16,
+    "new_cli_positive": 5,
+    "new_cli_negative": 15,
+    "new_cli_entrypoint_calls": 40,
+    "prior_receiver_planes": 710,
+    "prior_mechanical_poses": 1779,
+    "prior_mechanical_negative_checks": 3558,
+    "prior_wheel_cases": 12
+  },
+  "expected_active_exact_ids": 2549,
+  "expected_inventory_exact_id_support_units": 6588,
+  "physical_acceptance": "not_run",
+  "new_package_ci": "pending"
+}

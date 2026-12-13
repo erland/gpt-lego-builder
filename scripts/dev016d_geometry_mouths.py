@@ -22,7 +22,7 @@ from dev016b_stud_compiler import feature_record, xyz
 from dev016d_complex_receivers import bearing, mouth, raw_agrees, refined_profile, weights
 from dev016d_multilevel_seats import GEOMETRY_SHA, verify_cover
 from dev016d_receiver_compiler import prove_planes
-from connection_profiles import COMPLEX_RECEIVERS
+from connection_profiles import D4A_COMPLEX_RECEIVERS
 from read_shadow_connectors import Reader
 
 D4A_RECORD = 'fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e'
@@ -190,7 +190,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,research):
     require(digest(prior)==D4A_RECORD,'D4A source record drift')
     selected={k for k,v in prior.items() if v['status'] in TARGET_STATUS}
     controls={k for k,v in prior.items() if v['status']=='scoped_receiver_candidate'}
-    require(len(selected)==48 and len(controls)==13 and not selected&COMPLEX_RECEIVERS.keys(),'D4B scope drift')
+    require(len(selected)==48 and len(controls)==13 and not selected&D4A_COMPLEX_RECEIVERS.keys(),'D4B scope drift')
     w=weights(snapshot);require(sum(w[k] for k in selected)==500,'weighted gap drift')
     parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir);records={}
     with ZipFile(archive) as gz,ZipFile(shadow) as sz:

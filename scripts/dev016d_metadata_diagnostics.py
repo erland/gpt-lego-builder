@@ -20,8 +20,8 @@ from dev016b_stud_compiler import feature_record, xyz
 from dev016d_complex_receivers import refined_profile, weights
 from dev016d_geometry_mouths import D4A_RECORD, geometric_mouths, no_conflict
 from dev016d_multilevel_seats import GEOMETRY_SHA, verify_cover
-from dev016d_receiver_compiler import prove_planes
-from connection_profiles import COMPLEX_RECEIVERS, TOL
+from dev016d_receiver_compiler import prove_planes, checked_profile
+from connection_profiles import D4A_COMPLEX_RECEIVERS, active_supplier, TOL
 from read_shadow_connectors import Reader, numbers
 
 D4B_RECORD = 'f8cb80822edf6d94cc436664e0e5fc03b0e651adeea9c3d448282edbe88aa48e'
@@ -141,7 +141,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,research):
     selected={k for k,v in b.items() if v['status'] in TARGET}-controls
     w=weights(snapshot)
     require(len(selected)==15 and sum(w[k] for k in selected)==445 and len(controls)==13,'scope drift')
-    require(not selected&COMPLEX_RECEIVERS.keys(),'previously active target')
+    require(not selected&D4A_COMPLEX_RECEIVERS.keys(),'previously active target')
     parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir);records={}
     with ZipFile(archive) as gz,ZipFile(shadow) as sz:
         require(sz.comment.decode('ascii')==PIN,'Shadow drift')
@@ -171,6 +171,57 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,research):
     write_json(research/'d4c-metadata-diagnostics.json',records)
     write_json(research/'d4c-metadata-summary.json',summary)
     print('DEV016D4C_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
+    # Exact replay of the previously verified five candidates, not a new
+    # automatically admitted result from the isolated-seat experiment.
+    require(summary['record_sha256']=='436204a52b8dbd1a3dade61694d1c24ee503f6cd66e532bc9a8a3eb0d6ab75c7','D4C record drift')
+    index={'format':'scoped-complex-upright-receivers-v1','catalog_fingerprint':CATALOG_PIN,
+           'geometry_archive_sha256':GEOMETRY_SHA,'source_record_sha256':summary['record_sha256'],
+           'profiles':{k:records[k]['profile'] for k in sorted(approved)}}
+    raw=json.dumps(index,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    require((Path(__file__).resolve().parents[1]/'catalog/verified-geometric-receivers.json').read_bytes()==raw,'D4C exact committed index differs from source replay')
+    (research/'d4c-prepared-geometric-receivers.json').write_bytes(raw)
+    probe_single_stud(records,selected,archive,research)
+
+
+def single_stud_reference():
+    # Known existing source-bound 1x1 plate; a test fixture, never a part exception.
+    supplier=active_supplier('3024.dat')
+    require(len(supplier.studs)==1 and supplier.studs[0].anchor==(0,0,0)
+            and supplier.studs[0].outward==(0,-1,0),'single stud fixture drift')
+    return {'3024.dat':supplier}
+
+
+def probe_single_stud(records, selected, archive, research):
+    # Re-expand only graph failures whose complete geometric and metadata
+    # evidence already passed. No source-reader issue or tolerance waiver.
+    targets={k for k in selected if records[k]['status']=='unresolved_evidence'
+             and records[k].get('detail','').startswith('no graph witness with negative checks on plane ')}
+    require(len(targets)==4,'isolated seat study partition drift')
+    result={}
+    with ZipFile(archive) as gz:
+        names=members(gz,'ldraw/',2*1024*1024*1024)
+        for k in sorted(targets):
+            row=records[k]; seats=tuple(tuple(d['seat']) for d in row['decisions'] if d['after'])
+            require(seats and not row['reader_issues'],'unresolved input to witness probe')
+            faces,hashes=source_faces(gz,names,k)
+            require(hashes==row['geometry_hashes'],'source dependencies changed')
+            mouths=geometric_mouths(faces)
+            require(all(p in mouths for p in seats),'mouth replay drift')
+            profile,measure=refined_profile(faces,seats)
+            require(verify_cover(faces,profile.boxes),'body cover mismatch')
+            try:
+                witnesses=prove_planes(k,profile,reference_suppliers=single_stud_reference())
+            except ValueError as exc:
+                result[k]={'status':'no_single_stud_witness','detail':str(exc),'inventory_units':row['inventory_units']}
+                continue
+            result[k]={'status':'single_stud_receiver_candidate','profile':{'seats':profile.seats,'boxes':profile.boxes},
+                       'witnesses':witnesses,'body_measure':measure,'geometry_hashes':hashes,'inventory_units':row['inventory_units']}
+    approved=[v for v in result.values() if v['status']=='single_stud_receiver_candidate']
+    summary={'scope':'offline_alternative_reference_only','selected_ids':len(targets),'selected_inventory_units':sum(records[k]['inventory_units'] for k in targets),
+             'candidate_ids':len(approved),'candidate_inventory_units':sum(v['inventory_units'] for v in approved),'record_sha256':digest(result),'production_profiles_added':0}
+    write_json(research/'d4c-single-stud-evidence.json',result)
+    write_json(research/'d4c-single-stud-summary.json',summary)
+    print('DEV016D4C_SINGLE_STUD_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
 
 
 def selftest():
@@ -215,7 +266,17 @@ def selftest():
                 assert d['path']==path and d['line']==1 and source['resolved_child']=='p/fixture.dat'
                 assert source['transform']['class']==expected and len(source['child_connectors'])==1
                 assert reader.read(path)==(rows,issues)
-    print('DEV016D4C metadata provenance and transform diagnostics PASS')
+    # Isolated nominal seat: larger reference plates collide with unlisted
+    # studs; the already reviewed one-stud plate must still pass all negatives.
+    profile=checked_profile([(0,8,0)],[((-40,0,-40),(40,8,40))])
+    try:
+        prove_planes('candidate.dat',profile)
+    except ValueError as exc:
+        assert str(exc).startswith('no graph witness')
+    else:
+        raise AssertionError('multi-stud reference unexpectedly admitted')
+    assert prove_planes('candidate.dat',profile,reference_suppliers=single_stud_reference())[0]['checks']=={'seated':'pass','gap':'fail','penetration':'fail','duplicate':'fail'}
+    print('DEV016D4C metadata provenance, transform diagnostics and isolated seat fixture PASS')
 
 
 if __name__=='__main__':

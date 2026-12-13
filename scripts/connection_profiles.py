@@ -17,7 +17,8 @@ from types import MappingProxyType
 
 BASE_PROFILE_VERSION = "basic-stud-seating-v1"
 LEGACY_PROFILE_VERSION = "standard-stud-wheel-generated-receivers-v7"
-PROFILE_VERSION = "standard-stud-wheel-complex-receivers-v10"
+PROFILE_VERSION = "standard-stud-wheel-geometric-receivers-v11"
+GEOMETRIC_RECEIVER_SHA256 = "4e0a3446d1d2b9b9f8a9968fb5d7873e56c1f0d18be6f594e37be86177e8fd79"
 COMPLEX_RECEIVER_SHA256 = "ca1edb8788ea744a55e35615d2b336c0bf3f657f6e35a90d0f6a76a6f5b86ee8"
 SUPPLIER_INDEX_SHA256 = "c6ba73050c8304c8bb5e16f6d591f1cedb1e2573e8b9cd3e882da4863d28f557"
 GENERATED_RECEIVER_SHA256 = "378215525943b21ff8986e8d5251f9ed483c9a1ac2e0361d52ec10a299d37bb4"
@@ -517,19 +518,25 @@ ACTIVE_PART_IDS=BASELINE_ACTIVE_IDS|frozenset(ACTIVE_SUPPLIERS)
 SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(ACTIVE_SUPPLIERS.keys()-BASELINE_ACTIVE_IDS)
 
 
-def load_complex_receivers(root=Path(__file__).resolve().parents[1]):
-    raw=resource_path(root,"catalog/verified-complex-receivers.json").read_bytes()
-    if sha256(raw).hexdigest()!=COMPLEX_RECEIVER_SHA256:
+def load_complex_receivers(root=Path(__file__).resolve().parents[1], *, filename="verified-complex-receivers.json", expected_sha=COMPLEX_RECEIVER_SHA256,
+                           source_sha="fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e", count=11):
+    raw=resource_path(root,"catalog/"+filename).read_bytes()
+    if sha256(raw).hexdigest()!=expected_sha:
         raise ValueError("Complex receiver index digest mismatch")
     d=json.loads(raw)
     if (d["format"]!="scoped-complex-upright-receivers-v1" or d["catalog_fingerprint"]!=SHADOW_CATALOG_FINGERPRINT
             or d["geometry_archive_sha256"]!="5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241"
-            or d["source_record_sha256"]!="fbdeb1cf0ddedbc3d27f7e4dbe35d754980e3c025b4f937ae791b892903a2b8e"
-            or len(d["profiles"])!=11 or set(d["profiles"])&ACTIVE_PART_IDS):
+            or d["source_record_sha256"]!=source_sha
+            or len(d["profiles"])!=count or set(d["profiles"])&ACTIVE_PART_IDS):
         raise ValueError("Complex receiver index provenance or partition mismatch")
     return checked_receiver_rows(d["profiles"])
 
-COMPLEX_RECEIVERS=load_complex_receivers()
+D4A_COMPLEX_RECEIVERS=load_complex_receivers()
+GEOMETRIC_RECEIVERS=load_complex_receivers(filename="verified-geometric-receivers.json", expected_sha=GEOMETRIC_RECEIVER_SHA256,
+    source_sha="436204a52b8dbd1a3dade61694d1c24ee503f6cd66e532bc9a8a3eb0d6ab75c7", count=5)
+if D4A_COMPLEX_RECEIVERS.keys()&GEOMETRIC_RECEIVERS.keys():
+    raise ValueError("Overlapping complex receiver indexes")
+COMPLEX_RECEIVERS=MappingProxyType({**D4A_COMPLEX_RECEIVERS,**GEOMETRIC_RECEIVERS})
 SCOPED_STUD_IDS=ACTIVE_PART_IDS|frozenset(COMPLEX_RECEIVERS)
 SOURCE_BOUND_PARTS=SOURCE_BOUND_PARTS|frozenset(COMPLEX_RECEIVERS)
 
@@ -705,7 +712,7 @@ def part_support(ident):
     if ident in COMPLEX_RECEIVERS:
         p=COMPLEX_RECEIVERS[ident]
         result={"part_id":ident,"status":"supported_in_scope","kind":"standard_stud_bottom_receiver_only",
-                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D4A verified complex receiver index",
+                "catalog_fingerprint":SHADOW_CATALOG_FINGERPRINT,"evidence":"D4C verified geometric receiver index" if ident in GEOMETRIC_RECEIVERS else "D4A verified complex receiver index",
                 "body_boxes_ldu":p.boxes,"bottom_seats_ldu":p.seats,
                 "seating_planes_ldu":sorted({v[1] for v in p.seats}),
                 "orientations":"upright cardinal yaw only","limitations":"only listed bottom seats; no top/side attachment or physical retention proof"}
