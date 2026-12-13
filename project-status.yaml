@@ -1500,7 +1500,17 @@ practical_connection_coverage:
     d4b_source_control_ids: 13
     d4b_local_test: pass_closed_round_square_walls_rim_gap_obstruction_and_metadata_conflict
     d4b_production_profiles_added: 0
-    remaining: diagnose_general_source_reader_and_metadata_conflict_classes_then_weighted_gap_and_variant_identity
+    d4c_status: metadata_provenance_and_source_diagnostics_implemented_local_unit_pass_source_ci_pending
+    d4c_d4b_completion_verified_commit: b0d67413853cecf60b7d49ecd5021a0f79120046
+    d4c_d4b_completion_ci_run: 49091044413
+    d4c_d4b_completion_source_run: 49091044427
+    d4c_selected_ids: 15
+    d4c_selected_inventory_units: 445
+    d4c_controls: 13
+    d4c_scope: offline_exact_primitive_observation_and_affine_source_diagnostics
+    d4c_local_test: pass_metadata_provenance_and_reader_omission_diagnostics
+    d4c_production_profiles_added: 0
+    remaining: d4c_actual_source_diagnostics_and_candidate_acceptance_then_remaining_weighted_gaps
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
