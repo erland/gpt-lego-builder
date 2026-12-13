@@ -1790,7 +1790,19 @@ practical_connection_coverage:
     d5b_source_result: pass_69_controls_zero_new_candidates
     d5b_production_profiles_added: 0
     d5b_release_authorization: false
-    remaining: d5c_bounded_cross_section_mesh_topology_and_metadata_root_cause_study_then_other_weighted_mechanical_gaps
+    d5c_status: in_progress_source_diagnostic_verification
+    d5c_diagnostic_commit: fc43e487f5fd5f0c26fa0dc4db36d2ce8bb06780
+    d5c_scope: same_frozen_470_targets_and_69_reviewed_controls
+    d5c_diagnostics:
+      - all_three_cross_sections_sixteen_rays_local_bounds_and_core_obstruction
+      - exact_rational_edge_incidence_and_collinear_subdivision_no_welding
+      - strict_metadata_predicate_failure_reasons
+    d5c_d5b_record_digest_must_match: 097185f504e0fa56c98e6bb32e41da7eab4cfb7497f001274ae4caf0a22786d3
+    d5c_production_profiles_added: 0
+    d5c_threshold_changes: false
+    d5c_ci: pending
+    d5c_source_yield: not_yet_verified
+    remaining: d5c_verify_source_diagnostics_then_correct_only_proven_representation_equivalence_or_prioritize_other_weighted_mechanical_gaps
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
