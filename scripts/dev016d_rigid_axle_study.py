@@ -9,7 +9,8 @@ engagement interval. No new nominal clearance or elastic allowance.
 import argparse
 from collections import Counter, defaultdict
 import json
-from math import sqrt
+from math import sqrt, pi
+from fractions import Fraction
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -22,7 +23,7 @@ from dev016a_normalize import digest
 from dev016b_bottom_seats import source_faces, same, EPS, clip_polygon
 from dev016b_stud_compiler import feature_record, xyz
 from dev016c_technic_axles import (SLOPE, axle_interface, axle_proof, hole_proof,
-    pair_witness, section_signature, local_faces, bounds)
+    pair_witness, section_signature, local_faces, bounds, section_segments, ray_radius, cross_intrusion)
 from dev016d_complex_receivers import weights
 from dev016d_mechanical_graph import node
 from dev016d_mechanical_seats import rotate_at_opening
@@ -131,6 +132,94 @@ def mesh_axle(faces,hashes,f,axis,lengths):
     return None,'no_continuous_centered_engagement'
 
 
+def metadata_failures(f,role):
+    """Explain the existing predicate, never reinterpret a feature."""
+    s=f.get('sections',[])
+    failures=[]
+    checks={
+        'kind_role': f.get('kind')==('axle' if role=='male' else 'axle_hole') and f.get('role')==role,
+        'authored_confidence': f.get('source') in ('ldcad_shadow','ldcad_inline') and f.get('confidence')==1,
+        'unoccupied_ungrouped': not f.get('occupied') and not f.get('group'),
+        'caps': f.get('caps')=='none',
+        'freedoms': set(f.get('freedoms',[]))=={'rotate','slide'},
+        'single_section': len(s)==1,
+        'centered_male': role!='male' or f.get('centered'),
+    }
+    if len(s)==1:
+        shape,radius,length,flexible=s[0]
+        checks.update(shape=shape=='axle',radius=abs(radius-6)<=EPS,rigid=not flexible,
+                      length=10<=length<=400 and abs(length/10-round(length/10))<1e-6)
+    failures=[k for k,v in checks.items() if not v]
+    require(bool(failures)!=bool(axle_interface(f,role)),'metadata diagnostic disagrees with gate')
+    return failures
+
+
+def section_diagnostics(local,length):
+    """All slices and both cardinal and diagonal ray sets, no new roll."""
+    samples=[]
+    for y in (length*.15,length*.5,length*.85):
+        segs=list(section_segments(local,y))
+        r=[ray_radius(segs,k*pi/8) for k in range(16)]
+        samples.append({'axial':y,'rays_22_5_degrees':[None if v is None else round(v,6) for v in r]})
+    return {'local_bounds':bounds(local),'samples':samples,
+            'cardinal_section_pass':section_signature(local,length,'female')[0],
+            'cardinal_core_obstructed':cross_intrusion(local,length),
+            'diagonal_core_obstructed':cross_intrusion(local,length,pi/4)}
+
+
+def topology_diagnostics(faces):
+    """Compare exact edge incidence before and after collinear subdivision.
+
+    No vertex welding, coordinate rounding, face removal or mesh repair.
+    Only unmatched edges are split at existing unmatched-edge endpoints.
+    Binary float coordinates are converted exactly to rationals. A negative
+    result is not proof of a physical gap; budget exhaustion is inconclusive.
+    """
+    exact=[tuple(tuple(Fraction(v) for v in p) for p in tri) for tri in faces]
+    edges=defaultdict(list)
+    for i,tri in enumerate(exact):
+        if len(set(tri))!=3:
+            return {'classification':'degenerate_triangle'}
+        a,b,c=tri
+        u=tuple(y-x for x,y in zip(a,b));v=tuple(y-x for x,y in zip(a,c))
+        if all(u[j]*v[k]==u[k]*v[j] for j,k in ((0,1),(0,2),(1,2))):
+            return {'classification':'degenerate_triangle'}
+        for a,b in zip(tri,tri[1:]+tri[:1]):
+            edges[tuple(sorted((a,b)))].append(i)
+    counts=Counter(map(len,edges.values()))
+    out={'edge_incidence':dict(sorted(counts.items()))}
+    if not edges or any(n>2 for n in counts):
+        return {**out,'classification':'nonmanifold_or_empty'}
+    boundary=[edge for edge,ids in edges.items() if len(ids)==1]
+    vertices=sorted({p for edge in boundary for p in edge})
+    if len(boundary)*len(vertices)>2_000_000:
+        return {**out,'classification':'diagnostic_budget_exceeded'}
+    refined=defaultdict(list)
+    for edge,ids in edges.items():
+        a,b=edge
+        if len(ids)==2:
+            refined[edge].extend(ids);continue
+        d=tuple(y-x for x,y in zip(a,b));j=next(i for i in range(3) if d[i])
+        cuts=[(Fraction(0),a),(Fraction(1),b)]
+        for p in vertices:
+            t=(p[j]-a[j])/d[j]
+            if 0<t<1 and all(p[k]==a[k]+t*d[k] for k in range(3)):
+                cuts.append((t,p))
+        cuts.sort()
+        for (_,p),(_,q) in zip(cuts,cuts[1:]):
+            refined[tuple(sorted((p,q)))].extend(ids)
+    out['subdivided_edge_incidence']=dict(sorted(Counter(map(len,refined.values())).items()))
+    if any(len(ids)!=2 or ids[0]==ids[1] for ids in refined.values()):
+        return {**out,'classification':'unresolved_edge_incidence'}
+    adj=defaultdict(set)
+    for i,j in refined.values(): adj[i].add(j);adj[j].add(i)
+    seen={0};todo=[0]
+    while todo:
+        for i in adj[todo.pop()]-seen: seen.add(i);todo.append(i)
+    return {**out,'classification':('disconnected' if len(seen)!=len(faces) else
+                                    'exact_subdivision_closes_incidence' if boundary else 'closed_exact_incidence')}
+
+
 def source_box(role,p):
     if role=='male':
         l=p['length']/2
@@ -138,7 +227,7 @@ def source_box(role,p):
     return frame_box(p['opening'],p['insertion_axis'],p['bounds'])
 
 
-def compile_id(ident,role,parts,gz,names,lengths,control):
+def compile_id(ident,role,parts,gz,names,lengths,control,diagnostic=None):
     g=parts.geometry(ident.removesuffix('.dat'))
     require(g.complete and g.bounds and str(g.connection_metadata.coverage)=='complete','partial geometry or metadata')
     features=list(map(feature_record,g.connection_metadata.features))
@@ -146,6 +235,11 @@ def compile_id(ident,role,parts,gz,names,lengths,control):
         family='rigid_single_section_axle' if role=='male' else 'keyed_receiver'
         require(classify({'status':'mechanical_candidate','mechanical_features':[f for f in features if f['kind'] in MECHANICAL]})==family,'fresh source family drift')
     fs=[f for f in features if axle_interface(f,role)]
+    if diagnostic is not None:
+        kind='axle' if role=='male' else 'axle_hole'
+        diagnostic['metadata']=[{'feature':f,'failed_gates':metadata_failures(f,role)}
+                                for f in features if f.get('kind')==kind]
+        diagnostic['interfaces']=[]
     if not fs: return {'status':'outside_strict_metadata_scope','observations':[]},[]
     faces,hashes=source_faces(gz,names,ident)
     b=tuple(tuple(fn(p[i] for tri in faces for p in tri) for i in range(3)) for fn in (min,max))
@@ -172,6 +266,19 @@ def compile_id(ident,role,parts,gz,names,lengths,control):
             except ValueError as exc:
                 proof=None;method=str(exc)[:120]
             obs.append({'entry':entry,'axis':direction,'length':l,'reason':method})
+            if diagnostic is not None and not proof:
+                d={'entry':entry,'axis':direction,'length':l,'reason':method}
+                try:
+                    origin=add(entry,scale(direction,-l/2)) if role=='male' else entry
+                    local=local_faces(faces,origin,direction)
+                    d['local_bounds']=bounds(local)
+                    if role=='female' and method=='not_keyed_cross_section':
+                        d['section']=section_diagnostics(local,l)
+                    if role=='male' and method=='not_closed_connected_mesh':
+                        d['topology']=topology_diagnostics(local)
+                except (ValueError,ArithmeticError) as exc:
+                    d['diagnostic_error']=str(exc)[:180]
+                diagnostic['interfaces'].append(d)
             if proof: proofs.append(proof)
     if proofs and not all(same_box(source_box(role,proofs[0]),source_box(role,p)) for p in proofs):
         return {'status':'inconsistent_source_envelopes','observations':obs},[]
@@ -210,7 +317,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
     require(len(active)==2672 and sum(w[k] for k in active)==7032,'baseline drift')
     selected={k for ids in scope['targets'].values() for k in ids};controls={k for ids in scope['controls'].values() for k in ids}
     require(len(selected)==470 and sum(w[k] for k in selected)==923 and not selected&active and len(controls)==69 and controls<=active,'scope partition drift')
-    parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir);records={};refs={'male':{},'female':{}};candidates={'male':{},'female':{}}
+    parts=Parts(parts_list);parts.add_connection_shadow(shadow_dir);records={};diagnostics={};refs={'male':{},'female':{}};candidates={'male':{},'female':{}}
     with ZipFile(archive) as gz,ZipFile(shadow) as sz:
         require(sz.comment.decode('ascii')==PIN,'Shadow drift');names=members(gz,'ldraw/',2*1024*1024*1024)
         for role in ('female','male'):
@@ -223,10 +330,12 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
         for role in ('male','female'):
             for i,k in enumerate(scope['targets'][role]):
                 if i%16==0: clear_part_geometry_cache(parts)
-                try: row,proofs=compile_id(k,role,parts,gz,names,lengths,False)
+                diagnostic={}
+                try: row,proofs=compile_id(k,role,parts,gz,names,lengths,False,diagnostic)
                 except (ValueError,KeyError,AssertionError,UnicodeError,RuntimeError) as exc:
                     row={'status':'unresolved_evidence','detail':str(exc)[:180]};proofs=[]
                 records[k]={**row,'role':role,'control':False,'inventory_units':w[k]}
+                diagnostics[k]={**diagnostic,'role':role,'status':row['status'],'inventory_units':w[k]}
                 if proofs: candidates[role][k]=proofs
     accepted={}
     for role,rows in candidates.items():
@@ -251,6 +360,32 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,output):
              'production_profiles_added':0}
     write_json(output/'d5b-rigid-evidence.json',{'records':records,'accepted':accepted});write_json(output/'d5b-rigid-summary.json',summary)
     print('DEV016D5B_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
+    require(summary['record_sha256']=='097185f504e0fa56c98e6bb32e41da7eab4cfb7497f001274ae4caf0a22786d3',
+            'D5B evidence changed during diagnostic-only replay')
+    require(set(diagnostics)==selected,'diagnostic coverage drift')
+    counts=Counter();units=Counter()
+    for row in diagnostics.values():
+        labels=set()
+        for f in row.get('metadata',[]):
+            if row['status']=='outside_strict_metadata_scope':
+                labels.update('metadata:'+k for k in f['failed_gates'])
+        for d in row.get('interfaces',[]):
+            if 'topology' in d: labels.add('topology:'+d['topology']['classification'])
+            if 'section' in d:
+                s=d['section']
+                labels.add('section:cardinal_core_obstructed' if s['cardinal_core_obstructed'] else 'section:cardinal_core_clear')
+                labels.add('section:diagonal_core_obstructed' if s['diagonal_core_obstructed'] else 'section:diagonal_core_clear')
+            if 'diagnostic_error' in d: labels.add('diagnostic_error')
+        for label in labels:
+            counts[label]+=1;units[label]+=row['inventory_units']
+    diagnostic_summary={'scope':'D5C diagnostics only; nonexclusive labels, no acceptance changes',
+                        'selected_ids':len(diagnostics),'selected_inventory_units':sum(w[k] for k in diagnostics),
+                        'd5b_record_sha256':summary['record_sha256'],'diagnostic_sha256':digest(diagnostics),
+                        'label_counts':dict(sorted(counts.items())),'label_inventory_units':dict(sorted(units.items())),
+                        'production_profiles_added':0}
+    write_json(output/'d5c-root-cause-evidence.json',diagnostics)
+    write_json(output/'d5c-root-cause-summary.json',diagnostic_summary)
+    print('DEV016D5C_SUMMARY '+json.dumps(diagnostic_summary,sort_keys=True,separators=(',',':')))
 
 
 def selftest():
@@ -270,6 +405,29 @@ def selftest():
     assert not closed_connected(faces[:-1]) and not mesh_axle(faces[:-1],{},f,(0,1,0),[20])[0]
     assert not continuous_bearing([t for i,t in enumerate(faces) if i not in (0,1,60,61)],10,30)
     assert not mesh_axle(faces,{},f,(0,1,0),[50])[0]
+    assert topology_diagnostics(faces)['classification']=='closed_exact_incidence'
+    assert topology_diagnostics(faces[:-1])['classification']=='unresolved_edge_incidence'
+    # Subdivide one triangle edge exactly, leaving the neighbouring triangle unchanged.
+    # Integer-coordinate tetrahedron avoids rounding ambiguity in the test fixture.
+    a,b,c,d=(0,0,0),(2,0,0),(0,2,0),(0,0,2)
+    tetra=[(a,b,c),(a,d,b),(a,c,d),(b,d,c)]
+    mid=(1,0,0)
+    split=[(a,mid,c),(mid,b,c)]+tetra[1:]
+    assert not closed_connected(split)
+    assert topology_diagnostics(split)['classification']=='exact_subdivision_closes_incidence'
+    assert topology_diagnostics(split[:-1])['classification']=='unresolved_edge_incidence'
+    assert topology_diagnostics(tetra+tetra)['classification']=='nonmanifold_or_empty'
+    remote=[tuple(tuple(v+10 for v in p) for p in tri) for tri in tetra]
+    assert topology_diagnostics(tetra+remote)['classification']=='disconnected'
+    meta={'kind':'axle_hole','role':'female','source':'ldcad_shadow','confidence':1,
+          'occupied':False,'group':None,'caps':'none','freedoms':['rotate','slide'],
+          'sections':[['axle',6,20,False]],'centered':False}
+    assert metadata_failures(meta,'female')==[]
+    assert metadata_failures(dict(meta,caps='one'),'female')==['caps']
+    assert metadata_failures(dict(meta,sections=[['axle',6,20,True]]),'female')==['rigid']
+    sd=section_diagnostics(faces,40)
+    assert len(sd['samples'])==3 and all(len(row['rays_22_5_degrees'])==16 for row in sd['samples'])
+    print('DEV016D5C metadata, section diagnostics and exact edge subdivision tests PASS')
     # Existing real compact pair: exercises the same graph with no new index.
     ctx=runtime_context();mid,hid=next((m,h) for (m,h),rows in ctx.pairs.items() if any(r[0]=='axle' for r in rows))
     family,m,h,row=next(r for r in ctx.pairs[mid,hid] if r[0]=='axle')
