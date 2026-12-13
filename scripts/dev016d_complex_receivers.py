@@ -23,7 +23,7 @@ from dev016d_multilevel_seats import GEOMETRY_SHA, derive_boxes, verify_cover
 from dev016d_receiver_compiler import checked_profile, prove_planes, full_targets
 from read_shadow_connectors import Reader
 from connection_profiles import ACTIVE_PART_IDS
-from mechanical_profiles import runtime_context
+from dev016d_mechanical_graph import d3c_context
 
 FAMILY = re.compile(r"^(?:Slope Brick|Brick|Plate|Tile)\b.*\b(?:Round|Curved)\b", re.I)
 # Existing geometrically checked ordinary receivers, not approval exceptions.
@@ -31,7 +31,7 @@ CONTROLS = {"3070b.dat", "3024.dat"}
 
 
 def active_ids():
-    return set(ACTIVE_PART_IDS) | set(runtime_context().boxes)
+    return set(ACTIVE_PART_IDS) | set(d3c_context().boxes)
 
 
 def weights(snapshot):
