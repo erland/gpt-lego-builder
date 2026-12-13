@@ -37,6 +37,27 @@ def envelope(boxes):
             tuple(max(b[1][i] for b in boxes) for i in range(3)))
 
 
+def contains(outer,inner):
+    return all(outer[0][i]-TOL<=inner[0][i]<=inner[1][i]<=outer[1][i]+TOL for i in range(3))
+
+
+def spans_conflict(a,b):
+    """Local occupied segments on the same part; touching ends allowed.
+
+    Reject collinear positive-length overlap and interior perpendicular
+    crossings. Distinct axes still need the ordinary body collision test.
+    """
+    if a[0]!=b[0]: return False
+    x,y=a[1],b[1]
+    lo=tuple(max(x[0][i],y[0][i]) for i in range(3))
+    hi=tuple(min(x[1][i],y[1][i]) for i in range(3))
+    if any(v-u < -TOL for u,v in zip(lo,hi)): return False
+    if any(v-u>TOL for u,v in zip(lo,hi)): return True
+    return (
+        not any(all(near(lo[i],p[i]) for i in range(3)) for p in x) or
+        not any(all(near(lo[i],p[i]) for i in range(3)) for p in y))
+
+
 @dataclass(frozen=True)
 class Seat:
     match: Match
@@ -44,17 +65,28 @@ class Seat:
     axis: int
     low: float
     high: float
+    male_box: tuple
+    receiver_box: tuple
+    engagement_box: tuple
 
     def permits(self,a,b):
-        # Never waive an entire pair: only its intersecting axial interval.
+        # Only the independently reviewed pure male and the receiver's
+        # body envelope(s) may consume the exact nominal engagement volume.
+        if same_box(a,self.male_box) and contains(self.receiver_box,b):
+            pass
+        elif same_box(b,self.male_box) and contains(self.receiver_box,a):
+            pass
+        else:
+            return False
         hit=intersection(a,b)
-        return hit is not None and hit[0][self.axis]>=self.low-TOL and hit[1][self.axis]<=self.high+TOL
+        return hit is not None and contains(self.engagement_box,hit)
 
 
 class MechanicalReplay:
     def __init__(self,archive):
         self.pairs=defaultdict(list)
         self.conditional=[]
+        self.interfaces={}
         boxes=defaultdict(list)
         self.males=set()
         self.holes=set()
@@ -65,6 +97,7 @@ class MechanicalReplay:
                 require((d['catalog_fingerprint'],d['shadow_commit'],d['c1_record_sha256'])==(CATALOG,SHADOW,C1),'source drift')
                 require(len(d['pairs'])==count,'pair count drift')
                 males=d['pins' if family=='pin' else 'axles']; holes=d['holes']
+                self.interfaces[family]=(males,holes)
                 for ident,profiles in males.items():
                     for m in profiles:
                         if family=='pin':
@@ -108,6 +141,10 @@ class MechanicalReplay:
             return None
         return PlacedProfile(None,(),(),*world,oriented_studs=())
 
+    @staticmethod
+    def conflicts(keys,occupied):
+        return any(spans_conflict(a,b) for a in keys for b in occupied.get(a[0],()))
+
     def pair_cost(self,a,b):
         return len(self.pairs.get((a.part_id.lower(),b.part_id.lower()),()))+len(self.pairs.get((b.part_id.lower(),a.part_id.lower()),()))
 
@@ -129,7 +166,19 @@ class MechanicalReplay:
                 world=box_at(hole.pose,*self.boxes[hid]); lo,hi=sorted((start[axis],end[axis]))
                 if not near(world[0][axis],lo) or not near(world[1][axis],hi):
                     continue
-                candidates.append(Seat(Match('matched',(start,),owner,'nominal_'+family+'_seat'),keys,axis,lo,hi))
+                # Restrict the exemption transversely as well as axially.
+                # The male is source-proven pure pin/cross; its entire world
+                # envelope must agree with the archived local bounds. The
+                # nominal C3 proof (including its original tessellation
+                # margin) is still required, not inferred from this box.
+                male_box=box_at(male.pose,*self.boxes[mid])
+                radius=8 if family=='pin' else 6
+                engagement=frame_box(start,direction,((-radius,0,-radius),(radius,20 if family=='pin' else h['length'],radius)))
+                if len(mp.body_envelopes)!=1 or not same_box(mp.body_envelopes[0],male_box):
+                    continue
+                if any(not contains(world,rb) for rb in hp.body_envelopes):
+                    continue
+                candidates.append(Seat(Match('matched',(start,),owner,'nominal_'+family+'_seat'),keys,axis,lo,hi,male_box,world,engagement))
         return candidates[0] if len(candidates)==1 else None
 
 

@@ -1,0 +1,204 @@
+{
+  "scope": "offline_simultaneous_nominal_seats_not_runtime",
+  "counts": {
+    "distinct_axle_attempts": 1,
+    "distinct_axle_negative": 1,
+    "distinct_axle_positive": 1,
+    "distinct_pin_attempts": 1,
+    "distinct_pin_negative": 1,
+    "distinct_pin_positive": 1,
+    "opposite_pin_half_attempts": 448,
+    "opposite_pin_half_negative": 896,
+    "opposite_pin_half_positive": 448,
+    "reverse_axle_occupied": 1,
+    "reverse_pin_occupied": 1
+  },
+  "examples": [
+    {
+      "kind": "distinct_axle_holes",
+      "parts": [
+        {
+          "part": "23948.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "4198367.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "23948.dat",
+          "position": [
+            0,
+            0,
+            20
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "opposite_pin_halves",
+      "parts": [
+        {
+          "part": "3673.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "10197.dat",
+          "position": [
+            10,
+            0,
+            0
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "10197.dat",
+          "position": [
+            -10,
+            0,
+            0
+          ],
+          "rotation": [
+            -1,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "distinct_pin_holes",
+      "parts": [
+        {
+          "part": "3673.dat",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "11125.dat",
+          "position": [
+            12,
+            40,
+            20
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0,
+            0,
+            -1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "3673.dat",
+          "position": [
+            0,
+            0,
+            40
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

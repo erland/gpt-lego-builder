@@ -45,7 +45,7 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
     profiles=[place_runtime(p.part_id,p.pose,oriented) if production else place(p.part_id,p.pose,profiles=profiles,research_receivers=research_receivers,research_suppliers=research_suppliers) for p in nodes]
     if research_mechanics is not None:
         profiles=[research_mechanics.place(n,p) for n,p in zip(nodes,profiles)]
-    occupied=set()
+    occupied=defaultdict(set) if research_mechanics is not None else None
     unknown=[i for i,p in enumerate(profiles) if p is None]
     parent=list(range(len(nodes)))
     def find(i):
@@ -164,14 +164,20 @@ def analyze(parts,limits=Limits(),*,profiles=PROFILES,research_receivers=None,re
                 for bp in b.pins:
                     d=depths((ap.low,ap.high),(bp.low,bp.high))
                     if all(v>TOL for v in d): hits.append(d)
-            if seat is not None and occupied.intersection(seat.keys):
-                collisions.append({"a":path(j),"b":path(i),"reason":"occupied_mechanical_seat"})
-                continue
+            if seat is not None:
+                occupancy_cost=sum(len(occupied.get(k[0],())) for k in seat.keys)
+                if pair_tests+occupancy_cost>limits.pair_tests:
+                    limited="pair_tests"; break
+                pair_tests+=occupancy_cost
+                if research_mechanics.conflicts(seat.keys,occupied):
+                    collisions.append({"a":path(j),"b":path(i),"reason":"occupied_mechanical_seat"})
+                    continue
             if hits:
                 collisions.append({"a":path(j),"b":path(i),"overlap_ldu":list(hits[0])})
                 continue
             if match.status=="matched":
-                if seat is not None: occupied.update(seat.keys)
+                if seat is not None:
+                    for key in seat.keys: occupied[key[0]].add(key)
                 edges.append({"a":path(j),"b":path(i),"type":match.kind,
                               ("mechanical_owner" if seat is not None else "pin_owner" if match.kind=="wheel_pin_seating" else "stud_owner"):path(j if match.stud_owner==0 else i),
                               "centres_ldu":[list(p) for p in match.centres]})
