@@ -246,7 +246,7 @@ def stepped_mouth(f):
     # Reuse the established upright stud-mouth predicate. The R4 step
     # is not an allowed engagement region, and a pin hole is not a stud
     # receiver without the independent existing geometry and graph proof.
-    return (mouth(f) and f['sections'][0][0]=='round'
+    return (f.get('kind')=='pin_hole' and mouth(f) and f['sections'][0][0]=='round'
             and {4,6}<={s[1] for s in f['sections'] if s[0]=='round'})
 
 
