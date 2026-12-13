@@ -118,6 +118,8 @@ def main():
             raise ValueError('D4C isolated receiver count mismatch')
         if sum(p.get('evidence')=='D4D verified affine receiver index' for p in active)!=6:
             raise ValueError('D4D affine receiver count mismatch')
+        if sum(p.get('evidence')=='D5D verified stepped receiver index' for p in active)!=21:
+            raise ValueError('D5D stepped receiver count mismatch')
         if sum(p.get('mechanical_evidence')=='D5D approved nominal mechanical index' for p in active)!=1:
             raise ValueError('D5D active mechanical index parity failed')
         if sum(p.get('mechanical_evidence')=='D3C approved nominal mechanical index' for p in active)!=288:
