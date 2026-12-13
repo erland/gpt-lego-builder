@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 from audit_shadow_sources import CATALOG_PIN, PIN, members, sha
 from connection_profiles import SCOPED_STUD_IDS
-from mechanical_profiles import runtime_context
+from dev016d_mechanical_graph import d3c_context
 from dev016a_baseline import require, write_json
 from dev016a_normalize import digest, normalize, identity_alias
 from dev016b_bottom_seats import source_faces
@@ -104,7 +104,7 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,research):
     from ldraw.part_geometry import clear_part_geometry_cache
     require(catalog['source']['kind']=='official_release' and catalog['source']['fingerprint']==CATALOG_PIN,'catalog drift')
     require(sha(archive)==GEOMETRY_SHA and digest(snapshot['sets'])==snapshot['snapshot_sha256'],'source/snapshot drift')
-    active=set(SCOPED_STUD_IDS)|set(runtime_context().boxes)
+    active=set(SCOPED_STUD_IDS)|set(d3c_context().boxes)
     eligible={k:v for k,v in catalog['parts'].items() if v['usable_as_model_part']}
     n=normalize(archive,catalog,{k:{'reader_status':'no_data','production_profile':k in active} for k in eligible})
     require(n['mapping_sha256']==snapshot['normalization_mapping_sha256']==MAPPING,'normalization drift')
