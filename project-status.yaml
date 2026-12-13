@@ -1636,7 +1636,36 @@ practical_connection_coverage:
     d4c_scope: offline_exact_primitive_observation_and_affine_source_diagnostics
     d4c_local_test: pass_metadata_provenance_and_reader_omission_diagnostics
     d4c_production_profiles_added: 9
-    d4e_status: generic_identity_alias_study_implemented_local_unit_and_archived_partition_pass_source_ci_pending
+    d4e_status: source_verified_113_aliases_integrated_local_model_graph_export_pass_ci_pending
+    d4e_verified_source_commit: 672e29c1c8292657eebbdd5430efd4204102f048
+    d4e_verified_ci_run: 49098358126
+    d4e_verified_ci_job: 151030507875
+    d4e_verified_source_run: 49098358165
+    d4e_verified_source_job: 151030508263
+    d4e_source_artifact: 16669831890
+    d4e_source_record_sha256: 0dfc00ba8eb13afb43d45e5bd985b3503e015e25b54d244d4f4a1af99848f904
+    d4e_candidate_mapping_sha256: 1efd72b9142c99fde6cf13042dfc69baef9d461aeb70937f4ca4472f411e9eef
+    d4e_family_results: docs/evidence/dev016d-d4e-family-results.json
+    d4e_candidate_ids: 113
+    d4e_candidate_roots: 82
+    d4e_reader_unresolved_ids: 55
+    d4e_nonidentity_chain_ids: 12
+    d4e_index: catalog/verified-identity-aliases.json
+    d4e_index_sha256: faad67673142afb4610b2e625acc227db37e343b93733cba9ec891bdedc3fcd2
+    d4e_index_bytes: 2908
+    d4e_expected_active_exact_ids: 2672
+    d4e_expected_inventory_units: 7032
+    d4e_runtime_profile_version: standard-stud-wheel-identity-aliases-v14
+    d4e_local_positive_models: 113
+    d4e_local_negative_models: 226
+    d4e_local_mixed_root_duplicate_checks: 113
+    d4e_local_original_id_exports: 226
+    d4e_local_representative_cli_cases: 8
+    d4e_local_representative_cli_calls: 20
+    d4e_exact_index_replay: pending_ci
+    d4e_package_acceptance: pending_ci
+    d4e_physical_acceptance: not_run
+    d4e_release_authorization: false
     d4e_baseline_active_exact_ids: 2559
     d4e_baseline_inventory_units: 7032
     d4e_selected_alias_ids: 180
@@ -1646,8 +1675,8 @@ practical_connection_coverage:
     d4e_variant_inventory_units: 0
     d4e_normalization_mapping_sha256: 5e066366f4d800d6ecd4bd0b55dac06e1707da7100c3bd9485a44cb9c625a64c
     d4e_scope: exact_identity_wrapper_chain_surface_and_independent_metadata_equality_offline
-    d4e_production_profiles_added: 0
-    remaining: d4e_pinned_source_alias_study_then_verified_variant_activation_and_remaining_weighted_gaps
+    d4e_production_profiles_added: 113
+    remaining: d4e_exact_source_replay_and_seven_package_acceptance_then_remaining_weighted_mechanical_gaps_and_pattern_strategy
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

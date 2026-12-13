@@ -5,7 +5,7 @@ import math
 import re
 from dataclasses import dataclass
 from typing import Any
-from connection_profiles import PROFILES, HOLDER, HOLDER_PROFILE
+from connection_profiles import PROFILES, HOLDER, HOLDER_PROFILE, canonical_profile_id, SHADOW_CATALOG_FINGERPRINT
 
 GRID_XZ_LDU = 10.0
 PLATE_HEIGHT_LDU = 8.0
@@ -93,6 +93,16 @@ def validate_geometry(model: dict, catalog: dict) -> tuple[list[dict], str]:
             if not entry:
                 continue
             ident=part["ldraw_part"].lower()
+            # Same verified static basic-part gates for an exact alias and
+            # its root. Only the pinned official catalogue may use the map.
+            if (catalog.get('source',{}).get('kind')=='official_release' and
+                    catalog.get('source',{}).get('fingerprint')==SHADOW_CATALOG_FINGERPRINT):
+                root=canonical_profile_id(ident)
+                if root!=ident:
+                    entry=catalog['parts'].get(root)
+                    if not entry or not entry.get('usable_as_model_part'):
+                        raise ValueError('Verified alias root missing from reviewed catalogue')
+                    ident=root
             verified = HOLDER_PROFILE if ident==HOLDER else PROFILES.get(ident)
             profile = (BasicProfile(2*verified.x_half,verified.height,2*verified.z_half,
                                     "plate" if verified.height==8 else "brick")

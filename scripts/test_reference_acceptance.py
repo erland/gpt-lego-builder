@@ -112,7 +112,7 @@ def worker(runtime,refs,output,flat):
         run('validate_model.py',model,catalog,'--report',report,*flags,expected=exitcode)
         r=load(report); physical=r['buildability']
         require(r['report_version']=='1.1' and r['result']==expected['delivery'],f'{cid}: delivery')
-        require(physical['profile_version']=='standard-stud-wheel-affine-receivers-v13',f'{cid}: active profile version')
+        require(physical['profile_version']=='standard-stud-wheel-identity-aliases-v14',f'{cid}: active profile version')
         require(r['checks']['catalog']=='passed' and r['checks']['schema']=='passed',f'{cid}: static preflight')
         require(physical['result']==expected['physical'],f'{cid}: physical result {physical["result"]}')
         require(r['statistics']['expanded_parts']==expected['parts'],f'{cid}: expanded count')
@@ -228,7 +228,7 @@ def main():
             module_hashes[module]=digest(source)
             for target,(runtime,_) in runtimes.items(): require((runtime/'scripts'/module).read_bytes()==source,f'{target}: module parity {module}')
         profile_assets={}
-        for name in ('verified-stud-profiles.json','verified-oriented-suppliers.json','verified-mechanical-seats.json','verified-complex-receivers.json','verified-geometric-receivers.json','verified-isolated-receivers.json','verified-affine-receivers.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
+        for name in ('verified-stud-profiles.json','verified-oriented-suppliers.json','verified-mechanical-seats.json','verified-complex-receivers.json','verified-geometric-receivers.json','verified-isolated-receivers.json','verified-affine-receivers.json','verified-identity-aliases.json','SHADOW-LICENSE.txt','SHADOW-NOTICE.md'):
             source=(ROOT/'catalog'/name).read_bytes()
             profile_assets[name]=digest(source)
             for target,(runtime,flat) in runtimes.items():
@@ -286,7 +286,15 @@ def main():
         with ThreadPoolExecutor(max_workers=4) as pool:
             affine_results=dict(pool.map(affine_receiver,runtimes))
         print('DEV016D4D actual package CLI '+json.dumps(affine_results,sort_keys=True),flush=True)
+        from test_dev016d_identity_runtime import check_cli as check_identity
+        def identity_alias(target):
+            runtime,flat=runtimes[target]
+            return target,check_identity(runtime,flat,w/('d4e-'+target),project/'schemas/examples/simple-table.valid.json',full=target=='project')
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            identity_results=dict(pool.map(identity_alias,runtimes))
+        print('DEV016D4E actual package CLI '+json.dumps(identity_results,sort_keys=True),flush=True)
         summary={'result':'pass','scope':'offline actual package CLI; no host, Studio or physical build',
+                 'identity_alias_acceptance':identity_results,
                  'affine_receiver_acceptance':affine_results,
                  'isolated_receiver_acceptance':isolated_results,
                  'geometric_receiver_acceptance':geometric_results,

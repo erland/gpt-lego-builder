@@ -167,6 +167,9 @@ def main():
             # D2A: query and actual exports from the generated index, not
             # merely byte parity of the resource or injected research profiles.
             active=json.loads(run('connection_profiles.py','--list').stdout)['parts']
+            test('d4e_active_exact_ids',len(active)==2672 and len({p['part_id'] for p in active})==2672)
+            test('d4e_identity_alias_count',sum(p.get('identity_evidence')=='D4E verified identity alias index' for p in active)==113)
+            active=[p for p in active if not p.get('identity_evidence')]
             test('d4c_active_exact_ids',len(active)==2559 and len({p['part_id'] for p in active})==2559)
             test('d4c_active_receiver_ids',sum(p.get('evidence')=='D4C verified geometric receiver index' for p in active)==5)
             test('d4c_isolated_receiver_ids',sum(p.get('evidence')=='D4C verified isolated receiver index' for p in active)==4)

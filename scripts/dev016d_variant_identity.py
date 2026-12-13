@@ -135,6 +135,12 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,research):
     write_json(research/'d4e-identity-candidates.json',accepted)
     write_json(research/'d4e-identity-summary.json',summary)
     print('DEV016D4E_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
+    require(summary['record_sha256']=='0dfc00ba8eb13afb43d45e5bd985b3503e015e25b54d244d4f4a1af99848f904','D4E record drift')
+    index={'format':'verified-identity-aliases-v1','catalog_fingerprint':CATALOG_PIN,
+           'source_record_sha256':summary['record_sha256'],'aliases':accepted}
+    raw=json.dumps(index,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    require((Path(__file__).resolve().parents[1]/'catalog/verified-identity-aliases.json').read_bytes()==raw,'D4E exact committed index differs from source replay')
+    (research/'d4e-prepared-identity-aliases.json').write_bytes(raw)
 
 
 def selftest():
