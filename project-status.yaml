@@ -1875,7 +1875,21 @@ practical_connection_coverage:
     d5d_prior_distribution_version: 1.1.0-ci.423
     d5d_prior_distribution_checksums: pass_all_seven
     d5d_local_full_cli_acceptance: timed_out_not_completed
-    d5d_ci: pending_post_activation_and_stepped_study
+    d5d_ci: pending_after_source_projection_serialization_fix
+    d5d_failed_source_ci: 49128747603
+    d5d_passed_activation_ordinary_ci: 49128747872
+    d5d_source_failure_reason: exact_persisted_json_list_vs_live_geometry_tuple_comparison
+    d5d_source_failure_record_digest_unchanged: true
+    d5d_source_projection_fix_commit: 550279f2d2af4115a3d44211a0469c95bd4d8f8e
+    d5d_source_projection_isolated_actual_archive_regression: pass
+    d5d_strategy_review:
+      trigger: low_weighted_yield_and_repeated_whole_body_slab_rejections
+      whole_body_slab_only_rejection_ids: 139
+      whole_body_slab_only_rejection_inventory_units: 34
+      any_whole_body_slab_rejection_ids: 140
+      recommendation: finish_existing_bounded_study_then_prioritize_general_interface_local_geometry_and_whole_body_collision_representation
+      no_new_family_specific_studies_before_review: true
+      preserve_collision_occupancy_and_source_evidence_gates: true
     d5d_r6r4_family_ids: 65
     d5d_r6r4_family_inventory_units: 235
     d5d_r6r4_existing_mouth_scope_ids: 42
@@ -1883,7 +1897,7 @@ practical_connection_coverage:
     d5d_r6r4_scope_sha256: 602e89dc2dcde345b1c6818af84ddbcf3ba42a3bc2f573196c57696c65d5790b
     d5d_r6r4_source_yield: not_yet_verified
     d5d_r6r4_production_profiles_added: 0
-    remaining: d5d_verify_full_index_and_package_ci_then_review_r6r4_source_mouth_witnesses
+    remaining: d5d_verify_fixed_source_ci_and_existing_r6r4_study_then_review_generalizable_mechanical_interface_architecture_before_new_family_work
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
