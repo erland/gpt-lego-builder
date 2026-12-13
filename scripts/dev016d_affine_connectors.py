@@ -159,6 +159,13 @@ def run(catalog,archive,shadow,parts_list,shadow_dir,snapshot,research):
     write_json(research/'d4d-affine-evidence.json',records)
     write_json(research/'d4d-affine-summary.json',summary)
     print('DEV016D4D_SUMMARY '+json.dumps(summary,sort_keys=True,separators=(',',':')))
+    require(summary['record_sha256']=='b172ea285154e3d88ecdc0eb89cd96c2006a1371ffeb44f64247e6c189ff4418','D4D record drift')
+    index={'format':'scoped-complex-upright-receivers-v1','catalog_fingerprint':CATALOG_PIN,
+           'geometry_archive_sha256':GEOMETRY_SHA,'source_record_sha256':summary['record_sha256'],
+           'profiles':{k:v['profile'] for k,v in sorted(records.items()) if v['status']=='affine_receiver_candidate'}}
+    raw=json.dumps(index,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    require((Path(__file__).resolve().parents[1]/'catalog/verified-affine-receivers.json').read_bytes()==raw,'D4D exact committed index differs from source replay')
+    (research/'d4d-prepared-affine-receivers.json').write_bytes(raw)
 
 
 def selftest():

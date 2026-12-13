@@ -167,9 +167,10 @@ def main():
             # D2A: query and actual exports from the generated index, not
             # merely byte parity of the resource or injected research profiles.
             active=json.loads(run('connection_profiles.py','--list').stdout)['parts']
-            test('d4c_active_exact_ids',len(active)==2553 and len({p['part_id'] for p in active})==2553)
+            test('d4c_active_exact_ids',len(active)==2559 and len({p['part_id'] for p in active})==2559)
             test('d4c_active_receiver_ids',sum(p.get('evidence')=='D4C verified geometric receiver index' for p in active)==5)
             test('d4c_isolated_receiver_ids',sum(p.get('evidence')=='D4C verified isolated receiver index' for p in active)==4)
+            test('d4d_affine_receiver_ids',sum(p.get('evidence')=='D4D verified affine receiver index' for p in active)==6)
             test('d4a_active_receiver_ids',sum(p.get('evidence')=='D4A verified complex receiver index' for p in active)==11)
             test('d3c_active_mechanical_ids',sum(p.get('mechanical_evidence')=='D3C approved nominal mechanical index' for p in active)==288)
             test('d2b2_active_supplier_count',sum(p.get('oriented_supplier_evidence')=='D2B2 approved supplier index' for p in active)==1869)

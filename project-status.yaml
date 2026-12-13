@@ -1500,7 +1500,22 @@ practical_connection_coverage:
     d4b_source_control_ids: 13
     d4b_local_test: pass_closed_round_square_walls_rim_gap_obstruction_and_metadata_conflict
     d4b_production_profiles_added: 0
-    d4c_status: five_profiles_package_verified_four_isolated_profiles_integrated_local_pass_ci_pending
+    d4c_status: complete
+    d4c_completed_date: '2026-12-13'
+    d4c_isolated_verified_commit: 9b2856f7243523c2147b02eb0fa87b2081bbdcff
+    d4c_isolated_ci_run: 49096044734
+    d4c_isolated_ci_job: 151023148892
+    d4c_isolated_source_run: 49096044745
+    d4c_isolated_source_job: 151023149080
+    d4c_isolated_source_artifact: 16668651576
+    d4c_isolated_distribution_artifact: 16669285343
+    d4c_isolated_reference_artifact: 16668802278
+    d4c_isolated_package_version: 1.1.0-ci.404
+    d4c_isolated_package_positive: 10
+    d4c_isolated_package_negative: 18
+    d4c_isolated_package_cli_calls: 56
+    d4c_verified_active_exact_ids: 2553
+    d4c_verified_inventory_units: 6784
     d4c_first_activation_verified_commit: 6c1ce9d2fbb43ec7a6607ab6e804c65593daafe8
     d4c_first_activation_ci_run: 49094613030
     d4c_first_activation_ci_job: 151018639002
@@ -1523,14 +1538,41 @@ practical_connection_coverage:
     d4c_isolated_local_cli_calls: 32
     d4c_isolated_expected_active_exact_ids: 2553
     d4c_isolated_expected_inventory_units: 6784
-    d4c_isolated_package_ci: pending
-    d4d_status: offline_affine_round_source_rule_implemented_local_unit_and_archived_transform_pass_source_ci_pending
+    d4c_isolated_package_ci: pass_all_seven_actual_zip_packages
+    d4d_status: source_verified_six_profiles_integrated_local_graph_cli_pass_ci_pending
+    d4d_verified_source_commit: 9b2856f7243523c2147b02eb0fa87b2081bbdcff
+    d4d_verified_ci_run: 49096044734
+    d4d_verified_ci_job: 151023148892
+    d4d_verified_source_run: 49096044745
+    d4d_verified_source_job: 151023149080
+    d4d_source_artifact: 16668651576
+    d4d_source_record_sha256: b172ea285154e3d88ecdc0eb89cd96c2006a1371ffeb44f64247e6c189ff4418
+    d4d_candidate_ids: 6
+    d4d_candidate_inventory_units: 248
+    d4d_candidate_seats: 13
+    d4d_family_results: docs/evidence/dev016d-d4d-family-results.json
+    d4d_verified_acceptance: docs/evidence/dev016d-d4d-verified-acceptance.json
+    d4d_index: catalog/verified-affine-receivers.json
+    d4d_index_sha256: fd2b35a03210b50433ac9c090a045deb04c37d99e79905daa2313a7530713b54
+    d4d_index_bytes: 1040
+    d4d_expected_active_exact_ids: 2559
+    d4d_expected_inventory_units: 7032
+    d4d_runtime_profile_version: standard-stud-wheel-affine-receivers-v13
+    d4d_local_graph_positive: 26
+    d4d_local_graph_negative: 78
+    d4d_local_unsupported_orientation: 26
+    d4d_local_cli_positive: 6
+    d4d_local_cli_negative: 18
+    d4d_local_cli_calls: 48
+    d4d_exact_index_replay: pending_ci
+    d4d_package_acceptance: pending_ci
+    d4d_release_authorization: false
     d4d_selected_ids: 6
     d4d_selected_inventory_units: 248
     d4d_archived_connector_transforms: 10
     d4d_scope: explicit_mirror_cor_and_axial_yonly_round_single_section
     d4d_source_semantics: https://www.melkert.net/LDCad/tech/meta
-    d4d_production_profiles_added: 0
+    d4d_production_profiles_added: 6
     d4c_verified_source_commit: 07f3522f1a3f7d64a6c4890419b85ba8b912b7a0
     d4c_verified_ci_run: 49093496608
     d4c_verified_ci_job: 151015094170
@@ -1567,7 +1609,7 @@ practical_connection_coverage:
     d4c_single_stud_probe_scope: four_graph_witness_failures_only
     d4c_single_stud_probe_local_test: pass
     d4c_single_stud_probe_source: pass_all_four_actual_pinned_source_candidates
-    d4c_package_acceptance: pass_all_seven_for_first_five_isolated_four_pending
+    d4c_package_acceptance: pass_all_seven_for_all_nine_profiles
     d4c_release_authorization: false
     d4c_d4b_completion_verified_commit: b0d67413853cecf60b7d49ecd5021a0f79120046
     d4c_d4b_completion_ci_run: 49091044413
@@ -1578,7 +1620,7 @@ practical_connection_coverage:
     d4c_scope: offline_exact_primitive_observation_and_affine_source_diagnostics
     d4c_local_test: pass_metadata_provenance_and_reader_omission_diagnostics
     d4c_production_profiles_added: 9
-    remaining: d4c_isolated_exact_replay_and_seven_package_acceptance_d4d_affine_source_results_then_variant_gaps
+    remaining: d4d_exact_source_replay_and_seven_package_acceptance_then_variant_identity_and_remaining_weighted_gaps
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100

@@ -13,10 +13,10 @@ def cases(stage="d4a"):
     return [(ident,w) for ident,row in sorted(report['candidate_profiles'].items()) for w in row['witnesses']]
 
 def selftest():
-    assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys())==2553 and len(COMPLEX_RECEIVERS)==20
+    assert len(SCOPED_STUD_IDS|runtime_context().boxes.keys())==2559 and len(COMPLEX_RECEIVERS)==26
     assert not set(COMPLEX_RECEIVERS)&runtime_context().boxes.keys()
     count=0
-    for ident,w in cases("d4a")+cases("d4c")+cases("d4c-single"):
+    for ident,w in cases("d4a")+cases("d4c")+cases("d4c-single")+cases("d4d"):
         p=COMPLEX_RECEIVERS[ident];pos=w['lower_position'];yaw=w['lower_rotation']
         a=PhysicalPart(('a',),w['lower'],Pose(pos,yaw));b=PhysicalPart(('b',),ident,Pose())
         r=analyze([a,b]);assert r['result']=='pass' and r['edges'][0]['centres_ldu']==w['centres'],ident
@@ -25,11 +25,11 @@ def selftest():
         assert analyze([gap,b])['result']!='pass' and not analyze([gap,b])['edges'],ident
         assert analyze([pen,b])['body_overlaps'],ident
         assert analyze([a,b,PhysicalPart(('c',),ident,Pose())])['body_overlaps'],ident
-        assert part_support(ident)['evidence'] in ('D4A verified complex receiver index','D4C verified geometric receiver index','D4C verified isolated receiver index')
+        assert part_support(ident)['evidence'] in ('D4A verified complex receiver index','D4C verified geometric receiver index','D4C verified isolated receiver index','D4D verified affine receiver index')
         assert place_runtime(ident,Pose(rotation=(1,0,0,0,0,-1,0,1,0)),True) is None
         count+=1
-    assert count==20
-    print('DEV016D4A/C default graph PASS: 20 positives, 60 negatives, 20 unsupported orientation checks')
+    assert count==26
+    print('DEV016D4A/C/D default graph PASS: 26 positives, 78 negatives, 26 unsupported orientation checks')
 
 def check_cli(runtime,flat,workspace,template,full=False,stage="d4a"):
     catalog=runtime/('assets/catalog.json' if flat else 'catalog/catalog.json')
