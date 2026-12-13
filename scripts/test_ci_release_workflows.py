@@ -108,16 +108,7 @@ assert compile_step.index('scripts/dev016d_receiver_compiler.py --catalog') < co
 assert study['permissions']=={'contents':'read'}
 assert set(study['jobs'])=={'research'}, 'Temporary index transfer job removed'
 assert 'catalog/verified-oriented-suppliers.json' in study['on']['pull_request']['paths']
-# Temporary D3B source acceptance uses the same pinned LDraw download.
-assert study['jobs']['research']['permissions']=={'contents':'read','actions':'read'}
-downloads=[step for step in study['jobs']['research']['steps'] if 'actions/download-artifact' in step.get('uses','')]
-assert len(downloads)==1
-assert downloads[0]['if']=="github.event_name == 'pull_request' && github.event.pull_request.number == 33"
-assert downloads[0]['with']['run-id']=='48938934771'
-assert downloads[0]['with']['name']=='dev-016c-mechanical-evidence'
-d3b,=[step for step in study['jobs']['research']['steps'] if step.get('name')=='Verify D3B archived interfaces and simultaneous seats']
-assert d3b['if']==downloads[0]['if']
-assert 'dev016d_mechanical_acceptance.py --archive' in d3b['run'] and '--geometry' in d3b['run']
+assert not any('actions/download-artifact' in step.get('uses','') for job in study['jobs'].values() for step in job['steps'])
 assert 'scripts/dev016d_catalog_contract.py' in study['on']['pull_request']['paths']
 assert len(probe_lines)==1 and 'python -B scripts/dev016b_oriented_seats.py ' in probe_lines[0] and probe_lines[0].strip().endswith('--probe')
 assert "github.event_name == 'workflow_dispatch' && inputs.full_catalog" in compile_step, 'Full study is manual after B acceptance'

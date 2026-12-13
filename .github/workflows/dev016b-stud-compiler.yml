@@ -52,10 +52,6 @@ permissions:
   contents: read
 jobs:
   research:
-    # Temporary read-only access for the pinned D3B acceptance in PR #33.
-    permissions:
-      contents: read
-      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -133,20 +129,6 @@ jobs:
             python -B scripts/dev016b_oriented_seats.py --catalog "$RUNNER_TEMP/catalog.json" --geometry "$RUNNER_TEMP/ldraw.zip" --shadow "$RUNNER_TEMP/shadow.zip" --parts-list "$ROOT/parts.lst" --shadow-dir "$RUNNER_TEMP/shadow-data/shadow" --snapshot docs/evidence/dev016a-inventory-snapshot.json --baseline-results docs/evidence/dev016a-results.json --output "$RUNNER_TEMP/research" --catalog-candidates "$RUNNER_TEMP/research/stud-compiler.json"
             python -B scripts/dev016b_verify_replay.py --mode aggregate --research "$RUNNER_TEMP/research"
           fi
-      - name: Fetch pinned C5 evidence for D3B acceptance
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 33
-        uses: actions/download-artifact@v4
-        with:
-          name: dev-016c-mechanical-evidence
-          run-id: 48938934771
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/c5-evidence
-      - name: Verify D3B archived interfaces and simultaneous seats
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 33
-        run: |
-          python -m zipfile -c "$RUNNER_TEMP/d3b-c5.zip" "$RUNNER_TEMP/c5-evidence/full"
-          python -B scripts/dev016d_mechanical_graph.py --archive "$RUNNER_TEMP/d3b-c5.zip" --output "$RUNNER_TEMP/research/d3b-strengthened-graph.json"
-          python -B scripts/dev016d_mechanical_acceptance.py --archive "$RUNNER_TEMP/d3b-c5.zip" --geometry "$RUNNER_TEMP/ldraw.zip" --output "$RUNNER_TEMP/research/d3b-final-acceptance.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

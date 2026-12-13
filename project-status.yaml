@@ -1323,7 +1323,7 @@ practical_connection_coverage:
     d3a_conditional_friction_rejected: 474
     d3a_production_profiles_added: 0
     d3a_scope: archived_nominal_round_pin_and_straight_cross_axle_exact_seats
-    d3b_status: strengthened_shared_graph_local_pass_source_reexpansion_ci_pending
+    d3b_status: offline_acceptance_verified_cleanup_ci_pending
     d3b_initial_verified_commit: fba9e03e98377a8852fd8750db8af0bba796b096
     d3b_initial_ci_run: 49077305719
     d3b_initial_source_run: 49077305685
@@ -1333,10 +1333,21 @@ practical_connection_coverage:
     d3b_opposite_pin_half_positive: 448
     d3b_distinct_hole_positive: 2
     d3b_reverse_entry_occupied: 2
-    d3b_source_reexpansion: pending_pinned_geometry_ci
+    d3b_source_reexpansion: pass_pinned_geometry_all_archived_interfaces
+    d3b_verified_commit: c69a52fe1aace40c1c1c544d4e07eced9e991f91
+    d3b_verified_ci_run: 49078220589
+    d3b_verified_ci_job: 150967054469
+    d3b_verified_source_run: 49078220628
+    d3b_verified_source_job: 150967054444
+    d3b_verified_source_artifact: 16660689009
+    d3b_verified_distribution_artifact: 16661645628
+    d3b_final_evidence: docs/evidence/dev016d-d3b-final-results.json
+    d3b_source_reexpansion_exact_ids: 301
+    d3b_source_reexpansion_interfaces: 1783
+    d3b_source_reexpansion_geometry_sha256: 5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241
     d3b_source_reexpansion_expected_exact_ids: 301
     d3b_source_reexpansion_expected_interfaces: 1783
-    d3b_temporary_archive_download: pr_33_only_remove_after_acceptance
+    d3b_temporary_archive_download: removed_after_verified_acceptance
     d3b_evidence: docs/evidence/dev016d-d3b-results.json
     d3b_archived_pairs: 1368
     d3b_graph_accepted_pairs: 1329
@@ -1350,7 +1361,7 @@ practical_connection_coverage:
     d3b_mixed_examples: 2
     d3b_production_profiles_added: 0
     d3b_scope: explicit_offline_nominal_axial_seat_graph_no_solid_or_retention_proof
-    remaining: source_reexpansion_verification_runtime_activation_and_measured_coverage
+    remaining: d3b_cleanup_ci_then_scoped_runtime_activation_and_measured_coverage
   next_step: DEV-016D
   coverage_targets_proposed:
     official_catalog_classified_percent: 100
