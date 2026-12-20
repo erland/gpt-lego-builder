@@ -52,9 +52,9 @@ state:
   - Release candidate 1.0.0-rc.2 är klar; stable-release-gaten blockerar 1.0.0 tills
     manuell BrickLink Studio GUI-verifiering har status pass.
 next_step:
-  recommended: 6
-  title: MIG-06 – åtgärda kvarstående releaseblockerare
-  reason: Lokal slutverifiering genomförd; releasegodkännande återstår.
+  recommended: 2
+  title: DEV-017B – MCP-konstruktionskärna och verktygskontrakt
+  reason: Ägarbeslut om MCP-first 2.0; genomför efter granskad merge av DEV-017A. Äldre releaseblockerare kvarstår för legacy.
 resume:
   supported: true
   required_files:
@@ -1964,3 +1964,30 @@ ci_optimization:
   full_manual_execution: not_run
   release_execution: not_run
   manual_pdf_execution: not_run
+
+mcp_v2_development:
+  decision_date: '2026-12-20'
+  target_version: '2.0'
+  plan: docs/mcp-v2/plan.md
+  architecture: docs/mcp-v2/architecture.md
+  candidate_behavior: docs/mcp-v2/target-behavior.md
+  legacy_development: paused_DEV-016D_E
+  runtime_cutover: not_started
+  release_authorization: false
+  steps:
+    DEV-017A: documented_pending_review
+    DEV-017B: planned
+    DEV-017C: planned
+    DEV-017D: planned
+    DEV-017E: planned
+    DEV-017F: planned
+  next_step: DEV-017B
+  verification:
+    gpt_byggaren_1_7_0_attached_archive_integrity: pass
+    gpt_byggaren_1_7_0_original_selftest: pass
+    architecture_links_status_legacy_byte_parity: pass
+    existing_1_6_33_pin: pass
+    existing_1_6_33_fixture_build_and_package_validation: pass
+    runtime_upgrade: not_run
+    live_acceptance: not_run
+    studio_physical_acceptance: not_run

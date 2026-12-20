@@ -1,5 +1,8 @@
 # LEGO Modellbyggaren
 
+## Ny beslutad målbild (DEV-017)
+Modellbyggaren 2.0 är en MCP-first design- och byggledare med Construction Engine som auktoritativ konstruktionsmotor och Renderer som leveranstjänst. Se [arkitektur](docs/mcp-v2/architecture.md) och [plan](docs/mcp-v2/plan.md). Avsnitten nedan beskriver den tidigare aktiva lokala arkitekturen som bevaras fram till verifierat cutover.
+
 ## Syfte
 
 Skapa en GPT som omvandlar en textuell beskrivning av ett LEGO-bygge till en verifierad LDraw-kompatibel modellfil för import i BrickLink Stud.io.

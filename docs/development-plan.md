@@ -1,5 +1,8 @@
 # Utvecklingsplan – LEGO-modellbyggare för Stud.io
 
+## Ny utvecklingsinriktning (DEV-017)
+Från 2026-12-20 styr [MCP-first 2.0-planen](mcp-v2/plan.md) och [målarkitekturen](mcp-v2/architecture.md) ny utveckling. DEV-016D/E pausas; historiska planer och grindar nedan bevaras för den oförändrade legacy-runtime.
+
 ## Projektmål
 
 Bygg en GPT som tar emot en textuell beskrivning av ett LEGO-bygge och producerar en digital modellfil som kan öppnas i BrickLink Stud.io.
