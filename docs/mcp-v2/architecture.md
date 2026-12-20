@@ -32,7 +32,7 @@ Exportera samma accepterade revision genom export_model. Överför exakt MPD; ve
 
 ## Kända gap och risker
 
-- Setanalys och explicit inventory-resolve finns, men create_model tar inte setnummer direkt. Paginerade inventarierader, färg-ID och antal måste föras över exakt, utan spares om inte uttryckligen valda. Blockera falsk fullständig täckning; approximativa mould-varianter kräver uttryckligt tillåten approximation.
+- Setanalys och explicit inventory-resolve finns, men create_model tar inte setnummer direkt. DEV-017C identifierade att setanalysen aggregerar antal per delnummer utan färgkvantiteter; en separat verifierad färglagerkälla krävs (eller framtida MCP-stöd för färgad setinventering). Täckningspaginering räcker inte för exakt setlager. Bevara färg-ID och antal, utan spares om inte uttryckligen valda. Blockera falsk fullständig täckning; approximativa mould-varianter kräver uttryckligt tillåten approximation.
 - Sökbudget/complete=false är inte bevis på fysisk omöjlighet. Diagnostisera först; ändra inte användarens krav för att få ett PASS.
 - Konstruktionsvolym är konservativ AABB; reservera enbart verkligt tomma områden, inte geometri som senare ska monteras där.
 - Ingen generell omgruppering av exporterade STEP-rader utanför motorns verifierade sekvens; välj pedagogiska steg före commit. Renderer-gränser måste kontrolleras; ändra inte byggordningen för att kringgå dem.
