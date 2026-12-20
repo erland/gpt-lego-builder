@@ -1,7 +1,7 @@
 # Status
 
 ## Aktuell utvecklingsinriktning – DEV-017
-DEV-017A: målarkitektur och kandidatinstruktion dokumenterade. [Arkitektur](docs/mcp-v2/architecture.md) · [Plan](docs/mcp-v2/plan.md) · [Kandidatinstruktion](docs/mcp-v2/target-behavior.md). DEV-016D/E pausas (inte slutförda). Nästa DEV-017B efter merge. Aktiva canonical-källor, motorpin, fem distributioner och releasegrindar oförändrade; ingen release eller liveacceptans. Historiska statusposter nedan kvarstår som evidens.
+DEV-017A mergad i PR #38. DEV-017B: [konstruktionsarbetsflöde](docs/mcp-v2/construction-workflow.md), [maskinläsbart MCP-kontrakt](docs/mcp-v2/construction-tools.json) och uppdaterad [kandidatinstruktion](docs/mcp-v2/target-behavior.md). 8 kontraktprov PASS offline (syntetiska svar, inte faktisk LLM-följsamhet); koppling till befintlig CI. Aktuell verktygsyta och upstream-källor granskade. DEV-016D/E pausade. Nästa DEV-017C efter merge. Aktiva canonical-källor, motorpin, fem distributioner och releasegrindar oförändrade; ingen liveacceptans/release. Historiska statusposter nedan kvarstår som evidens.
 
 Historisk källversion 1.0.0-rc.2. Lokal RC-byggidentitet **1.1.0-rc.1**. MIG-01–05 genomförda; MIG-06 lokalt slutgranskad men historiskt releasegodkännande inte uppnått (`release_ready: false`). Den historiska statusen blockerar inte längre paketering. Automatiska bygg- och domänkontroller är fortsatt blockerande.
 

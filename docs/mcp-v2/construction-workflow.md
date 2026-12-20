@@ -1,0 +1,61 @@
+# DEV-017B – Konstruktionskärna och verktygskontrakt
+
+MCP-first-kandidat, inte aktiv runtime före DEV-017E. Läs [arkitektur](architecture.md), [kandidatinstruktion](target-behavior.md) och det maskinläsbara [verktygskontraktet](construction-tools.json). Detta är ett orkestreringskontrakt, inte en ny konstruktionsmotor eller en lokal wrapper. LLM anropar faktiskt tillgängliga MCP-verktyg direkt. Kontraktets verktygsnamn är de logiska servernamnen; värden kan exponera prefix.
+
+## 1. Start och återupptagning
+
+Skapa en modell en gång, med namn och eventuellt exakt färglager (`color_inventory`) eller delbegränsning. Blanda inte vanligt inventory och color_inventory. Vid uppladdad inventering: resolve_inventory endast med faktiska käll-ID:n, antal och färg; använd inte ofullständigt resultat som komplett lager. Vid setbaserat uppdrag ska faktiskt setlager härledas/pagineras, inte uppfinnas. DEV-017C specificerar användningsfallen. Vid återupptagning: identifiera samma model_id, inspect_model utan expected_revision om revisionen inte är känd, kontrollera revision, monterade instans-ID, lager, ram och konstruktion. Läs filtrerat när möjligt; vid paginering håll revisionen fast och avsluta inte ofullständig läsning som komplett. Servern är sanningskälla; lokalt sparade avsikter kompletterar den, inte kopierar geometrin.
+
+Definiera en högersystemram med set_model_frame: explicit right/up/forward enligt faktiska orienteringen (right cross up = forward). Semantiska koordinater [right,up,forward] i LDU (20 LDU/stud, 8 LDU/plattnivå); råa LDraw [x,y,z] har annan Y-konvention. Markera modellens framriktning och använd semantiska koordinater konsekvent när ramen är definierad. Rå rotation_ldraw är en proper 3×3-rotation i rå LDraw, inte i semantisk ram. I tom modell är första seed alltid vid rått origo/identitet, oavsett ram. Använd aldrig två positionsfält, flera rotationsfält eller både anchor_id och anchor_ref i samma exakta rad.
+
+Använd set_construction_space först efter ramen när uppdraget behöver en tredimensionell envelope, tomrum eller riktade namngivna regioner. Box [min,max] i semantiska LDU. Region är valfri placeringsbegränsning, inte ett automatiskt montageområde. Envelope gäller hela delens bounds; reserved är blockerande även för framtida edits/mounts. Reservera faktiskt tomrum, inte allt utrymme där framtida delar ska sitta. Policyn ersätts i sin helhet; kontrollera gamla krav innan ändring. Om befintliga delar bryter mot policyn, lös motsägelsen utan att tyst rensa krav. Rensning krävs före rambyte; bara avsiktlig omplanering. Ändringar ogiltigförklarar tidigare placeringskandidater/undo enligt serverkontraktet; identisk policy är no-op. Frånvaro av explicit ram är inte en implicit fordonsram.
+
+## 2. Välj kortaste säkra verktygsväg
+
+| Avsikt | Väg | Gate |
+|---|---|---|
+| Kända exakta poser, 1–16 delar | build_step dry_run=true → build_step dry_run=false | Identisk ordnad parts-array och samma revision. Godkänt prov är inte montage. |
+| Sammanhängande steg med 1–8 rader, minst en sökt del/pose; alternativ eller beroenden | find_build_steps → vid behov preview_build_steps → build_step dry_run=false | Använd den valda alternatives[].parts-arrayen exakt, inte de ursprungliga sökraderna. Servern återvaliderar vid commit. |
+| En okänd del som ska fylla ett konstruktionsbehov | find_construction_options → vid behov preview_placements → add_part | Exakt vald placement_id och sökrevision. |
+| En känd del med okänd pose | find_placements → vid behov preview_placements → add_part | Exakt vald placement_id och sökrevision. |
+| Samma del på två symmetriska sidor | find_symmetric_placements → vid behov preview_placements → add_placement_pair | pair_id; båda verifieras tillsammans, men exporteras som individuella steg och undo kan ta bort endast senaste delen. |
+| Separat delmodell | create_submodel → bygg i utkast → find_submodel_placements → vid behov preview_placements → add_submodel | Håll förälder/utkast och deras revisioner separata. |
+| Ändra monterad del | replace_parts eller transform_parts dry_run=true → samma edit dry_run=false | Hela editgruppen verifieras och committas atomärt. |
+| Flytta/ta loss monterad delmodell | transform_submodel eller detach_submodel dry_run=true → samma edit dry_run=false | Monterad submodel_id, inte utkastets model_id. |
+| Ångra senaste reversibla moment | undo | Kontrollera vad som ångrades och faktisk ny revision. |
+
+För fria uppdrag är kombinerad del-/placeringssökning normal när ännu inte en lämplig konkret del är känd. Använd list_parts för avsiktligt katalogurval, inte helkatalogspaginering. Sök nära ankare och tänkt region, dimension, rätt färg, minsta antal och nödvändiga gränssnitt. Hard constraints beskriver verkliga krav, preferences rangordnar. För breda sökningar: avgränsa först snarare än att höja alla budgetar. En begränsad sökning med ett bra verifierat alternativ kan väljas; complete=false betyder aldrig att de returnerade kandidaterna automatiskt är ogiltiga. Inget krav på extra dry-run för en exakt, oförändrad search-alternative som redan verifierats; commit gör ny validering. Direkt exact-poses utan sökning kräver dry-run.
+
+Planera sammanhängande byggmoment med flera relevanta monteringsenheter där pedagogisk profil, synlighet och beroenden tillåter det; inget fast tak per användartur. Fortsätt flera sammanhängande steg i samma användartur när motorn ger verifierade alternativ och avsikten är klar. Stoppa vid verklig blockerare, inte efter varje MCP-anrop. Skilj produktiv tid från onödiga anrop: en gemensam dry-run ersätter flera enskilda monteringsanrop; jämför högst fyra alternativ i en bildoperation, använd 1–2 relevanta vyer, bevara revision. Be användaren om beslut vid väsentlig designavvikelse, oklar referens eller långvarig blockerare, inte rutinmässigt.
+
+## 3. Revisions- och evidensgrind
+
+- Modell-ID, revision och instans-ID kommer endast från faktiskt svar. Muterande verktyg ska använda aktuell expected_revision. Efter ändring: registrera returnerad revision, inte revision+1 beräknad på egen hand. Read-only, dry-run och no-op ändrar inte revisionen. Vid fel/timeout eller oklart commitsvar: inspect_model, jämför relevanta instanser, lager och build_step_id; aldrig automatisk ny commit/ny modell eller gissad framgång.
+- För exact build_step: lyckad dry-run har valid=true, applied=false, aktuell revision och verifierade parts. Den tilldelar inte permanenta instance_id. Commit kräver valid=true och applied=true, ny serverrevision samt instans-ID:n för varje ref. Kontrollera ref, part_id, färg och pose mot prov/sökt kandidats bekräftade poser (motorns returnerade råa rotation/position är auktoritativa; jämför numeriskt, inte textformat). För en sökt array bevara fält, ordning, färg, ankare och rotation. Vid avvikelse eller saknad evidens: utred, rapportera inte steget som klart.
+- För read-only find_build_steps: välj exakt en alternatives[].parts-array; aldrig använd en lokal ref som monterat instance_id eller blanda alternativa arrayer. anchor_ref pekar på tidigare rad; relative constraints med reference_id="ref:NAME" avser tidigare lokala rader, vanliga reference_id avser monterad instans. Single och pair candidate-ID är revisionsbundna och kan dessutom bli ersatta av senare sökningar. Hämta vald kandidat på nytt om den blivit ogiltig; inte blind retry.
+- För add_part, add_placement_pair, add_submodel och undo: det faktiska verktygssvaret är kontraktet (inte förutsatt valid/applied-fält från build_step). Kontrollera revision och berörda ID:n; begär change summary där verktyget stöder det. Om osäkert, inspect_model. För edit dry-run → commit gäller valid/applied där returnerade; no-op är inte ett nytt montage.
+- Stale revision: stoppa ändringen, inspect_model, jämför senaste accepterade checkpoint, kassera gamla proofs/IDs även om den tänkta posen verkar oförändrad. Bygg ny kandidat mot aktuell revision och fortsätt endast om avsikt fortfarande är uppfylld. Vid osäker commit: återläs innan nytt försök. Korrigeringar får inte påverka andra delar tyst.
+
+## 4. Felsökning utan onödig omplanering
+
+| Faktiskt utfall | Nästa åtgärd |
+|---|---|
+| incomplete/diagnostic search_incomplete, tomt svar | Förfina filter/ankare eller öka just begränsande budget, prova närliggande verifierbar konstruktion. Säg inte omöjligt. |
+| complete=true, inga verifierade alternativ | Sökkraven kunde inte uppfyllas inom sökmodellens scope. Granska rejected/okänd geometri, förfina avsikten; ingen fysisk omöjlighetsgaranti. |
+| invalid_part_or_color / insufficient_inventory | Kontrollera delidentitet, färg och faktiskt lager. Inga tysta substitutioner. |
+| no_free_contact / required_anchor_contact_missing | Kontrollera ankare, kopplingsyta, orientering och position. diagnose_placement vid exakt avsedd pose; ett diagnosförslag är inte placement_id. |
+| collision / collision_unknown | Granska blockerare och förhandsvisning, ändra avsedd pose eller konstruktion; unknown är inte ett säkert montage. |
+| outside_construction_envelope / reserved_volume_overlap / outside_construction_region / construction_bounds_unknown | Granska geometrisk policy och avsikt; reparera eller redovisa blockerare. Ingen tyst avstängning av kraven. |
+| stale revision eller osäkert svar | Läs verkligt tillstånd före ny plan eller retry. |
+
+Avbryt samma felsökningsloop när inget nytt belägg eller nytt alternativ tillkommit; efter normalt två riktade omförsök för samma blockering eskalera till sektionens konstruktionsalternativ eller fråga om verklig avvägning. Undvik att förbruka sökbudget på samma oförändrade fråga. Resume-state och visuell detaljpolicy specificeras i C/D.
+
+## 5. Delmodeller och korrigering
+
+Ett draft från create_submodel har en snapshot av kvarvarande föräldralager – inget reserverat lager. Bygg det med separat model_id och revision. Parent revision förändras inte vid skapande. Hitta montage med båda revisionerna via find_submodel_placements; källa anchor och parent anchor är skilda ID:n. För parent-montage krävs samma parentrevision och vald placement_id; servern kontrollerar även draftrevision och aktuellt lager igen. Vid otillräckligt lager eller förändrat draft, lös konflikten och sök om. Mounted submodel_id och parent-instans-ID är nya; använd inte draftdelarnas ID i huvudmodellen. Delmodellens steg bevaras i export. Transformera monterad grupp rigidt; om en annan del förlorar kontakt avvisas ändringen, den ska inte demonteras automatiskt.
+
+Vid färg-/delbyte behåll instance_id, pose och ordning med replace_parts (ingen automatisk poseförändring). För förflyttning använd transform_parts med tydlig pivot, ram och snap endast enligt avsikt; gör samordnad batch när beroenden kräver det. Kontrollera att change summary/inspect faktiskt motsvarar avsikt och behåller senare monterade delar. Undo används endast när senaste operationen är den avsedda; build_step och monterad delmodell ångras som enhet, medan add_placement_pair kan ångras en del åt gången. Kontrollera faktiskt resultat före eventuell ytterligare undo; flytta inte bakåt via antagna revisionsnummer.
+
+## 6. Verifieringsomfattning
+
+Kontraktet är jämfört med faktisk MCP-verktygsyta och Construction Engine main ac629ab4af1bf901506fa152f567b4eee9ff985b, särskilt lego_engine/build_steps.py och tests/test_build_steps.py, test_step_search.py, test_construction_options.py, test_construction_space.py, test_submodels.py, test_submodel_edits.py och test_mcp_placement.py. Testfilerna är källa för svarsemantik, inte exekverad uppströms testsvit i denna PR. Lokalt kontrakttest spelar syntetiska/representativa svar mot en liten test-only verifieringsmodell; ingen live motor, ingen ny runtimevalidator, inga påståenden om LLM-följsamhet eller fysisk passform. Actual MCP end-to-end kommer i F. Verktygsschema i host är auktoritativt; välj exakta tillgängliga argument, testa vid ändring, använd inte exemplen som fabricerad framgång.
