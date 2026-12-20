@@ -52,9 +52,9 @@ state:
   - Release candidate 1.0.0-rc.2 är klar; stable-release-gaten blockerar 1.0.0 tills
     manuell BrickLink Studio GUI-verifiering har status pass.
 next_step:
-  recommended: 4
-  title: DEV-017D – Renderer och persistent tillstånd
-  reason: DEV-017C användningsfall och offlineprov klara; fortsätt efter granskad merge. Äldre releaseblockerare kvarstår för legacy.
+  recommended: 5
+  title: DEV-017E – Samlat cutover och GPT Byggaren 1.7.0
+  reason: DEV-017D checkpoint och Renderer-kontrakt offlineverifierade; fortsätt efter granskad merge. Äldre releaseblockerare kvarstår för legacy.
 resume:
   supported: true
   required_files:
@@ -1974,6 +1974,8 @@ mcp_v2_development:
   construction_workflow: docs/mcp-v2/construction-workflow.md
   construction_tool_contract: docs/mcp-v2/construction-tools.json
   use_cases: docs/mcp-v2/use-cases.md
+  state_renderer_contract: docs/mcp-v2/state-and-renderer.md
+  checkpoint_schema: schemas/portable-checkpoint.schema.json
   known_gap_set_color_inventory: coverage_aggregates_by_part_id_separate_verified_color_inventory_required
   legacy_development: paused_DEV-016D_E
   runtime_cutover: not_started
@@ -1981,11 +1983,11 @@ mcp_v2_development:
   steps:
     DEV-017A: merged_pr_38
     DEV-017B: merged_pr_39
-    DEV-017C: contract_verified_offline_pending_review
-    DEV-017D: planned
+    DEV-017C: merged_pr_40
+    DEV-017D: contract_verified_offline_pending_review
     DEV-017E: planned
     DEV-017F: planned
-  next_step: DEV-017D
+  next_step: DEV-017E
   verification:
     gpt_byggaren_1_7_0_attached_archive_integrity: pass
     gpt_byggaren_1_7_0_original_selftest: pass
@@ -2000,6 +2002,11 @@ mcp_v2_development:
     dev017c_use_case_mock_cases: 8_pass
     dev017c_upstream_source_commit: ac629ab4af1bf901506fa152f567b4eee9ff985b
     dev017c_live_execution: not_run
+    dev017d_state_renderer_mock_cases: 10_pass
+    dev017d_renderer_source_commit: e68f243396a2aa4b1bd1c3437710cd86ee7f53d5
+    dev017d_construction_source_commit: ac629ab4af1bf901506fa152f567b4eee9ff985b
+    dev017d_live_execution: not_run
+    dev017d_cross_session_persistence: not_run
     runtime_upgrade: not_run
     live_acceptance: not_run
     studio_physical_acceptance: not_run
