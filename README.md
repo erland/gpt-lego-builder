@@ -3,7 +3,7 @@
 MCP-first: design, bygg och leverera egna LEGO-modeller med LEGO Construction Engine (modell, lager, validering, revision och MPD) och LEGO Renderer (PNG/PDF). Tre arbetslägen: fri MOC, begränsat färg-/dellager och rekonstruktion från användarens byggbeskrivning. Ingen lokal Python, katalog eller LEGO Engine ZIP krävs för modellbygge.
 
 ## Aktuellt läge
-DEV-017E aktiverar MCP-first och GPT Byggaren 1.7.0. Sex distributioner: Chat ZIP, OpenAI Plugin, Claude Projects, Claude Skills, Claude Plugin och OpenCode, samt projekt-ZIP. Hostanslutning och acceptans återstår i DEV-017F. Ingen release godkänd.
+DEV-017E aktiverar MCP-first och GPT Byggaren 1.7.0. Sex distributioner: Chat ZIP, OpenAI Plugin, Claude Projects, Claude Skills, Claude Plugin och OpenCode, samt projekt-ZIP. Hostanslutning och acceptans återstår i DEV-017F och kan göras efter release; automatiska tekniska kontroller krävs före publicering.
 
 - [Arkitektur](docs/mcp-v2/architecture.md), [plan](docs/mcp-v2/plan.md), [cutover och CI](docs/mcp-v2/cutover.md).
 - [Canonical core](canonical/core.md) och [Skill](canonical/skills/lego-model-building/behavior.md) är enda aktiva beteendekällor.

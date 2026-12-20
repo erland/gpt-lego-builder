@@ -72,7 +72,14 @@ with tempfile.TemporaryDirectory() as td:
     meta.write_text(json.dumps({"tagName": "v" + args.version, "isDraft": False}))
     command = [sys.executable, "-B", str(root / "scripts/validate_release_publication.py"),
                "--tag", "v" + args.version, "--metadata", str(meta), "--publish"]
-    assert subprocess.run(command + ["false"], capture_output=True).returncode == 0
-    authorized = yaml.safe_load((root / "project-status.yaml").read_text())["mcp_v2_development"]["release_authorization"]
-    assert (subprocess.run(command + ["true"], capture_output=True).returncode == 0) == authorized
-print("Project archive, pin, license retention and release authorization: PASS")
+    for publish in ("false", "true"):
+        result = subprocess.run(command + [publish], capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+        if yaml.safe_load((root / "project-status.yaml").read_text())["mcp_v2_development"]["verification"]["live_acceptance"] != "pass":
+            assert "::warning::Manual MCP host acceptance" in result.stdout
+    # Release identity and valid metadata remain blocking.
+    for bad in ({"tagName": "v0.0.0", "isDraft": False},
+                {"tagName": "v" + args.version, "isDraft": "false"}):
+        meta.write_text(json.dumps(bad))
+        assert subprocess.run(command + ["true"], capture_output=True).returncode != 0
+print("Project archive, pin, license retention and release metadata/advisory policy: PASS")

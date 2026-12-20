@@ -15,7 +15,7 @@ progress:
 state:
   overall: in_progress
   blocking_issues:
-  - Practical host/MCP acceptance and release authorization pending DEV-017F.
+  - Practical host/MCP acceptance pending DEV-017F (advisory for release).
   warnings:
   - Set coverage does not provide exact color quantities; independent verified color inventory needed.
   - Physical build, Studio, full host parity and large payload transport not verified.
@@ -72,7 +72,7 @@ legacy_pre_cutover:
 next_step:
   recommended: 6
   title: DEV-017F – Praktisk acceptans och releasebedömning
-  reason: MCP-first cutover offlineverifierat; faktisk MCP-hostacceptans och releaseauktorisation återstår.
+  reason: MCP-first cutover offlineverifierat; faktisk MCP-hostacceptans återstår och kan ske efter release.
 resume:
   supported: true
   required_files:
@@ -87,7 +87,7 @@ resume:
   - docs/mcp-v2/state-and-renderer.md
   - schemas/mcp/portable-checkpoint.schema.json
   - STATUS.md
-  human_readable_status: DEV-017E offlineverifierat; DEV-017F hostacceptans och releaseauktorisation återstår.
+  human_readable_status: DEV-017E offlineverifierat; DEV-017F hostacceptans återstår och kan ske efter release.
 delivery:
   mode: github
 migration:
@@ -1980,13 +1980,15 @@ mcp_v2_development:
   known_gap_set_color_inventory: coverage_aggregates_by_part_id_separate_verified_color_inventory_required
   legacy_development: paused_DEV-016D_E
   runtime_cutover: active_offline_verified_host_pending
-  release_authorization: false
+  publication_policy: technical_gates_with_manual_acceptance_advisory
+  manual_acceptance_required_for_publication: false
+  release_policy_decision: owner_2026_12_20_manual_tests_after_publication
   steps:
     DEV-017A: merged_pr_38
     DEV-017B: merged_pr_39
     DEV-017C: merged_pr_40
     DEV-017D: merged_pr_41
-    DEV-017E: offline_verified_pending_review
+    DEV-017E: merged_pr_42
     DEV-017F: planned
   next_step: DEV-017F
   verification:
