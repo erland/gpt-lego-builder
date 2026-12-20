@@ -1,5 +1,8 @@
 # LEGO Modellbyggaren
 
+## Ny utvecklingsinriktning: MCP-first 2.0 (DEV-017)
+Ägarbeslut 2026-12-20: [målarkitektur](docs/mcp-v2/architecture.md), [utvecklingsplan](docs/mcp-v2/plan.md) och [kandidatinstruktion](docs/mcp-v2/target-behavior.md). Construction Engine och Renderer blir kärnan i den nya lösningen. DEV-016D/E pausas; den befintliga runtime-versionen är oförändrad tills samlat cutover i DEV-017E. Historiska avsnitt nedan avser nuvarande/äldre runtime.
+
 Omvandlar textbeskrivningar till katalogverifierade, statiskt validerade LDraw-modeller (.ldr/.mpd) för BrickLink Studio.
 
 ## Aktuellt läge
