@@ -1,47 +1,50 @@
 schema_version: 1
 builder_contract:
-  target_version: 1.6.33
+  target_version: 1.7.0
   project_contract: gpt-project.yaml
 active_targets:
 - chat
+- plugin
 - claude_project
 - claude_skills
+- claude_plugin
 - opencode
-- plugin
 project_artifact:
   id: project
   artifact_pattern: lego-modellbyggaren-project-{version}.zip
-engine_artifact:
-  id: engine
-  artifact_pattern: lego-modellbyggaren-engine-{version}.zip
 targets:
   chat:
     status: active
     artifact_pattern: lego-modellbyggaren-chat-{version}.zip
     runtime_id: chatgpt_chat
-    compatibility: offline_verified_host_pending
-  claude_project:
-    status: active
-    artifact_pattern: lego-modellbyggaren-claude-project-{version}.zip
-    runtime_id: claude_project
-    compatibility: offline_verified_host_pending
-  claude_skills:
-    status: active
-    artifact_pattern: lego-modellbyggaren-claude-skills-{version}.zip
-    runtime_id: claude_skills
-    compatibility: offline_verified_host_pending
-  opencode:
-    status: active
-    artifact_pattern: lego-modellbyggaren-opencode-{version}.zip
-    runtime_id: opencode
-    compatibility: reduced_native_adapter
+    compatibility: offline_verified_host_mcp_pending
   plugin:
     status: active
     artifact_pattern: lego-modellbyggaren-plugin-{version}.zip
     runtime_id: openai_plugin
-    compatibility: offline_verified_host_pending
+    compatibility: offline_verified_host_mcp_pending
+  claude_project:
+    status: active
+    artifact_pattern: lego-modellbyggaren-claude-project-{version}.zip
+    runtime_id: claude_project
+    compatibility: offline_verified_host_mcp_pending
+  claude_skills:
+    status: active
+    artifact_pattern: lego-modellbyggaren-claude-skills-{version}.zip
+    runtime_id: claude_skills
+    compatibility: offline_verified_host_mcp_pending
+  claude_plugin:
+    status: active
+    artifact_pattern: lego-modellbyggaren-claude-plugin-{version}.zip
+    runtime_id: claude_plugin
+    compatibility: offline_verified_host_mcp_pending
+  opencode:
+    status: active
+    artifact_pattern: lego-modellbyggaren-opencode-{version}.zip
+    runtime_id: opencode
+    compatibility: offline_verified_host_mcp_pending
 release:
   include_project_artifact: true
-  preserve_official_ldraw_catalog_build: true
+  preserve_official_ldraw_catalog_build: false
   preserve_stable_release_gate: true
-  include_engine_artifact: true
+  include_engine_artifact: false

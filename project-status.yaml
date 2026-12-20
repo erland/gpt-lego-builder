@@ -3,97 +3,96 @@ project:
   id: lego-modellbyggaren
   name: LEGO Modellbyggaren
 plan:
-  path: docs/development-plan.md
-  total_steps: 18
+  path: docs/mcp-v2/plan.md
+  total_steps: 6
 progress:
-  current_phase: stable-release-blocked
-  current_step: 18
-  last_completed_step: 18
-  completed_steps:
-  - 1
-  - 2
-  - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
-  - 11
-  - 12
-  - 13
-  - 14
-  - 15
-  - 16
-  - 17
-  - 18
+  current_phase: MCP-first-cutover
+  current_step: 5
+  last_completed_step: 4
+  completed_steps: [1, 2, 3, 4]
   skipped_steps: []
   inserted_steps: []
 state:
   overall: in_progress
   blocking_issues:
-  - manual Studio GUI verification missing for stable release
-  - OpenCode native adapters do not forward required arguments; generic generated
-    adapter instruction conflicts with CLI fallback
-  - Model robustness validator applicability unresolved
-  - Full official_release catalog not built for these development artifacts
-  - Actual GitHub Actions run and official catalog release path unverified
+  - Practical host/MCP acceptance and release authorization pending DEV-017F.
   warnings:
-  - Den lokala utvecklingskatalogen är en minimal fixture. Full official_release-katalog
-    byggs från LDraw complete.zip i releaseflödet.
-  - Historisk verifiering av del/färg-kombination ingår inte i version 1.
-  - Geometri v1 verifierar bara enkla Brick/Plate-profiler och är inte en full connection-,
-    collision- eller stabilitetsmotor.
-  - Automatisk kompatibilitetssvit verifierar LDraw-format men faktisk GUI-öppning
-    i BrickLink Studio är ännu inte körd och står som not_run.
-  - Kravtolkaren är regelbaserad v1 och stöder främst vanliga svenska/engelska formuleringar;
-    komplexa motsägelser kräver senare utökning.
-  - Release candidate 1.0.0-rc.2 är klar; stable-release-gaten blockerar 1.0.0 tills
-    manuell BrickLink Studio GUI-verifiering har status pass.
+  - Set coverage does not provide exact color quantities; independent verified color inventory needed.
+  - Physical build, Studio, full host parity and large payload transport not verified.
+legacy_pre_cutover:
+  plan:
+    path: docs/development-plan.md
+    total_steps: 18
+  progress:
+    current_phase: stable-release-blocked
+    current_step: 18
+    last_completed_step: 18
+    completed_steps:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    skipped_steps: []
+    inserted_steps: []
+  state:
+    overall: in_progress
+    blocking_issues:
+    - manual Studio GUI verification missing for stable release
+    - OpenCode native adapters do not forward required arguments; generic generated
+      adapter instruction conflicts with CLI fallback
+    - Model robustness validator applicability unresolved
+    - Full official_release catalog not built for these development artifacts
+    - Actual GitHub Actions run and official catalog release path unverified
+    warnings:
+    - Den lokala utvecklingskatalogen är en minimal fixture. Full official_release-katalog
+      byggs från LDraw complete.zip i releaseflödet.
+    - Historisk verifiering av del/färg-kombination ingår inte i version 1.
+    - Geometri v1 verifierar bara enkla Brick/Plate-profiler och är inte en full connection-,
+      collision- eller stabilitetsmotor.
+    - Automatisk kompatibilitetssvit verifierar LDraw-format men faktisk GUI-öppning
+      i BrickLink Studio är ännu inte körd och står som not_run.
+    - Kravtolkaren är regelbaserad v1 och stöder främst vanliga svenska/engelska formuleringar;
+      komplexa motsägelser kräver senare utökning.
+    - Release candidate 1.0.0-rc.2 är klar; stable-release-gaten blockerar 1.0.0 tills
+      manuell BrickLink Studio GUI-verifiering har status pass.
 next_step:
-  recommended: 5
-  title: DEV-017E – Samlat cutover och GPT Byggaren 1.7.0
-  reason: DEV-017D checkpoint och Renderer-kontrakt offlineverifierade; fortsätt efter granskad merge. Äldre releaseblockerare kvarstår för legacy.
+  recommended: 6
+  title: DEV-017F – Praktisk acceptans och releasebedömning
+  reason: MCP-first cutover offlineverifierat; faktisk MCP-hostacceptans och releaseauktorisation återstår.
 resume:
   supported: true
   required_files:
   - gpt-project.yaml
   - project-status.yaml
-  - docs/development-plan.md
-  - docs/construction-strategy.md
-  - docs/requirement-interpretation.md
-  - docs/static-validation.md
-  - docs/geometry-validation.md
-  - docs/studio-compatibility.md
+  - docs/mcp-v2/plan.md
+  - docs/mcp-v2/architecture.md
+  - docs/mcp-v2/cutover.md
+  - canonical/core.md
+  - canonical/skills/lego-model-building/behavior.md
+  - docs/mcp-v2/construction-tools.json
+  - docs/mcp-v2/state-and-renderer.md
+  - schemas/mcp/portable-checkpoint.schema.json
   - STATUS.md
-  - PROJECT.md
-  - catalog/source.yaml
-  - catalog/catalog.json
-  - schemas/interpreted-request.schema.json
-  - schemas/construction-plan.schema.json
-  - docs/failure-handling.md
-  - schemas/failure-resolution.schema.json
-  - docs/evals.md
-  - evals/cases.json
-  - docs/chat-runtime.md
-  - scripts/runtime_self_test.py
-  - docs/runtime-parity-and-hygiene.md
-  - docs/ci-and-release.md
-  - scripts/verify_release_artifacts.py
-  - scripts/test_ci_release_workflows.py
-  - docs/release-readiness.md
-  - docs/stable-release.md
-  - docs/known-limitations.md
-  - migration-status-1.6.33.yaml
-  - docs/migration-1.6.33/plan.md
-  human_readable_status: MIG-01–05 genomförda; MIG-06 lokal slutverifiering klar,
-    releasegodkännande blockerat.
+  human_readable_status: DEV-017E offlineverifierat; DEV-017F hostacceptans och releaseauktorisation återstår.
 delivery:
   mode: github
 migration:
   status_file: migration-status-1.6.33.yaml
-  active: true
+  active: false
   current_step: 6
   release_ready: false
 
@@ -1975,19 +1974,21 @@ mcp_v2_development:
   construction_tool_contract: docs/mcp-v2/construction-tools.json
   use_cases: docs/mcp-v2/use-cases.md
   state_renderer_contract: docs/mcp-v2/state-and-renderer.md
-  checkpoint_schema: schemas/portable-checkpoint.schema.json
+  checkpoint_schema: schemas/mcp/portable-checkpoint.schema.json
+  cutover: docs/mcp-v2/cutover.md
+  engine_pin: docs/mcp-v2/engine-install.json
   known_gap_set_color_inventory: coverage_aggregates_by_part_id_separate_verified_color_inventory_required
   legacy_development: paused_DEV-016D_E
-  runtime_cutover: not_started
+  runtime_cutover: active_offline_verified_host_pending
   release_authorization: false
   steps:
     DEV-017A: merged_pr_38
     DEV-017B: merged_pr_39
     DEV-017C: merged_pr_40
-    DEV-017D: contract_verified_offline_pending_review
-    DEV-017E: planned
+    DEV-017D: merged_pr_41
+    DEV-017E: offline_verified_pending_review
     DEV-017F: planned
-  next_step: DEV-017E
+  next_step: DEV-017F
   verification:
     gpt_byggaren_1_7_0_attached_archive_integrity: pass
     gpt_byggaren_1_7_0_original_selftest: pass
@@ -2007,6 +2008,10 @@ mcp_v2_development:
     dev017d_construction_source_commit: ac629ab4af1bf901506fa152f567b4eee9ff985b
     dev017d_live_execution: not_run
     dev017d_cross_session_persistence: not_run
-    runtime_upgrade: not_run
+    runtime_upgrade: installed_1_7_0_offline_verified
+    dev017e_installed_pin_14_files: pass
+    dev017e_six_peer_packages_and_project: pass
+    dev017e_local_legacy_runtime_excluded: pass
+    dev017e_host_mcp_access: not_run
     live_acceptance: not_run
     studio_physical_acceptance: not_run

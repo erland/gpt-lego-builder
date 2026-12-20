@@ -5,6 +5,112 @@ from typing import Any
 import yaml
 
 
+# Supported peer targets in the canonical generator, independent of the
+# project's selected targets. Retired/legacy adapters are not required here.
+CANONICAL_RUNTIME_TARGETS = {
+    "chat": {"builder": "chat", "runtime_key": "chat_zip", "runtime_id": "chatgpt_chat"},
+    "plugin": {"builder": "plugin", "runtime_key": "plugin", "runtime_id": "openai_plugin"},
+    "claude_project": {"builder": "claude", "runtime_key": "claude", "runtime_id": "claude_project"},
+    "claude_skills": {"builder": "claude_skills", "runtime_key": "claude", "runtime_id": "claude_skills"},
+    "claude_plugin": {"builder": "claude_plugin", "runtime_key": "claude_plugin", "runtime_id": "claude_plugin"},
+    "opencode": {"builder": "opencode", "runtime_key": "opencode", "runtime_id": "opencode"},
+}
+
+
+def canonical_runtime_targets() -> dict[str, dict[str, str]]:
+    """Return full target definitions used by generated-project contracts."""
+    return {
+        target: {
+            **definition,
+            "artifact_type": f"{target}_zip",
+            "filename_pattern": f"<project-id>-{target.replace('_', '-')}-<version>.zip",
+        }
+        for target, definition in CANONICAL_RUNTIME_TARGETS.items()
+    }
+
+
+def required_runtime_targets(cfg: dict, *, require_current: bool = False) -> dict[str, dict[str, str]]:
+    """Require six targets for current projects; recognize unversioned legacy profiles."""
+    targets = canonical_runtime_targets()
+    if (not require_current and cfg.get("build_system", {}).get("runtime_target_contract") != 2
+            and "claude_plugin" not in (cfg.get("build_system", {}).get("runtime_targets") or {})
+            and "claude_plugin" not in (cfg.get("runtime") or {})):
+        targets.pop("claude_plugin")
+    return targets
+
+
+def upgrade_runtime_targets(cfg: dict) -> dict:
+    """Extend a complete five-target profile, never infer missing legacy semantics."""
+    canonical = canonical_runtime_targets()
+    legacy = {key: value for key, value in canonical.items() if key != "claude_plugin"}
+    build_system = cfg.get("build_system") or {}
+    if not isinstance(build_system, dict):
+        return {"status": "review_required", "reason": "Invalid build_system"}
+    targets = build_system.get("runtime_targets") or {}
+    runtime = cfg.get("runtime") or {}
+    selected = build_system.get("targets") or []
+    if not isinstance(runtime, dict) or not isinstance(targets, dict) or not isinstance(selected, list):
+        return {"status": "review_required", "reason": "Invalid runtime configuration"}
+    if "claude_plugin" in targets or "claude_plugin" in runtime or "claude_plugin" in selected:
+        return {"status": "already_declared"}
+    if (set(targets) != set(legacy)
+            or set(selected) != set(legacy) | {"project"}
+            or any(not isinstance(targets[key], dict)
+                   or any(targets[key].get(field) != value for field, value in definition.items())
+                   for key, definition in legacy.items())
+            or any(not isinstance(runtime.get(definition["runtime_key"]), dict)
+                   for definition in legacy.values())
+            or not isinstance(runtime.get("custom_gpt"), dict)
+            or runtime["custom_gpt"].get("enabled") is not False):
+        return {"status": "review_required", "reason": "Not a complete canonical five-target profile"}
+    if any(not isinstance(cfg.get(key, {}), dict) for key in ("build", "runtime_parity")):
+        return {"status": "review_required", "reason": "Invalid build or parity mapping"}
+    if not isinstance(cfg.get("runtime_parity", {}).get("registered_runtimes", []), list):
+        return {"status": "review_required", "reason": "Invalid runtime parity registry"}
+    for key in ("direct_build", "release", "artifacts", "analysis"):
+        if not isinstance(cfg.get(key, {}), dict):
+            return {"status": "review_required", "reason": f"Invalid {key} mapping"}
+    if not isinstance(cfg.get("release", {}).get("github", {}), dict):
+        return {"status": "review_required", "reason": "Invalid release.github mapping"}
+    if not isinstance(cfg.get("analysis", {}).get("runtime", {}), dict):
+        return {"status": "review_required", "reason": "Invalid analysis.runtime mapping"}
+    runtime["claude_plugin"] = {
+        "enabled": True, "role": "peer_distribution", "mode": "claude_plugin",
+        "templates": {"readme": "templates/README.claude-plugin.md.tpl"},
+    }
+    targets["claude_plugin"] = canonical["claude_plugin"]
+    selected.append("claude_plugin")
+    build_system["runtime_target_contract"] = 2
+    cfg.setdefault("build", {})["build_claude_plugin_zip"] = True
+    parity = cfg.setdefault("runtime_parity", {})
+    registered = parity.setdefault("registered_runtimes", [d["runtime_id"] for d in legacy.values()])
+    for definition in canonical.values():
+        if definition["runtime_id"] not in registered:
+            registered.append(definition["runtime_id"])
+    for section in (cfg.get("direct_build", {}).get("deliver"),
+                    cfg.get("release", {}).get("github", {}).get("artifacts")):
+        if isinstance(section, list) and "claude_plugin_zip_when_enabled" not in section:
+            section.append("claude_plugin_zip_when_enabled")
+    mapping = cfg.get("artifacts", {}).get("legacy_mapping")
+    if isinstance(mapping, dict):
+        mapping["claude_plugin_zip"] = "runtime_package"
+    # Preserve prior suitability findings. A new packaging target is not evidence
+    # of host-level equivalence; record a conservative assessment for review.
+    analysis = cfg.get("analysis") or {}
+    candidates = (analysis.get("runtime") or {}).get("candidates") if isinstance(analysis, dict) else None
+    if isinstance(candidates, list):
+        ids = {item.get("runtime_id") for item in candidates if isinstance(item, dict)}
+        for runtime_id in ("claude_skills", "claude_plugin"):
+            if runtime_id not in ids:
+                candidates.append({"runtime_id": runtime_id, "suitability": "reduced",
+                                   "rationale": "Canonical packaging available; host suitability requires review.",
+                                   "activate_by_default": True})
+        for item in candidates:
+            if isinstance(item, dict) and item.get("runtime_id") == "chatgpt_custom":
+                item["activate_by_default"] = False
+    return {"status": "upgraded", "runtime_target_contract": 2, "analysis_review_required": True}
+
+
 def load_yaml(path: Path) -> dict[str, Any]:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
@@ -129,6 +235,7 @@ LEGACY_ARTIFACT_MAP = {
     "claude_zip": "runtime_package",
     "opencode_zip": "runtime_package",
     "plugin_zip": "runtime_package",
+    "claude_plugin_zip": "runtime_package",
     "validation_report": "validation_report",
     "parity_report": "parity_report",
     "checksums": "checksums",

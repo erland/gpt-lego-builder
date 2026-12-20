@@ -132,7 +132,7 @@ class ConstructionContract(unittest.TestCase):
             self.assertIs(routes[name]["prepare_dry_run"], True)
             self.assertIs(routes[name]["commit_dry_run"], False)
         self.assertFalse(CONTRACT["runtime_local_code_required"])
-        self.assertEqual(CONTRACT["status"], "candidate_not_active")
+        self.assertEqual(CONTRACT["status"], "active_contract_offline_verified_host_pending")
 
 
 if __name__ == "__main__":

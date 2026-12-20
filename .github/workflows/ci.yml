@@ -5,10 +5,6 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
-    inputs:
-      full_acceptance:
-        type: boolean
-        default: false
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -16,7 +12,7 @@ permissions:
   contents: read
 env:
   PYTHONDONTWRITEBYTECODE: '1'
-  ACCEPTANCE_SCOPE: ${{ inputs.full_acceptance && 'all' || 'project' }}
+  VERSION: 2.0.0-ci.${{ github.run_number }}
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -26,43 +22,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r scripts/requirements.txt
-      - name: Build verified official LDraw catalog
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        run: |
-          curl --fail --location --retry 3 https://library.ldraw.org/library/updates/complete.zip --output /tmp/ldraw-complete.zip
-          python scripts/build_ldraw_catalog.py /tmp/ldraw-complete.zip catalog/catalog.json --release latest --kind official_release --canonical-url https://library.ldraw.org/library/updates/complete.zip
-          python scripts/validate_catalog.py catalog/catalog.json
-          python scripts/verify_connection_profile_sources.py /tmp/ldraw-complete.zip --report /tmp/connection-profile-evidence.json
-      - run: python scripts/check_migration_build.py --version 1.1.0-ci.${{ github.run_number }} --acceptance-scope "$ACCEPTANCE_SCOPE"
-      - name: Verify STEP export against pinned Renderer parser
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        run: |
-          CORE="$RUNNER_TEMP/lego-renderer-core.py"
-          curl --fail --location --retry 3 https://raw.githubusercontent.com/erland/mcp-lego-renderer/01acd40503845fdde98a3c7422885d73a9422054/renderer/core.py --output "$CORE"
-          test "$(git hash-object "$CORE")" = bd5e3b7f1cb2753f5a60aef4441968e4a254ee65
-          python -B scripts/test_renderer_step_compatibility.py "$CORE"
+      - run: python scripts/check_migration_build.py
+      - run: python scripts/build_distributions.py --project-root . --version "$VERSION"
+      - run: python scripts/validate_distributions.py --project-root .
+      - run: python scripts/validate_generated_delivery.py --project-root . --dist-dir dist --version "$VERSION" --require-current-targets
+      - run: python scripts/verify_release_artifacts.py --version "$VERSION"
+      - run: python scripts/test_dev017e_cutover.py --version "$VERSION"
       - uses: actions/upload-artifact@v4
         with:
           name: lego-modellbyggaren-ci-distributions
           path: dist/
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        with:
-          name: connection-profile-evidence
-          path: /tmp/connection-profile-evidence.json
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dev-014e-reference-evidence
-          path: build/reference-acceptance/
-          if-no-files-found: error
-      - name: DEV-015C actual adaptive model acceptance
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        run: python -B scripts/test_adaptive_step_acceptance.py --version 1.1.0-ci.${{ github.run_number }} --scope "$ACCEPTANCE_SCOPE" --output build/adaptive-acceptance
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        with:
-          name: dev-015c-model-evidence
-          path: build/adaptive-acceptance/
           if-no-files-found: error

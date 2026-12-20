@@ -1,12 +1,12 @@
 # DEV-017D – återupptagning och versionssäker Renderer-handoff
 
-Kandidatkontrakt för MCP-first 2.0; aktiveras först i E. Ingen lokal modellmotor, MPD-generator eller obligatorisk filhantering.
+Kompletterande kontrakt för MCP-first 2.0 från E. Ingen lokal modellmotor, MPD-generator eller obligatorisk filhantering.
 
 ## 1. Återupptagningsinformation
 
 Construction Engine är auktoritet för modell, lager, geometri och revision. Modellbyggaren äger kraven, designplanen och arbetsprogressen. Renderer äger sina egna modell-, versions-, jobb- och artefakt-ID:n. Dessa identifierare är inte utbytbara.
 
-Vid avslutad sektion, paus, blockerare eller byte av session: bevara en kompakt checkpoint enligt [schema](../../schemas/portable-checkpoint.schema.json). Visa alltid aktuellt model_id, revision, färdig sektion och nästa moment i användarsvaret. Checkpoint innehåller:
+Vid avslutad sektion, paus, blockerare eller byte av session: bevara en kompakt checkpoint enligt portable-checkpoint.schema.json (Skill-asset och källa under schemas/mcp). Visa alltid aktuellt model_id, revision, färdig sektion och nästa moment i användarsvaret. Checkpoint innehåller:
 
 - arbetsläge, byggprofil, uttryckliga/härledda krav och godkända avvikelser;
 - milstolpar, klart/återstående, blockerare samt källsteg (inte revisions- eller exportsteg);

@@ -1,6 +1,6 @@
-# Kandidat till kanoniskt MCP-beteende – ej aktiv
+# Historisk måltext för DEV-017A–D
 
-Detta är granskningsbar måltext för DEV-017A–D, inte en installerad Skill. Vid cutover ska reglerna ingå i en enda gemensam kanonisk kärna + lego-model-building-skill, utan separat aktiv legacy-instruktion. Konstruktionskärnan är specificerad i [DEV-017B](construction-workflow.md); [Användningsfall och visuell kontroll](use-cases.md) är specificerade i C; [State och Renderer](state-and-renderer.md) specificeras i D.
+Detta är historisk granskningsbar måltext för DEV-017A–D. Från E är canonical/core.md och canonical/skills/lego-model-building/behavior.md auktoritativa; denna text är inte en aktiv instruktion. Vid cutover ska reglerna ingå i en enda gemensam kanonisk kärna + lego-model-building-skill, utan separat aktiv legacy-instruktion. Konstruktionskärnan är specificerad i [DEV-017B](construction-workflow.md); [Användningsfall och visuell kontroll](use-cases.md) är specificerade i C; [State och Renderer](state-and-renderer.md) specificeras i D.
 
 ## Gemensam kärna
 

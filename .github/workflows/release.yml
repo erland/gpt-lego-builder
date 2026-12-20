@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing GitHub Release tag (e.g. v1.1.0-rc.1)
+        description: Existing GitHub Release tag
         required: true
         type: string
       publish:
@@ -27,8 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r scripts/requirements.txt
-      - name: Resolve tag, verify release identity and report Studio status
-        id: version
+      - name: Resolve tag and verify release authorization
         env:
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
           GH_TOKEN: ${{ github.token }}
@@ -38,28 +37,16 @@ jobs:
           python scripts/validate_lego_release_gate.py --version "$VERSION"
           gh release view "$TAG" --json tagName,isDraft > /tmp/release.json
           python scripts/validate_release_publication.py --tag "$TAG" --metadata /tmp/release.json --publish "$PUBLISH"
-          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
-      - name: Build verified official LDraw catalog
-        run: |
-          curl --fail --location --retry 3 https://library.ldraw.org/library/updates/complete.zip --output /tmp/ldraw-complete.zip
-          python scripts/build_ldraw_catalog.py /tmp/ldraw-complete.zip catalog/catalog.json --release latest --kind official_release --canonical-url https://library.ldraw.org/library/updates/complete.zip
-          python scripts/validate_catalog.py catalog/catalog.json
-          python scripts/verify_connection_profile_sources.py /tmp/ldraw-complete.zip --report /tmp/connection-profile-evidence.json
-      - name: Run all build and regression gates
-        env:
-          VERSION: ${{ steps.version.outputs.value }}
-        run: python scripts/check_migration_build.py --version "$VERSION" --acceptance-scope all
-      - name: Full adaptive model acceptance before publication
-        env:
-          VERSION: ${{ steps.version.outputs.value }}
-        run: python -B scripts/test_adaptive_step_acceptance.py --version "$VERSION" --scope all --output build/adaptive-acceptance
-      - name: Verify production Engine before publication
-        env:
-          VERSION: ${{ steps.version.outputs.value }}
-        run: python scripts/test_engine_package.py --version "$VERSION" --require-official
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - run: python scripts/check_migration_build.py
+      - run: python scripts/build_distributions.py --project-root . --version "$VERSION"
+      - run: python scripts/validate_distributions.py --project-root .
+      - run: python scripts/validate_generated_delivery.py --project-root . --dist-dir dist --version "$VERSION" --require-current-targets
+      - run: python scripts/verify_release_artifacts.py --version "$VERSION"
+      - run: python scripts/test_dev017e_cutover.py --version "$VERSION"
       - uses: actions/upload-artifact@v4
         with:
-          name: lego-modellbyggaren-${{ steps.version.outputs.value }}
+          name: lego-modellbyggaren-${{ env.VERSION }}
           path: dist/
           if-no-files-found: error
       - name: Upload to GitHub Release

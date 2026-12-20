@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "candidate_not_active",
+  "status": "active_contract_offline_verified_host_pending",
   "provider": "LEGO Construction Engine",
   "source_commit": "ac629ab4af1bf901506fa152f567b4eee9ff985b",
   "runtime_local_code_required": false,

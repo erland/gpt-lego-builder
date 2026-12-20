@@ -1,6 +1,6 @@
 # DEV-017 – LEGO Modellbyggaren 2.0: MCP-first
 
-Beslut 2026-12-20. Utvecklingsmål, inte aktivt runtimekontrakt eller release.
+Beslut 2026-12-20. Aktiverad canonical-arkitektur i DEV-017E, ännu inte hostverifierad eller releasad.
 Ersätter utvecklingsinriktningen i DEV-016D/E (vidare lokal profiltäckning pausas; historisk evidens behålls).
 Bas: main 7ebbdc85efabcb016806de5a11c2e472d73447e5.
 
@@ -14,13 +14,13 @@ Bas: main 7ebbdc85efabcb016806de5a11c2e472d73447e5.
 
 Modellbyggaren dirigerar båda MCP-tjänsterna, utan direkt tjänst-till-tjänstberoende. Construction Engine är auktoritativ för fysisk modell och lager; Renderer är auktoritativ för sitt immutabla källoriginal och jobbresultat, inte för konstruktion. Ingen dubblerad lokal fysisk modell eller validator. En korrekt motorplacerad del kan ändå vara estetiskt eller avsiktsmässigt fel. Bevara både mekanisk och visuell kontroll. Källverifierad geometri är inte fysisk provbyggnation, full kollisionsmodell, monteringsrörelse, hållfasthet eller kommersiell färgverifiering.
 
-## Målkontrakt (ej aktiverat)
+## Aktivt kontrakt (offline verifierat, hostacceptans återstår)
 
 - En kanonisk Skill med gemensam kärna och tre arbetssätt: fri textbaserad MOC, MOC med begränsat set-/färglager och rekonstruktion från användarens byggbeskrivning. Ingen modellversionsspecifik instruktion.
 - Stateful robusthetsprofil. Modellarbete kräver nåbar Construction Engine via MCP. Renderer är villkorligt obligatorisk för rendering/PDF, inte för MPD. Rådgivning utan byggande fungerar utan tjänst.
 - Ingen obligatorisk lokal Python, shell, filsystem eller projektspecifik Engine ZIP. Valfri filhantering får inte bli en gate för MCP-konstruktion. Om MCP saknas eller avvisas, rapportera konkret blockerare; simulera inte och använd inte den gamla motorn som tyst reservväg.
-- Delkatalog, profiler, geometri, internmodell, statisk leveransgate, export och lokala handoff-skript i nuvarande kontrakt är legacy. Bevara tills ersättningen verifierats; historisk evidens och källnotiser/licenser ska finnas kvar. Ingen ny familjespecifik lokal utveckling.
-- GPT Byggaren 1.7.0 är byggberoende, inte LEGO runtime. Planera sex peer-mål: Chat, Plugin, Claude Projects, Claude Skills, Claude Plugin, OpenCode. Ingen Custom GPT-distribution. Hostens MCP/autentisering/bildhantering och filöverföring kräver verklig acceptans, inte bara paketering.
+- Delkatalog, profiler, geometri, internmodell, statisk leveransgate, export och lokala handoff-skript i nuvarande kontrakt är legacy. Bevaras som historik i källprojektet, inte som runtime-resurser; historisk evidens och källnotiser/licenser ska finnas kvar. Ingen ny familjespecifik lokal utveckling.
+- GPT Byggaren 1.7.0 är byggberoende, inte LEGO runtime. Sex peer-mål: Chat, Plugin, Claude Projects, Claude Skills, Claude Plugin, OpenCode. Ingen Custom GPT-distribution. Hostens MCP/autentisering/bildhantering och filöverföring kräver verklig acceptans, inte bara paketering.
 
 ## Tillstånd, identiteter och överföring
 
@@ -40,4 +40,4 @@ Exportera samma accepterade revision genom export_model. Överför exakt MPD; ve
 
 ## Migreringsgräns
 
-DEV-017A fastställer målarkitektur, kandidat till kanonisk kärna och etapper. Nuvarande canonical/core.md, canonical/skills, gpt-project.yaml, runtimepaket, validatorer och Engine 1.6.33-pin är oförändrade. Kandidatinstruktionen är **inte** ett andra aktivt beteendekontrakt. DEV-017B–D utarbetar en sammanhängande MCP-kandidat; DEV-017E gör ett atomärt byte av aktivt kontrakt, resurser, build/CI och dokumentation efter relevanta kontroller. Ingen release förrän DEV-017F och befintliga/reviderade uttryckliga releasegrindar är hanterade. Git-baseline bevarar återställningsmöjlighet; ingen automatisk driftfallback.
+DEV-017A–D fastställde kandidat och kontrakt. DEV-017E byter aktiv canonical-källa, resurser, build/CI och dokumentation till MCP-first. Pre-cutover-baseline: 8fd8a7d3e6fc363eef3f1c29111377f62cf8ee7e (PR #41). Ingen automatisk driftfallback. Ingen release förrän F och uttryckliga releasegrindar är hanterade.

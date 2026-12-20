@@ -4,8 +4,8 @@ project:
   name: LEGO Modellbyggaren
   profile: zip_first_advanced
   language: sv
-  description: Omvandla byggbeskrivningar till katalogverifierade, statiskt validerade
-    LEGO-modeller i LDraw-format.
+  description: Designa, bygg och leverera LEGO-modeller med LEGO Construction Engine
+    och LEGO Renderer via MCP.
   repository: https://github.com/erland/gpt-lego-builder
 instructions:
   canonical: canonical/core.md
@@ -13,45 +13,41 @@ instructions:
     enabled: true
     required_markers:
     - VERIFIERADE DELAR ENDAST
-    - STUDIO-KOMPATIBEL EXPORT
     - INGEN FALSK FYSIKGARANTI
-    required_runtime_dependencies:
-    - schemas/model.schema.json
-    - catalog/catalog.json
-    - schemas/construction-plan.schema.json
-    - schemas/interpreted-request.schema.json
+    - Construction Engine
+    - Renderer
+    required_runtime_dependencies: []
     max_required_file_hops: 1
     knowledge_may_not_be_required_for_core_behavior: true
   mode: modular_skills
   core: canonical/core.md
-  assembly: canonical/assembly.json
 structure:
   conversation_starters:
     path: conversation-starters
   runtime_policy:
-    path: assistant/policies
+    path: assistant/mcp-policies
   schemas:
-    path: schemas
+    path: schemas/mcp
   scripts:
     path: scripts
   templates:
-    path: templates
+    path: templates/mcp
   catalog:
     path: catalog
   instructions:
     path: canonical
     required: true
   knowledge:
-    path: knowledge
+    path: knowledge/current
     required: true
 knowledge_architecture:
-  canonical_root: knowledge
+  canonical_root: knowledge/current
   custom_gpt:
     priority: []
 runtime:
   chat_zip:
     enabled: true
-    start_here_template: templates/START-HERE.chat.md.tpl
+    start_here_template: templates/mcp/START-HERE.chat.md.tpl
     role: peer_distribution
     bundle_distribution_engine: false
   custom_gpt:
@@ -66,7 +62,7 @@ runtime:
       knowledge: project/knowledge
       runtime_contract: project/runtime-contract.json
     templates:
-      readme: templates/README.lego-claude.md.tpl
+      readme: templates/mcp/README.claude.md.tpl
     validation:
       require_instructions: true
       require_runtime_contract: true
@@ -83,7 +79,7 @@ runtime:
       runtime_contract: .opencode/runtime-contract.json
       knowledge: knowledge
     templates:
-      readme: templates/README.lego-opencode.md.tpl
+      readme: templates/mcp/README.opencode.md.tpl
     validation:
       require_agents_md: true
       require_runtime_contract: true
@@ -101,12 +97,18 @@ runtime:
       assets: assets
       scripts: scripts
     templates:
-      readme: templates/README.lego-plugin.md.tpl
+      readme: templates/mcp/README.plugin.md.tpl
     validation:
       require_manifest: true
       require_skill: true
       require_skill_frontmatter: true
   primary: none
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/mcp/README.claude-plugin.md.tpl
 ci:
   enabled: true
   workflow: .github/workflows/ci.yml
@@ -124,50 +126,17 @@ skills:
   definitions:
   - id: lego-model-building
     name: lego-model-building
-    description: Omvandla byggbeskrivningar till katalogverifierade, statiskt validerade
-      LEGO-modeller i LDraw-format.
+    description: Designa, bygg och leverera LEGO-modeller med LEGO Construction Engine
+      och LEGO Renderer via MCP.
     references:
-    - docs/construction-strategy.md
-    - knowledge/construction-strategy-runtime-summary.md
-    - assistant/policies/model-integrity.md
+    - docs/mcp-v2/construction-workflow.md
+    - docs/mcp-v2/use-cases.md
+    - docs/mcp-v2/state-and-renderer.md
+    - knowledge/current/connect-mcp.md
     assets:
-    - catalog/catalog.json
-    - catalog/verified-stud-profiles.json
-    - catalog/verified-oriented-suppliers.json
-    - catalog/verified-mechanical-seats.json
-    - catalog/verified-complex-receivers.json
-    - catalog/verified-geometric-receivers.json
-    - catalog/verified-isolated-receivers.json
-    - catalog/verified-affine-receivers.json
-    - catalog/verified-stepped-receivers.json
-    - catalog/verified-identity-aliases.json
-    - catalog/SHADOW-LICENSE.txt
-    - catalog/SHADOW-NOTICE.md
-    - schemas/model.schema.json
-    - schemas/construction-plan.schema.json
-    - schemas/interpreted-request.schema.json
-    - schemas/failure-resolution.schema.json
-    - catalog/source.yaml
-    - schemas/catalog.schema.json
-    scripts:
-    - scripts/interpret_requirements.py
-    - scripts/validate_model.py
-    - scripts/export_validated_model.py
-    - scripts/failure_handling.py
-    - scripts/model_validation.py
-    - scripts/geometry_validation.py
-    - scripts/connection_profiles.py
-    - scripts/mechanical_profiles.py
-    - scripts/assembly_graph.py
-    - scripts/buildability_diagnostics.py
-    - scripts/sequence_connectivity.py
-    - scripts/group_build_steps.py
-    - scripts/ldraw_catalog.py
-    - scripts/ldraw_export.py
-    - scripts/requirements.txt
-    - scripts/runtime_paths.py
-    - scripts/engine_preflight.py
-    - scripts/renderer_handoff.py
+    - docs/mcp-v2/construction-tools.json
+    - schemas/mcp/portable-checkpoint.schema.json
+    scripts: []
     source: canonical/skills/lego-model-building/behavior.md
 model_robustness:
   level: guided
@@ -181,141 +150,131 @@ capabilities:
   ask_user_only_when_business_choice_is_ambiguous: true
   requirements:
     filesystem:
-      read: required
-      write: required
+      read: optional
+      write: optional
     code_execution:
-      level: required
+      level: not_required
     structured_data:
       level: required
     persistent_state:
       level: optional
     web:
       level: optional
+    external_tools:
+      level: required
+      preferred_protocols:
+      - mcp
+      reason: Construction Engine krävs för byggarbete; Renderer krävs endast för
+        efterfrågad rendering/instruktion. Rådgivning kan göras utan MCP.
 tools:
   contract_version: 1
   schema: schemas/tool-contract.schema.json
   tools:
-  - id: interpret-requirements
-    type: script
+  - id: lego-construction-engine
+    type: mcp
+    protocol: mcp
     requirement: required
-    purpose: Normalisera byggbeskrivning
-    script: scripts/interpret_requirements.py
-    deterministic: true
-    mutates_workspace: true
-    working_directory: workspace
+    purpose: Auktoritativ modell, lager, sökning, validering, revision och MPD-export.
+      Krävs för byggarbete.
     runtime_fallback: block
-  - id: validate-model
-    type: script
-    requirement: required
-    purpose: Blockerande statisk och fysisk modellvalidering
-    script: scripts/validate_model.py
-    deterministic: true
-    mutates_workspace: false
-    working_directory: workspace
-    runtime_fallback: block
-  - id: export-validated-model
-    type: script
-    requirement: required
-    purpose: Validera och exportera MPD/LDR
-    script: scripts/export_validated_model.py
-    deterministic: true
-    mutates_workspace: true
-    working_directory: workspace
-    runtime_fallback: block
-  - id: failure-handling
-    type: script
-    requirement: required
-    purpose: Skapa verifierad reparationsplan
-    script: scripts/failure_handling.py
-    deterministic: true
-    mutates_workspace: true
-    working_directory: workspace
-    runtime_fallback: block
+  - id: lego-renderer
+    type: mcp
+    protocol: mcp
+    requirement: optional
+    purpose: Immutable modellversioner, rendering och PDF-instruktioner när efterfrågade.
+    runtime_fallback: degrade
 artifacts:
   contract_version: 1
   schema: schemas/artifact-contract.schema.json
   outputs:
-    interpreted_request:
-      kind: data
-      format: json
-      requirement: required
-      persistence: ephemeral
-    construction_plan:
-      kind: data
-      format: json
-      requirement: required
-      persistence: ephemeral
-    internal_model:
-      kind: data
-      format: json
-      requirement: required
-      persistence: ephemeral
-    report:
-      kind: report
-      format: json
-      requirement: required
-      persistence: persistent
     model:
       kind: data
-      format: mpd or ldr
+      format: mpd
       requirement: conditional
       persistence: persistent
-      condition: Blocking static and scope-bounded physical validation PASS and official_release catalog for
-        production verification.
+      condition: Accepterad Construction Engine-revision, verifierad exporterad källa.
+    checkpoint:
+      kind: data
+      format: json
+      requirement: optional
+      persistence: persistent
+      description: Portabel användarägd checkpoint; ingen hostlagringsgaranti.
+    render:
+      kind: data
+      format: png
+      requirement: conditional
+      persistence: persistent
+      condition: Efterfrågat och verifierat Renderer-resultat.
+    instructions:
+      kind: document
+      format: pdf
+      requirement: conditional
+      persistence: persistent
+      condition: Efterfrågat och verifierat Renderer-resultat.
 workspace_state:
   contract_version: 1
   schema: schemas/workspace-state-contract.schema.json
   workspace:
-    requirement: required
-    persistence: ephemeral
+    requirement: optional
+    persistence: not_required
     portable: true
     separate_from_assistant: true
   state:
-    requirement: optional
-    persistence: not_required
-    authority: none
-    conversation_fallback: false
+    requirement: recommended
+    persistence: preferred
+    authority: runtime_managed
+    conversation_fallback: true
+    format: json
+    description: Construction Engine äger modellstate; portabel checkpoint ägs av
+      användaren. Verifiera revision före resume.
 build_system:
   build_script: scripts/build_distributions.py
   validation_script: scripts/validate_distributions.py
   targets:
   - project
   - chat
+  - plugin
   - claude_project
   - claude_skills
+  - claude_plugin
   - opencode
-  - plugin
   runtime_targets:
     chat:
-      runtime_id: chatgpt_chat
-      runtime_key: chat_zip
       builder: chat
+      runtime_key: chat_zip
+      runtime_id: chatgpt_chat
       artifact_type: chat_zip
       filename_pattern: <project-id>-chat-<version>.zip
+    plugin:
+      builder: plugin
+      runtime_key: plugin
+      runtime_id: openai_plugin
+      artifact_type: plugin_zip
+      filename_pattern: <project-id>-plugin-<version>.zip
     claude_project:
-      runtime_id: claude_project
-      runtime_key: claude
       builder: claude
+      runtime_key: claude
+      runtime_id: claude_project
       artifact_type: claude_project_zip
       filename_pattern: <project-id>-claude-project-<version>.zip
     claude_skills:
-      runtime_id: claude_skills
-      runtime_key: claude
       builder: claude_skills
+      runtime_key: claude
+      runtime_id: claude_skills
       artifact_type: claude_skills_zip
       filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
     opencode:
-      runtime_id: opencode
-      runtime_key: opencode
       builder: opencode
+      runtime_key: opencode
+      runtime_id: opencode
       artifact_type: opencode_zip
       filename_pattern: <project-id>-opencode-<version>.zip
-    plugin:
-      runtime_id: openai_plugin
-      runtime_key: plugin
-      builder: plugin
-      artifact_type: plugin_zip
-      filename_pattern: <project-id>-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
@@ -327,6 +286,8 @@ build_system:
   - .git/**
   - '**/__pycache__/**'
   - '**/.pytest_cache/**'
+  - knowledge/lego-runtime/**
+  runtime_target_contract: 2
 build:
   deterministic: true
   create_manifest: true
@@ -339,97 +300,6 @@ build:
   build_opencode_zip: true
   build_plugin_zip: true
   direct_downloads_without_github: true
-
+  build_claude_plugin_zip: true
 engine:
-  enabled: true
-  selftest: scripts/engine_selftest.py
-  release_repository: erland/gpt-lego-builder
-  python_dependencies:
-  - PyYAML
-  - jsonschema
-  resources:
-  - scripts/interpret_requirements.py
-  - scripts/validate_model.py
-  - scripts/export_validated_model.py
-  - scripts/failure_handling.py
-  - scripts/model_validation.py
-  - scripts/geometry_validation.py
-  - scripts/connection_profiles.py
-  - scripts/mechanical_profiles.py
-  - scripts/assembly_graph.py
-  - scripts/buildability_diagnostics.py
-  - scripts/sequence_connectivity.py
-  - scripts/group_build_steps.py
-  - scripts/ldraw_catalog.py
-  - scripts/ldraw_export.py
-  - scripts/runtime_paths.py
-  - scripts/validate_catalog.py
-  - scripts/requirements.txt
-  - scripts/engine_selftest.py
-  - scripts/engine_preflight.py
-  - scripts/renderer_handoff.py
-  - catalog/catalog.json
-  - catalog/verified-stud-profiles.json
-  - catalog/verified-oriented-suppliers.json
-  - catalog/verified-mechanical-seats.json
-  - catalog/verified-complex-receivers.json
-  - catalog/verified-geometric-receivers.json
-  - catalog/verified-isolated-receivers.json
-  - catalog/verified-affine-receivers.json
-  - catalog/verified-stepped-receivers.json
-  - catalog/verified-identity-aliases.json
-  - catalog/SHADOW-LICENSE.txt
-  - catalog/SHADOW-NOTICE.md
-  - catalog/source.yaml
-  - schemas/examples/simple-table.valid.json
-  - examples/studio-compatibility/03-submodels-mpd/model.json
-  - tests/catalog/unknown-part.invalid.json
-  - tests/geometry/overlap.invalid.json
-  - schemas/model.schema.json
-  - schemas/catalog.schema.json
-  - schemas/construction-plan.schema.json
-  - schemas/interpreted-request.schema.json
-  - schemas/failure-resolution.schema.json
-  required_files:
-  - scripts/interpret_requirements.py
-  - scripts/validate_model.py
-  - scripts/export_validated_model.py
-  - scripts/failure_handling.py
-  - scripts/model_validation.py
-  - scripts/geometry_validation.py
-  - scripts/connection_profiles.py
-  - scripts/mechanical_profiles.py
-  - scripts/assembly_graph.py
-  - scripts/buildability_diagnostics.py
-  - scripts/sequence_connectivity.py
-  - scripts/group_build_steps.py
-  - scripts/ldraw_catalog.py
-  - scripts/ldraw_export.py
-  - scripts/runtime_paths.py
-  - scripts/validate_catalog.py
-  - scripts/requirements.txt
-  - scripts/engine_selftest.py
-  - scripts/engine_preflight.py
-  - scripts/renderer_handoff.py
-  - catalog/catalog.json
-  - catalog/verified-stud-profiles.json
-  - catalog/verified-oriented-suppliers.json
-  - catalog/verified-mechanical-seats.json
-  - catalog/verified-complex-receivers.json
-  - catalog/verified-geometric-receivers.json
-  - catalog/verified-isolated-receivers.json
-  - catalog/verified-affine-receivers.json
-  - catalog/verified-stepped-receivers.json
-  - catalog/verified-identity-aliases.json
-  - catalog/SHADOW-LICENSE.txt
-  - catalog/SHADOW-NOTICE.md
-  - catalog/source.yaml
-  - schemas/examples/simple-table.valid.json
-  - examples/studio-compatibility/03-submodels-mpd/model.json
-  - tests/catalog/unknown-part.invalid.json
-  - tests/geometry/overlap.invalid.json
-  - schemas/model.schema.json
-  - schemas/catalog.schema.json
-  - schemas/construction-plan.schema.json
-  - schemas/interpreted-request.schema.json
-  - schemas/failure-resolution.schema.json
+  enabled: false
