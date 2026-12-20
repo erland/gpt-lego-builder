@@ -1,0 +1,20 @@
+{
+  "engine_version": "1.7.0",
+  "installed_files": {
+    "scripts/build_distributions.py": "2122c2979d4f599f44dadcd34d9d66e1dde763328c8dfa244f4bf3b5eb578c70",
+    "scripts/lib/project_model.py": "875ba961f8840437f01736abb74b414baf3aa96ce376cf6953381a3f4ac617f7",
+    "scripts/lib/canonical_skill_sources.py": "4d9d0c17ca9cbbe86367254aa0c9da8eb4a6111c7fac2751b3e0c3667c0fa4a9",
+    "scripts/lib/engine_package.py": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
+    "scripts/lib/project_resource_audit.py": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
+    "scripts/validate_distributions.py": "ec37ea3c7497d4ea5d156de1b53362227f1469607fc6df63cc2fdb07a1c29997",
+    "scripts/validate_portable_skills.py": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
+    "scripts/validate_generated_delivery.py": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511",
+    "scripts/lint_gpt_project.py": "98cae6ac1a9998fde7db1f0e335bd78fbef04107e982ebbdf45e09da8b330133",
+    "scripts/project_hygiene.py": "576d6a308d91c6a5c1aada9d69b68fb076b3eca13a9761c1865be9d04962f75e",
+    "schemas/capability-contract.schema.json": "c922623d738c2026bf4dddcacfeb3cf9fb6c3e0865b701873566b37dbdea6b8f",
+    "schemas/tool-contract.schema.json": "e646dd38600d82640811be3778c41bd355d4a5dee3e3723ba18765e3c14215ed",
+    "schemas/artifact-contract.schema.json": "a6a43ab42dad9e8f6ca7a2d3837ff0223515e76165b0eefdd4ebb9dd7a0dc23a",
+    "schemas/workspace-state-contract.schema.json": "3474310e87da743687ad367e9b1b70c7bf9d8bed2aca80afa9d2a5208136454d"
+  },
+  "source_archive_manifest_sha256": "86c803e08886f4aa32695a3fe100f967dd5c52442ac04d95fa8215d26e05e76b"
+}

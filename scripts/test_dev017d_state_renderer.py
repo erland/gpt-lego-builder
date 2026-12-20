@@ -8,7 +8,7 @@ import unittest
 from jsonschema import Draft202012Validator
 
 SCHEMA = json.loads((Path(__file__).resolve().parents[1] /
-                     "schemas/portable-checkpoint.schema.json").read_text())
+                     "schemas/mcp/portable-checkpoint.schema.json").read_text())
 HASH = "a" * 64
 EXPORT = {"model_id": "ce1", "revision": 8, "sha256": HASH}
 VERSION = {"modelId": "r1", "versionId": "v2", "versionNumber": 2,

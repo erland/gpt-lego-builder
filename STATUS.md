@@ -1,7 +1,7 @@
 # Status
 
 ## Aktuell utvecklingsinriktning – DEV-017
-DEV-017A/B/C mergade i PR #38/#39/#40. DEV-017D: [portabel checkpoint och versionssäker Renderer-handoff](docs/mcp-v2/state-and-renderer.md), schema och uppdaterad [kandidatinstruktion](docs/mcp-v2/target-behavior.md). 10 nya offline-kontraktprov i befintlig CI. Ingen lokal Python krävs för serverhashmatchning; faktisk hostpersistens och transport är ännu ej verifierade. Set-coverage saknar färgkvantiteter; separat verifierad färginventering krävs. Nästa DEV-017E efter merge: samlat cutover. Aktiva canonical-källor, motorpin, fem distributioner och releasegrindar oförändrade; ingen liveacceptans/release. Historiska statusposter nedan kvarstår som evidens.
+DEV-017A–D mergade i PR #38–41. DEV-017E aktiverar canonical MCP-first, GPT Byggaren 1.7.0, sex runtimepaket och projekt-ZIP; ingen LEGO Engine ZIP, inga lokala LEGO-skript som runtimekrav. Ny CI verifierar kontrakt, paket och releaseauktorisation. Historisk kod/evidens/licens finns kvar utanför aktiva runtimepaket; äldre workflowdefinitioner och canonical från baseline finns i Git. Nästa DEV-017F: host- och praktisk acceptans. Ingen release eller livekörning. [Cutover](docs/mcp-v2/cutover.md). Historiska poster nedan gäller legacy.
 
 Historisk källversion 1.0.0-rc.2. Lokal RC-byggidentitet **1.1.0-rc.1**. MIG-01–05 genomförda; MIG-06 lokalt slutgranskad men historiskt releasegodkännande inte uppnått (`release_ready: false`). Den historiska statusen blockerar inte längre paketering. Automatiska bygg- och domänkontroller är fortsatt blockerande.
 

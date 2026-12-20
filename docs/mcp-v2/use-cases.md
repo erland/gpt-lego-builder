@@ -1,6 +1,6 @@
 # DEV-017C – Användningsfall, visuella kontroller och byggprofiler
 
-Kandidat för MCP-first 2.0; aktiveras först vid DEV-017E. Gemensam operativ kärna i [kandidatinstruktionen](target-behavior.md) och [konstruktionsflödet](construction-workflow.md). Detta är instruktioner för Modellbyggaren, inte en ny fysisk validator. De tre arbetslägena använder samma motor och leveransgrindar.
+Kompletterande referens för MCP-first 2.0 från DEV-017E. Gemensam operativ kärna i canonical core och Skill; se även construction-workflow.md. Detta är instruktioner för Modellbyggaren, inte en ny fysisk validator. De tre arbetslägena använder samma motor och leveransgrindar.
 
 ## Välj arbetssätt utifrån användarens avsikt
 

@@ -1,12 +1,17 @@
-# LEGO Modellbyggaren
+# LEGO Modellbyggaren 2.0
 
-## Ny utvecklingsinriktning: MCP-first 2.0 (DEV-017)
-Ägarbeslut 2026-12-20: [målarkitektur](docs/mcp-v2/architecture.md), [utvecklingsplan](docs/mcp-v2/plan.md) och [kandidatinstruktion](docs/mcp-v2/target-behavior.md). Construction Engine och Renderer blir kärnan i den nya lösningen. DEV-016D/E pausas; den befintliga runtime-versionen är oförändrad tills samlat cutover i DEV-017E. Historiska avsnitt nedan avser nuvarande/äldre runtime.
-
-Omvandlar textbeskrivningar till katalogverifierade, statiskt validerade LDraw-modeller (.ldr/.mpd) för BrickLink Studio.
+MCP-first: design, bygg och leverera egna LEGO-modeller med LEGO Construction Engine (modell, lager, validering, revision och MPD) och LEGO Renderer (PNG/PDF). Tre arbetslägen: fri MOC, begränsat färg-/dellager och rekonstruktion från användarens byggbeskrivning. Ingen lokal Python, katalog eller LEGO Engine ZIP krävs för modellbygge.
 
 ## Aktuellt läge
-Källversion **1.0.0-rc.2** (historisk RC). Migration till GPT Byggaren **1.6.33** är lokalt slutgranskad; historiska kvalitetsavvikelser kvarstår. Fem distributionsmål: ChatGPT Chat, OpenAI Plugin, Claude Projects, Claude Skills och OpenCode. Custom GPT är historisk. Offlinekörning verifierad med fixture; full hostparitet, officiell katalog och manuell verifiering återstår. Se `STATUS.md` och `migration-status-1.6.33.yaml`.
+DEV-017E aktiverar MCP-first och GPT Byggaren 1.7.0. Sex distributioner: Chat ZIP, OpenAI Plugin, Claude Projects, Claude Skills, Claude Plugin och OpenCode, samt projekt-ZIP. Hostanslutning och acceptans återstår i DEV-017F. Ingen release godkänd.
+
+- [Arkitektur](docs/mcp-v2/architecture.md), [plan](docs/mcp-v2/plan.md), [cutover och CI](docs/mcp-v2/cutover.md).
+- [Canonical core](canonical/core.md) och [Skill](canonical/skills/lego-model-building/behavior.md) är enda aktiva beteendekällor.
+- [Anslut MCP](knowledge/current/connect-mcp.md). Renderer behövs endast för efterfrågade renderingar/instruktioner.
+- Utvecklingsbygge: installera scripts/requirements.txt, kör CI-kommandona i .github/workflows/ci.yml. Python är byggberoende, inte runtimekrav.
+
+## Historik före DEV-017E
+Nedanstående avsnitt gäller den pensionerade lokala modellmotorn och äldre distributioner, inte nuvarande runtime eller releasegrindar. Full pre-cutover-källa finns i Git vid 8fd8a7d3e6fc363eef3f1c29111377f62cf8ee7e.
 
 ## Kanoniska källor
 - `canonical/core.md` och `canonical/skills/lego-model-building/behavior.md` – beteende.

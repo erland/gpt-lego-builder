@@ -1,0 +1,3 @@
+# Anslut tjänsterna i värdmiljön
+
+Anslut LEGO Construction Engine (https://lego-construction-engine.apphome.one/mcp) och vid behov LEGO Renderer med användarens behöriga MCP-anslutningar. Använd värdens faktiska app-/MCP-konfiguration, OAuth och verktygslista. Inga hemligheter ska ligga i paketet. Renderer-adressen hämtas från användarens befintliga anslutning; gissa inte. Värdar kan exponera verktyg med olika prefix. En installerad Skill eller Plugin är inte bevis på MCP-åtkomst. Ingen lokal Python behövs för modellbygge. Utan motor: rådgivning, inte fabricerade modeller; utan Renderer: motorverifierad MPD när tillgänglig. Faktisk värdinstallation och hostparitet provas separat.

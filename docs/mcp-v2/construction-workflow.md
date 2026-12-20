@@ -1,6 +1,6 @@
 # DEV-017B – Konstruktionskärna och verktygskontrakt
 
-MCP-first-kandidat, inte aktiv runtime före DEV-017E. Läs [arkitektur](architecture.md), [kandidatinstruktion](target-behavior.md) och det maskinläsbara [verktygskontraktet](construction-tools.json). Detta är ett orkestreringskontrakt, inte en ny konstruktionsmotor eller en lokal wrapper. LLM anropar faktiskt tillgängliga MCP-verktyg direkt. Kontraktets verktygsnamn är de logiska servernamnen; värden kan exponera prefix.
+MCP-first kompletterande referens från DEV-017E. Auktoritativ instruktion finns i canonical core och Skill. Maskinläsbart verktygskontrakt: construction-tools.json. Detta är ett orkestreringskontrakt, inte en ny konstruktionsmotor eller en lokal wrapper. LLM anropar faktiskt tillgängliga MCP-verktyg direkt. Kontraktets verktygsnamn är de logiska servernamnen; värden kan exponera prefix.
 
 ## 1. Start och återupptagning
 

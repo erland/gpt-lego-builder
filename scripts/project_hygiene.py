@@ -8,8 +8,8 @@ import shutil
 from pathlib import Path
 
 CACHE_DIRS = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
-SAFE_FILE_NAMES = {".DS_Store", "Thumbs.db"}
-SAFE_SUFFIXES = {".tmp", ".temp", ".pyc", ".pyo", ".swp", ".swo"}
+SAFE_FILE_NAMES = {".DS_Store"}
+SAFE_SUFFIXES = {".tmp", ".temp"}
 HISTORICAL_RE = re.compile(
     r"(^|[-_.])(old|backup|bak|previous|copy|final-final|v[2-9][0-9]*)([-_.]|$)",
     re.IGNORECASE,
@@ -87,7 +87,7 @@ def run_hygiene(root: Path, mode: str, fix: bool) -> dict:
     # Final mode: lint errors block.
     if mode == "final":
         # Check required source docs directly.
-        for rel in ["gpt-project.yaml", "project-status.yaml", "docs/development-plan.md", "VERSION", "assistant/instructions.md"]:
+        for rel in ["gpt-project.yaml", "project-status.yaml", "docs/development-plan.md"]:
             if not (root / rel).exists():
                 findings.append({
                     "severity": "blocked",

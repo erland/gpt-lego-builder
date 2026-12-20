@@ -1,7 +1,7 @@
 # LEGO Modellbyggaren
 
-## Ny beslutad målbild (DEV-017)
-Modellbyggaren 2.0 är en MCP-first design- och byggledare med Construction Engine som auktoritativ konstruktionsmotor och Renderer som leveranstjänst. Se [arkitektur](docs/mcp-v2/architecture.md) och [plan](docs/mcp-v2/plan.md). Avsnitten nedan beskriver den tidigare aktiva lokala arkitekturen som bevaras fram till verifierat cutover.
+## Aktiv MCP-first-arkitektur (DEV-017E)
+Modellbyggaren 2.0 är en MCP-first design- och byggledare med Construction Engine som auktoritativ konstruktionsmotor och Renderer som leveranstjänst. Se [arkitektur](docs/mcp-v2/architecture.md) och [plan](docs/mcp-v2/plan.md). Se även [cutover](docs/mcp-v2/cutover.md). Avsnitten nedan är historik för den tidigare lokala arkitekturen, inte aktiva runtimekrav.
 
 ## Syfte
 
