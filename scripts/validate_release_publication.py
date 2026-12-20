@@ -1,4 +1,4 @@
-"""Verify release identity and require explicit MCP v2 publication authorization."""
+"""Verify release identity; manual host acceptance is advisory."""
 import argparse
 import json
 from pathlib import Path
@@ -15,6 +15,6 @@ if r.get('tagName') != a.tag:
 if not isinstance(r.get('isDraft'), bool):
     p.error('Invalid release metadata')
 status = yaml.safe_load((Path(__file__).resolve().parents[1] / "project-status.yaml").read_text())
-if a.publish == 'true' and status['mcp_v2_development']['release_authorization'] is not True:
-    p.error('MCP v2 publication is not authorized; DEV-017F acceptance remains pending')
+if status['mcp_v2_development']['verification'].get('live_acceptance') != 'pass':
+    print('::warning::Manual MCP host acceptance remains pending (DEV-017F); publishing may proceed after technical gates.')
 print('Release publication gate: PASS')

@@ -40,4 +40,4 @@ Exportera samma accepterade revision genom export_model. Överför exakt MPD; ve
 
 ## Migreringsgräns
 
-DEV-017A–D fastställde kandidat och kontrakt. DEV-017E byter aktiv canonical-källa, resurser, build/CI och dokumentation till MCP-first. Pre-cutover-baseline: 8fd8a7d3e6fc363eef3f1c29111377f62cf8ee7e (PR #41). Ingen automatisk driftfallback. Ingen release förrän F och uttryckliga releasegrindar är hanterade.
+DEV-017A–D fastställde kandidat och kontrakt. DEV-017E byter aktiv canonical-källa, resurser, build/CI och dokumentation till MCP-first. Pre-cutover-baseline: 8fd8a7d3e6fc363eef3f1c29111377f62cf8ee7e (PR #41). Ingen automatisk driftfallback. Publicering kräver passerade tekniska releasegrindar. Ägarbeslut: praktiska manuella tester i F får genomföras efter release och rapporteras som ej verifierade tills de utförts.

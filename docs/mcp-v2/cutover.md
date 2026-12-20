@@ -12,7 +12,7 @@ Legacykod, scheman, testdata, evidens och källnotiser/licenser finns kvar i kä
 
 Ny CI behåller push main, PR och manuell/reusable körning, pin, lint, hygiene, A–D kontraktprov, registry, distributions-/delivery-/hashvalidering och ZIP-inspektion av alla sex peerpaket. Tidigare LDraw-katalogbygge, egen geometrivalidering, lokala CLI- och STEP/PDF-prov testade en lokal motor som inte längre används; de är därför inte releasegrindar för MCP-first. Full Acceptance/PDF Acceptance legacy-workflows pensioneras (historik i Git); kvarvarande forskningsworkflows är endast manuella och ska inte användas som aktuell acceptans. Faktisk MCP-testning kan inte ersättas av offline-CI.
 
-Release-flödet behåller taggidentitet, Studio-varning, bygg-, paket- och checksumgrindar. Publicering blockeras tills explicit release_authorization i aktuell project-status.yaml efter F. Manuell build-only kan köras. Ingen tagg eller release skapad.
+Release-flödet behåller taggidentitet, Studio-varning, bygg-, paket- och checksumgrindar. Ägarbeslut efter felad v1.5.0-release (run 50671106381): manuell MCP-/host-/Studio-/fysisk acceptans är rådgivande och kan utföras efter release. Release-event eller manuell publish=true räcker som publiceringsbeslut; samtliga automatiska tekniska grindar måste passera. Manuell build-only kan fortfarande köras. Ingen tagg flyttas av denna rättning.
 
 ## Verifiering
 
