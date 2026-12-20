@@ -1,0 +1,519 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "model": {
+      "$ref": "#/$defs/model"
+    },
+    "mode": {
+      "enum": [
+        "free_text",
+        "inventory",
+        "reference"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "beginner",
+        "standard",
+        "experienced",
+        "expert"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "enum": [
+              "explicit",
+              "inferred"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "origin",
+          "text"
+        ]
+      }
+    },
+    "approved_deviations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "section": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "in_progress",
+              "complete",
+              "blocked"
+            ]
+          }
+        },
+        "required": [
+          "section",
+          "status"
+        ]
+      }
+    },
+    "completed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "remaining": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "source_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "marker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "source",
+        "marker"
+      ]
+    },
+    "drafts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/draft"
+      }
+    },
+    "renderer": {
+      "$ref": "#/$defs/renderer"
+    },
+    "pending_upload": {
+      "$ref": "#/$defs/upload"
+    },
+    "job": {
+      "$ref": "#/$defs/job"
+    }
+  },
+  "required": [
+    "schema_version",
+    "model",
+    "mode",
+    "profile",
+    "requirements",
+    "approved_deviations",
+    "milestones",
+    "completed",
+    "remaining",
+    "blockers",
+    "drafts"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP v2 portable checkpoint (candidate)",
+  "$defs": {
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "model_id",
+        "revision"
+      ]
+    },
+    "draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parent_model_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "model_id",
+        "revision",
+        "parent_model_id",
+        "label"
+      ]
+    },
+    "renderer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "versionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "versionNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "construction_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "modelId",
+        "versionId",
+        "versionNumber",
+        "construction_revision",
+        "sourceSha256"
+      ]
+    },
+    "upload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "enum": [
+            "create",
+            "append"
+          ]
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "construction_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "operation",
+        "construction_revision",
+        "sourceSha256",
+        "comment"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "append"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "modelId"
+            ]
+          },
+          "else": {
+            "required": [
+              "name"
+            ],
+            "not": {
+              "required": [
+                "modelId"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "render",
+            "instructions"
+          ]
+        },
+        "versionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        },
+        "options": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "view": {
+                  "enum": [
+                    "iso",
+                    "front",
+                    "side",
+                    "top"
+                  ]
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 128,
+                  "maximum": 2048
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 128,
+                  "maximum": 2048
+                },
+                "step": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                }
+              },
+              "required": [
+                "view",
+                "width",
+                "height"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "step"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "view": {
+                        "const": "iso"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pageSize": {
+                  "const": "A4"
+                }
+              },
+              "required": [
+                "pageSize"
+              ]
+            }
+          ]
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed",
+            "cancelled",
+            "needs_recovery"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "versionId",
+        "idempotencyKey",
+        "options"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "render"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "view": {
+                    "enum": [
+                      "iso",
+                      "front",
+                      "side",
+                      "top"
+                    ]
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 128,
+                    "maximum": 2048
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 128,
+                    "maximum": 2048
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200
+                  }
+                },
+                "required": [
+                  "view",
+                  "width",
+                  "height"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "required": [
+                        "step"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "view": {
+                          "const": "iso"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "pageSize": {
+                    "const": "A4"
+                  }
+                },
+                "required": [
+                  "pageSize"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "jobId"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "dependentRequired": {
+    "job": [
+      "renderer"
+    ]
+  }
+}

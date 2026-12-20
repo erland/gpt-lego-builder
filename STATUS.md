@@ -1,7 +1,7 @@
 # Status
 
 ## Aktuell utvecklingsinriktning – DEV-017
-DEV-017A/B mergade i PR #38/#39. DEV-017C: [tre bygglägen, visuell kontroll och byggprofiler](docs/mcp-v2/use-cases.md) samt uppdaterad [kandidatinstruktion](docs/mcp-v2/target-behavior.md). 8 nya och 8 tidigare kontraktprov PASS offline; befintlig CI utökad. Källgranskning bekräftar att set-coverage aggregerar delantal utan färgkvantiteter: exakt setbygge kräver separat verifierad färginventering; förbättring i Construction Engine föreslås separat. Nästa DEV-017D efter merge. Aktiva canonical-källor, motorpin, fem distributioner och releasegrindar oförändrade; ingen liveacceptans/release. Historiska statusposter nedan kvarstår som evidens.
+DEV-017A/B/C mergade i PR #38/#39/#40. DEV-017D: [portabel checkpoint och versionssäker Renderer-handoff](docs/mcp-v2/state-and-renderer.md), schema och uppdaterad [kandidatinstruktion](docs/mcp-v2/target-behavior.md). 10 nya offline-kontraktprov i befintlig CI. Ingen lokal Python krävs för serverhashmatchning; faktisk hostpersistens och transport är ännu ej verifierade. Set-coverage saknar färgkvantiteter; separat verifierad färginventering krävs. Nästa DEV-017E efter merge: samlat cutover. Aktiva canonical-källor, motorpin, fem distributioner och releasegrindar oförändrade; ingen liveacceptans/release. Historiska statusposter nedan kvarstår som evidens.
 
 Historisk källversion 1.0.0-rc.2. Lokal RC-byggidentitet **1.1.0-rc.1**. MIG-01–05 genomförda; MIG-06 lokalt slutgranskad men historiskt releasegodkännande inte uppnått (`release_ready: false`). Den historiska statusen blockerar inte längre paketering. Automatiska bygg- och domänkontroller är fortsatt blockerande.
 
