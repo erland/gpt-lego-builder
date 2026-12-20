@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "candidate_not_active",
+  "provider": "LEGO Construction Engine",
+  "source_commit": "ac629ab4af1bf901506fa152f567b4eee9ff985b",
+  "runtime_local_code_required": false,
+  "identity": {"model": "model_id", "revision": "revision", "expected_revision": "expected_revision", "mounted_instance": "instance_id", "draft_identity": "model_id", "mounted_group": "submodel_id"},
+  "limits": {"exact_step_parts": 16, "mixed_step_parts": 8, "step_alternatives": 4, "preview_placement_alternatives": 4, "preview_model_views": 2, "submodel_search_parts": 32},
+  "routes": {
+    "exact_step": {"prepare": "build_step", "prepare_dry_run": true, "commit": "build_step", "commit_dry_run": false, "same_revision": true, "same_ordered_parts": true},
+    "mixed_step": {"prepare": "find_build_steps", "preview": "preview_build_steps", "selection": "alternatives[].parts", "commit": "build_step", "commit_dry_run": false, "same_revision": true, "same_ordered_parts": true},
+    "unknown_part": {"prepare": "find_construction_options", "preview": "preview_placements", "selection": "candidates[].placement_id", "commit": "add_part", "same_revision": true},
+    "known_part": {"prepare": "find_placements", "preview": "preview_placements", "selection": "candidates[].placement_id", "commit": "add_part", "same_revision": true},
+    "symmetric_pair": {"prepare": "find_symmetric_placements", "preview": "preview_placements", "selection": "candidates[].pair_id", "commit": "add_placement_pair", "same_revision": true},
+    "submodel": {"create_draft": "create_submodel", "prepare": "find_submodel_placements", "preview": "preview_placements", "selection": "candidates[].placement_id", "commit": "add_submodel", "same_revision": true, "draft_revision_required": true},
+    "replace": {"prepare": "replace_parts", "prepare_dry_run": true, "commit": "replace_parts", "commit_dry_run": false, "same_revision": true, "same_payload": true},
+    "transform": {"prepare": "transform_parts", "prepare_dry_run": true, "commit": "transform_parts", "commit_dry_run": false, "same_revision": true, "same_payload": true},
+    "group_transform": {"prepare": "transform_submodel", "prepare_dry_run": true, "commit": "transform_submodel", "commit_dry_run": false, "same_revision": true, "same_payload": true},
+    "group_detach": {"prepare": "detach_submodel", "prepare_dry_run": true, "commit": "detach_submodel", "commit_dry_run": false, "same_revision": true, "same_payload": true}
+  },
+  "support": ["create_model", "inspect_model", "list_models", "resolve_inventory", "list_parts", "set_model_frame", "set_construction_space", "diagnose_placement", "preview_model", "preview_part", "preview_catalog_parts", "preview_transforms", "preview_submodel_transform", "undo", "export_model", "start_coverage_analysis", "get_coverage_analysis"],
+  "build_step_evidence": {
+    "prepare": {"valid": true, "applied": false, "revision": "unchanged"},
+    "commit": {"valid": true, "applied": true, "revision": "returned_new", "instance_id": "each_ref"}
+  },
+  "recovery": {"stale_revision": "inspect_and_replan", "uncertain_commit": "inspect_before_retry", "invalid_dry_run": "repair_without_commit", "incomplete_empty_search": "refine_search", "complete_empty_search": "review_scope_and_requirements", "candidate_changed": "revalidate"}
+}

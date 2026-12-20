@@ -52,9 +52,9 @@ state:
   - Release candidate 1.0.0-rc.2 är klar; stable-release-gaten blockerar 1.0.0 tills
     manuell BrickLink Studio GUI-verifiering har status pass.
 next_step:
-  recommended: 2
-  title: DEV-017B – MCP-konstruktionskärna och verktygskontrakt
-  reason: Ägarbeslut om MCP-first 2.0; genomför efter granskad merge av DEV-017A. Äldre releaseblockerare kvarstår för legacy.
+  recommended: 3
+  title: DEV-017C – Användningsfall och visuell kontroll
+  reason: DEV-017B kontrakt och offlineprov klara; fortsätt efter granskad merge. Äldre releaseblockerare kvarstår för legacy.
 resume:
   supported: true
   required_files:
@@ -1971,23 +1971,30 @@ mcp_v2_development:
   plan: docs/mcp-v2/plan.md
   architecture: docs/mcp-v2/architecture.md
   candidate_behavior: docs/mcp-v2/target-behavior.md
+  construction_workflow: docs/mcp-v2/construction-workflow.md
+  construction_tool_contract: docs/mcp-v2/construction-tools.json
   legacy_development: paused_DEV-016D_E
   runtime_cutover: not_started
   release_authorization: false
   steps:
-    DEV-017A: documented_pending_review
-    DEV-017B: planned
+    DEV-017A: merged_pr_38
+    DEV-017B: contract_verified_offline_pending_review
     DEV-017C: planned
     DEV-017D: planned
     DEV-017E: planned
     DEV-017F: planned
-  next_step: DEV-017B
+  next_step: DEV-017C
   verification:
     gpt_byggaren_1_7_0_attached_archive_integrity: pass
     gpt_byggaren_1_7_0_original_selftest: pass
     architecture_links_status_legacy_byte_parity: pass
     existing_1_6_33_pin: pass
     existing_1_6_33_fixture_build_and_package_validation: pass
+    dev017b_contract_mock_cases: 8_pass
+    dev017b_upstream_source_commit: ac629ab4af1bf901506fa152f567b4eee9ff985b
+    dev017b_current_mcp_tool_names: pass
+    dev017b_legacy_workflow_contract: pass
+    dev017b_live_execution: not_run
     runtime_upgrade: not_run
     live_acceptance: not_run
     studio_physical_acceptance: not_run
