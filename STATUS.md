@@ -1,5 +1,8 @@
 # Status
 
+## Skärpt montagekontroll (2026-12-27)
+Canonical Skill: ram direkt vid byggstart, kontroll före montering (hårda/mjuka positionsvillkor, fästpunktskrav, förhandsvisning), katalogbildöversikt, transformera delmodell före lossning samt separata omdömen mekaniskt/referens. Underlag: återkoppling från användning och upprepade ommonteringar i revisionshistoriken för 42151 (orsak ej fastställd). Faktisk effekt ej verifierad; prövas i DEV-017F genom att räkna ommonteringar.
+
 ## Byggmotoruppgradering 1.7.1 (2026-12-27)
 Se [migrationskontroll](docs/mcp-v2/builder-1.7.1-migration.md). GPT Byggaren 1.7.1 ersätter 1.7.0 som pinnat byggberoende; projektets version, MCP-first-beteende, enda Skill och releasepolicy är oförändrade. Aktiv lokal CI-kedja passerade; extra modellrobusthetsvalidator ger samma MODEL-ROBUSTNESS-001 före och efter migrering. PR-CI och DEV-017F faktisk hostacceptans återstår.
 
