@@ -1,5 +1,8 @@
 # Status
 
+## Anpassning till konsoliderade motorverktyg (2026-12-27)
+Skill, mcp-v2-referenser och kontraktstest anpassade till Construction Engine main 0b1a304: build_step med on/facing/steps som huvudväg, add_part för alla sökresultat, preview_changes, transform_parts för delmodeller, list_free_studs och measure_model_profile. Verktygsnamn och svarsregler bygger på motorns kod; inte provbyggt. Paket byggda före denna ändring hänvisar till borttagna verktyg och bör ersättas av en ny release.
+
 ## Stöd för byggbeskrivning och textbeskrivning (2026-12-27)
 Skill: avstämning av delar/färg/antal efter varje källsteg, riktningen låst i första steget, kort designbeskrivning med jämförelse per sektion och förskjutna skarvar i egna konstruktioner. Effekten inte verifierad i verkligt bygge.
 

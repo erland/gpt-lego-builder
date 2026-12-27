@@ -24,8 +24,6 @@ def commit_allowed(route, expected_revision, observed_revision, request, evidenc
             and request == evidence.get("request_parts")
             and 1 <= len(request) <= CONTRACT["limits"]["exact_step_parts"]
         )
-    if route == "mixed_step":
-        return any(request == entry["parts"] for entry in evidence.get("alternatives", []))
     raise ValueError(route)
 
 
@@ -50,8 +48,15 @@ def classify_commit(expected_revision, expected_parts, response):
     return "inspect_before_retry"
 
 
+def classify_steps(response):
+    """build_step with steps is not atomic: valid=false may still have applied steps."""
+    if response["valid"]:
+        return "committed" if response["applied"] else "commit_same_steps"
+    return "inspect_and_continue_from_state" if response["applied"] else "repair_without_commit"
+
+
 def search_outcome(response):
-    if response["alternatives"]:
+    if response["candidates"]:
         return "choose_verified_alternative"
     if response["complete"] is False:
         return CONTRACT["recovery"]["incomplete_empty_search"]
@@ -92,20 +97,16 @@ class ConstructionContract(unittest.TestCase):
         self.assertFalse(commit_allowed("exact_step", 0, 0, changed, self.proof))
         self.assertFalse(commit_allowed("exact_step", 0, 0, self.parts[::-1], self.proof))
 
-    def test_mixed_step_requires_exact_returned_alternative(self):
-        other = copy.deepcopy(self.parts)
-        other[1]["position_ldu"] = [0, -8, 0]
-        result = {"revision": 0, "alternatives": [{"parts": self.parts}, {"parts": other}]}
-        self.assertTrue(commit_allowed("mixed_step", 0, 0, other, result))
-        modified = copy.deepcopy(other)
-        modified[1]["color"] = 1
-        self.assertFalse(commit_allowed("mixed_step", 0, 0, modified, result))
-        self.assertFalse(commit_allowed("mixed_step", 0, 1, other, result))
+    def test_partial_steps_are_not_rolled_back(self):
+        self.assertEqual(classify_steps({"valid": False, "applied": True}), "inspect_and_continue_from_state")
+        self.assertEqual(classify_steps({"valid": False, "applied": False}), "repair_without_commit")
+        self.assertEqual(classify_steps({"valid": True, "applied": False}), "commit_same_steps")
+        self.assertFalse(CONTRACT["routes"]["multi_step"]["atomic"])
 
     def test_incomplete_search_is_not_impossible(self):
-        self.assertEqual(search_outcome({"complete": False, "alternatives": []}), "refine_search")
-        self.assertEqual(search_outcome({"complete": True, "alternatives": []}), "review_scope_and_requirements")
-        self.assertEqual(search_outcome({"complete": False, "alternatives": [{"parts": self.parts}]}), "choose_verified_alternative")
+        self.assertEqual(search_outcome({"complete": False, "candidates": []}), "refine_search")
+        self.assertEqual(search_outcome({"complete": True, "candidates": []}), "review_scope_and_requirements")
+        self.assertEqual(search_outcome({"complete": False, "candidates": [{"placement_id": "p"}]}), "choose_verified_alternative")
 
     def test_unknown_or_inconsistent_commit(self):
         self.assertEqual(classify_commit(0, self.expected, None), "inspect_before_retry")
@@ -121,10 +122,11 @@ class ConstructionContract(unittest.TestCase):
         routes = CONTRACT["routes"]
         self.assertEqual(len(routes), 10)
         self.assertEqual(CONTRACT["limits"]["exact_step_parts"], 16)
-        self.assertEqual(CONTRACT["limits"]["mixed_step_parts"], 8)
-        self.assertEqual(routes["mixed_step"]["selection"], "alternatives[].parts")
+        self.assertEqual(CONTRACT["limits"]["steps"], 8)
+        self.assertEqual(routes["group_transform"]["commit"], "transform_parts")
         self.assertEqual(routes["unknown_part"]["commit"], "add_part")
         self.assertEqual(routes["symmetric_pair"]["selection"], "candidates[].pair_id")
+        self.assertEqual(routes["symmetric_pair"]["commit"], "add_part")
         self.assertTrue(routes["submodel"]["draft_revision_required"])
         self.assertEqual(CONTRACT["identity"]["mounted_group"], "submodel_id")
         for name in ("replace", "transform", "group_transform", "group_detach"):
