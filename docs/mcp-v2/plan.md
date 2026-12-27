@@ -1,6 +1,6 @@
 # DEV-017 – Utvecklingsplan för MCP-first 2.0
 
-Auktoritativ ny utvecklingsinriktning efter ägarbeslut 2026-12-20. Äldre utvecklingsplaner är historik; DEV-016D/E pausas, inte markerade som slutförda. En avgränsad PR per steg. Release-event eller manuellt publiceringsval startar release; tekniska grindar blockerar, manuella acceptanstester kan utföras efteråt enligt ägarbeslut.
+Auktoritativ ny utvecklingsinriktning efter ägarbeslut 2026-12-20. Byggmotoruppgradering 1.7.1 är ett separat underhållssteg före DEV-017F; se [migrationskontroll](builder-1.7.1-migration.md). Äldre utvecklingsplaner är historik; DEV-016D/E pausas, inte markerade som slutförda. En avgränsad PR per steg. Release-event eller manuellt publiceringsval startar release; tekniska grindar blockerar, manuella acceptanstester kan utföras efteråt enligt ägarbeslut.
 
 | Steg | Leverans | Godkännandekriterier |
 |---|---|---|

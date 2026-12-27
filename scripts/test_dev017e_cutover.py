@@ -51,6 +51,8 @@ for target, (instruction, contract) in entrypoints.items():
             assert schemas and all(z.read(n) == (root / "schemas/mcp/portable-checkpoint.schema.json").read_bytes() for n in schemas)
         if target == "claude_plugin":
             assert ".claude-plugin/plugin.json" in names and "plugin.json" not in names
+            # 1.7.1 routes multi-skill plugins; a single Skill needs no generated start router.
+            assert {n for n in names if n.startswith("skills/") and n.endswith("/SKILL.md")} == {"skills/lego-model-building/SKILL.md"}
         if target == "plugin":
             assert "plugin.json" in names and ".claude-plugin/plugin.json" not in names
         if target == "opencode":

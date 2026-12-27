@@ -20,7 +20,7 @@ Modellbyggaren dirigerar båda MCP-tjänsterna, utan direkt tjänst-till-tjänst
 - Stateful robusthetsprofil. Modellarbete kräver nåbar Construction Engine via MCP. Renderer är villkorligt obligatorisk för rendering/PDF, inte för MPD. Rådgivning utan byggande fungerar utan tjänst.
 - Ingen obligatorisk lokal Python, shell, filsystem eller projektspecifik Engine ZIP. Valfri filhantering får inte bli en gate för MCP-konstruktion. Om MCP saknas eller avvisas, rapportera konkret blockerare; simulera inte och använd inte den gamla motorn som tyst reservväg.
 - Delkatalog, profiler, geometri, internmodell, statisk leveransgate, export och lokala handoff-skript i nuvarande kontrakt är legacy. Bevaras som historik i källprojektet, inte som runtime-resurser; historisk evidens och källnotiser/licenser ska finnas kvar. Ingen ny familjespecifik lokal utveckling.
-- GPT Byggaren 1.7.0 är byggberoende, inte LEGO runtime. Sex peer-mål: Chat, Plugin, Claude Projects, Claude Skills, Claude Plugin, OpenCode. Ingen Custom GPT-distribution. Hostens MCP/autentisering/bildhantering och filöverföring kräver verklig acceptans, inte bara paketering.
+- GPT Byggaren 1.7.1 är byggberoende, inte LEGO runtime. Sex peer-mål: Chat, Plugin, Claude Projects, Claude Skills, Claude Plugin, OpenCode. Ingen Custom GPT-distribution. Hostens MCP/autentisering/bildhantering och filöverföring kräver verklig acceptans, inte bara paketering.
 
 ## Tillstånd, identiteter och överföring
 

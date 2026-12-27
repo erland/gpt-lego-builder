@@ -10,7 +10,7 @@ assert set(t) == set(r['active_targets']) == set(r['targets'])
 assert set(p['build_system']['targets']) == set(t) | {'project'}
 assert p['build_system']['runtime_target_contract'] == 2
 assert not p['runtime']['custom_gpt']['enabled']
-assert r['builder_contract']['target_version'] == '1.7.0'
+assert r['builder_contract']['target_version'] == '1.7.1'
 for k, v in t.items():
     assert p['runtime'][v['runtime_key']]['enabled'] and r['targets'][k]['status'] == 'active'
     assert r['targets'][k]['artifact_pattern'] == v['filename_pattern'].replace('<project-id>', p['project']['id']).replace('<version>', '{version}')

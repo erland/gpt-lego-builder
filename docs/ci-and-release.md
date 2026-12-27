@@ -1,4 +1,19 @@
-# CI och release – Engine 1.6.33
+# CI och release – aktuell MCP-first (GPT Byggaren 1.7.1)
+
+CI och release använder versionspinnade originalfiler i källprojektet. Pin och SHA-256 kontrolleras av `scripts/verify_engine_pin.py`. Projektets VERSION är separat; release-taggen bestämmer artefakternas version.
+
+Ordinarie CI kör vid PR, push till main, manuell start eller workflow_call. Release körs vid release.published eller manuell workflow_dispatch med befintlig tag. Publicering sker endast vid release-event eller explicit publish=true; metadata, taggidentitet och automatiska grindar är blockerande. Manuell MCP-/Studio-/fysisk acceptans är rådgivande enligt ägarbeslut och får ske efter release.
+
+Båda flödena kör check_migration_build (pin, registry, workflowkontrakt, canonical lint, MCP-kontraktprov och hygiene), canonical bygge, distributionsvalidering, delivery-validering med sex aktuella targets, releaseartefaktkontroll samt DEV-017E:s ZIP- och publiceringsregression. Sex runtime-ZIP och projekt-ZIP plus manifest/checksummor produceras. Ingen separat LEGO Engine ZIP, ingen Custom GPT och inget obligatoriskt lokalt LDraw-katalogbygge. Historiska forskningsworkflows är endast manuella. Inga lokala domänskript ingår i runtimepaketen.
+
+Se [cutover](mcp-v2/cutover.md), [motoruppgradering](mcp-v2/builder-1.7.1-migration.md) och de faktiska [CI](../.github/workflows/ci.yml)- och [release](../.github/workflows/release.yml)-filerna.
+
+---
+
+## Historisk CI och release – Engine 1.6.33 (ersatt av DEV-017E)
+
+Nedanstående beskriver tidigare lokal LEGO-motor och ska inte användas som aktuell releaseinstruktion.
+
 
 CI kör vid pull request, push till main och manuell start. CI kan även anropas som återanvändbart workflow. Feature-branch-push utan PR startar inte ordinarie CI; en uppdaterad PR startar en enda ordinarie körning. `scripts/check_migration_build.py` verifierar pinning, registry, workflows, lint, domänregression, evals, resursspegling, hygiene, kanoniskt bygge, arkivmanifest och offlinepakettester. `gpt-project.yaml` styr målen; registry är en kontrollerad artefaktvy. VERSION ändras inte av byggidentiteten.
 
