@@ -2,10 +2,10 @@
   "schema_version": 1,
   "status": "active_contract_offline_verified_host_pending",
   "provider": "LEGO Construction Engine",
-  "source_commit": "ac629ab4af1bf901506fa152f567b4eee9ff985b",
+  "source_commit": "dd14050",
   "runtime_local_code_required": false,
   "identity": {"model": "model_id", "revision": "revision", "expected_revision": "expected_revision", "mounted_instance": "instance_id", "draft_identity": "model_id", "mounted_group": "submodel_id"},
-  "limits": {"exact_step_parts": 16, "mixed_step_parts": 8, "step_alternatives": 4, "preview_placement_alternatives": 4, "preview_model_views": 2, "submodel_search_parts": 32},
+  "limits": {"exact_step_parts": 16, "mixed_step_parts": 8, "step_alternatives": 4, "preview_placement_alternatives": 4, "preview_model_views": 2, "submodel_parts": 32},
   "routes": {
     "exact_step": {"prepare": "build_step", "prepare_dry_run": true, "commit": "build_step", "commit_dry_run": false, "same_revision": true, "same_ordered_parts": true},
     "mixed_step": {"prepare": "find_build_steps", "preview": "preview_build_steps", "selection": "alternatives[].parts", "commit": "build_step", "commit_dry_run": false, "same_revision": true, "same_ordered_parts": true},
@@ -18,7 +18,7 @@
     "group_transform": {"prepare": "transform_submodel", "prepare_dry_run": true, "commit": "transform_submodel", "commit_dry_run": false, "same_revision": true, "same_payload": true},
     "group_detach": {"prepare": "detach_submodel", "prepare_dry_run": true, "commit": "detach_submodel", "commit_dry_run": false, "same_revision": true, "same_payload": true}
   },
-  "support": ["create_model", "inspect_model", "list_models", "resolve_inventory", "list_parts", "set_model_frame", "set_construction_space", "diagnose_placement", "preview_model", "preview_part", "preview_catalog_parts", "preview_transforms", "preview_submodel_transform", "undo", "export_model", "start_coverage_analysis", "get_coverage_analysis"],
+  "support": ["create_model", "inspect_model", "list_models", "resolve_inventory", "list_parts", "set_model_frame", "set_construction_space", "diagnose_placement", "preview_model", "preview_part", "preview_catalog_parts", "preview_transforms", "preview_submodel_transform", "undo", "export_model", "start_coverage_analysis", "get_coverage_analysis", "list_model_revisions", "compare_model_revisions", "restore_model_revision", "copy_model_revision", "set_joint_angle", "swing_parts", "preview_placement_diagnosis", "inspect_mounted_submodel"],
   "build_step_evidence": {
     "prepare": {"valid": true, "applied": false, "revision": "unchanged"},
     "commit": {"valid": true, "applied": true, "revision": "returned_new", "instance_id": "each_ref"}

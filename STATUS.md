@@ -1,5 +1,8 @@
 # Status
 
+## Avstämning mot Construction Engine (2026-12-27)
+Skill och mcp-v2-referenser avstämda mot motorns main dd14050: setlager via resolve_inventory(set_number) med antal per färg, motorns tillåtande standardflaggor, leder, revisionsjämförelse/återställning och delmodellgränsen 32 delar. Strikt lagerpolicy oförändrad. Endast setuppslaget är provat mot ansluten motor.
+
 ## Skärpt montagekontroll (2026-12-27)
 Canonical Skill: ram direkt vid byggstart, kontroll före montering (hårda/mjuka positionsvillkor, fästpunktskrav, förhandsvisning), katalogbildöversikt, transformera delmodell före lossning samt separata omdömen mekaniskt/referens. Underlag: återkoppling från användning och upprepade ommonteringar i revisionshistoriken för 42151 (orsak ej fastställd). Faktisk effekt ej verifierad; prövas i DEV-017F genom att räkna ommonteringar.
 
