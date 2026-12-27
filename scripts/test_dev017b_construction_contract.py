@@ -120,10 +120,12 @@ class ConstructionContract(unittest.TestCase):
 
     def test_route_contract(self):
         routes = CONTRACT["routes"]
-        self.assertEqual(len(routes), 10)
+        self.assertEqual(len(routes), 11)
         self.assertEqual(CONTRACT["limits"]["exact_step_parts"], 16)
         self.assertEqual(CONTRACT["limits"]["steps"], 8)
         self.assertEqual(routes["group_transform"]["commit"], "transform_parts")
+        self.assertEqual(routes["connector_step"]["payload"], "parts[].on.connector")
+        self.assertTrue(routes["connector_step"]["prepare_dry_run"])
         self.assertEqual(routes["unknown_part"]["commit"], "add_part")
         self.assertEqual(routes["symmetric_pair"]["selection"], "candidates[].pair_id")
         self.assertEqual(routes["symmetric_pair"]["commit"], "add_part")

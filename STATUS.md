@@ -1,5 +1,8 @@
 # Status
 
+## Kopplingsbyggen, delbyten, kamera och utökat lager (2026-12-27)
+Skill och mcp-v2-referenser avstämda mot Construction Engine main c923384: build_step på namngivna kopplingar, motorns byten av delnummer (same_number räknas som stegets del, övriga redovisas som avvikelse), CSV-import, valfri kameravinkel, utökat lager via copy_model_revision och modell-/nedladdningslänk. Dessutom skärpta regler för kollisioner, påståenden om omöjlighet, specialdelar och PDF-läsning. Inte provbyggt. Teknikreferens för sidvända sektioner väntar tills teknikerna är provkörda.
+
 ## Anpassning till konsoliderade motorverktyg (2026-12-27)
 Skill, mcp-v2-referenser och kontraktstest anpassade till Construction Engine main 0b1a304: build_step med on/facing/steps som huvudväg, add_part för alla sökresultat, preview_changes, transform_parts för delmodeller, list_free_studs och measure_model_profile. Verktygsnamn och svarsregler bygger på motorns kod; inte provbyggt. Paket byggda före denna ändring hänvisar till borttagna verktyg och bör ersättas av en ny release.
 

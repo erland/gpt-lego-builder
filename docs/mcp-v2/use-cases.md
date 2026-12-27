@@ -32,6 +32,8 @@ Granska varje avslutad sektion mot ursprungligt mål. En mekaniskt giltig pose k
 
 - **Set:** `resolve_inventory(set_number=..., include_spares=false)`. Motorn hämtar setets rader med exakta antal per färg, inklusive minifigurdelar och ingående set. Ta med reservdelar endast om användaren vill använda dem. Ingen täckningsanalys eller separat färginventering behövs.
 - **Egen lista:** `resolve_inventory(rows=...)` med faktiskt source, id, quantity och fysisk LDraw-färg (element-ID får färg från motorns elementmappning).
+- **Rebrickable-CSV:** `resolve_inventory(csv=...)` läser dellistan (Part, Color, Quantity, valfritt Is Spare) och översätter färgerna. Stäm av `csv_summary` mot listan; skriv inte om listan till `rows` för hand.
+- `include_rows=false` utelämnar underlaget per rad när bara sammanfattning, `omitted_rows` och `color_inventory` behövs.
 - **Strikt som standard:** motorn tillåter både approximativa gjutformsreferenser och ofullständigt lager om inget anges. Sätt `allow_mold_references=false` och `allow_partial_inventory=false`. Går uppslaget då inte igenom (`ready_to_create=false`), redovisa berörda delar och antal ur svaret.
 - **Efter uttryckligt godkännande** av approximationer och/eller ett delmängdslager: gör om uppslaget med motsvarande flagga. Skapa modellen när `ready_to_create=true`, med returnerad `color_inventory` och samma `allow_mold_references`. `complete=false` betyder att delar saknas: redovisa `omitted_rows` och approximativa referenser, och behåll ändligt lager. Godkännandet gäller resten av bygget.
 - Använd endast returnerad identitet och färg. Aldrig obegränsat lager som ersättning.
@@ -42,9 +44,17 @@ Granska varje avslutad sektion mot ursprungligt mål. En mekaniskt giltig pose k
 
 Inventering är ett tak, inte krav att använda allt om inte användaren sagt det. Prioritera specialdelar som styr konstruktionens dimensioner, funktion och igenkänning (hjul, fästen, vindruta, karossdelar). Bevara tillräckligt lager av generella förbindande delar. Använd lagerfiltrerade `list_parts` / `find_construction_options` och `minimum_quantity` när par eller flera delar behövs. Använd faktiska färger, inte färg 16 som fri ersättning. Låt motorn kontrollera lager i varje commit och i delmodellsmontering. Vid slutgranskning kontrollera lager/BOM, använda och kvarvarande delar/färger och exkluderade lagerposter, samt avvikelse från explicit maxantal eller krav att använda alla. Påstå inte att en modell använder enbart setets delar om den startats med obegränsat eller obestyrkt lager.
 
+Lagret får bara utökas när användaren uttryckligen säger att delarna finns eller godkänner dem. Använd `copy_model_revision` med `add_inventory` i stället för att bygga om. `allow_mold_references=true` kräver samma godkännande som vid `create_model`. Delar kan inte tas bort den vägen.
+
 ## C. Modellering från användarens PDF-byggbeskrivning
 
 Tolkningen är separat från mekanisk validering. Använd den faktiska visuella källan; textutdrag, dellista och OCR kan hjälpa men räcker inte för orientering eller överlapp. Bevara PDF-sidans och byggbeskrivningens tryckta stegidentitet (inkl. delmodellens lokala steg) separat från Construction Engine-revision och expanderat exportsteg. Inga påhittade bilder eller identiteter. Uttrycklig användarordning är låst.
+
+Bildbaserad PDF, när värden faktiskt kan rendera sidor: rendera till bilder, använd översikt för helheten och öppna varje byggsteg i full upplösning före montage. Jämför dellistan med lagret innan modellen skapas och redovisa variantnummer och saknade delar. Notera delmodeller, vändningar och sidvända moment i planen. Ange upphovsperson.
+
+Ställ in samma riktning som källbilden med `preview_model(camera={azimuth_deg, elevation_deg})`: azimut från modellens framsida mot höger (90 höger, 180 bakifrån), elevation uppåt (negativt underifrån). Projektionen är ortografisk och `camera` kombineras inte med `view`/`views`.
+
+Byten: `substituted_part` med relation `same_number` räknas som stegets del; `mould_variant` och `approximated_by_this_geometry` redovisas som avvikelse.
 
 För varje källsteg:
 1. Identifiera nya delar, antal och färger från callout/illustration och jämför med tidigare byggbild. Tolka hela källsteget före montage, även delmodeller, lager och ändrad kameravinkel. Skilj rotationsikon för modellen/kameran från ändring av delens faktiska orientering.
@@ -52,7 +62,7 @@ För varje källsteg:
 3. Hitta faktiska befintliga ankare och rätt relativ pose: studs, riktning, orientering och eventuell försänkt anslutning. Använd semantisk ram, anchor_ref för tidigare del i samma steg, inspektera dolda delar vid osäkerhet. Lita inte på en tidigare projektion eller svart/vit färgnyans för absolut koordinat.
 4. För flera kända exakta poser: dry-run/commit som atomärt moment enligt B-kärnan; build_step kan inte visas i förväg, så granska efter commit och kör undo vid fel; sökta alternativ visas med preview_changes. Flera delar kan tillhöra ett källsteg, men större steg delas endast när motorgräns/åtkomst kräver; spåra flera engine-steg till samma källsteg och säg inte att exportens stegnumrering är identisk. Ingen omgruppering över låsta källsteg. Delmodell byggs separat, monteras först i källsteget där den ansluts. Utkastets modell-ID är inte den monterade gruppens ID.
 5. Jämför faktisk preview med källbilden: delantal, färg (originalfärgsvy vid behov), förskjutning, vridning, fästpunkt samt vad som ska vara synligt/täckt. Använd relevant alternativ vy, fokus och verkliga instans-ID. Mekaniskt giltig men felvänd del är inte accepterad. Vid osäkerhet, stoppa innan nya delar döljer positionen; korrigera med dry-run/commit; fortsätt vid belagd överensstämmelse.
-6. Fortsätt autonomt med flera hela källsteg när varje steg kan kontrolleras. Avsluta inte efter varje del. Om en källbild inte kan läsas eller motorns preview inte räcker för väsentlig orientering: rapportera exakt blockerande källsteg; begär relevant bild/uppgift eller använd faktisk pose/connector-evidens om den ensam räcker. Byte av del, annan färg eller annan pose är avvikelse, inte godkänt referenssteg, även om motorn tillåter det. Redovisa avvikelse och begär uttryckligt tillstånd innan substitutionsmontage.
+6. Fortsätt autonomt med flera hela källsteg när varje steg kan kontrolleras. Avsluta inte efter varje del. Om en källbild inte kan läsas eller motorns preview inte räcker för väsentlig orientering: rapportera exakt blockerande källsteg; begär relevant bild/uppgift eller använd faktisk pose/connector-evidens om den ensam räcker. Byte av del (utöver `same_number`), annan färg eller annan pose är avvikelse, inte godkänt referenssteg, även om motorn tillåter det. Redovisa avvikelse och begär uttryckligt tillstånd innan substitutionsmontage; motorns formvariantbyte redovisas och kräver fråga bara om det påverkar montaget.
 
 ## Visuell kvalitetsgrind (gemensam)
 
@@ -89,4 +99,4 @@ Använd explicit profil eller stegtak framför default; fråga inte i onödan. V
 
 ## Verifieringsomfattning
 
-Lagerflödet avstämt mot Construction Engine main dd14050 (verktygsnamn uppdaterade mot 0b1a304) (part_identity.py, set_inventory.py, mcp_server.py) och ett faktiskt setuppslag. Övriga avsnitt är inte omprövade mot verkliga byggen. Upstream-testkod är referens för kontrakt, inte live-exekverad här. Syntetiska scenario-/kontraktprov i scripts/test_dev017c_use_cases.py verifierar krav-, lager-, preview- och stegpolicy som testorakel, inte faktisk LLM-följsamhet. DEV-017F ska verifiera verkliga byggen och bilder.
+Lagerflödet avstämt mot Construction Engine main dd14050 (verktygsnamn uppdaterade mot c923384) (part_identity.py, set_inventory.py, mcp_server.py) och ett faktiskt setuppslag. Övriga avsnitt är inte omprövade mot verkliga byggen. Upstream-testkod är referens för kontrakt, inte live-exekverad här. Syntetiska scenario-/kontraktprov i scripts/test_dev017c_use_cases.py verifierar krav-, lager-, preview- och stegpolicy som testorakel, inte faktisk LLM-följsamhet. DEV-017F ska verifiera verkliga byggen och bilder.
