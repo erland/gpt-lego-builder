@@ -17,7 +17,6 @@ state:
   blocking_issues:
   - Practical host/MCP acceptance pending DEV-017F (advisory for release).
   warnings:
-  - Set coverage does not provide exact color quantities; independent verified color inventory needed.
   - Physical build, Studio, full host parity and large payload transport not verified.
 legacy_pre_cutover:
   plan:
