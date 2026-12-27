@@ -1327,6 +1327,54 @@ def build_plugin(root: Path, cfg: dict, build_root: Path, version: str) -> Path:
     return out
 
 
+def claude_plugin_start_skill(cfg: dict, version: str, definitions: list[dict]) -> str | None:
+    """Generate a Claude-only, user-invoked router without duplicating behavior."""
+    if len(definitions) <= 1 or any(skill["id"] == "start" for skill in definitions):
+        return None
+
+    plugin_id = cfg["project"]["id"]
+    frontmatter = {
+        "name": "start",
+        "description": "Start this plugin and choose the appropriate skill for the user's task.",
+        "disable-model-invocation": True,
+        "metadata": {
+            "source": "generated-claude-plugin-router",
+            "plugin_id": plugin_id,
+            "plugin_version": version,
+        },
+    }
+    routes = [
+        f"- `/{plugin_id}:{skill['id']}`: {' '.join(skill['description'].split())}"
+        for skill in definitions
+    ]
+    return "\n".join([
+        "---",
+        yaml.safe_dump(frontmatter, allow_unicode=True, sort_keys=False).rstrip(),
+        "---",
+        "",
+        "# Start",
+        "",
+        "User request (if supplied): $ARGUMENTS",
+        "",
+        "Use the request and current conversation/project context to select the most relevant skill below.",
+        "If the request is clear, activate that skill using the host's native Skill mechanism "
+        "(the fully qualified name without the leading slash), passing the original request "
+        "and retaining relevant context. Follow its instructions and use its own packaged resources.",
+        "For multi-step work, start with the appropriate skill and follow its declared handoffs "
+        "as needed; do not activate every skill in advance.",
+        "If there is no clear task or a material ambiguity remains, ask a concise clarifying question.",
+        "Do not invoke this start skill again. Do not invent skill names, bypass required checks, "
+        "or simulate unavailable tools or skill activation.",
+        "If the host cannot activate the selected skill, tell the user which command to invoke "
+        "directly and preserve the original task.",
+        "",
+        "## Available skills",
+        "",
+        *routes,
+        "",
+    ])
+
+
 def build_claude_plugin(root: Path, cfg: dict, build_root: Path, version: str) -> Path:
     """Build an installable personal Claude Plugin from canonical Skills."""
     out = build_root / "claude-plugin"
@@ -1386,6 +1434,13 @@ def build_claude_plugin(root: Path, cfg: dict, build_root: Path, version: str) -
     if not built_skills:
         raise SystemExit("Claude Plugin requires at least one Skill")
 
+    start_skill = claude_plugin_start_skill(cfg, version, definitions)
+    if start_skill is not None:
+        start_dir = out / "skills" / "start"
+        start_dir.mkdir()
+        (start_dir / "SKILL.md").write_text(start_skill, encoding="utf-8")
+        built_skills.insert(0, "start")
+
     readme_template = cfg.get("runtime", {}).get("claude_plugin", {}).get("templates", {}).get(
         "readme", "templates/README.claude-plugin.md.tpl"
     )
@@ -1396,8 +1451,14 @@ def build_claude_plugin(root: Path, cfg: dict, build_root: Path, version: str) -
         render_template(template_path.read_text(encoding="utf-8"), {
             "GPT_NAME": cfg["project"]["name"],
             "VERSION": version,
-            "SKILLS": "\n".join(f"- `{skill_id}`" for skill_id in built_skills),
-        }), encoding="utf-8",
+            "SKILLS": "\n".join(
+                f"- `/{cfg['project']['id']}:{skill_id}`" for skill_id in built_skills
+            ),
+        }) + (
+            f"\nStart with `/{cfg['project']['id']}:start` followed by your request; "
+            "it selects the relevant skill. Direct skill commands still work.\n"
+            if start_skill is not None else ""
+        ), encoding="utf-8",
     )
     (out / "VERSION").write_text(version + "\n", encoding="utf-8")
     (out / "runtime-contract.json").write_text(

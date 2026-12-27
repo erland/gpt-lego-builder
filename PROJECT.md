@@ -1,6 +1,7 @@
 # LEGO Modellbyggaren
 
 ## Aktiv MCP-first-arkitektur (DEV-017E)
+Byggberoendet är GPT Byggaren 1.7.1; projektets egen version och MCP-domänkontrakt är oförändrade. Se [migrationskontroll](docs/mcp-v2/builder-1.7.1-migration.md).
 Modellbyggaren 2.0 är en MCP-first design- och byggledare med Construction Engine som auktoritativ konstruktionsmotor och Renderer som leveranstjänst. Se [arkitektur](docs/mcp-v2/architecture.md) och [plan](docs/mcp-v2/plan.md). Se även [cutover](docs/mcp-v2/cutover.md). Avsnitten nedan är historik för den tidigare lokala arkitekturen, inte aktiva runtimekrav.
 
 ## Syfte

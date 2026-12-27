@@ -2010,8 +2010,13 @@ mcp_v2_development:
     dev017d_construction_source_commit: ac629ab4af1bf901506fa152f567b4eee9ff985b
     dev017d_live_execution: not_run
     dev017d_cross_session_persistence: not_run
-    runtime_upgrade: installed_1_7_0_offline_verified
+    runtime_upgrade: installed_1_7_1_offline_verified
     dev017e_installed_pin_14_files: pass
+    builder_1_7_1_selftest: pass
+    builder_1_7_1_offline_build_and_validation: pass
+    builder_1_7_1_model_robustness: existing_MODEL_ROBUSTNESS_001
+    builder_1_7_1_pr_ci: pending
+    builder_1_7_1_host_acceptance: not_run
     dev017e_six_peer_packages_and_project: pass
     dev017e_local_legacy_runtime_excluded: pass
     dev017e_host_mcp_access: not_run

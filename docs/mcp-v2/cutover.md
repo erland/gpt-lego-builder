@@ -4,6 +4,8 @@ Källversion 2.0.0-dev017e (utvecklingsversion, ingen release). Pre-cutover-base
 
 ## Distribution och ansvar
 
+Aktuell motorpin är 1.7.1; ursprungligt cutover nedan är historiskt. Se [migrationskontroll](builder-1.7.1-migration.md).
+
 GPT Byggaren 1.7.0 installerad med originalinstalleraren från användarens bifogade verifierade Engine-paket. Åtta originalmotormoduler, lint/hygiene och fyra kontraktscheman pinnar mot originalmanifestet i engine-install.json. Ingen modifiering av installerad motor. Ingen separat LEGO Engine ZIP. Sex peer-mål + projekt-ZIP. Chat, Claude Project och OpenCode använder sammanställd core+Skill; standalone Skills/Plugins bär core+Skill. OpenCode Skill kompletterar AGENTS.md. Inga lokala domänskript, katalog eller CLI-adaptrar i runtimepaketen. Verktyg registreras via hostens befintliga MCP-anslutningar, inte via en fabricerad serverkonfiguration.
 
 Legacykod, scheman, testdata, evidens och källnotiser/licenser finns kvar i källprojektet för historik/analys; de är inte runtime-resurser. Genererad knowledge/lego-runtime spegel exkluderas. Tidigare canonical, gamla CI/release/full/PDF-workflows och gamla versioner av migreringstester kan återläsas från ovanstående Git-baseline. Ingen automatisk fallback.

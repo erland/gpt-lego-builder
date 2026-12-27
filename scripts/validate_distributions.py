@@ -367,7 +367,8 @@ def _claude_plugin_payload_errors(root: Path, cfg: dict, files: dict[str, bytes]
     scripts_dir = str(Path(__file__).resolve().parent)
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)
-    from build_distributions import canonical_skill_definitions, resolve_plugin_skill_resources
+    from build_distributions import (canonical_skill_definitions, claude_plugin_start_skill,
+                                     resolve_plugin_skill_resources)
 
     errors = []
     required = {CLAUDE_PLUGIN_MANIFEST, "README.md", "VERSION", "MANIFEST.json", "runtime-contract.json"}
@@ -436,10 +437,17 @@ def _claude_plugin_payload_errors(root: Path, cfg: dict, files: dict[str, bytes]
 
         definitions = canonical_skill_definitions(cfg)
         declared = {skill["id"] for skill in definitions}
+        start_skill = claude_plugin_start_skill(cfg, version, definitions)
+        if start_skill is not None:
+            declared.add("start")
+            if files.get("skills/start/SKILL.md") != start_skill.encode("utf-8"):
+                errors.append("Missing or invalid generated Claude Plugin start Skill")
+            if any(path.startswith("skills/start/") and path != "skills/start/SKILL.md" for path in files):
+                errors.append("Generated Claude Plugin start Skill must not include extra resources")
         actual = {PurePosixPath(name).parts[1] for name in files
                   if name.startswith("skills/") and len(PurePosixPath(name).parts) == 3 and name.endswith("/SKILL.md")}
         if not declared or actual != declared or set(inventory.get("skills", [])) != declared or not isinstance(adapter, dict) or set(adapter.get("skills", [])) != declared:
-            errors.append("Claude Plugin Skills do not match canonical definitions")
+            errors.append("Claude Plugin Skills do not match canonical definitions and generated entrypoint")
         for skill in definitions:
             prefix = f"skills/{skill['id']}"
             skill_path = f"{prefix}/SKILL.md"

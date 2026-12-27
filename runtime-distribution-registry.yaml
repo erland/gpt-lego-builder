@@ -1,6 +1,6 @@
 schema_version: 1
 builder_contract:
-  target_version: 1.7.0
+  target_version: 1.7.1
   project_contract: gpt-project.yaml
 active_targets:
 - chat
