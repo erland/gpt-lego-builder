@@ -1,5 +1,8 @@
 # Status
 
+## Stöd för byggbeskrivning och textbeskrivning (2026-12-27)
+Skill: avstämning av delar/färg/antal efter varje källsteg, riktningen låst i första steget, kort designbeskrivning med jämförelse per sektion och förskjutna skarvar i egna konstruktioner. Effekten inte verifierad i verkligt bygge.
+
 ## Avstämning mot Construction Engine (2026-12-27)
 Skill och mcp-v2-referenser avstämda mot motorns main dd14050: setlager via resolve_inventory(set_number) med antal per färg, motorns tillåtande standardflaggor, leder, revisionsjämförelse/återställning och delmodellgränsen 32 delar. Strikt lagerpolicy oförändrad. Endast setuppslaget är provat mot ansluten motor.
 
