@@ -6,7 +6,7 @@ MCP-first: design, bygg och leverera egna LEGO-modeller med LEGO Construction En
 DEV-017E aktiverar MCP-first och GPT Byggaren 1.7.1. Sex distributioner: Chat ZIP, OpenAI Plugin, Claude Projects, Claude Skills, Claude Plugin och OpenCode, samt projekt-ZIP. Hostanslutning och acceptans återstår i DEV-017F och kan göras efter release; automatiska tekniska kontroller krävs före publicering.
 
 - [Arkitektur](docs/mcp-v2/architecture.md), [plan](docs/mcp-v2/plan.md), [cutover och CI](docs/mcp-v2/cutover.md).
-- [Canonical core](canonical/core.md) och [Skill](canonical/skills/lego-model-building/behavior.md) är enda aktiva beteendekällor.
+- [Canonical core](canonical/core.md) och skillarna för [bygge](canonical/skills/lego-model-building/behavior.md) och [leverans](canonical/skills/lego-model-delivery/behavior.md) är enda aktiva beteendekällor.
 - [Anslut MCP](knowledge/current/connect-mcp.md). Renderer behövs endast för efterfrågade renderingar/instruktioner.
 - Utvecklingsbygge: installera scripts/requirements.txt, kör CI-kommandona i .github/workflows/ci.yml. Python är byggberoende, inte runtimekrav.
 
@@ -14,7 +14,7 @@ DEV-017E aktiverar MCP-first och GPT Byggaren 1.7.1. Sex distributioner: Chat ZI
 Nedanstående avsnitt gäller den pensionerade lokala modellmotorn och äldre distributioner, inte nuvarande runtime eller releasegrindar. Full pre-cutover-källa finns i Git vid 8fd8a7d3e6fc363eef3f1c29111377f62cf8ee7e.
 
 ## Kanoniska källor
-- `canonical/core.md` och `canonical/skills/lego-model-building/behavior.md` – beteende.
+- `canonical/core.md` och `canonical/skills/*/behavior.md` – beteende.
 - `gpt-project.yaml` – resurser, verktyg och distributionsmål.
 - `catalog/catalog.json`, `schemas/` och `scripts/` – delkatalog, modeller och blockerande validatorer.
 - `docs/migration-1.6.33/plan.md` – migrationsplan.

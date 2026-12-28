@@ -15,7 +15,8 @@ parser.add_argument("--version", required=True)
 args = parser.parse_args()
 cfg = yaml.safe_load((root / "gpt-project.yaml").read_text())
 core = (root / cfg["instructions"]["core"]).read_text().strip()
-behavior = (root / cfg["skills"]["definitions"][0]["source"]).read_text().strip()
+behaviors = {skill["id"]: (root / skill["source"]).read_text().strip() for skill in cfg["skills"]["definitions"]}
+assert set(behaviors) == {"lego-model-building", "lego-model-delivery"}
 registry = yaml.safe_load((root / "runtime-distribution-registry.yaml").read_text())
 entrypoints = {
     "chat": ("assistant/instructions.md", "assistant/runtime-contract.json"),
@@ -32,7 +33,17 @@ for target, (instruction, contract) in entrypoints.items():
         names = z.namelist()
         assert z.testzip() is None
         text = z.read(instruction).decode()
-        assert core in text and behavior in text, target
+        # Multi-skill packages keep each behaviour in its own Skill; the other targets carry all of them.
+        if instruction.startswith("skills/"):
+            prefix = "skills/"
+            for ident, behavior in behaviors.items():
+                skill = z.read(f"{prefix}{ident}/SKILL.md").decode()
+                assert core in skill and behavior in skill, (target, ident)
+                assert all(other not in skill for name, other in behaviors.items() if name != ident), (target, ident)
+        elif target == "opencode":
+            assert core in text, target
+        else:
+            assert core in text and all(behavior in text for behavior in behaviors.values()), target
         assert not any(n.endswith((".py", ".ts", ".zip", ".pyc")) or
                        "lego-runtime/" in n or "verified-stud-profiles" in n or
                        n.endswith("catalog.json") for n in names), target
@@ -51,12 +62,14 @@ for target, (instruction, contract) in entrypoints.items():
             assert schemas and all(z.read(n) == (root / "schemas/mcp/portable-checkpoint.schema.json").read_bytes() for n in schemas)
         if target == "claude_plugin":
             assert ".claude-plugin/plugin.json" in names and "plugin.json" not in names
-            # 1.7.1 routes multi-skill plugins; a single Skill needs no generated start router.
-            assert {n for n in names if n.startswith("skills/") and n.endswith("/SKILL.md")} == {"skills/lego-model-building/SKILL.md"}
+            # 1.7.1 adds a generated start router to multi-skill plugins.
+            assert {n for n in names if n.startswith("skills/") and n.endswith("/SKILL.md")} == {
+                "skills/start/SKILL.md", *(f"skills/{ident}/SKILL.md" for ident in behaviors)}
         if target == "plugin":
             assert "plugin.json" in names and ".claude-plugin/plugin.json" not in names
         if target == "opencode":
-            assert behavior in z.read(".opencode/skills/lego-model-building/SKILL.md").decode()
+            for ident, behavior in behaviors.items():
+                assert behavior in z.read(f".opencode/skills/{ident}/SKILL.md").decode()
         print(f"{target}: canonical MCP-only package PASS")
 
 project_path = root / "dist" / registry["project_artifact"]["artifact_pattern"].format(version=args.version)

@@ -126,8 +126,8 @@ skills:
   definitions:
   - id: lego-model-building
     name: lego-model-building
-    description: Designa, bygg och leverera LEGO-modeller med LEGO Construction Engine
-      och LEGO Renderer via MCP.
+    description: Designa, bygg och ändra LEGO-modeller med LEGO Construction Engine
+      via MCP, från textbeskrivning, begränsat lager eller byggbeskrivning, och exportera MPD.
     references:
     - docs/mcp-v2/construction-workflow.md
     - docs/mcp-v2/use-cases.md
@@ -138,6 +138,17 @@ skills:
     - schemas/mcp/portable-checkpoint.schema.json
     scripts: []
     source: canonical/skills/lego-model-building/behavior.md
+  - id: lego-model-delivery
+    name: lego-model-delivery
+    description: Leverera en befintlig LEGO-modell med LEGO Renderer via MCP som PNG-rendering,
+      PDF-byggbeskrivning eller nedladdning. Inte för att bygga eller ändra modellen.
+    references:
+    - docs/mcp-v2/state-and-renderer.md
+    - knowledge/current/connect-mcp.md
+    assets:
+    - schemas/mcp/portable-checkpoint.schema.json
+    scripts: []
+    source: canonical/skills/lego-model-delivery/behavior.md
 model_robustness:
   level: guided
   separate_model_instructions: false
