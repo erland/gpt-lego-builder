@@ -1,6 +1,6 @@
-# DEV-017C – Användningsfall, visuella kontroller och byggprofiler
+# Användningsfall, visuella kontroller och byggprofiler
 
-Kompletterande referens för MCP-first 2.0 från DEV-017E. Gemensam operativ kärna i canonical core och Skill; se även construction-workflow.md. Detta är instruktioner för Modellbyggaren, inte en ny fysisk validator. De tre arbetslägena använder samma motor och leveransgrindar.
+Kompletterande referens. Gemensam operativ kärna i canonical core och Skill; se även construction-workflow.md. Detta är instruktioner för Modellbyggaren, inte en ny fysisk validator. De tre arbetslägena använder samma motor och leveransgrindar.
 
 ## Välj arbetssätt utifrån användarens avsikt
 
@@ -14,16 +14,22 @@ Vid kombination gäller samtliga hårda krav. T.ex. byggbeskrivning + begränsat
 
 ### Gemensam kravspårning
 
-Anteckna kortfattat vad som är explicit, härlett och ännu olöst. Exempel: motiv sportbil, max 100 fysiska delar (explicit), 8 studs bredd (härlett om användaren ej krävt annat), hjulupphängning (olöst beroende). Förväxla inte LDraw-instanser, delmodeller och fysiska lagerenheter. En ensam dimension som 15 cm utan riktning är inte automatiskt bredd eller höjd. För större projekt ska krav, delmål och visuella avvikelser följa checkpointen (DEV-017D) och inte ersätta auktoritativt modelltillstånd.
+Anteckna kortfattat vad som är explicit, härlett och ännu olöst. Exempel: motiv sportbil, max 100 fysiska delar (explicit), 8 studs bredd (härlett om användaren ej krävt annat), hjulupphängning (olöst beroende). Förväxla inte LDraw-instanser, delmodeller och fysiska lagerenheter. En ensam dimension som 15 cm utan riktning är inte automatiskt bredd eller höjd. För större projekt ska krav, delmål och visuella avvikelser följa checkpointen och inte ersätta auktoritativt modelltillstånd.
 
 Granska varje avslutad sektion mot ursprungligt mål. En mekaniskt giltig pose kan vara designmässigt fel. Om valet avviker från ett uttryckligt hårt krav måste det korrigeras eller användaren godkänna ett ändrat krav; bevara skillnaden mot fria estetiska val.
 
 ## A. Fri originalmodell
 
+### Motiv, kännetecken och likhetsgrind (även vid begränsat lager)
+
+Gäller uppdraget ett verkligt eller känt föremål: studera referensvyer före designen (användarens bilder, annars sökning om värden har det). Ange 3–6 kännetecken i viktordning och hur varje ska synas framifrån, från sidan och ovanifrån; saknas referens, säg att de bygger på allmän kunskap. För dem i checkpointens `features` med teknik, delar och försök.
+
+Före export: bedöm varje kännetecken som pass, avvikelse eller ej bedömt med bild från samma vinkel som referensen (`preview_model(camera=...)`). Är något av de två viktigaste en avvikelse: gör minst ett verkligt konstruktionsalternativ, inte fler slentrianmässiga omtag, och redovisa kvarstående avvikelser först i svaret. `dropped` kräver minst ett försök.
+
 1. Bestäm silhuett, ungefärlig skala, proportioner, funktion och huvudsektioner. Använd en motiverad standard utan att ställa slentrianfrågor. För fordon: chassi/hjulbas, hjul, kaross/hjulhus, kupé, front/bakparti. För hus: grund, bärande väggar, öppningar, tak. Det är exempel, inte obligatoriska planer.
 2. Välj referensram, symmetriplan, huvudsakliga förankringar och eventuellt envelope. Reservera t.ex. den del av kupén eller öppningen som ska förbli tom. Kontrollera att krav inte oavsiktligt blockerar planerade delar; skydda inte hela hjulområdet om hjulen ska monteras där. Använd inte rumspolicy för små modeller när den inte tillför något.
 3. Bygg bärande struktur först, planera delval efter önskad funktion och använd `find_construction_options` för okänd del, `build_step` med `on`/`facing` för sammanhängande moment. Avgränsa sökningen med kategori, mått, koppling, färg och ankare där relevanta. Sök inte efter allt i katalogen, använd inte godtyckliga artikelnummer. Om flera träffar är giltiga välj den som passar helhetsformen och kraven, inte automatiskt första träffen.
-4. Kontrollera känsliga förändringar mot avsikt. Välj delmodeller när en separat modul är rimlig att bygga, montera och presentera. Fortsätt över flera byggmoment utan rutinavbrott. Vid blockerare: undersök orsak och alternativ enligt DEV-017B, inte oändlig sökning eller tyst förenkling.
+4. Kontrollera känsliga förändringar mot avsikt. Välj delmodeller när en separat modul är rimlig att bygga, montera och presentera. Fortsätt över flera byggmoment utan rutinavbrott. Vid blockerare: undersök orsak och alternativ enligt construction-workflow.md, inte oändlig sökning eller tyst förenkling.
 5. Kontrollera silhuett, symmetri, friutrymmen och funktion vid sektionens slut. Redovisa vad som faktiskt validerats och vad som inte kan bedömas (t.ex. rullning, mekanisk belastning, fysiskt montage).
 
 ## B. Originalmodell av begränsat lager eller LEGO-set
@@ -96,7 +102,3 @@ Construction Engine-preview är normalt förstahandsval under byggandet (inga Mo
 | Expert | 6–12 | 20, men ett exakt engine-steg har max 16 |
 
 Använd explicit profil eller stegtak framför default; fråga inte i onödan. Valet är oberoende av modellens detaljnivå. Antalen är riktvärden, inte minimiantal. Särskilj planerings-/MCP-batch från pedagogiskt steg: build_step grupperar i ett MPD-steg; build_step steps tar max 8 steg; ett spegelpar monteras atomärt men exporterar separata steg; delmodellens montage räknas en enhet och dess egna steg planeras separat. Låst källsekvens går före profilens mål, men verktygsgräns och tydlig byggbarhet styr split; inget tyst sammanslaget steg över källgräns. Om 20 som användartak ändå är större än 16 kan ett planerat moment delas; rapportera avvikande stegindelning. Ingen lokal post-hoc grouping eller direkt ändring av motorns MPD-STEP, och inga artificiella steg för PDF. Välj mindre steg vid dolda delar, flera monteringsriktningar eller oklar åtkomst.
-
-## Verifieringsomfattning
-
-Lagerflödet avstämt mot Construction Engine main dd14050 (verktygsnamn uppdaterade mot be72fe4) (part_identity.py, set_inventory.py, mcp_server.py) och ett faktiskt setuppslag. Övriga avsnitt är inte omprövade mot verkliga byggen. Upstream-testkod är referens för kontrakt, inte live-exekverad här. Syntetiska scenario-/kontraktprov i scripts/test_dev017c_use_cases.py verifierar krav-, lager-, preview- och stegpolicy som testorakel, inte faktisk LLM-följsamhet. DEV-017F ska verifiera verkliga byggen och bilder.
