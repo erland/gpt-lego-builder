@@ -1,5 +1,8 @@
 # Status
 
+## Förhandsvisning av steg och delmodellmontage med on (2026-12-28)
+Avstämt mot Construction Engine main be72fe4 (PR 179–181): preview_changes(parts/mount), build_step(submodel), delkort, free_if_raised, lediga ledvinklar och compact/include_references, samt teknikval före bygget. Efter driftsättning provkört 2026-12-28: preview_changes med parts och mount, build_step med submodel samt preview_part(images=false) och inspect_model(compact). Lediga ledvinklar och hela skillen i ett riktigt bygge är inte provade.
+
 ## Kopplingsbyggen, delbyten, kamera och utökat lager (2026-12-27)
 Skill och mcp-v2-referenser avstämda mot Construction Engine main c923384: build_step på namngivna kopplingar, motorns byten av delnummer (same_number räknas som stegets del, övriga redovisas som avvikelse), CSV-import, valfri kameravinkel, utökat lager via copy_model_revision och modell-/nedladdningslänk. Dessutom skärpta regler för kollisioner, påståenden om omöjlighet, specialdelar och PDF-läsning. Inte provbyggt. Teknikreferens för sidvända sektioner väntar tills teknikerna är provkörda.
 
