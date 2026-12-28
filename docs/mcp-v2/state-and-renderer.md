@@ -37,4 +37,4 @@ Transport: text max 200000 UTF-8-bytes, base64 max 180000 avkodade bytes; JSON-r
 
 ## 4. Evidens och avgränsning
 
-Kontrakt granskat mot Construction Engine commit c923384 (lego_engine/engine.py, export_model) och Renderer commit e68f243396a2aa4b1bd1c3437710cd86ee7f53d5 (docs/interface-contract.md, service/src/app.ts, service/src/jobs/contract.ts, service/src/repositories.ts), samt exponerade MCP-verktyg. Offlineprov av schema och handoffregler ingår i befintlig CI. Testoraklen är inte produktionskod eller en faktisk host. Faktisk cross-session-persistens, transport, jobb, bild/PDF och hostparitet provas i F; inga livejobb startas i D.
+Kontrakt granskat mot Construction Engine commit be72fe4 (lego_engine/engine.py, export_model) och Renderer commit e68f243396a2aa4b1bd1c3437710cd86ee7f53d5 (docs/interface-contract.md, service/src/app.ts, service/src/jobs/contract.ts, service/src/repositories.ts), samt exponerade MCP-verktyg. Offlineprov av schema och handoffregler ingår i befintlig CI. Testoraklen är inte produktionskod eller en faktisk host. Faktisk cross-session-persistens, transport, jobb, bild/PDF och hostparitet provas i F; inga livejobb startas i D.
