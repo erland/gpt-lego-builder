@@ -16,7 +16,7 @@ GPT:n ska inte själv behöva producera färdiga PDF-bygginstruktioner. Stud.io 
 
 ## Arkitekturprinciper
 
-- `canonical/core.md` och `canonical/skills/lego-model-building/behavior.md` är kanoniskt beteendekontrakt.
+- `canonical/core.md` och `canonical/skills/*/behavior.md` är kanoniskt beteendekontrakt.
 - En strukturerad intern modell införs före LDraw-serialisering.
 - LDraw-biblioteket blir primär sanningskälla för delreferenser.
 - Delvalidering är blockerande: overifierade delar får aldrig användas i en färdig verifierad modell.

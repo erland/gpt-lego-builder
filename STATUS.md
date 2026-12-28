@@ -1,5 +1,8 @@
 # Status
 
+## Två skills: bygge och leverans (2026-12-28)
+Renderer-reglerna (överföring, jobb, artefakter) ligger nu i canonical/skills/lego-model-delivery. lego-model-building behåller bygge, export och checkpoint. Core är oförändrad. Aktiveringen i värdarna är inte provad.
+
 ## Förhandsvisning av steg och delmodellmontage med on (2026-12-28)
 Avstämt mot Construction Engine main be72fe4 (PR 179–181): preview_changes(parts/mount), build_step(submodel), delkort, free_if_raised, lediga ledvinklar och compact/include_references, samt teknikval före bygget. Efter driftsättning provkört 2026-12-28: preview_changes med parts och mount, build_step med submodel samt preview_part(images=false) och inspect_model(compact). Lediga ledvinklar och hela skillen i ett riktigt bygge är inte provade.
 
