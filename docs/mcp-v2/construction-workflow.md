@@ -20,7 +20,7 @@ Använd set_construction_space först efter ramen när uppdraget behöver en tre
 | En okänd del där on inte räcker | find_construction_options → vid behov preview_changes → add_part | Exakt vald placement_id och sökrevision. |
 | En känd del där on inte räcker | find_placements → vid behov preview_changes → add_part | Exakt vald placement_id och sökrevision. |
 | Spegelpar | find_symmetric_placements → vid behov preview_changes → add_part(pair_id) | Båda verifieras tillsammans, men exporteras som individuella steg. |
-| Separat delmodell | create_submodel → bygg i utkast → build_step(submodel) dry_run → samma anrop med dry_run=false | Båda revisionerna. Kontrollera seat och bild; preview_changes(mount) vid osäkerhet. |
+| Separat delmodell | create_submodel → bygg i utkast → build_step(submodel) dry_run → samma anrop med dry_run=false | Båda revisionerna. facing anges i on. Kontrollera position och bild; preview_changes(mount) vid osäkerhet. Commit ger submodel_id och instance_ids. |
 | Delmodell vars läge inte går att uttrycka med on | find_submodel_placements → vid behov preview_changes → add_part | Håll förälder/utkast och deras revisioner separata. |
 | Se ett steg före montering | preview_changes(parts, repeat) → build_step med samma parts | Grönt godkänt, rött avvisat. Ett steg som bygger på förra visas först när det förra är monterat. |
 | Ändra monterad del | replace_parts eller transform_parts dry_run=true → samma edit dry_run=false | Hela editgruppen verifieras och committas atomärt. |
