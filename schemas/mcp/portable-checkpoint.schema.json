@@ -139,6 +139,73 @@
     },
     "job": {
       "$ref": "#/$defs/job"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "technique": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "pass",
+              "deviation",
+              "dropped"
+            ]
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          }
+        },
+        "required": [
+          "name",
+          "status"
+        ],
+        "if": {
+          "properties": {
+            "status": {
+              "const": "dropped"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "then": {
+          "required": [
+            "attempts"
+          ],
+          "properties": {
+            "attempts": {
+              "minItems": 1
+            }
+          }
+        }
+      }
     }
   },
   "required": [

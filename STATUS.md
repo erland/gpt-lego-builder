@@ -1,5 +1,8 @@
 # Status
 
+## Motiv, kännetecken och likhetsgrind (2026-12-28)
+Skillen har fått grindar för egna konstruktioner, motivstudie före design och likhetsgrind före export; checkpointen har ett valfritt features-fält. Utvecklingshistorik är flyttad ur de paketerade referenserna till docs/mcp-v2/verification-scope.md. Fordonstekniker väntar på provkörda exempel. Effekten är inte provad; regressionsuppdraget är en Porsche 911 av set 60312.
+
 ## Två skills: bygge och leverans (2026-12-28)
 Renderer-reglerna (överföring, jobb, artefakter) ligger nu i canonical/skills/lego-model-delivery. lego-model-building behåller bygge, export och checkpoint. Core är oförändrad. Aktiveringen i värdarna är inte provad.
 

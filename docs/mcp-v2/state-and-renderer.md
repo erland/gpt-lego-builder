@@ -1,4 +1,4 @@
-# DEV-017D – återupptagning och versionssäker Renderer-handoff
+# Återupptagning och versionssäker Renderer-handoff
 
 Kompletterande kontrakt för MCP-first 2.0 från E. Ingen lokal modellmotor, MPD-generator eller obligatorisk filhantering.
 
@@ -34,7 +34,3 @@ Transport: text max 200000 UTF-8-bytes, base64 max 180000 avkodade bytes; JSON-r
 - Läs jobb och jämför modelId/versionId/sourceSha256 samt faktiska alternativ (köargumentet view motsvarar jobbsvarets options.views med exakt en vy; step, bredd och höjd ska matcha). Kontrollera att completed avser just rätt källa. lego_list_artifacts filtreras på jobId eller versionId (inte båda); läs lego_get_artifact och kontrollera mediaType (image/png eller application/pdf), jobId/versionId/modelId/sourceSha256, proveniens och artefaktens hash. Håll källa och artefakthash separata.
 - lego_get_render_image ger faktiskt MCP-bildinnehåll när tillgängligt; bedöm faktiskt PNG, inte metadata, och rapportera ej visuellt bedömt om bilden saknas. lego_get_instructions_pdf levererar verifierad metadata/nedladdningslänk, inte automatiskt lästa PDF-sidor. PDF-visuell kontroll kräver faktisk åtkomst till sidorna. Rapportera skillnaden mellan genererad, nedladdningsbar och visuellt granskad.
 - lego_get_download_link för explicit efterfrågad version/artefakt: privat tidsbegränsad länk (högst 600 s), lämna direkt till användaren, lagra/logga inte i checkpoint. Returnera verifierade ID:n och byggrevision. Ändras CE-modellen efter köläggning är jobbet fortfarande knutet till äldre version; märk leveransen historisk/ej aktuell. Om Renderer saknas, lämna CE-export och ange vilka leverabler som inte producerats. Ingen lokal rendererfallback.
-
-## 4. Evidens och avgränsning
-
-Kontrakt granskat mot Construction Engine commit be72fe4 (lego_engine/engine.py, export_model) och Renderer commit e68f243396a2aa4b1bd1c3437710cd86ee7f53d5 (docs/interface-contract.md, service/src/app.ts, service/src/jobs/contract.ts, service/src/repositories.ts), samt exponerade MCP-verktyg. Offlineprov av schema och handoffregler ingår i befintlig CI. Testoraklen är inte produktionskod eller en faktisk host. Faktisk cross-session-persistens, transport, jobb, bild/PDF och hostparitet provas i F; inga livejobb startas i D.

@@ -85,6 +85,14 @@ class CheckpointAndRenderer(unittest.TestCase):
         Draft202012Validator(SCHEMA).validate(loaded)
         self.assertEqual(loaded, CHECKPOINT)
 
+    def test_features_and_dropped_need_an_attempt(self):
+        valid = Draft202012Validator(SCHEMA).is_valid
+        feature = {"name": "sloping rear", "technique": "clip hinge", "status": "planned"}
+        self.assertTrue(valid(dict(CHECKPOINT, features=[feature])))
+        self.assertFalse(valid(dict(CHECKPOINT, features=[dict(feature, status="dropped")])))
+        self.assertFalse(valid(dict(CHECKPOINT, features=[dict(feature, status="dropped", attempts=[])])))
+        self.assertTrue(valid(dict(CHECKPOINT, features=[dict(feature, status="dropped", attempts=["collided"])])))
+
     def test_unknown_private_fields_rejected(self):
         for field in ("token", "download_url", "mpd", "placements"):
             cp = dict(CHECKPOINT, **{field: "not allowed"})

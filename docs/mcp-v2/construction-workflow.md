@@ -1,6 +1,6 @@
-# DEV-017B – Konstruktionskärna och verktygskontrakt
+# Konstruktionskärna och verktygsvägar
 
-MCP-first kompletterande referens från DEV-017E. Auktoritativ instruktion finns i canonical core och Skill. Maskinläsbart verktygskontrakt: construction-tools.json. Detta är ett orkestreringskontrakt, inte en ny konstruktionsmotor eller en lokal wrapper. LLM anropar faktiskt tillgängliga MCP-verktyg direkt. Kontraktets verktygsnamn är de logiska servernamnen; värden kan exponera prefix.
+Kompletterande referens. Auktoritativ instruktion finns i canonical core och Skill. Maskinläsbart verktygskontrakt: construction-tools.json. Detta är ett orkestreringskontrakt, inte en ny konstruktionsmotor eller en lokal wrapper. LLM anropar faktiskt tillgängliga MCP-verktyg direkt. Kontraktets verktygsnamn är de logiska servernamnen; värden kan exponera prefix.
 
 ## 1. Start och återupptagning
 
@@ -32,7 +32,7 @@ Använd set_construction_space först efter ramen när uppdraget behöver en tre
 
 **Kopplingsbyggen:** on={ref|instance_id, connector:"c3"}. Ankarets kopplings-ID läses med inspect_model(include_connectors=true); den egna delens med preview_part(images=false). angle_deg vrider delen kring kopplingen (0 är upprätt, utelämnad prövas kvartsvarven), own_connector väljer den egna kopplingen och offset_ldu flyttar längs den. Svarets seat anger vald koppling och vinkel.
 
-**Delkort:** preview_part(images=false) ger för delen byggd med facing=forward omslutande låda, knopp- och fästesceller räknade som i on samt övriga kopplingar med ID och riktning. Vrids delen gäller inte cellnumren; kontrollera då med preview_changes.
+**Delkort:** preview_part(images=false), med del-ID utan `.dat`, ger för delen byggd med facing=forward omslutande låda, knopp- och fästesceller räknade som i on samt övriga kopplingar med ID och riktning. Vrids delen gäller inte cellnumren; kontrollera då med preview_changes.
 
 **Höjning och lediga vinklar:** nekat build_step kan ange free_if_raised (plattor upp, högst sex); connected=false betyder att delen då hänger i luften. Höjning är en avvikelse att redovisa. swing_parts utan rotate_deg ändrar inget och ger free_ranges_deg, provade var 7,5:e grad; välj ur dem och kontrollera med dry_run.
 
@@ -67,7 +67,3 @@ Avbryt samma felsökningsloop när inget nytt belägg eller nytt alternativ till
 Ett draft från create_submodel har en snapshot av kvarvarande föräldralager – inget reserverat lager. Bygg det med separat model_id och revision. Parent revision förändras inte vid skapande. Montera med build_step(submodel) och on, eller hitta montage med båda revisionerna via find_submodel_placements och montera med add_part; källa anchor och parent anchor är skilda ID:n. För parent-montage krävs samma parentrevision och aktuell submodel_revision (vid sökvägen vald placement_id); servern kontrollerar även draftrevision och aktuellt lager igen. Vid otillräckligt lager eller förändrat draft, lös konflikten och sök om. Mounted submodel_id och parent-instans-ID är nya; använd inte draftdelarnas ID i huvudmodellen. Delmodellens steg bevaras i export. En delmodell får innehålla högst 32 delar. Transformera monterad grupp rigidt (preview_changes → transform_parts med submodel_id) före lossning; om en annan del förlorar kontakt avvisas ändringen, den ska inte demonteras automatiskt.
 
 Vid färg-/delbyte behåll instance_id, pose och ordning med replace_parts (ingen automatisk poseförändring). För förflyttning använd transform_parts med tydlig pivot, ram och snap endast enligt avsikt; gör samordnad batch när beroenden kräver det. Kontrollera att change summary/inspect faktiskt motsvarar avsikt och behåller senare monterade delar. Undo används endast när senaste operationen är den avsedda; build_step-steg och monterad delmodell ångras som enhet, medan ett spegelpar ångras en del åt gången. Kontrollera faktiskt resultat före eventuell ytterligare undo; flytta inte bakåt via antagna revisionsnummer.
-
-## 6. Verifieringsomfattning
-
-Kontraktet jämfördes ursprungligen med Construction Engine main ac629ab. Verktygslista, stegtak, delmodellgräns, lager- och ledverktyg är avstämda mot be72fe4; övriga svarsdetaljer är inte omprövade. Ursprungliga källor: lego_engine/build_steps.py och tests/test_build_steps.py, test_step_search.py, test_construction_options.py, test_construction_space.py, test_submodels.py, test_submodel_edits.py och test_mcp_placement.py. Testfilerna är källa för svarsemantik, inte exekverad uppströms testsvit i denna PR. Lokalt kontrakttest spelar syntetiska/representativa svar mot en liten test-only verifieringsmodell; ingen live motor, ingen ny runtimevalidator, inga påståenden om LLM-följsamhet eller fysisk passform. Actual MCP end-to-end kommer i F. Verktygsschema i host är auktoritativt; välj exakta tillgängliga argument, testa vid ändring, använd inte exemplen som fabricerad framgång.
